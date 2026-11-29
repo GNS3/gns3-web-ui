@@ -85,6 +85,9 @@ export class AiChatComponent implements OnInit, OnDestroy, OnChanges {
   // UI state
   sidebarCollapsed = true;
   isStreaming = false;
+  // Tools currently executing (tool_start received, tool_end not yet):
+  // rendered as a live status line above the input area
+  executingToolCalls: Array<{ id: string; name: string }> = [];
   isDraggingEnabled = false;
   isMaximized = false;
   isMinimized = false;
@@ -418,6 +421,7 @@ export class AiChatComponent implements OnInit, OnDestroy, OnChanges {
     this.aiChatService.resetCurrentSession(); // Clear service layer session_id
     this.currentMessages = [];
     this.currentToolCalls.clear();
+    this.executingToolCalls = [];
     this.cdr.markForCheck(); // Trigger change detection
   }
 
@@ -610,11 +614,13 @@ export class AiChatComponent implements OnInit, OnDestroy, OnChanges {
             error: (error) => {
               this.logError('Chat stream error:', error);
               this.aiChatStore.setStreamingState(false);
+              this.executingToolCalls = [];
               // Display the actual error message from server
               this.showError(error || 'Chat error occurred');
             },
             complete: () => {
               this.aiChatStore.setStreamingState(false);
+              this.executingToolCalls = [];
               this.currentToolCalls.clear();
               this.currentAssistantMessage = null;
             },
@@ -645,6 +651,7 @@ export class AiChatComponent implements OnInit, OnDestroy, OnChanges {
         this.handleToolEndEvent(event);
         break;
       case 'error':
+        this.executingToolCalls = [];
         this.showError(event.error || 'An error occurred');
         break;
       case 'done':
@@ -744,6 +751,18 @@ export class AiChatComponent implements OnInit, OnDestroy, OnChanges {
         this.cdr.markForCheck();
       }
     }
+
+    // Track the executing tool for the status line above the input area.
+    // The server sends tool_call_id as an empty string on tool_start
+    // (ToolNode does not surface the id), so key by tool name and use the
+    // id only when actually provided.
+    if (event.tool_name || event.tool_call_id) {
+      const key = event.tool_call_id || event.tool_name;
+      if (!this.executingToolCalls.some((tool) => tool.id === key)) {
+        this.executingToolCalls = [...this.executingToolCalls, { id: key, name: event.tool_name || key }];
+      }
+      this.cdr.markForCheck();
+    }
   }
 
   /**
@@ -751,6 +770,15 @@ export class AiChatComponent implements OnInit, OnDestroy, OnChanges {
    * @param event Event
    */
   private handleToolEndEvent(event: ChatEvent): void {
+    // Remove the tool from the executing status line above the input area.
+    // tool_end carries no tool_call_id (the server omits it), so fall back
+    // to matching by tool name.
+    if (event.tool_call_id) {
+      this.executingToolCalls = this.executingToolCalls.filter((tool) => tool.id !== event.tool_call_id);
+    } else if (event.tool_name) {
+      this.executingToolCalls = this.executingToolCalls.filter((tool) => tool.name !== event.tool_name);
+    }
+
     // Find the assistant message that contains this tool_call
     let targetAssistant: ChatMessage | null = null;
 
@@ -807,6 +835,14 @@ export class AiChatComponent implements OnInit, OnDestroy, OnChanges {
       this.currentMessages = [...this.currentMessages, assistantMessage];
     }
     this.cdr.markForCheck();
+  }
+
+  /**
+   * Comma-separated names of the tools currently executing,
+   * shown in the status line above the input area
+   */
+  get executingToolNames(): string {
+    return this.executingToolCalls.map((tool) => tool.name).join(', ');
   }
 
   /**
