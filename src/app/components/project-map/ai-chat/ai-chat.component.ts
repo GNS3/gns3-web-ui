@@ -722,6 +722,10 @@ export class AiChatComponent implements OnInit, OnDestroy, OnChanges {
 
     // Update tool call in state management
     this.aiChatStore.addOrUpdateToolCall(toolCall);
+    // Create new array reference so the OnPush message list re-renders: the
+    // tool_calls mutation alone keeps the array reference unchanged and the
+    // messages input signal sees no update
+    this.currentMessages = [...this.currentMessages];
     this.cdr.markForCheck();
   }
 
