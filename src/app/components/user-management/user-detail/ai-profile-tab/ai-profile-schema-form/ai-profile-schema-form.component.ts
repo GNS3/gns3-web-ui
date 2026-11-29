@@ -26,6 +26,7 @@ import {
   LLMModelConfigWithSource,
   ProviderCapabilities,
   ProviderConfigField,
+  ProviderModelsRequest,
   ProviderModel,
   ProviderSchemaEntry,
 } from '@models/ai-profile';
@@ -96,6 +97,8 @@ export class AiProfileSchemaFormComponent implements OnInit {
   readonly existingNames = input<string[]>([]);
   readonly providers = input.required<ProviderSchemaEntry[]>();
   readonly controller = input<Controller | null>(null);
+  /** Id of the configuration being edited; enables the stored-key fetch fallback. */
+  readonly configId = input<string | null>(null);
 
   form!: FormGroup;
 
@@ -177,6 +180,17 @@ export class AiProfileSchemaFormComponent implements OnInit {
       is_default: [config?.is_default ?? false],
       configFields: this.buildConfigFields(this.providerDef(), sourceConfig),
     });
+
+    // Extend the auto-name covenant to edits: when the stored name is exactly
+    // the model-derived convention (the creation flow's auto-filled name),
+    // the name keeps following model changes until the user edits it.
+    // Custom names never match and are never touched.
+    if (this.mode() === 'edit' && config) {
+      const storedName = String(config.name ?? '');
+      if (storedName && storedName === this.sanitizeConfigName(config.config.model)) {
+        this.lastAutoFilledName = storedName;
+      }
+    }
   }
 
   /* ==================== Field model ==================== */
@@ -316,49 +330,65 @@ export class AiProfileSchemaFormComponent implements OnInit {
       return;
     }
 
-    const apiKey = String(this.form.get('configFields.api_key')?.value ?? '').trim();
-    if (!apiKey) {
+    // Credential selection: a typed key wins. In the edit flow with the
+    // config's own provider, an empty key field falls back to the stored key
+    // via config_id. After a provider switch the stored key belongs to the
+    // old provider, so a newly typed key is required (server rejects the
+    // fallback too).
+    const typedKey = String(this.form.get('configFields.api_key')?.value ?? '').trim();
+    const storedProvider = this.mode() === 'edit' && this.config() ? this.config()!.config.provider : null;
+    const providerSwitched = storedProvider !== null && this.selectedProvider() !== storedProvider;
+
+    let credentials: ProviderModelsRequest | null = null;
+    if (typedKey) {
+      credentials = { provider: def.provider, api_key: typedKey };
+    } else if (this.configId() && !providerSwitched) {
+      credentials = { provider: def.provider, config_id: this.configId()! };
+    }
+
+    if (!credentials) {
       this.modelFetchState.set('error');
-      this.modelFetchError.set('Enter your API key first, then fetch the model list.');
+      this.modelFetchError.set(
+        providerSwitched
+          ? 'The stored key belongs to the previous provider. Enter the new provider\'s API key, then fetch.'
+          : 'Enter your API key first, then fetch the model list.'
+      );
       this.cd.markForCheck();
       return;
     }
 
     const baseUrl = String(this.form.get('configFields.base_url')?.value ?? '').trim();
+    if (baseUrl) {
+      credentials.base_url = baseUrl;
+    }
 
     this.modelFetchState.set('loading');
     this.modelFetchError.set('');
     this.cd.markForCheck();
 
-    this.aiProfilesService
-      .getProviderModels(controller, {
-        provider: def.provider,
-        api_key: apiKey,
-        ...(baseUrl ? { base_url: baseUrl } : {}),
-      })
-      .subscribe({
-        next: (response) => {
-          const models = response?.models ?? [];
-          if (!models.length) {
-            this.modelFetchState.set('error');
-            this.modelFetchError.set('The provider returned no models. Enter the model name manually.');
-          } else {
-            this.fetchedModels.set(models);
-            this.manualModelMode.set(false);
-            this.modelFetchState.set('done');
-          }
-          this.cd.markForCheck();
-        },
-        error: (error) => {
-          // HttpController rewrites failures to ControllerError: the server's
-          // message lives on error.message (there is no error.error).
+    this.aiProfilesService.getProviderModels(controller, credentials).subscribe({
+      next: (response) => {
+        const models = response?.models ?? [];
+        if (!models.length) {
           this.modelFetchState.set('error');
-          this.modelFetchError.set(
-            error?.message || 'Could not fetch the model list. Enter the model name manually.'
-          );
-          this.cd.markForCheck();
-        },
-      });
+          this.modelFetchError.set('The provider returned no models. Enter the model name manually.');
+        } else {
+          this.fetchedModels.set(models);
+          this.manualModelMode.set(false);
+          this.modelFetchState.set('done');
+        }
+        this.cd.markForCheck();
+      },
+      error: (error) => {
+        // HttpController rewrites failures to ControllerError: the server's
+        // message lives on error.message (there is no error.error).
+        this.modelFetchState.set('error');
+        this.modelFetchError.set(
+          error?.message || 'Could not fetch the model list. Enter the model name manually.'
+        );
+        this.cd.markForCheck();
+      },
+    });
   }
 
   onModelSelect(value: string): void {
@@ -368,11 +398,20 @@ export class AiProfileSchemaFormComponent implements OnInit {
       this.cd.markForCheck();
       return;
     }
-    // Auto-fill context_limit (K tokens) from the reported context window.
+    // context_limit follows the model: models reporting max_input_tokens get
+    // it auto-filled as tokens/1000; models without it fall back to the
+    // schema default for the field.
     const entry = this.fetchedModels().find((model) => model.id === value);
     const contextLimit = this.form.get('configFields.context_limit');
-    if (entry?.max_input_tokens && contextLimit) {
-      contextLimit.setValue(String(Math.floor(entry.max_input_tokens / 1000)));
+    if (contextLimit) {
+      if (entry?.max_input_tokens) {
+        contextLimit.setValue(String(Math.floor(entry.max_input_tokens / 1000)));
+      } else {
+        const defaultLimit = this.providerDef()?.fields.find((field) => field.name === 'context_limit')?.default;
+        if (defaultLimit !== undefined && defaultLimit !== null) {
+          contextLimit.setValue(String(defaultLimit));
+        }
+      }
     }
     this.autoFillNameFromModel(value);
   }

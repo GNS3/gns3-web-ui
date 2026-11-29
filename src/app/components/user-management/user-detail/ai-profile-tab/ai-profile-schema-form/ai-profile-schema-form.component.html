@@ -119,23 +119,58 @@
       </mat-form-field>
       }
       @default {
+      @if (isModelField(field)) {
+      <div class="model-fetch-row">
+        <button
+          mat-stroked-button
+          type="button"
+          class="fetch-button"
+          (click)="fetchModels()"
+          [disabled]="modelFetchState() === 'loading'"
+        >
+          @if (modelFetchState() === 'loading') {
+          <mat-spinner [diameter]="16" class="button-spinner" />
+          } @else {
+          <mat-icon>{{ modelFetchState() === 'done' ? 'refresh' : 'cloud_download' }}</mat-icon>
+          }
+          <span>{{ modelFetchState() === 'loading' ? 'Fetching…' : (modelFetchState() === 'done' ? 'Refresh list' : 'Fetch model list') }}</span>
+        </button>
+
+        <mat-form-field appearance="outline" subscriptSizing="dynamic" class="model-field">
+          <mat-label>{{ fieldLabel(field) }}</mat-label>
+          @if (modelDropdownActive()) {
+          <mat-select [formControlName]="field.name" (selectionChange)="onModelSelect($event.value)">
+            @for (model of fetchedModels(); track model.id) {
+            <mat-option [value]="model.id">
+              {{ model.id }}
+            </mat-option>
+            }
+            @if (missingCurrentModelOption(); as currentModel) {
+            <mat-option [value]="currentModel">{{ currentModel }} (current)</mat-option>
+            }
+            <mat-option [value]="modelManualSentinel">Enter model name manually</mat-option>
+          </mat-select>
+          } @else {
+          <input matInput [formControlName]="field.name" [placeholder]="field.placeholder || ''" />
+          }
+          @if (hasFieldError(field.name)) {
+          <mat-error>{{ getFieldErrorMessage(field) }}</mat-error>
+          }
+          @if (field.help) {
+          <mat-hint>{{ field.help }}</mat-hint>
+          }
+        </mat-form-field>
+      </div>
+      @if (modelFetchError()) {
+      <div class="model-fetch-error">
+        <mat-icon class="error-icon">error_outline</mat-icon>
+        <span>{{ modelFetchError() }}</span>
+      </div>
+      }
+      } @else {
       <mat-form-field appearance="outline" subscriptSizing="dynamic" class="full-width">
         <mat-label>{{ fieldLabel(field) }}</mat-label>
-        @if (isModelField(field) && modelDropdownActive()) {
-        <mat-select [formControlName]="field.name" (selectionChange)="onModelSelect($event.value)">
-          @for (model of fetchedModels(); track model.id) {
-          <mat-option [value]="model.id">
-            {{ model.display_name || model.id }}
-          </mat-option>
-          }
-          @if (missingCurrentModelOption(); as currentModel) {
-          <mat-option [value]="currentModel">{{ currentModel }} (current)</mat-option>
-          }
-          <mat-option [value]="modelManualSentinel">Enter model name manually</mat-option>
-        </mat-select>
-        } @else {
         <input matInput [formControlName]="field.name" [placeholder]="field.placeholder || ''" />
-        }
         @if (hasFieldError(field.name)) {
         <mat-error>{{ getFieldErrorMessage(field) }}</mat-error>
         }
@@ -143,20 +178,6 @@
         <mat-hint>{{ field.help }}</mat-hint>
         }
       </mat-form-field>
-      @if (isModelField(field)) {
-      <div class="model-fetch-row">
-        <button mat-button type="button" (click)="fetchModels()" [disabled]="modelFetchState() === 'loading'">
-          @if (modelFetchState() === 'loading') {
-          <mat-spinner [diameter]="16" class="button-spinner" />
-          } @else {
-          <mat-icon>cloud_download</mat-icon>
-          }
-          <span>{{ modelFetchState() === 'loading' ? 'Fetching…' : 'Fetch model list' }}</span>
-        </button>
-        @if (modelFetchError()) {
-        <span class="model-fetch-error">{{ modelFetchError() }}</span>
-        }
-      </div>
       }
       }
       }
@@ -258,23 +279,58 @@
         </mat-form-field>
         }
         @default {
+        @if (isModelField(field)) {
+        <div class="model-fetch-row">
+          <button
+            mat-stroked-button
+            type="button"
+            class="fetch-button"
+            (click)="fetchModels()"
+            [disabled]="modelFetchState() === 'loading'"
+          >
+            @if (modelFetchState() === 'loading') {
+            <mat-spinner [diameter]="16" class="button-spinner" />
+            } @else {
+            <mat-icon>{{ modelFetchState() === 'done' ? 'refresh' : 'cloud_download' }}</mat-icon>
+            }
+            <span>{{ modelFetchState() === 'loading' ? 'Fetching…' : (modelFetchState() === 'done' ? 'Refresh list' : 'Fetch model list') }}</span>
+          </button>
+
+          <mat-form-field appearance="outline" subscriptSizing="dynamic" class="model-field">
+            <mat-label>{{ fieldLabel(field) }}</mat-label>
+            @if (modelDropdownActive()) {
+            <mat-select [formControlName]="field.name" (selectionChange)="onModelSelect($event.value)">
+              @for (model of fetchedModels(); track model.id) {
+              <mat-option [value]="model.id">
+                {{ model.id }}
+              </mat-option>
+              }
+              @if (missingCurrentModelOption(); as currentModel) {
+              <mat-option [value]="currentModel">{{ currentModel }} (current)</mat-option>
+              }
+              <mat-option [value]="modelManualSentinel">Enter model name manually</mat-option>
+            </mat-select>
+            } @else {
+            <input matInput [formControlName]="field.name" [placeholder]="field.placeholder || ''" />
+            }
+            @if (hasFieldError(field.name)) {
+            <mat-error>{{ getFieldErrorMessage(field) }}</mat-error>
+            }
+            @if (field.help) {
+            <mat-hint>{{ field.help }}</mat-hint>
+            }
+          </mat-form-field>
+        </div>
+        @if (modelFetchError()) {
+        <div class="model-fetch-error">
+          <mat-icon class="error-icon">error_outline</mat-icon>
+          <span>{{ modelFetchError() }}</span>
+        </div>
+        }
+        } @else {
         <mat-form-field appearance="outline" subscriptSizing="dynamic" class="full-width">
           <mat-label>{{ fieldLabel(field) }}</mat-label>
-          @if (isModelField(field) && modelDropdownActive()) {
-          <mat-select [formControlName]="field.name" (selectionChange)="onModelSelect($event.value)">
-            @for (model of fetchedModels(); track model.id) {
-            <mat-option [value]="model.id">
-              {{ model.display_name || model.id }}
-            </mat-option>
-            }
-            @if (missingCurrentModelOption(); as currentModel) {
-            <mat-option [value]="currentModel">{{ currentModel }} (current)</mat-option>
-            }
-            <mat-option [value]="modelManualSentinel">Enter model name manually</mat-option>
-          </mat-select>
-          } @else {
           <input matInput [formControlName]="field.name" [placeholder]="field.placeholder || ''" />
-          }
           @if (hasFieldError(field.name)) {
           <mat-error>{{ getFieldErrorMessage(field) }}</mat-error>
           }
@@ -282,20 +338,6 @@
           <mat-hint>{{ field.help }}</mat-hint>
           }
         </mat-form-field>
-        @if (isModelField(field)) {
-        <div class="model-fetch-row">
-          <button mat-button type="button" (click)="fetchModels()" [disabled]="modelFetchState() === 'loading'">
-            @if (modelFetchState() === 'loading') {
-            <mat-spinner [diameter]="16" class="button-spinner" />
-            } @else {
-            <mat-icon>cloud_download</mat-icon>
-            }
-            <span>{{ modelFetchState() === 'loading' ? 'Fetching…' : 'Fetch model list' }}</span>
-          </button>
-          @if (modelFetchError()) {
-          <span class="model-fetch-error">{{ modelFetchError() }}</span>
-          }
-        </div>
         }
         }
         }

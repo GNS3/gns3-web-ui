@@ -76,17 +76,25 @@
     color: var(--mat-sys-on-surface-variant);
   }
 
-  // Live model catalog fetch row (under the model field)
+  // Model field row: fetch button sits left of the model field on one line,
+  // so the flow reads top-down: provider -> api key -> [fetch | model].
   .model-fetch-row {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: var(--gns3-density-space-3);
-    margin: calc(var(--gns3-density-space-2) * -1) 0 var(--gns3-density-space-3);
+    margin-bottom: var(--gns3-density-space-3);
 
-    button {
+    .fetch-button {
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       gap: var(--gns3-density-space-1);
+      // Center against the field's outline box, not the whole host: the host
+      // is taller by the subscript (hint/error) line below the box. The
+      // offset is half the height difference of the two Material 3 spec
+      // sizes: outlined text field container 56px, outlined button 40px.
+      align-self: flex-start;
+      margin-top: 8px;
 
       mat-icon {
         font-size: 18px;
@@ -96,6 +104,7 @@
 
       span {
         font-size: 13px;
+        white-space: nowrap;
       }
 
       .button-spinner {
@@ -103,9 +112,26 @@
       }
     }
 
-    .model-fetch-error {
-      font-size: 12px;
-      color: var(--mat-sys-error);
+    .model-field {
+      flex: 1;
+      min-width: 0;
+    }
+  }
+
+  // Fetch failure message, attached below the model row
+  .model-fetch-error {
+    display: flex;
+    align-items: center;
+    gap: var(--gns3-density-space-1);
+    margin: calc(var(--gns3-density-space-2) * -1) 0 var(--gns3-density-space-3);
+    font-size: 12px;
+    color: var(--mat-sys-error);
+
+    .error-icon {
+      flex-shrink: 0;
+      font-size: 16px;
+      width: 16px;
+      height: 16px;
     }
   }
 

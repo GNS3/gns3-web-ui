@@ -198,11 +198,14 @@ export interface ProviderModel {
 /**
  * POST /v3/access/llm-model-configs/provider-models request body.
  * The API key is request-scoped: forwarded to the provider for this one
- * call, never stored - and never logged.
+ * call, never stored - and never logged. Either the typed key or (edit
+ * flow) the config_id of a saved configuration must be present; when only
+ * config_id is given the server reuses that config's stored key.
  */
 export interface ProviderModelsRequest {
   provider: string;
-  api_key: string;
+  api_key?: string; // Typed key wins over the stored one
+  config_id?: string; // Edit flow: use the stored key of this config
   base_url?: string; // Optional; wins over the provider default
 }
 
