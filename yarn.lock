@@ -501,10 +501,10 @@
     "@standard-schema/spec" "^1.0.0"
     tslib "^2.3.0"
 
-"@angular/language-service@^21.0.0":
-  version "21.2.25"
-  resolved "https://registry.yarnpkg.com/@angular/language-service/-/language-service-21.2.25.tgz#18208ef74148218f8393cd6114d10a1703e8e043"
-  integrity sha512-VTdXF54H0qa2V8694wYKNeW/WZXomaIRgEp116IuEp0R+CGAntfyRfsuC1nGxtPiqaok1sYvIfeyNsCZN+pjsg==
+"@angular/language-service@^22.3.0":
+  version "22.3.0"
+  resolved "https://registry.yarnpkg.com/@angular/language-service/-/language-service-22.3.0.tgz#64f3fd7bbdc7278bc35e7e9db5def33565dd93a2"
+  integrity sha512-ozBNwjuEuPv0Z23Qw6WrdOJj7gBX14OLn1oPZtbaaqGWT4ovoC8FhBStBcf9rjhzSmNWqU12ziOkeZNCJn5l6g==
 
 "@angular/material@^21.0.0":
   version "21.2.14"
