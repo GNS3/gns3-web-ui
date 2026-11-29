@@ -87,7 +87,7 @@ docs/
 | Document | Description |
 |----------|-------------|
 | [AI Chat Guide](./features/ai-chat/ai-chat-guide.md) | ⭐ Complete AI Chat implementation guide |
-| [AI Profile Management](./features/ai-chat/profile-management.md) | AI Profile / LLM Model Configuration |
+| [AI Profile Management](./features/ai-chat/profile-management.md) | Schema-driven AI profile / LLM model configuration form |
 | [Compute Selector Implementation](./features/compute-selector/implementation.md) | ⭐ Compute node selector: technical implementation and architecture |
 | [Context Menu](./features/context-menu.md) | Context menu implementation (38 actions) |
 | [Console Devices Panel](./features/console/devices-panel-implementation.md) | Console devices panel (v2.0.0) |
