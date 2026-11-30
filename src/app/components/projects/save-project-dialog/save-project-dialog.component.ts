@@ -23,6 +23,7 @@ import { ResourcePool } from '@models/resourcePools/ResourcePool';
 import { ProjectService } from '@services/project.service';
 import { ToasterService } from '@services/toaster.service';
 import { ResourcePoolsService } from '@services/resource-pools.service';
+import { PermissionService } from '@services/permission.service';
 import { ProjectNameValidator } from '../models/projectNameValidator';
 
 @Component({
@@ -47,6 +48,7 @@ export class SaveProjectDialogComponent implements OnInit {
   private readonly projectService = inject(ProjectService);
   private readonly toasterService = inject(ToasterService);
   private readonly resourcePoolsService = inject(ResourcePoolsService);
+  private readonly permissionService = inject(PermissionService);
   private readonly projectNameValidator = inject(ProjectNameValidator);
   private readonly cd = inject(ChangeDetectorRef);
 
@@ -67,6 +69,9 @@ export class SaveProjectDialogComponent implements OnInit {
   }
 
   loadResourcePools(): void {
+    if (!this.permissionService.hasAny(['Pool.Audit'])) {
+      return;
+    }
     this.resourcePoolsService.getAll(this.controller).subscribe({
       next: (pools) => {
         this.resourcePools.set(pools || []);

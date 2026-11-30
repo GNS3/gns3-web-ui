@@ -8,6 +8,7 @@ import { Project } from '@models/project';
 import { of, throwError } from 'rxjs';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { ResourcePoolsService } from '@services/resource-pools.service';
+import { PermissionService } from '@services/permission.service';
 
 describe('ChooseNameDialogComponent', () => {
   let fixture: ComponentFixture<ChooseNameDialogComponent>;
@@ -76,6 +77,10 @@ describe('ChooseNameDialogComponent', () => {
       getAll: vi.fn().mockReturnValue(of([{ resource_pool_id: 'pool-1', name: 'Pool 1' }])),
     };
 
+    const mockPermissionService = {
+      hasAny: vi.fn().mockReturnValue(true),
+    };
+
     mockController = createMockController();
     mockProject = createMockProject();
 
@@ -86,6 +91,7 @@ describe('ChooseNameDialogComponent', () => {
         { provide: ProjectService, useValue: mockProjectService },
         { provide: ToasterService, useValue: mockToasterService },
         { provide: ResourcePoolsService, useValue: mockResourcePoolsService },
+        { provide: PermissionService, useValue: mockPermissionService },
       ],
     }).compileComponents();
 

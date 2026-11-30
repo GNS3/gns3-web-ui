@@ -11,6 +11,7 @@ import { Controller } from '@models/controller';
 import { Project } from '@models/project';
 import { describe, it, expect, beforeEach, afterEach, beforeAll, afterAll, vi } from 'vitest';
 import { ResourcePoolsService } from '@services/resource-pools.service';
+import { PermissionService } from '@services/permission.service';
 
 describe('AddBlankProjectDialogComponent', () => {
   let fixture: ComponentFixture<AddBlankProjectDialogComponent>;
@@ -69,6 +70,9 @@ describe('AddBlankProjectDialogComponent', () => {
     mockResourcePoolsService = {
       getAll: vi.fn().mockReturnValue(of([{ resource_pool_id: 'pool-1', name: 'Pool 1' }])),
     };
+    const mockPermissionService = {
+      hasAny: vi.fn().mockReturnValue(true),
+    };
     // MapSettingsService is injected by the dialog to copy the user's saved
     // workspace defaults (scene size, grid sizes, show/snap flags) onto the
     // newly-created project. Use the GNS3 server defaults as the mock
@@ -105,6 +109,7 @@ describe('AddBlankProjectDialogComponent', () => {
         { provide: ProjectService, useValue: mockProjectService },
         { provide: ToasterService, useValue: mockToasterService },
         { provide: ResourcePoolsService, useValue: mockResourcePoolsService },
+        { provide: PermissionService, useValue: mockPermissionService },
         { provide: MapSettingsService, useValue: mockMapSettingsService },
         { provide: ProjectNameValidator, useValue: { get: vi.fn().mockReturnValue(null) } },
       ],

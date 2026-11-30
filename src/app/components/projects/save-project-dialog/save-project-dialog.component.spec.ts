@@ -9,6 +9,7 @@ import { Controller } from '@models/controller';
 import { ProjectNameValidator } from '../models/projectNameValidator';
 import { describe, it, expect, beforeEach, afterEach, beforeAll, afterAll, vi } from 'vitest';
 import { ResourcePoolsService } from '@services/resource-pools.service';
+import { PermissionService } from '@services/permission.service';
 
 describe('SaveProjectDialogComponent', () => {
   let fixture: ComponentFixture<SaveProjectDialogComponent>;
@@ -65,6 +66,9 @@ describe('SaveProjectDialogComponent', () => {
     const mockResourcePoolsService = {
       getAll: vi.fn().mockReturnValue(of([{ resource_pool_id: 'pool-1', name: 'Pool 1' }])),
     };
+    const mockPermissionService = {
+      hasAny: vi.fn().mockReturnValue(true),
+    };
 
     mockController = {
       id: 1,
@@ -112,6 +116,7 @@ describe('SaveProjectDialogComponent', () => {
         { provide: ProjectService, useValue: mockProjectService },
         { provide: ToasterService, useValue: mockToasterService },
         { provide: ResourcePoolsService, useValue: mockResourcePoolsService },
+        { provide: PermissionService, useValue: mockPermissionService },
         { provide: ProjectNameValidator, useValue: mockValidator },
       ],
     }).compileComponents();
