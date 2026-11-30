@@ -335,6 +335,36 @@
 }
 
 // =============================================
+// Executing Tool Status Line
+// =============================================
+// Live status above the input area while a tool runs (tool_start → tool_end);
+// hidden when no tool is executing.
+.gns3-ai-chat__executing-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px 0;
+  font-size: 13px;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.gns3-ai-chat__executing-spinner {
+  animation: gns3-ai-chat-spin 1s linear infinite;
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+}
+
+@keyframes gns3-ai-chat-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// =============================================
 // Header Actions Button Group
 // =============================================
 // Action zone: never drags. Hairline separator marks the boundary (same
