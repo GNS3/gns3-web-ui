@@ -153,6 +153,14 @@
 
     <!-- Input area -->
     <div class="gns3-ai-chat__input">
+      @if (executingToolCalls.length > 0) {
+      <div class="gns3-ai-chat__executing-status">
+        <mat-icon class="gns3-ai-chat__executing-spinner">progress_activity</mat-icon>
+        <span class="gns3-ai-chat__executing-text">
+          Executing {{ executingToolCalls.length > 1 ? 'tools' : 'tool' }}: {{ executingToolNames }}
+        </span>
+      </div>
+      }
       <app-chat-input-area
         [disabled]="isStreaming"
         [isStreaming]="isStreaming"
