@@ -80,7 +80,9 @@ describe('ResourcePoolsService', () => {
 
       await firstValueFrom(service.getAll(mockController));
 
-      expect(mockHttpController.get).toHaveBeenCalledWith(mockController, '/pools');
+      expect(mockHttpController.get).toHaveBeenCalledWith(mockController, '/pools', {
+        suppressForbiddenToast: true,
+      });
     });
 
     it('should return Observable of ResourcePool array', async () => {
