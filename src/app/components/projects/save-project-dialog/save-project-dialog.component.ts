@@ -1,15 +1,28 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, computed, inject, model, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  ChangeDetectorRef,
+  Component,
+  EventEmitter,
+  OnInit,
+  computed,
+  inject,
+  model,
+  signal,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MatDialogRef, MatDialogModule } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { Project } from '@models/project';
 import { Controller } from '@models/controller';
+import { ResourcePool } from '@models/resourcePools/ResourcePool';
 import { ProjectService } from '@services/project.service';
 import { ToasterService } from '@services/toaster.service';
+import { ResourcePoolsService } from '@services/resource-pools.service';
 import { ProjectNameValidator } from '../models/projectNameValidator';
 
 @Component({
@@ -25,14 +38,17 @@ import { ProjectNameValidator } from '../models/projectNameValidator';
     MatButtonModule,
     MatFormFieldModule,
     MatInputModule,
+    MatSelectModule,
     MatProgressSpinnerModule,
   ],
 })
-export class SaveProjectDialogComponent {
+export class SaveProjectDialogComponent implements OnInit {
   private readonly dialogRef = inject(MatDialogRef<SaveProjectDialogComponent>);
   private readonly projectService = inject(ProjectService);
   private readonly toasterService = inject(ToasterService);
+  private readonly resourcePoolsService = inject(ResourcePoolsService);
   private readonly projectNameValidator = inject(ProjectNameValidator);
+  private readonly cd = inject(ChangeDetectorRef);
 
   controller: Controller;
   project: Project;
@@ -41,8 +57,27 @@ export class SaveProjectDialogComponent {
   readonly isCheckingName = signal(false);
   readonly isSaving = signal(false);
   readonly nameExistsError = signal(false);
+  readonly selectedPoolId = model<string>('inherit');
+  readonly resourcePools = signal<ResourcePool[]>([]);
 
   readonly onAddProject = new EventEmitter<string>();
+
+  ngOnInit(): void {
+    this.loadResourcePools();
+  }
+
+  loadResourcePools(): void {
+    this.resourcePoolsService.getAll(this.controller).subscribe({
+      next: (pools) => {
+        this.resourcePools.set(pools || []);
+        this.cd.markForCheck();
+      },
+      error: () => {
+        this.resourcePools.set([]);
+        this.cd.markForCheck();
+      },
+    });
+  }
 
   readonly isNameValid = computed(() => {
     const name = this.projectName();
@@ -107,8 +142,9 @@ export class SaveProjectDialogComponent {
 
   private addProject(): void {
     this.isSaving.set(true);
+    const targetPoolId = this.selectedPoolId() === 'inherit' ? undefined : this.selectedPoolId();
     this.projectService
-      .duplicate(this.controller, this.project.project_id, this.projectName().trim())
+      .duplicate(this.controller, this.project.project_id, this.projectName().trim(), targetPoolId)
       .subscribe({
         next: (project: Project) => {
           this.dialogRef.close();
@@ -119,8 +155,8 @@ export class SaveProjectDialogComponent {
           this.isSaving.set(false);
           const message = err.error?.message || err.message || 'Failed to save project';
           this.toasterService.error(message);
+          this.cd.markForCheck();
         },
       });
   }
-
 }

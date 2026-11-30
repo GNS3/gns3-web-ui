@@ -13,7 +13,7 @@ import { Drawing } from '../cartography/models/drawing';
 // Mock environment
 vi.mock('environments/environment', () => ({
   environment: {
-    current_version: 'v2',
+    current_version: 'v3',
   },
 }));
 
@@ -157,7 +157,7 @@ describe('ProjectService', () => {
       mockHttpController.getText.mockReturnValue(throwError(() => error));
 
       await expect(firstValueFrom(service.getReadmeFile(mockController, 'project-123'))).rejects.toThrow(
-        'Network error'
+        'Network error',
       );
     });
   });
@@ -171,7 +171,7 @@ describe('ProjectService', () => {
       expect(mockHttpController.post).toHaveBeenCalledWith(
         mockController,
         '/projects/project-123/files/README.txt',
-        'New README'
+        'New README',
       );
     });
 
@@ -189,7 +189,7 @@ describe('ProjectService', () => {
       mockHttpController.post.mockReturnValue(throwError(() => error));
 
       await expect(firstValueFrom(service.postReadmeFile(mockController, 'project-123', 'Content'))).rejects.toThrow(
-        'Server error'
+        'Server error',
       );
     });
   });
@@ -401,7 +401,7 @@ describe('ProjectService', () => {
       mockHttpController.get.mockReturnValue(throwError(() => error));
 
       await expect(firstValueFrom(service.drawings(mockController, 'project-123'))).rejects.toThrow(
-        'Drawings fetch failed'
+        'Drawings fetch failed',
       );
     });
   });
@@ -415,6 +415,18 @@ describe('ProjectService', () => {
       expect(mockHttpController.post).toHaveBeenCalledWith(mockController, '/projects', {
         name: 'New Project',
         project_id: 'project-new',
+      });
+    });
+
+    it('should include resource_pool_id in payload when provided to add', () => {
+      mockHttpController.post.mockReturnValue(of(mockProject));
+
+      service.add(mockController, 'New Project', 'project-new', 'pool-123');
+
+      expect(mockHttpController.post).toHaveBeenCalledWith(mockController, '/projects', {
+        name: 'New Project',
+        project_id: 'project-new',
+        resource_pool_id: 'pool-123',
       });
     });
 
@@ -452,7 +464,7 @@ describe('ProjectService', () => {
           scene_height: 1000,
           snap_to_grid: false,
           show_interface_labels: true,
-        })
+        }),
       );
     });
 
@@ -604,7 +616,7 @@ describe('ProjectService', () => {
       mockHttpController.get.mockReturnValue(throwError(() => error));
 
       await expect(firstValueFrom(service.getStatistics(mockController, 'project-123'))).rejects.toThrow(
-        'Stats failed'
+        'Stats failed',
       );
     });
   });
@@ -617,6 +629,17 @@ describe('ProjectService', () => {
 
       expect(mockHttpController.post).toHaveBeenCalledWith(mockController, '/projects/project-123/duplicate', {
         name: 'Copy of Project',
+      });
+    });
+
+    it('should include resource_pool_id in payload when provided to duplicate', () => {
+      mockHttpController.post.mockReturnValue(of(mockProject));
+
+      service.duplicate(mockController, 'project-123', 'Copy of Project', 'pool-456');
+
+      expect(mockHttpController.post).toHaveBeenCalledWith(mockController, '/projects/project-123/duplicate', {
+        name: 'Copy of Project',
+        resource_pool_id: 'pool-456',
       });
     });
 
@@ -634,7 +657,7 @@ describe('ProjectService', () => {
       mockHttpController.post.mockReturnValue(throwError(() => error));
 
       await expect(firstValueFrom(service.duplicate(mockController, 'project-123', 'Copy'))).rejects.toThrow(
-        'Duplicate failed'
+        'Duplicate failed',
       );
     });
   });
@@ -807,7 +830,7 @@ describe('ProjectService', () => {
       mockHttpController.get.mockReturnValue(throwError(() => error));
 
       await expect(firstValueFrom(service.getProjectStatus(mockController, 'project-123'))).rejects.toThrow(
-        'Status check failed'
+        'Status check failed',
       );
     });
   });
@@ -849,7 +872,7 @@ describe('ProjectService', () => {
 
       expect(mockHttpController.delete).toHaveBeenCalledWith(
         mockController,
-        '/projects/project-123/distributions/dist-1/copies'
+        '/projects/project-123/distributions/dist-1/copies',
       );
     });
 
@@ -870,7 +893,7 @@ describe('ProjectService', () => {
       mockHttpController.delete.mockReturnValue(throwError(() => new Error('The distribution is still running')));
 
       await expect(
-        firstValueFrom(service.deleteDistributionCopies(mockController, 'project-123', 'dist-1'))
+        firstValueFrom(service.deleteDistributionCopies(mockController, 'project-123', 'dist-1')),
       ).rejects.toThrow('The distribution is still running');
     });
   });
@@ -895,11 +918,11 @@ describe('ProjectService', () => {
 
     it('should handle error when copies still exist (409)', async () => {
       mockHttpController.post.mockReturnValue(
-        throwError(() => new Error('This distributed template still has 1 existing copy/copies (users: alice)'))
+        throwError(() => new Error('This distributed template still has 1 existing copy/copies (users: alice)')),
       );
 
       await expect(firstValueFrom(service.unfreeze(mockController, 'project-123'))).rejects.toThrow(
-        'This distributed template still has 1 existing copy/copies (users: alice)'
+        'This distributed template still has 1 existing copy/copies (users: alice)',
       );
     });
   });
@@ -913,7 +936,7 @@ describe('ProjectService', () => {
       expect(mockHttpController.get).toHaveBeenCalledWith(
         mockController,
         '/projects/project-123/distributions/dist-1',
-        { suppressForbiddenToast: true }
+        { suppressForbiddenToast: true },
       );
     });
   });

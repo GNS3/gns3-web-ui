@@ -7,6 +7,7 @@ import { Controller } from '@models/controller';
 import { Project } from '@models/project';
 import { of, throwError } from 'rxjs';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+import { ResourcePoolsService } from '@services/resource-pools.service';
 
 describe('ChooseNameDialogComponent', () => {
   let fixture: ComponentFixture<ChooseNameDialogComponent>;
@@ -31,7 +32,7 @@ describe('ChooseNameDialogComponent', () => {
       username: '',
       password: '',
       tokenExpired: false,
-    } as Controller);
+    }) as Controller;
 
   const createMockProject = (): Project =>
     ({
@@ -55,7 +56,7 @@ describe('ChooseNameDialogComponent', () => {
       variables: [],
       path: '/path/to/project',
       readonly: false,
-    } as Project);
+    }) as Project;
 
   beforeEach(async () => {
     mockDialogRef = {
@@ -71,6 +72,10 @@ describe('ChooseNameDialogComponent', () => {
       error: vi.fn(),
     };
 
+    const mockResourcePoolsService = {
+      getAll: vi.fn().mockReturnValue(of([{ resource_pool_id: 'pool-1', name: 'Pool 1' }])),
+    };
+
     mockController = createMockController();
     mockProject = createMockProject();
 
@@ -80,6 +85,7 @@ describe('ChooseNameDialogComponent', () => {
         { provide: MatDialogRef, useValue: mockDialogRef },
         { provide: ProjectService, useValue: mockProjectService },
         { provide: ToasterService, useValue: mockToasterService },
+        { provide: ResourcePoolsService, useValue: mockResourcePoolsService },
       ],
     }).compileComponents();
 
@@ -120,7 +126,40 @@ describe('ChooseNameDialogComponent', () => {
 
       fixture.componentInstance.onSaveClick();
 
-      expect(mockProjectService.duplicate).toHaveBeenCalledWith(mockController, mockProject.project_id, newName);
+      expect(mockProjectService.duplicate).toHaveBeenCalledWith(
+        mockController,
+        mockProject.project_id,
+        newName,
+        undefined,
+      );
+    });
+
+    it('should pass targetPoolId when explicit pool selected', () => {
+      fixture.componentInstance.name.set('Pool Project');
+      fixture.componentInstance.selectedPoolId.set('pool-1');
+
+      fixture.componentInstance.onSaveClick();
+
+      expect(mockProjectService.duplicate).toHaveBeenCalledWith(
+        mockController,
+        mockProject.project_id,
+        'Pool Project',
+        'pool-1',
+      );
+    });
+
+    it('should pass none when private pool selected', () => {
+      fixture.componentInstance.name.set('Private Project');
+      fixture.componentInstance.selectedPoolId.set('none');
+
+      fixture.componentInstance.onSaveClick();
+
+      expect(mockProjectService.duplicate).toHaveBeenCalledWith(
+        mockController,
+        mockProject.project_id,
+        'Private Project',
+        'none',
+      );
     });
 
     it('should close the dialog when duplicate succeeds', async () => {
@@ -139,9 +178,7 @@ describe('ChooseNameDialogComponent', () => {
     });
 
     it('should show error toaster when duplicate fails with error.message', async () => {
-      mockProjectService.duplicate.mockReturnValue(
-        throwError(() => ({ error: { message: 'Duplicate failed' } }))
-      );
+      mockProjectService.duplicate.mockReturnValue(throwError(() => ({ error: { message: 'Duplicate failed' } })));
 
       fixture.componentInstance.onSaveClick();
       await vi.runAllTimersAsync();
@@ -159,9 +196,7 @@ describe('ChooseNameDialogComponent', () => {
     });
 
     it('should call markForCheck when duplicate fails', async () => {
-      mockProjectService.duplicate.mockReturnValue(
-        throwError(() => ({ error: { message: 'Duplicate failed' } }))
-      );
+      mockProjectService.duplicate.mockReturnValue(throwError(() => ({ error: { message: 'Duplicate failed' } })));
 
       const cdrSpy = vi.spyOn(fixture.componentInstance['cd'], 'markForCheck');
       fixture.componentInstance.onSaveClick();

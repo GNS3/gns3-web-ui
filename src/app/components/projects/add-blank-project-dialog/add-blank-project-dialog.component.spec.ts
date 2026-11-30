@@ -10,6 +10,7 @@ import { MapSettingsService } from '@services/mapsettings.service';
 import { Controller } from '@models/controller';
 import { Project } from '@models/project';
 import { describe, it, expect, beforeEach, afterEach, beforeAll, afterAll, vi } from 'vitest';
+import { ResourcePoolsService } from '@services/resource-pools.service';
 
 describe('AddBlankProjectDialogComponent', () => {
   let fixture: ComponentFixture<AddBlankProjectDialogComponent>;
@@ -19,6 +20,7 @@ describe('AddBlankProjectDialogComponent', () => {
   let mockProjectService: any;
   let mockToasterService: any;
   let mockMapSettingsService: any;
+  let mockResourcePoolsService: any;
   let mockController: Controller;
 
   beforeAll(() => {
@@ -51,7 +53,7 @@ describe('AddBlankProjectDialogComponent', () => {
       variables: [],
       path: `/path/to/${name}`,
       readonly: false,
-    } as Project);
+    }) as Project;
 
   beforeEach(async () => {
     vi.clearAllMocks();
@@ -64,6 +66,9 @@ describe('AddBlankProjectDialogComponent', () => {
       update: vi.fn().mockReturnValue(of(createMockProject('Test Project'))),
     };
     mockToasterService = { success: vi.fn(), error: vi.fn() };
+    mockResourcePoolsService = {
+      getAll: vi.fn().mockReturnValue(of([{ resource_pool_id: 'pool-1', name: 'Pool 1' }])),
+    };
     // MapSettingsService is injected by the dialog to copy the user's saved
     // workspace defaults (scene size, grid sizes, show/snap flags) onto the
     // newly-created project. Use the GNS3 server defaults as the mock
@@ -99,6 +104,7 @@ describe('AddBlankProjectDialogComponent', () => {
         { provide: Router, useValue: mockRouter },
         { provide: ProjectService, useValue: mockProjectService },
         { provide: ToasterService, useValue: mockToasterService },
+        { provide: ResourcePoolsService, useValue: mockResourcePoolsService },
         { provide: MapSettingsService, useValue: mockMapSettingsService },
         { provide: ProjectNameValidator, useValue: { get: vi.fn().mockReturnValue(null) } },
       ],
@@ -156,7 +162,7 @@ describe('AddBlankProjectDialogComponent', () => {
       component.onAddClick();
       await vi.runAllTimersAsync();
 
-      expect(mockProjectService.add).toHaveBeenCalledWith(mockController, 'NewProject', component.uuid());
+      expect(mockProjectService.add).toHaveBeenCalledWith(mockController, 'NewProject', component.uuid(), undefined);
       expect(mockProjectService.update).toHaveBeenCalledWith(mockController, testProject);
       expect(mockToasterService.success).toHaveBeenCalledWith('Project NewProject added');
       expect(mockRouter.navigate).toHaveBeenCalledWith(['/controller', 1, 'project', 'proj-123']);
@@ -225,9 +231,7 @@ describe('AddBlankProjectDialogComponent', () => {
       component.onAddClick();
       await vi.runAllTimersAsync();
 
-      expect(mockToasterService.error).toHaveBeenCalledWith(
-        'Project created, but workspace defaults were not applied'
-      );
+      expect(mockToasterService.error).toHaveBeenCalledWith('Project created, but workspace defaults were not applied');
       expect(mockDialogRef.close).toHaveBeenCalled();
       expect(mockRouter.navigate).toHaveBeenCalledWith(['/controller', 1, 'project', 'proj-123']);
     });
@@ -256,6 +260,47 @@ describe('AddBlankProjectDialogComponent', () => {
       await vi.runAllTimersAsync();
 
       expect(emitSpy).toHaveBeenCalledWith('proj-123');
+    });
+  });
+
+  describe('Resource pool selection', () => {
+    it('should initialize selectedPoolId to none and load resource pools', () => {
+      expect(component.selectedPoolId()).toBe('none');
+      expect(component.resourcePools()).toEqual([{ resource_pool_id: 'pool-1', name: 'Pool 1' }]);
+    });
+
+    it('should pass resource_pool_id to projectService.add when a pool is selected', async () => {
+      const testProject = createMockProject('NewProject');
+      mockProjectService.list.mockReturnValue(of([]));
+      mockProjectService.add.mockReturnValue(of(testProject));
+      mockProjectService.update.mockReturnValue(of(testProject));
+
+      component.projectName.set('NewProject');
+      component.selectedPoolId.set('pool-1');
+      component.onAddClick();
+      await vi.runAllTimersAsync();
+
+      expect(mockProjectService.add).toHaveBeenCalledWith(mockController, 'NewProject', expect.any(String), 'pool-1');
+    });
+
+    it('should pass undefined for resource_pool_id when none is selected', async () => {
+      const testProject = createMockProject('NewProject');
+      mockProjectService.list.mockReturnValue(of([]));
+      mockProjectService.add.mockReturnValue(of(testProject));
+      mockProjectService.update.mockReturnValue(of(testProject));
+
+      component.projectName.set('NewProject');
+      component.selectedPoolId.set('none');
+      component.onAddClick();
+      await vi.runAllTimersAsync();
+
+      expect(mockProjectService.add).toHaveBeenCalledWith(mockController, 'NewProject', expect.any(String), undefined);
+    });
+
+    it('should handle error when loading resource pools fails gracefully', () => {
+      mockResourcePoolsService.getAll.mockReturnValue(throwError(() => new Error('Forbidden')));
+      component.loadResourcePools();
+      expect(component.resourcePools()).toEqual([]);
     });
   });
 });

@@ -1,4 +1,14 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, inject, model, signal, computed } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  ChangeDetectorRef,
+  Component,
+  EventEmitter,
+  OnInit,
+  computed,
+  inject,
+  model,
+  signal,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MatDialogRef, MatDialogModule } from '@angular/material/dialog';
@@ -6,13 +16,16 @@ import { Router } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { v4 as uuid } from 'uuid';
 import { Project } from '@models/project';
 import { Controller } from '@models/controller';
+import { ResourcePool } from '@models/resourcePools/ResourcePool';
 import { ProjectService } from '@services/project.service';
 import { ToasterService } from '@services/toaster.service';
 import { MapSettingsService } from '@services/mapsettings.service';
+import { ResourcePoolsService } from '@services/resource-pools.service';
 import { ProjectNameValidator } from '../models/projectNameValidator';
 
 @Component({
@@ -29,30 +42,52 @@ import { ProjectNameValidator } from '../models/projectNameValidator';
     MatButtonModule,
     MatFormFieldModule,
     MatInputModule,
+    MatSelectModule,
     MatProgressSpinnerModule,
   ],
 })
-export class AddBlankProjectDialogComponent {
+export class AddBlankProjectDialogComponent implements OnInit {
   private readonly dialogRef = inject(MatDialogRef<AddBlankProjectDialogComponent>);
   private readonly router = inject(Router);
   private readonly projectService = inject(ProjectService);
   private readonly toasterService = inject(ToasterService);
   private readonly mapSettingsService = inject(MapSettingsService);
+  private readonly resourcePoolsService = inject(ResourcePoolsService);
   private readonly projectNameValidator = inject(ProjectNameValidator);
+  private readonly cd = inject(ChangeDetectorRef);
 
   // Input data (passed from parent)
   controller: Controller;
 
   // Form fields using model() for two-way binding
   readonly projectName = model('');
+  readonly selectedPoolId = model<string>('none');
 
   // Data properties using signal()
   readonly uuid = signal('');
   readonly isCheckingName = signal(false);
   readonly nameExistsError = signal(false);
+  readonly resourcePools = signal<ResourcePool[]>([]);
 
   // Event emitter
   readonly onAddProject = new EventEmitter<string>();
+
+  ngOnInit(): void {
+    this.loadResourcePools();
+  }
+
+  loadResourcePools(): void {
+    this.resourcePoolsService.getAll(this.controller).subscribe({
+      next: (pools) => {
+        this.resourcePools.set(pools || []);
+        this.cd.markForCheck();
+      },
+      error: () => {
+        this.resourcePools.set([]);
+        this.cd.markForCheck();
+      },
+    });
+  }
 
   // Computed validation state
   readonly isNameValid = computed(() => {
@@ -123,7 +158,8 @@ export class AddBlankProjectDialogComponent {
   private addProject(): void {
     this.uuid.set(uuid());
 
-    this.projectService.add(this.controller, this.projectName().trim(), this.uuid()).subscribe({
+    const targetPoolId = this.selectedPoolId() === 'none' ? undefined : this.selectedPoolId();
+    this.projectService.add(this.controller, this.projectName().trim(), this.uuid(), targetPoolId).subscribe({
       next: (project: Project) => {
         // Apply the user's saved project-workspace defaults to the freshly
         // created project (scene size, grid sizes, show/snap flags). These

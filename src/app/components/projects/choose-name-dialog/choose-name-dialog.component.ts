@@ -1,15 +1,27 @@
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Input, OnInit, inject, model, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  ChangeDetectorRef,
+  Component,
+  Input,
+  OnInit,
+  inject,
+  model,
+  signal,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MatDialogRef, MatDialogModule } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatSelectModule } from '@angular/material/select';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { Project } from '@models/project';
 import { Controller } from '@models/controller';
+import { ResourcePool } from '@models/resourcePools/ResourcePool';
 import { ProjectService } from '@services/project.service';
 import { ToasterService } from '@services/toaster.service';
+import { ResourcePoolsService } from '@services/resource-pools.service';
 
 @Component({
   standalone: true,
@@ -17,22 +29,48 @@ import { ToasterService } from '@services/toaster.service';
   templateUrl: './choose-name-dialog.component.html',
   styleUrls: ['./choose-name-dialog.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule, FormsModule, MatDialogModule, MatButtonModule, MatInputModule, MatFormFieldModule, MatProgressSpinnerModule],
+  imports: [
+    CommonModule,
+    FormsModule,
+    MatDialogModule,
+    MatButtonModule,
+    MatInputModule,
+    MatFormFieldModule,
+    MatSelectModule,
+    MatProgressSpinnerModule,
+  ],
 })
 export class ChooseNameDialogComponent implements OnInit {
   public dialogRef = inject(MatDialogRef<ChooseNameDialogComponent>);
   private projectService = inject(ProjectService);
   private toasterService = inject(ToasterService);
+  private resourcePoolsService = inject(ResourcePoolsService);
   private cd = inject(ChangeDetectorRef);
 
   @Input() controller: Controller;
   @Input() project: Project;
   readonly name = model('');
   readonly isSaving = signal(false);
+  readonly selectedPoolId = model<string>('inherit');
+  readonly resourcePools = signal<ResourcePool[]>([]);
 
   ngOnInit() {
     this.name.set(this.project.name);
+    this.loadResourcePools();
     this.cd.markForCheck();
+  }
+
+  loadResourcePools(): void {
+    this.resourcePoolsService.getAll(this.controller).subscribe({
+      next: (pools) => {
+        this.resourcePools.set(pools || []);
+        this.cd.markForCheck();
+      },
+      error: () => {
+        this.resourcePools.set([]);
+        this.cd.markForCheck();
+      },
+    });
   }
 
   onCloseClick() {
@@ -44,7 +82,8 @@ export class ChooseNameDialogComponent implements OnInit {
       return;
     }
     this.isSaving.set(true);
-    this.projectService.duplicate(this.controller, this.project.project_id, this.name()).subscribe({
+    const targetPoolId = this.selectedPoolId() === 'inherit' ? undefined : this.selectedPoolId();
+    this.projectService.duplicate(this.controller, this.project.project_id, this.name(), targetPoolId).subscribe({
       next: () => {
         this.toasterService.success(`Project duplicated as "${this.name()}".`);
         this.dialogRef.close();

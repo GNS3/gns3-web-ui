@@ -8,6 +8,7 @@ import { Project } from '@models/project';
 import { Controller } from '@models/controller';
 import { ProjectNameValidator } from '../models/projectNameValidator';
 import { describe, it, expect, beforeEach, afterEach, beforeAll, afterAll, vi } from 'vitest';
+import { ResourcePoolsService } from '@services/resource-pools.service';
 
 describe('SaveProjectDialogComponent', () => {
   let fixture: ComponentFixture<SaveProjectDialogComponent>;
@@ -49,7 +50,7 @@ describe('SaveProjectDialogComponent', () => {
       variables: [],
       path: `/path/to/${name}`,
       readonly: false,
-    } as Project);
+    }) as Project;
 
   beforeEach(async () => {
     vi.clearAllMocks();
@@ -61,6 +62,9 @@ describe('SaveProjectDialogComponent', () => {
     };
     mockToasterService = { success: vi.fn(), error: vi.fn() };
     mockValidator = { get: vi.fn().mockReturnValue(null) };
+    const mockResourcePoolsService = {
+      getAll: vi.fn().mockReturnValue(of([{ resource_pool_id: 'pool-1', name: 'Pool 1' }])),
+    };
 
     mockController = {
       id: 1,
@@ -107,6 +111,7 @@ describe('SaveProjectDialogComponent', () => {
         { provide: MatDialogRef, useValue: mockDialogRef },
         { provide: ProjectService, useValue: mockProjectService },
         { provide: ToasterService, useValue: mockToasterService },
+        { provide: ResourcePoolsService, useValue: mockResourcePoolsService },
         { provide: ProjectNameValidator, useValue: mockValidator },
       ],
     }).compileComponents();
@@ -166,7 +171,7 @@ describe('SaveProjectDialogComponent', () => {
       component.onAddClick();
       await vi.runAllTimersAsync();
 
-      expect(mockProjectService.duplicate).toHaveBeenCalledWith(mockController, 'proj1', 'NewProject');
+      expect(mockProjectService.duplicate).toHaveBeenCalledWith(mockController, 'proj1', 'NewProject', undefined);
       expect(mockToasterService.success).toHaveBeenCalledWith('Project NewProject added');
       expect(mockDialogRef.close).toHaveBeenCalled();
     });
@@ -255,6 +260,50 @@ describe('SaveProjectDialogComponent', () => {
       await vi.runAllTimersAsync();
 
       expect(mockToasterService.error).toHaveBeenCalledWith('Failed to check project name');
+    });
+  });
+
+  describe('Resource pool selection', () => {
+    it('should initialize selectedPoolId to inherit and load resource pools', () => {
+      component.ngOnInit();
+      expect(component.selectedPoolId()).toBe('inherit');
+      expect(component.resourcePools()).toEqual([{ resource_pool_id: 'pool-1', name: 'Pool 1' }]);
+    });
+
+    it('should pass target pool id when specific pool selected', async () => {
+      mockProjectService.list.mockReturnValue(of([]));
+      mockProjectService.duplicate.mockReturnValue(of(createMockProject('New Project', 'proj2')));
+
+      component.projectName.set('NewProject');
+      component.selectedPoolId.set('pool-1');
+      component.onAddClick();
+      await vi.runAllTimersAsync();
+
+      expect(mockProjectService.duplicate).toHaveBeenCalledWith(mockController, 'proj1', 'NewProject', 'pool-1');
+    });
+
+    it('should pass none when private pool selected', async () => {
+      mockProjectService.list.mockReturnValue(of([]));
+      mockProjectService.duplicate.mockReturnValue(of(createMockProject('New Project', 'proj2')));
+
+      component.projectName.set('NewProject');
+      component.selectedPoolId.set('none');
+      component.onAddClick();
+      await vi.runAllTimersAsync();
+
+      expect(mockProjectService.duplicate).toHaveBeenCalledWith(mockController, 'proj1', 'NewProject', 'none');
+    });
+
+    it('should pass undefined when inherit is selected', async () => {
+      mockProjectService.list.mockReturnValue(of([]));
+      mockProjectService.duplicate.mockReturnValue(of(createMockProject('New Project', 'proj2')));
+
+      component.projectName.set('NewProject');
+      component.selectedPoolId.set('inherit');
+      component.onAddClick();
+      await vi.runAllTimersAsync();
+
+      expect(mockProjectService.duplicate).toHaveBeenCalledWith(mockController, 'proj1', 'NewProject', undefined);
     });
   });
 });
