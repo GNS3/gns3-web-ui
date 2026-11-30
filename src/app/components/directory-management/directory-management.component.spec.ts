@@ -762,4 +762,31 @@ describe('DirectoryManagementComponent', () => {
       expect(warningElement).toBeNull();
     });
   });
+
+  describe('Multiple Group Mappings (1-to-many)', () => {
+    it('should aggregate multiple mappings for the same directory group into an array on save', () => {
+      component.groupMappings = [
+        { directoryGroup: 'SET-Engineers', targetGroup: 'set-test' },
+        { directoryGroup: 'SET-Engineers', targetGroup: 'Users' },
+      ];
+      const payload = component.buildLdapPayload();
+      expect(payload.group_mapping).toEqual({
+        'SET-Engineers': ['set-test', 'Users'],
+      });
+    });
+
+    it('should expand array group_mapping into multiple table rows on initForm', () => {
+      const settingsWithMultiMap: any = {
+        ...mockLdapSettings,
+        group_mapping: {
+          'SET-Engineers': ['set-test', 'Users'],
+        },
+      };
+      component.initForm(settingsWithMultiMap);
+      expect(component.groupMappings).toEqual([
+        { directoryGroup: 'SET-Engineers', targetGroup: 'set-test' },
+        { directoryGroup: 'SET-Engineers', targetGroup: 'Users' },
+      ]);
+    });
+  });
 });
