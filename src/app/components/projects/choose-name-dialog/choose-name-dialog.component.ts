@@ -63,9 +63,6 @@ export class ChooseNameDialogComponent implements OnInit {
   }
 
   loadResourcePools(): void {
-    if (!this.permissionService.hasAny(['Pool.Audit'])) {
-      return;
-    }
     this.resourcePoolsService.getAll(this.controller).subscribe({
       next: (pools) => {
         this.resourcePools.set(pools || []);
