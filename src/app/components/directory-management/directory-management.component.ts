@@ -610,7 +610,7 @@ export class DirectoryManagementComponent implements OnInit {
   }
 
   buildLdapPayload(): Partial<LdapSection> {
-    const mapping: Record<string, string | string[]> = {};
+    const mapping: Record<string, string | string[]> = Object.create(null);
     for (const row of this.groupMappings) {
       const key = row.directoryGroup.trim();
       const val = row.targetGroup?.trim();

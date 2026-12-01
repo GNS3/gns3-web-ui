@@ -788,5 +788,15 @@ describe('DirectoryManagementComponent', () => {
         { directoryGroup: 'SET-Engineers', targetGroup: 'Users' },
       ]);
     });
+
+    it('should safely handle group names colliding with Object.prototype properties', () => {
+      component.groupMappings = [
+        { directoryGroup: 'constructor', targetGroup: 'CustomGroup' },
+        { directoryGroup: 'toString', targetGroup: 'Users' },
+      ];
+      const payload = component.buildLdapPayload();
+      expect(payload.group_mapping['constructor']).toEqual('CustomGroup');
+      expect(payload.group_mapping['toString']).toEqual('Users');
+    });
   });
 });
