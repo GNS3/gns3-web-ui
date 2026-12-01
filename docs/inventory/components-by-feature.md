@@ -323,8 +323,8 @@ User, group, role, and resource pool management.
 - `user-detail-dialog.component.ts` - User detail dialog
 - `ai-profile-tab.component.ts` - AI profile tab
 - `ai-profile-dialog.component.ts` (user-detail) - AI profile detail dialog
+- `ai-profile-schema-form.component.ts` (user-detail) - Schema-driven AI profile form
 - `confirm-dialog.component.ts` - Confirmation dialog
-- `model-type-help-dialog.component.ts` - Model type help dialog
 - `change-user-password.component.ts` - Change user password
 - `logged-user.component.ts` - Logged user display
 

@@ -318,7 +318,7 @@ AI Chat uses `theme-*` prefixed classes (e.g., `theme-deeppurple-amber`).
 |--------|----------|-------------|
 | GET | `/access/users/{user_id}/llm-model-configs` | Get all configs |
 | PUT | `/access/users/{user_id}/llm-model-configs/default/{config_id}` | Set default |
-| PATCH | `/access/users/{user_id}/llm-model-configs/{config_id}` | Update config |
+| PUT | `/access/users/{user_id}/llm-model-configs/{config_id}` | Update config |
 
 ---
 
