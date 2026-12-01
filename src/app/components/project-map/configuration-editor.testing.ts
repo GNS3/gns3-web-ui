@@ -50,6 +50,7 @@ export function configurationEditorUiMocks(defaultAnswer?: unknown) {
     toast: {
       error: vi.fn<ToasterService['error']>(),
       success: vi.fn<ToasterService['success']>(),
+      warning: vi.fn<ToasterService['warning']>(),
     },
     dialog: {
       open: vi.fn<(component: Type<unknown>, config: MatDialogConfig) => { afterClosed: () => Observable<unknown> }>(

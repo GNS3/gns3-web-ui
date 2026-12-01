@@ -38,11 +38,8 @@
   <p role="alert">{{ loadError() }}</p>
   <button mat-button type="button" (click)="load()" [disabled]="busy()">Retry</button>
 }
-@if (!driver() && document()) {
-  <p>
-    Set a supported Netmiko device type in General settings and save the node settings to enable configuration
-    operations.
-  </p>
+@if (actionHint()) {
+  <p class="action-hint" role="note">{{ actionHint() }}</p>
 }
 @if (startupHint()) {
   <p role="note">{{ startupHint() }}</p>

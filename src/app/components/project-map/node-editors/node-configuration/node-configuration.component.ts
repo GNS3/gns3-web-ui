@@ -53,6 +53,9 @@ import { StartupMediaProfileSelectComponent } from '@components/startup-media-pr
 import { ConfigurationTextEditorComponent } from '../../configuration-text-editor/configuration-text-editor.component';
 import { StartupToggleComponent } from '../../startup-toggle/startup-toggle.component';
 
+const MISSING_DEVICE_TYPE_MESSAGE =
+  'Set a Netmiko device type in General settings and save the node settings before fetching its configuration.';
+
 @Component({
   selector: 'app-node-configuration',
   standalone: true,
@@ -145,8 +148,12 @@ export class NodeConfigurationComponent implements OnInit {
   private readonly runningDriver = computed(() =>
     this.node().node_type === 'qemu' ? configurationExportDriver(this.node().netmiko_device_type) : this.driver(),
   );
-  readonly canFetch = computed(
-    () => !!this.runningDriver() && !this.unavailable() && canCaptureConfiguration(this.node(), this.runningDriver()),
+  /** A QEMU node without a Netmiko device type: Fetch stays clickable on a started node and explains what to set. */
+  readonly needsDeviceType = computed(() => this.node().node_type === 'qemu' && !this.runningDriver());
+  readonly canFetch = computed(() =>
+    this.needsDeviceType()
+      ? !this.unavailable() && this.node().status === 'started'
+      : !!this.runningDriver() && !this.unavailable() && canCaptureConfiguration(this.node(), this.runningDriver()),
   );
   readonly canApply = computed(
     () =>
@@ -162,6 +169,37 @@ export class NodeConfigurationComponent implements OnInit {
       !!configurationExportDriver(this.runningDriver()) &&
       (this.node().node_type !== 'qemu' || this.runningDriver() === this.saved()?.device_type),
   );
+
+  /**
+   * Why Fetch or Apply is unavailable, or ''. A disabled button shows no tooltip, so the reason is a visible note.
+   * A boot media profile gives the entry a device type, but Fetch and Apply read the console, which needs the
+   * node's own Netmiko device type.
+   */
+  readonly actionHint = computed(() => {
+    const node = this.node();
+    if (!this.document()) return '';
+    if (this.needsDeviceType()) {
+      // The missing device type is explained by the toast when a started node's Fetch is pressed, not before.
+      return this.unavailable() || this.canFetch() ? '' : 'Start the node to fetch its configuration.';
+    }
+    if (!this.driver()) return '';
+    if (this.unavailable()) return '';
+    const started = node.status === 'started';
+    if (!this.canFetch() && !started) return 'Start the node to fetch or apply its configuration.';
+    if (!hasSavedConfiguration(this.saved()) || this.canApply()) return '';
+    if (!started) return 'Start the node to apply the saved configuration.';
+    if (isCaptureOnlyDriver(this.runningDriver()) || isCaptureOnlyDriver(this.saved()?.device_type)) {
+      return 'This device receives its configuration only as boot media at startup, so Apply is not available.';
+    }
+    if (!['telnet', 'ssh'].includes(node.console_type)) {
+      return 'Apply needs a Telnet or SSH console. Set the console type in General settings.';
+    }
+    if (node.locked) return 'Unlock the node to apply its configuration.';
+    if (node.node_type === 'qemu' && this.runningDriver() !== this.saved()?.device_type) {
+      return 'The saved configuration was made for another device type. Fetch it from this node before applying.';
+    }
+    return '';
+  });
 
   constructor() {
     effect(() => {
@@ -283,6 +321,10 @@ export class NodeConfigurationComponent implements OnInit {
   }
   fetch() {
     if (!this.canFetch()) return;
+    if (this.needsDeviceType()) {
+      this.toaster.warning(MISSING_DEVICE_TYPE_MESSAGE);
+      return;
+    }
     this.confirmDiscard(() => {
       this.busy.set(true);
       this.result.set('Fetching configuration…');

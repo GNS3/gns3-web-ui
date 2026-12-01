@@ -307,6 +307,52 @@ describe('Node configuration tab', () => {
     fixture.detectChanges();
     expect(component.startupHint()).toBe('');
   });
+  it('says why Fetch and Apply are unavailable', () => {
+    const hint = () => (fixture.nativeElement.querySelector('.action-hint') as HTMLElement | null)?.textContent || '';
+    fixture.detectChanges();
+    expect(component.actionHint()).toBe('');
+    expect(hint()).toBe('');
+
+    // A boot media profile gives the entry a device type, but Fetch and Apply still read the console.
+    fixture.componentRef.setInput('node', { ...component.node(), netmiko_device_type: null });
+    component.mediaProfile.set('cisco-iosv');
+    fixture.detectChanges();
+    expect(component.driver()).toBe('cisco_ios_telnet');
+    expect(component.canFetch()).toBe(true);
+    expect(hint()).toBe('');
+    component.fetch();
+    fixture.detectChanges();
+    expect(toast.warning).toHaveBeenCalledWith(expect.stringContaining('Netmiko device type'));
+    expect(component.result()).toBe('');
+    expect(service.captureNode).not.toHaveBeenCalled();
+
+    fixture.componentRef.setInput('node', { ...component.node(), netmiko_device_type: 'cisco_ios', status: 'stopped' });
+    fixture.detectChanges();
+    expect(hint()).toContain('Start the node');
+
+    fixture.componentRef.setInput('node', { ...component.node(), status: 'started', console_type: 'vnc' });
+    fixture.detectChanges();
+    expect(component.canFetch()).toBe(true);
+    expect(hint()).toContain('Telnet or SSH console');
+
+    fixture.componentRef.setInput('node', { ...component.node(), console_type: 'telnet', locked: true });
+    fixture.detectChanges();
+    expect(hint()).toContain('Unlock the node');
+  });
+  it('explains a missing device type only when Fetch is pressed on a started node', () => {
+    const text = () => fixture.nativeElement.textContent as string;
+    fixture.componentRef.setInput('node', { ...component.node(), netmiko_device_type: null, status: 'stopped' });
+    component.mediaProfile.set('cisco-iosv');
+    fixture.detectChanges();
+    expect(component.canFetch()).toBe(false);
+    expect(text()).not.toContain('Netmiko device type');
+    expect(component.actionHint()).toContain('Start the node');
+
+    fixture.componentRef.setInput('node', { ...component.node(), status: 'started' });
+    fixture.detectChanges();
+    expect(component.canFetch()).toBe(true);
+    expect(text()).not.toContain('Netmiko device type');
+  });
   it('shows the profile select next to the set select on QEMU nodes only', () => {
     const heading = fixture.nativeElement.querySelector('.configuration-heading') as HTMLElement;
     expect(heading.querySelector('app-startup-media-profile-select')).not.toBeNull();
