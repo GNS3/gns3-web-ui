@@ -57,7 +57,7 @@
     "ipaddr.js": "^2.1.0",
     "marked": "^17.0.0",
     "material-design-icons": "^3.0.1",
-    "material-symbols": "^0.43.0",
+    "material-symbols": "^0.49.0",
     "mousetrap": "^1.6.5",
     "ng2-file-upload": "^12.0.0",
     "ngx-device-detector": "12.0.0",
