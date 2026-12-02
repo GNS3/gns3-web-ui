@@ -3327,10 +3327,10 @@
     "@sigstore/core" "^3.2.1"
     "@sigstore/protobuf-specs" "^0.5.0"
 
-"@snyk/protect@^1.1308.3":
-  version "1.1308.3"
-  resolved "https://registry.yarnpkg.com/@snyk/protect/-/protect-1.1308.3.tgz#d35dfbbadc6ce5aac4c51081660c20732d54c09c"
-  integrity sha512-AiNVAHTJMJlZGuhScIUz4JX8lxw98gY0/5D6UkUp1rgwc0tOATmmEbPFSnVmApl/pCaQlPr0jpMjCfxniccGeQ==
+"@snyk/protect@^1.1309.0":
+  version "1.1309.0"
+  resolved "https://registry.yarnpkg.com/@snyk/protect/-/protect-1.1309.0.tgz#01ff2d36205d53cceb1804fe1c6bd5168f1751d1"
+  integrity sha512-yz5ORVhyDZQI12iLxXqaRUHwDe6bg/V8UHE/NKpvivdvES6rjdg2jQbGpdpcJg5IbcpNoAXXbFQPzTcXhXtizw==
 
 "@standard-schema/spec@^1.0.0":
   version "1.1.0"
