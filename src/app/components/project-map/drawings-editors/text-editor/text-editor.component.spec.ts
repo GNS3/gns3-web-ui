@@ -4,6 +4,8 @@ import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
+import { MatSelect } from '@angular/material/select';
+import { By } from '@angular/platform-browser';
 import { TextEditorDialogComponent, StyleProperty } from './text-editor.component';
 import { DrawingToMapDrawingConverter } from '../../../../cartography/converters/map/drawing-to-map-drawing-converter';
 import { MapDrawingToSvgConverter } from '../../../../cartography/converters/map/map-drawing-to-svg-converter';
@@ -214,6 +216,24 @@ describe('TextEditorDialogComponent', () => {
     });
   });
 
+  describe('Text decoration on open', () => {
+    const open = (textDecoration?: string) => {
+      component.drawing = createMockDrawing(Object.assign(createTextElement(), { text_decoration: textDecoration }));
+      fixture.detectChanges();
+      return fixture.debugElement;
+    };
+
+    it('selects None when the text has no decoration', () => {
+      const selects = open().queryAll(By.directive(MatSelect));
+      expect(selects[2].componentInstance.value).toBe('none');
+    });
+
+    it('previews the saved decoration in the text box', () => {
+      const textArea = open('underline').query(By.css('textarea'));
+      expect(textArea.nativeElement.style.textDecoration).toBe('underline');
+    });
+  });
+
   describe('Drawing mode', () => {
     beforeEach(() => {
       component.drawing = createMockDrawing(createTextElement());
@@ -410,6 +430,12 @@ describe('TextEditorDialogComponent', () => {
       expect(textElement.font_weight).toBe('600');
       expect(textElement.fill).toBe('#00ff00');
       expect(textElement.fill_opacity).toBe(0.8);
+    });
+
+    it('keeps the text decoration of a label through save and reload', () => {
+      component.element = Object.assign(createTextElement(), { text_decoration: 'underline' });
+      component.label = createMockLabel(component.getStyleFromTextElement());
+      expect(component.getTextElementFromLabel().text_decoration).toBe('underline');
     });
 
     it('should use default values for missing style properties', () => {

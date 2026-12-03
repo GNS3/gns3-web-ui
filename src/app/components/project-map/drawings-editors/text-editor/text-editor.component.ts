@@ -129,6 +129,7 @@ export class TextEditorDialogComponent implements OnInit {
     this.renderer.setStyle(textArea.nativeElement, 'font-family', font.font_family);
     this.renderer.setStyle(textArea.nativeElement, 'font-size', `${font.font_size}pt`);
     this.renderer.setStyle(textArea.nativeElement, 'font-weight', font.font_weight);
+    this.renderer.setStyle(textArea.nativeElement, 'text-decoration', this.element.text_decoration || 'none');
   }
 
   getTextElementFromLabel(): TextElement {
@@ -158,12 +159,14 @@ export class TextEditorDialogComponent implements OnInit {
     textElement.fill_opacity = styleProperties.find((p) => p.property === 'fill-opacity')
       ? +styleProperties.find((p) => p.property === 'fill-opacity').value
       : 1.0;
+    textElement.text_decoration = styleProperties.find((p) => p.property === 'text-decoration')?.value;
 
     return textElement;
   }
 
   getStyleFromTextElement(): string {
-    return `font-family: ${this.element.font_family};font-size: ${this.element.font_size};font-weight: ${this.element.font_weight};fill: ${this.element.fill};fill-opacity: ${this.element.fill_opacity};`;
+    const textDecoration = this.element.text_decoration ? `text-decoration: ${this.element.text_decoration};` : '';
+    return `font-family: ${this.element.font_family};font-size: ${this.element.font_size};font-weight: ${this.element.font_weight};fill: ${this.element.fill};fill-opacity: ${this.element.fill_opacity};${textDecoration}`;
   }
 
   onNoClick() {
