@@ -10,7 +10,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { filter, finalize, map, of, switchMap } from 'rxjs';
+import { filter, finalize, map, of, switchMap, tap } from 'rxjs';
 import { FormsModule } from '@angular/forms';
 import { MatDialog, MatDialogRef, MatDialogModule } from '@angular/material/dialog';
 import { MatCardModule } from '@angular/material/card';
@@ -620,12 +620,23 @@ export class ConfiguratorDialogQemuComponent implements OnInit {
       this.toasterService.error('Wait for the configuration operation to finish.');
       return;
     }
+    // Edits without a device type cannot be saved: write nothing rather than only the node.
+    if (editor?.dirty() && !editor.driver()) {
+      this.toasterService.error('Unable to save configuration edits. Check the Configuration tab before applying.');
+      return;
+    }
     this.isApplying.set(true);
     this.dialogRef.disableClose = true;
     // Node first: the controller validates the startup configuration against the stored node settings.
     this.nodeService.updateNodeWithCustomAdapters(this.controller, updatedNode).pipe(
       switchMap((savedNode) =>
-        (editor?.saveBeforeApply() ?? of(true)).pipe(filter(Boolean), map(() => savedNode)),
+        (editor?.saveBeforeApply() ?? of(true)).pipe(
+          tap((saved) => {
+            if (!saved) this.toasterService.warning('The node settings were saved, but saving the configuration failed.');
+          }),
+          filter(Boolean),
+          map(() => savedNode),
+        ),
       ),
       finalize(() => {
         this.isApplying.set(false);

@@ -218,6 +218,7 @@ describe('ConfiguratorDialogQemuComponent', () => {
     mockToasterService = {
       success: vi.fn(),
       error: vi.fn(),
+      warning: vi.fn(),
     };
 
     mockValidationService = {
@@ -362,13 +363,19 @@ describe('ConfiguratorDialogQemuComponent', () => {
       .componentInstance as NodeConfigurationComponent;
     const save = vi.mocked(TestBed.inject(StartupConfigurationsService).save);
     save.mockReturnValue(throwError(() => new Error('save failed')));
-    component.netmikoDeviceType.set('cisco_ios_telnet');
     configuration.content.set('hostname first\n');
+    component.netmikoDeviceType.set('');
+    fixture.detectChanges();
+    component.onSaveClick();
+    expect(mockNodeService.updateNodeWithCustomAdapters).not.toHaveBeenCalled();
+    component.netmikoDeviceType.set('cisco_ios_telnet');
+    fixture.detectChanges();
     component.onSaveClick();
     expect(mockNodeService.updateNodeWithCustomAdapters.mock.invocationCallOrder[0]).toBeLessThan(
       save.mock.invocationCallOrder[0],
     );
     expect(configuration.content()).toBe('hostname first\n');
+    expect(mockToasterService.warning).toHaveBeenCalledWith(expect.stringContaining('node settings were saved'));
     expect(mockDialogRef.close).not.toHaveBeenCalled();
   });
 
