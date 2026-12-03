@@ -317,10 +317,24 @@ export class DirectoryManagementComponent implements OnInit {
     this.bindPassword = '';
     this.passwordChanged = false;
 
-    this.groupMappings = Object.entries(this.ldapSettings.group_mapping || {}).map(([directoryGroup, targetGroup]) => ({
-      directoryGroup,
-      targetGroup,
-    }));
+    this.groupMappings = [];
+    for (const [directoryGroup, target] of Object.entries(this.ldapSettings.group_mapping || {})) {
+      if (Array.isArray(target)) {
+        for (const t of target) {
+          if (t) {
+            this.groupMappings.push({ directoryGroup, targetGroup: t });
+          }
+        }
+      } else if (typeof target === 'string' && target.includes(',')) {
+        for (const t of target.split(',')) {
+          if (t.trim()) {
+            this.groupMappings.push({ directoryGroup, targetGroup: t.trim() });
+          }
+        }
+      } else if (target) {
+        this.groupMappings.push({ directoryGroup, targetGroup: target });
+      }
+    }
 
     if (!this.ldapSettings.default_group) {
       this.ldapSettings.default_group = 'Users';
@@ -596,11 +610,20 @@ export class DirectoryManagementComponent implements OnInit {
   }
 
   buildLdapPayload(): Partial<LdapSection> {
-    const mapping: Record<string, string> = {};
+    const mapping: Record<string, string | string[]> = Object.create(null);
     for (const row of this.groupMappings) {
       const key = row.directoryGroup.trim();
-      if (key && row.targetGroup) {
-        mapping[key] = row.targetGroup;
+      const val = row.targetGroup?.trim();
+      if (key && val) {
+        if (!mapping[key]) {
+          mapping[key] = val;
+        } else if (Array.isArray(mapping[key])) {
+          if (!(mapping[key] as string[]).includes(val)) {
+            (mapping[key] as string[]).push(val);
+          }
+        } else if (mapping[key] !== val) {
+          mapping[key] = [mapping[key] as string, val];
+        }
       }
     }
 

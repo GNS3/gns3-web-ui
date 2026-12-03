@@ -108,7 +108,7 @@ export interface LdapSection {
   user_attr_fullname: string;
   group_search_base: string | null;
   group_search_filter: string;
-  group_mapping: Record<string, string>;
+  group_mapping: Record<string, string | string[]>;
   default_group: string;
   start_tls: boolean;
   verify_cert: boolean;

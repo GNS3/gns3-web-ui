@@ -39,7 +39,7 @@ export class ProjectService {
   constructor(
     private httpController: HttpController,
     private settingsService: SettingsService,
-    private recentlyOpenedProjectService: RecentlyOpenedProjectService
+    private recentlyOpenedProjectService: RecentlyOpenedProjectService,
   ) {}
 
   projectListUpdated() {
@@ -95,10 +95,13 @@ export class ProjectService {
     });
   }
 
-  add(controller: Controller, project_name: string, project_id: string): Observable<any> {
-    return this.httpController.post<Project>(controller, `/projects`, { name: project_name, project_id: project_id });
+  add(controller: Controller, project_name: string, project_id: string, resource_pool_id?: string): Observable<any> {
+    const payload: Record<string, any> = { name: project_name, project_id: project_id };
+    if (resource_pool_id) {
+      payload.resource_pool_id = resource_pool_id;
+    }
+    return this.httpController.post<Project>(controller, `/projects`, payload);
   }
-
   update(controller: Controller, project: Project): Observable<Project> {
     return this.httpController.put<Project>(controller, `/projects/${project.project_id}`, {
       auto_close: project.auto_close,
@@ -147,11 +150,18 @@ export class ProjectService {
   getMyPrivileges(controller: Controller, project_id: string): Observable<UserPrivilegesResponse> {
     return this.httpController.get<UserPrivilegesResponse>(controller, `/projects/${project_id}/me/privileges`);
   }
-
-  duplicate(controller: Controller, project_id: string, project_name: string): Observable<Project> {
-    return this.httpController.post(controller, `/projects/${project_id}/duplicate`, { name: project_name });
+  duplicate(
+    controller: Controller,
+    project_id: string,
+    project_name: string,
+    resource_pool_id?: string,
+  ): Observable<any> {
+    const payload: Record<string, any> = { name: project_name };
+    if (resource_pool_id !== undefined) {
+      payload.resource_pool_id = resource_pool_id;
+    }
+    return this.httpController.post(controller, `/projects/${project_id}/duplicate`, payload);
   }
-
   /**
    * Distributes a project as a per-recipient copy (classroom use case).
    *
@@ -189,7 +199,7 @@ export class ProjectService {
       owner_role?: string;
       reset_mac_addresses?: boolean;
       lock_topology?: boolean;
-    }
+    },
   ): Observable<ProjectDistribution> {
     return this.httpController.post(controller, `/projects/${project_id}/distribute`, {
       name: project_name,
@@ -203,7 +213,11 @@ export class ProjectService {
    * cancel follow-up): callers already handle 404/403 silently (expired or
    * foreign leftover ref), so the global permission toast stays off.
    */
-  getDistribution(controller: Controller, project_id: string, distribution_id: string): Observable<ProjectDistribution> {
+  getDistribution(
+    controller: Controller,
+    project_id: string,
+    distribution_id: string,
+  ): Observable<ProjectDistribution> {
     return this.httpController.get(controller, `/projects/${project_id}/distributions/${distribution_id}`, {
       suppressForbiddenToast: true,
     });
@@ -223,7 +237,7 @@ export class ProjectService {
   cancelDistribution(
     controller: Controller,
     project_id: string,
-    distribution_id: string
+    distribution_id: string,
   ): Observable<ProjectDistribution | null> {
     return this.httpController.delete(controller, `/projects/${project_id}/distributions/${distribution_id}`);
   }
@@ -251,7 +265,7 @@ export class ProjectService {
   deleteDistribution(
     controller: Controller,
     project_id: string,
-    distribution_id: string
+    distribution_id: string,
   ): Observable<ProjectDistribution | null> {
     return this.httpController.delete(controller, `/projects/${project_id}/distributions/${distribution_id}`);
   }
@@ -268,12 +282,9 @@ export class ProjectService {
   deleteDistributionCopies(
     controller: Controller,
     project_id: string,
-    distribution_id: string
+    distribution_id: string,
   ): Observable<ProjectDistribution> {
-    return this.httpController.delete(
-      controller,
-      `/projects/${project_id}/distributions/${distribution_id}/copies`
-    );
+    return this.httpController.delete(controller, `/projects/${project_id}/distributions/${distribution_id}/copies`);
   }
 
   /**
@@ -305,7 +316,7 @@ export class ProjectService {
       target_users?: string[];
       target_group?: string;
       role?: string;
-    }
+    },
   ): Observable<ProjectShare[]> {
     return this.httpController.post(controller, `/projects/${project_id}/share`, targets);
   }

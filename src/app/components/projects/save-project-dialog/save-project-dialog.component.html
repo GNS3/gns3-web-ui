@@ -1,26 +1,46 @@
 <h1 mat-dialog-title>Save project as</h1>
 <div mat-dialog-content>
-  <mat-form-field class="file-name-form-field" subscriptSizing="dynamic">
-    <mat-label>Project name</mat-label>
-    <input
-      matInput
-      [value]="projectName()"
-      (input)="projectName.set($event.target.value)"
-      (keydown)="onKeyDown($event)"
-      type="text"
-      [ngClass]="{ 'is-invalid': hasInvalidCharacters() || nameExistsError() }"
-      placeholder="Please enter name"
-      [disabled]="isCheckingName() || isSaving()"
-    />
-    @if (isCheckingName()) {
-    <mat-spinner matSuffix diameter="20"></mat-spinner>
+  <div class="gns3-form-stack">
+    <mat-form-field class="file-name-form-field" subscriptSizing="dynamic">
+      <mat-label>Project name</mat-label>
+      <input
+        matInput
+        [value]="projectName()"
+        (input)="projectName.set($event.target.value)"
+        (keydown)="onKeyDown($event)"
+        type="text"
+        [ngClass]="{ 'is-invalid': hasInvalidCharacters() || nameExistsError() }"
+        placeholder="Please enter name"
+        [disabled]="isCheckingName() || isSaving()"
+      />
+      @if (isCheckingName()) {
+        <mat-spinner matSuffix diameter="20"></mat-spinner>
+      }
+      @if (hasInvalidCharacters()) {
+        <mat-error>Project name is incorrect</mat-error>
+      }
+      @if (nameExistsError()) {
+        <mat-error>Project with this name already exists</mat-error>
+      }
+    </mat-form-field>
+
+    @if (resourcePools().length > 0) {
+      <mat-form-field class="file-name-form-field" subscriptSizing="dynamic">
+        <mat-label>Resource pool</mat-label>
+        <mat-select
+          [value]="selectedPoolId()"
+          (selectionChange)="selectedPoolId.set($event.value)"
+          [disabled]="isCheckingName() || isSaving()"
+        >
+          <mat-option value="inherit">Source project pools (Default)</mat-option>
+          <mat-option value="none">Personal (No pool)</mat-option>
+          @for (pool of resourcePools(); track pool.resource_pool_id) {
+            <mat-option [value]="pool.resource_pool_id">{{ pool.name }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
     }
-    @if (hasInvalidCharacters()) {
-    <mat-error>Project name is incorrect</mat-error>
-    } @if (nameExistsError()) {
-    <mat-error>Project with this name already exists</mat-error>
-    }
-  </mat-form-field>
+  </div>
 </div>
 <div mat-dialog-actions>
   <button mat-button (click)="onNoClick()" color="accent" [disabled]="isCheckingName() || isSaving()">Cancel</button>
@@ -33,12 +53,12 @@
     [disabled]="!isNameValid() || isCheckingName() || isSaving()"
   >
     @if (isCheckingName()) {
-    <span>Checking...</span>
+      <span>Checking...</span>
     } @else if (isSaving()) {
-    <mat-spinner class="saving-btn-spinner" diameter="18"></mat-spinner>
-    <span>Saving...</span>
+      <mat-spinner class="saving-btn-spinner" diameter="18"></mat-spinner>
+      <span>Saving...</span>
     } @else {
-    <span>Save project</span>
+      <span>Save project</span>
     }
   </button>
 </div>

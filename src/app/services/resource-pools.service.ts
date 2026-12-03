@@ -15,7 +15,9 @@ export class ResourcePoolsService {
   constructor(private httpController: HttpController, private projectService: ProjectService) {}
 
   getAll(controller: Controller) {
-    return this.httpController.get<ResourcePool[]>(controller, '/pools');
+    return this.httpController.get<ResourcePool[]>(controller, '/pools', {
+      suppressForbiddenToast: true,
+    });
   }
 
   get(controller: Controller, poolId: string): Observable<ResourcePool> {
