@@ -8,6 +8,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatSelectModule } from '@angular/material/select';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { v4 as uuid } from 'uuid';
 import { ConfirmationDialogComponent } from '@components/dialogs/confirmation-dialog/confirmation-dialog.component';
 import { Controller } from '@models/controller';
 import { Project } from '@models/project';
@@ -449,7 +450,7 @@ export class StartupConfigurationsComponent implements OnInit {
     this.flushDraft();
     const document = this.document();
     const set: ConfigurationSet = {
-      id: crypto.randomUUID(),
+      id: uuid(),
       name,
       nodes: clone ? structuredClone(this.currentSet()?.nodes || {}) : {},
     };

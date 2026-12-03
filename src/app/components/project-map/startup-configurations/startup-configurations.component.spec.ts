@@ -295,6 +295,20 @@ describe('Startup configurations', () => {
       expect(fixture.nativeElement.querySelector('[aria-label="Create set"]').disabled).toBe(true);
     });
 
+    describe('creating sets without a secure context', () => {
+      it('creates and copies a set when the browser lacks crypto.randomUUID (plain HTTP)', () => {
+        vi.stubGlobal('crypto', { getRandomValues: crypto.getRandomValues.bind(crypto) });
+        try {
+          const before = component.document().sets.length;
+          component.addSet(false, 'Created');
+          component.addSet(true, 'Copied');
+          expect(component.document().sets.length).toBe(before + 2);
+        } finally {
+          vi.unstubAllGlobals();
+        }
+      });
+    });
+
     describe('draft flushing', () => {
       it('does not create empty set entries just by clicking through nodes', () => {
         component.selectNode(otherId);
