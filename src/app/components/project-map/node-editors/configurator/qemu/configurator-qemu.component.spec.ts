@@ -338,7 +338,7 @@ describe('ConfiguratorDialogQemuComponent', () => {
     expect(component.configurationEditor()).toBe(configuration);
     expect(configuration.content()).toBe('hostname unsaved\n');
     component.onSaveClick();
-    expect(mockNodeService.updateNodeWithCustomAdapters).not.toHaveBeenCalled();
+    expect(mockNodeService.updateNodeWithCustomAdapters).toHaveBeenCalledTimes(1);
     expect(component.isApplying()).toBe(true);
     expect(configuration.busy()).toBe(true);
     component.onSaveClick();
@@ -350,6 +350,26 @@ describe('ConfiguratorDialogQemuComponent', () => {
     expect(mockNodeService.updateNodeWithCustomAdapters).toHaveBeenCalledTimes(1);
     expect(configurations.apply).not.toHaveBeenCalled();
     expect(mockDialogRef.close).toHaveBeenCalled();
+  });
+
+  it('updates the node before saving the configuration, and keeps the draft if that save fails', async () => {
+    const tabs = fixture.debugElement.query(By.directive(MatTabGroup)).componentInstance as MatTabGroup;
+    tabs.selectedIndex = 1;
+    fixture.detectChanges();
+    await vi.advanceTimersByTimeAsync(1000);
+    fixture.detectChanges();
+    const configuration = fixture.debugElement.query(By.directive(NodeConfigurationComponent))
+      .componentInstance as NodeConfigurationComponent;
+    const save = vi.mocked(TestBed.inject(StartupConfigurationsService).save);
+    save.mockReturnValue(throwError(() => new Error('save failed')));
+    component.netmikoDeviceType.set('cisco_ios_telnet');
+    configuration.content.set('hostname first\n');
+    component.onSaveClick();
+    expect(mockNodeService.updateNodeWithCustomAdapters.mock.invocationCallOrder[0]).toBeLessThan(
+      save.mock.invocationCallOrder[0],
+    );
+    expect(configuration.content()).toBe('hostname first\n');
+    expect(mockDialogRef.close).not.toHaveBeenCalled();
   });
 
   it('keeps the startup configuration profile select only on the Configuration tab, bound to the saved value', async () => {
