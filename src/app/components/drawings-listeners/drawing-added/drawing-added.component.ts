@@ -54,11 +54,8 @@ export class DrawingAddedComponent implements OnInit, OnDestroy, OnChanges {
     if (changes['selectedDrawing'] && !changes['selectedDrawing'].isFirstChange()) {
       this.selectedDrawing = changes['selectedDrawing'].currentValue;
 
-      // Always emit selected event (needed for curve drawing tool activation)
-      // But curve tool won't create drawings on click - only on drag
-      if (this.selectedDrawing !== 'text') {
-        this.drawingsEventSource.selected.emit(this.selectedDrawing);
-      }
+      // Text has its own click handling (TextEditorComponent), so it only releases the previous tool
+      this.drawingsEventSource.selected.emit(this.selectedDrawing === 'text' ? '' : this.selectedDrawing);
     }
   }
 
