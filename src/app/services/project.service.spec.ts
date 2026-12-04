@@ -279,13 +279,23 @@ describe('ProjectService', () => {
   });
 
   describe('list', () => {
-    it('should call httpController.get with correct endpoint', () => {
+    it('should call httpController.get with correct endpoint (default: exclude discarded projects)', () => {
       const mockProjects: Project[] = [mockProject];
       mockHttpController.get.mockReturnValue(of(mockProjects));
 
       service.list(mockController);
 
-      expect(mockHttpController.get).toHaveBeenCalledWith(mockController, '/projects');
+      expect(mockHttpController.get).toHaveBeenCalledWith(mockController, '/projects', { params: {} });
+    });
+
+    it('should request only discarded projects when discarded=true', () => {
+      mockHttpController.get.mockReturnValue(of([]));
+
+      service.list(mockController, true);
+
+      expect(mockHttpController.get).toHaveBeenCalledWith(mockController, '/projects', {
+        params: { discarded: 'true' },
+      });
     });
 
     it('should return Observable that emits Project array', async () => {

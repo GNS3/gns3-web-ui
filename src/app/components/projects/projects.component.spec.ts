@@ -11,6 +11,7 @@ import { ProjectsComponent } from './projects.component';
 import { TopologyPreviewComponent } from './topology-preview/topology-preview.component';
 import { TopologyPreviewDialogComponent } from './topology-preview/topology-preview-dialog.component';
 import { ConfirmationDialogComponent } from '@components/dialogs/confirmation-dialog/confirmation-dialog.component';
+import { DiscardProjectDialogComponent } from './discard-project-dialog/discard-project-dialog.component';
 import { DistributeProjectDialogComponent } from './distribute-project-dialog/distribute-project-dialog.component';
 import { DistributionHistoryDialogComponent } from './distribution-history-dialog/distribution-history-dialog.component';
 import { ShareProjectDialogComponent } from './share-project-dialog/share-project-dialog.component';
@@ -107,6 +108,8 @@ describe('ProjectsComponent', () => {
       list: vi.fn().mockReturnValue(of(mockProjects)),
       projectListSubject: new Subject<void>(),
       delete: vi.fn().mockReturnValue(of({})),
+      discard: vi.fn().mockReturnValue(of({})),
+      restore: vi.fn().mockReturnValue(of({})),
       open: vi.fn().mockReturnValue(of({})),
       close: vi.fn().mockReturnValue(of({})),
       getStatistics: vi.fn().mockReturnValue(of({ nodes: 2, links: 1, drawings: 0, snapshots: 0 })),
@@ -398,20 +401,20 @@ describe('ProjectsComponent', () => {
       expect(component.selection.isEmpty()).toBe(true);
     });
 
-    it('should list only live selections in the bulk-delete confirmation', () => {
+    it('should list only live selections in the bulk-discard confirmation', () => {
       fixture.detectChanges();
       component['_projects'].set(mockProjects);
       component.selection.select(mockProjects[0]);
       fixture.detectChanges();
 
       // Every row is a new object and proj1 is gone by the time the user
-      // picks another project and hits delete.
+      // picks another project and hits discard.
       const distributed = { project_id: 'proj3', name: 'Project C', status: 'closed', created_by: 'Bob' } as Project;
       component['_projects'].set([{ ...mockProjects[1] }, distributed]);
       component.selection.select(distributed);
       fixture.detectChanges();
 
-      component.deleteAllFiles();
+      component.discardSelected();
 
       const confirmation = mockDialog.open.mock.calls[0][1].data;
       expect(confirmation.details).toEqual(['Project C']);
@@ -491,7 +494,8 @@ describe('ProjectsComponent', () => {
       await vi.runAllTimersAsync();
       fixture.detectChanges();
 
-      const description = fixture.nativeElement.querySelector('.projects__detail-description');
+      // The metadata rows live in the shared ProjectDetailsInfoComponent.
+      const description = fixture.nativeElement.querySelector('.project-details-info__description');
       expect(mockProjectService.getReadmeFile).toHaveBeenCalledWith(mockController, 'proj1');
       expect(component.projectDescription()).toBe('A useful project description.');
       expect(description.textContent.trim()).toBe('A useful project description.');
@@ -523,7 +527,7 @@ describe('ProjectsComponent', () => {
     const cardActionButton = (card: Element, label: string): HTMLButtonElement | null =>
       card.querySelector(`button[aria-label="${label}"]`);
 
-    it('shows distribute, share and delete on a closed project card and opens their dialogs', () => {
+    it('shows distribute, share and discard on a closed project card and opens their dialogs', () => {
       fixture.detectChanges();
       // The base mock privilege set carries Project.Share and
       // Project.Distribute, so all three actions render.
@@ -534,10 +538,10 @@ describe('ProjectsComponent', () => {
       const card = fixture.nativeElement.querySelector('.projects__card');
       const distributeBtn = cardActionButton(card, 'Distribute project');
       const shareBtn = cardActionButton(card, 'Share project');
-      const deleteBtn = cardActionButton(card, 'Delete project');
+      const discardBtn = cardActionButton(card, 'Discard project');
       expect(distributeBtn).not.toBeNull();
       expect(shareBtn).not.toBeNull();
-      expect(deleteBtn).not.toBeNull();
+      expect(discardBtn).not.toBeNull();
 
       distributeBtn!.click();
       expect(mockDialog.open).toHaveBeenCalledWith(DistributeProjectDialogComponent, expect.anything());
@@ -545,11 +549,11 @@ describe('ProjectsComponent', () => {
       shareBtn!.click();
       expect(mockDialog.open).toHaveBeenCalledWith(ShareProjectDialogComponent, expect.anything());
 
-      deleteBtn!.click();
-      expect(mockDialog.open).toHaveBeenCalledWith(ConfirmationDialogComponent, expect.anything());
+      discardBtn!.click();
+      expect(mockDialog.open).toHaveBeenCalledWith(DiscardProjectDialogComponent, expect.anything());
     });
 
-    it('hides distribute and delete on an opened project card', () => {
+    it('hides distribute and discard on an opened project card', () => {
       fixture.detectChanges();
       component.toggleView('grid');
       fixture.detectChanges();
@@ -558,7 +562,7 @@ describe('ProjectsComponent', () => {
       const cards = fixture.nativeElement.querySelectorAll('.projects__card');
       expect(cards.length).toBe(2);
       expect(cardActionButton(cards[1], 'Distribute project')).toBeNull();
-      expect(cardActionButton(cards[1], 'Delete project')).toBeNull();
+      expect(cardActionButton(cards[1], 'Discard project')).toBeNull();
     });
 
     it('hides the share action when the user lacks Project.Share', () => {
@@ -935,6 +939,61 @@ describe('ProjectsComponent', () => {
       expect(component['_projects']().length).toBe(1);
       expect(component['_projects']().find((p) => p.project_id === 'proj1')).toBeFalsy();
     });
+
+    it('should remove a project when project.discarded notification arrives (the default list excludes discarded projects)', () => {
+      fixture.detectChanges();
+      component['_projects'].set(mockProjects);
+
+      mockNotificationService.projectNotificationEmitter.next({
+        action: 'project.discarded',
+        event: { ...mockProjects[0], discarded_at: '2026-12-05T00:00:00Z' },
+      });
+
+      expect(component['_projects']().length).toBe(1);
+      expect(component['_projects']().find((p) => p.project_id === 'proj1')).toBeFalsy();
+    });
+
+    it('should close the details panel when the selected project is discarded', () => {
+      fixture.detectChanges();
+      component.selectProject(mockProjects[0]);
+      fixture.detectChanges();
+      expect(component.selectedProject()).toBeTruthy();
+
+      mockNotificationService.projectNotificationEmitter.next({
+        action: 'project.discarded',
+        event: { ...mockProjects[0], discarded_at: '2026-12-05T00:00:00Z' },
+      });
+
+      // The panel is read-only against a discarded project — it closes
+      // instead of refreshing into a 409.
+      expect(component.selectedProject()).toBeNull();
+    });
+
+    it('should add a project back when project.restored notification arrives', () => {
+      fixture.detectChanges();
+      component['_projects'].set(mockProjects);
+
+      mockNotificationService.projectNotificationEmitter.next({
+        action: 'project.restored',
+        event: mockProjects[0],
+      });
+
+      // proj1 was already in the list — the payload must not duplicate it.
+      expect(component['_projects']().length).toBe(2);
+    });
+
+    it('should add a restored project that was not in the list', () => {
+      fixture.detectChanges();
+      component['_projects'].set([mockProjects[1]]);
+
+      mockNotificationService.projectNotificationEmitter.next({
+        action: 'project.restored',
+        event: mockProjects[0],
+      });
+
+      expect(component['_projects']().length).toBe(2);
+      expect(component['_projects']().find((p) => p.project_id === 'proj1')).toBeTruthy();
+    });
   });
 
   describe('loading state', () => {
@@ -959,16 +1018,30 @@ describe('ProjectsComponent', () => {
     beforeEach(() => {
       fixture.detectChanges();
       mockDialog.open.mockReturnValue({
-        afterClosed: vi.fn().mockReturnValue(of(true)),
+        afterClosed: vi.fn().mockReturnValue(of({})),
         componentInstance: {},
       });
       component.dialog = mockDialog;
     });
 
-    it('should notify after deleting a project', () => {
-      component.delete(mockProjects[0]);
+    it('should notify after discarding a project and call the discard endpoint', () => {
+      component.discard(mockProjects[0]);
 
-      expect(mockToasterService.success).toHaveBeenCalledWith('Project "Project A" deleted.');
+      expect(mockProjectService.discard).toHaveBeenCalledWith(mockController, 'proj1', undefined);
+      expect(mockProjectService.delete).not.toHaveBeenCalled();
+      expect(mockToasterService.success).toHaveBeenCalledWith('Project "Project A" discarded.');
+    });
+
+    it('should not discard when the reason dialog is dismissed', () => {
+      mockDialog.open.mockReturnValue({
+        afterClosed: vi.fn().mockReturnValue(of(undefined)),
+        componentInstance: {},
+      });
+
+      component.discard(mockProjects[0]);
+
+      expect(mockProjectService.discard).not.toHaveBeenCalled();
+      expect(mockToasterService.success).not.toHaveBeenCalled();
     });
 
     it('should notify after opening a project', () => {
