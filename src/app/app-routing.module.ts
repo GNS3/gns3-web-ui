@@ -33,6 +33,7 @@ import { AddVpcsTemplateComponent } from '@components/preferences/vpcs/add-vpcs-
 import { VpcsTemplateDetailsComponent } from '@components/preferences/vpcs/vpcs-template-details/vpcs-template-details.component';
 import { ProjectMapComponent } from '@components/project-map/project-map.component';
 import { ProjectsComponent } from '@components/projects/projects.component';
+import { DiscardedProjectsComponent } from '@components/projects/discarded-projects/discarded-projects.component';
 import { ControllersComponent } from '@components/controllers/controllers.component';
 import { ConsoleComponent } from '@components/settings/console/console.component';
 import { SettingsComponent } from '@components/settings/settings.component';
@@ -93,6 +94,12 @@ const routes: Routes = [
       {
         path: 'controller/:controller_id/projects',
         component: ProjectsComponent,
+        canActivate: [LoginGuard],
+        resolve: { controller: ControllerResolve },
+      },
+      {
+        path: 'controller/:controller_id/projects/discarded',
+        component: DiscardedProjectsComponent,
         canActivate: [LoginGuard],
         resolve: { controller: ControllerResolve },
       },

@@ -39,11 +39,25 @@ export class Project {
   variables: ProjectVariable[];
   zoom?: number;
   supplier?: Supplier;
+  /**
+   * Set when the project is discarded (moved to the discarded list): it no
+   * longer shows up in the default projects list, it cannot be opened, and
+   * it is read-only until it is restored. Absent on older servers — treat
+   * missing as null.
+   */
+  discarded_at?: string | null;
+  /** Optional text recorded when the project was discarded. */
+  discard_reason?: string | null;
 }
 
 /** The project is a distributed template frozen for modification. */
 export function isFrozenTemplate(project: Project | null | undefined): boolean {
   return !!project?.frozen;
+}
+
+/** The project sits on the discarded list (recoverable, read-only). */
+export function isDiscarded(project: Project | null | undefined): boolean {
+  return !!project?.discarded_at;
 }
 
 /** The project is a copy produced by a distribution (provided by its author). */

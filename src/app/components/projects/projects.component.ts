@@ -43,6 +43,11 @@ import {
 } from './distribution-history-dialog/distribution-history-dialog.component';
 import { ShareProjectDialogComponent } from './share-project-dialog/share-project-dialog.component';
 import { ConfirmationDeleteAllProjectsComponent } from './confirmation-delete-all-projects/confirmation-delete-all-projects.component';
+import {
+  DiscardProjectDialogComponent,
+  DiscardProjectDialogData,
+  DiscardProjectDialogResult,
+} from './discard-project-dialog/discard-project-dialog.component';
 import { EditProjectDialogComponent } from './edit-project-dialog/edit-project-dialog.component';
 import { ImportProjectDialogComponent } from './import-project-dialog/import-project-dialog.component';
 import { MatTableModule, MatTableDataSource } from '@angular/material/table';
@@ -54,8 +59,8 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { version } from '../../version';
-import { MarkdownViewerComponent } from '../../common/markdown-viewer/markdown-viewer.component';
 import { TopologyPreviewComponent } from './topology-preview/topology-preview.component';
+import { ProjectDetailsInfoComponent } from './project-details-info/project-details-info.component';
 import {
   TopologyPreviewDialogComponent,
   TopologyPreviewDialogData,
@@ -73,7 +78,6 @@ import { UserPreferencesService } from '@services/user-preferences.service';
   styleUrl: './projects.component.scss',
   imports: [
     CommonModule,
-    MarkdownViewerComponent,
     FormsModule,
     RouterModule,
     MatDialogModule,
@@ -89,6 +93,7 @@ import { UserPreferencesService } from '@services/user-preferences.service';
     MatPaginatorModule,
     MatTooltipModule,
     TopologyPreviewComponent,
+    ProjectDetailsInfoComponent,
     HasPrivilegeDirective,
     ProjectBadgesComponent,
     ProjectActionsComponent,
@@ -841,7 +846,13 @@ export class ProjectsComponent implements OnInit {
           if (index >= 0) list[index] = { ...notification.event, share_count: list[index].share_count };
           break;
         case 'project.deleted':
+        case 'project.discarded':
+          // A discarded project never merges into this list: the default
+          // list excludes discarded projects, so the entry just leaves.
           if (index >= 0) list.splice(index, 1);
+          break;
+        case 'project.restored':
+          if (index === -1) list.push(notification.event);
           break;
       }
       return list;
@@ -849,10 +860,16 @@ export class ProjectsComponent implements OnInit {
 
     // The details panel holds its own reference: freeze/unfreeze (and any
     // other project update) must refresh it too, or it keeps rendering the
-    // previous lifecycle state.
+    // previous lifecycle state. A deleted or discarded project closes the
+    // panel instead — a discarded project is read-only and its topology
+    // fetch would only answer 409.
     const selected = this.selectedProject();
-    if (selected && selected.project_id === notification.event.project_id && notification.action !== 'project.deleted') {
-      this.selectedProject.set({ ...notification.event, share_count: selected.share_count });
+    if (selected && selected.project_id === notification.event.project_id) {
+      if (notification.action === 'project.deleted' || notification.action === 'project.discarded') {
+        this.closeDetails();
+      } else {
+        this.selectedProject.set({ ...notification.event, share_count: selected.share_count });
+      }
     }
   }
 
@@ -870,6 +887,11 @@ export class ProjectsComponent implements OnInit {
     });
   }
 
+  /** Navigate to the discarded projects view. */
+  openDiscardedProjects(): void {
+    this.router.navigate(['/controller', this.controller.id, 'projects', 'discarded']);
+  }
+
   // ── Selection ─────────────────────────────────────────────────
   isAllSelected() {
     const displayedProjects = this.displayProjects();
@@ -885,36 +907,35 @@ export class ProjectsComponent implements OnInit {
   }
 
   // ── CRUD operations ───────────────────────────────────────────
-  delete(project: Project) {
-    const dialogRef = this.dialog.open(ConfirmationDialogComponent, {
-      panelClass: ['base-confirmation-dialog-panel', 'dialog-small-panel', 'confirmation-danger-panel'],
+  /**
+   * Discard a project: stop it and move it to the discarded list. Nothing
+   * is removed — the real delete lives only in the discarded projects view.
+   */
+  discard(project: Project) {
+    const dialogRef = this.dialog.open(DiscardProjectDialogComponent, {
+      panelClass: ['base-dialog-panel', 'dialog-small-panel'],
       autoFocus: '.cancel-button',
-      data: {
-        title: 'Delete project?',
-        message: `"${project.name}" and its project files will be permanently deleted.`,
-        note: 'This action cannot be undone.',
-        confirmButtonText: 'Delete project',
-        tone: 'danger',
-      },
+      data: { project } satisfies DiscardProjectDialogData,
     });
-    dialogRef.afterClosed().subscribe((result: boolean) => {
-      if (result) {
-        this.setProjectLoading(project.project_id, true);
-        this.projectService.delete(this.controller, project.project_id).subscribe({
-          next: () => {
-            this.toasterService.success(`Project "${project.name}" deleted.`);
-            this.refresh();
-          },
-          error: (err) => {
-            const message = err.error?.message || err.message || 'Failed to delete project';
-            this.toasterService.error(message);
-            this.setProjectLoading(project.project_id, false);
-          },
-          complete: () => {
-            this.setProjectLoading(project.project_id, false);
-          },
-        });
+    dialogRef.afterClosed().subscribe((result?: DiscardProjectDialogResult) => {
+      if (!result) {
+        return;
       }
+      this.setProjectLoading(project.project_id, true);
+      this.projectService.discard(this.controller, project.project_id, result.reason).subscribe({
+        next: () => {
+          this.toasterService.success(`Project "${project.name}" discarded.`);
+          this.refresh();
+        },
+        error: (err) => {
+          const message = err.error?.message || err.message || 'Failed to discard project';
+          this.toasterService.error(message);
+          this.setProjectLoading(project.project_id, false);
+        },
+        complete: () => {
+          this.setProjectLoading(project.project_id, false);
+        },
+      });
     });
   }
 
@@ -1104,19 +1125,20 @@ export class ProjectsComponent implements OnInit {
     });
   }
 
-  deleteAllFiles() {
+  /** Bulk-discard the selected projects (nothing is removed). */
+  discardSelected() {
     const projects = this.selection.selected;
     const confirmationRef = this.dialog.open(ConfirmationDialogComponent, {
       panelClass: ['base-confirmation-dialog-panel', 'confirmation-danger-panel', 'dialog-small-panel'],
       autoFocus: '.cancel-button',
       data: {
-        title: 'Delete selected projects?',
+        title: 'Discard selected projects?',
         message: `${projects.length} selected ${
           projects.length === 1 ? 'project' : 'projects'
-        } will be permanently deleted.`,
+        } will stop and move to the discarded projects list.`,
         details: projects.map((project) => project.name || project.project_id),
-        note: 'This action cannot be undone.',
-        confirmButtonText: projects.length === 1 ? 'Delete project' : 'Delete projects',
+        note: 'Their files stay on the server — restore or delete them from the discarded projects view.',
+        confirmButtonText: projects.length === 1 ? 'Discard project' : 'Discard projects',
         tone: 'danger',
       },
     });
@@ -1125,11 +1147,11 @@ export class ProjectsComponent implements OnInit {
       if (!confirmed) {
         return;
       }
-      this.openProjectDeletionProgress(projects);
+      this.openProjectDiscardProgress(projects);
     });
   }
 
-  private openProjectDeletionProgress(projects: Project[]): void {
+  private openProjectDiscardProgress(projects: Project[]): void {
     const dialogRef = this.dialog.open(ConfirmationDeleteAllProjectsComponent, {
       panelClass: [
         'base-confirmation-dialog-panel',
@@ -1143,6 +1165,7 @@ export class ProjectsComponent implements OnInit {
         controller: this.controller,
         deleteFilesPaths: projects,
         autoStart: true,
+        operation: 'discard',
       },
     });
 
@@ -1150,7 +1173,7 @@ export class ProjectsComponent implements OnInit {
       if (isAllfilesdeleted) {
         this.unChecked();
         this.refresh();
-        this.toasterService.success('All projects deleted');
+        this.toasterService.success('All selected projects discarded');
       } else {
         this.unChecked();
         this.refresh();

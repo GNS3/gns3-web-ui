@@ -112,9 +112,9 @@
   mat-icon-button
   [class]="actionClass('delete')"
   *appHasPrivilege="'Project.Allocate'"
-  (click)="onAction(deleteProject, $event)"
-  matTooltip="Delete project"
-  aria-label="Delete project"
+  (click)="onAction(discardProject, $event)"
+  matTooltip="Discard project"
+  aria-label="Discard project"
   [disabled]="variant() === 'card' && isProjectLoading()"
 >
   @if (variant() === 'card' && isProjectLoading()) {

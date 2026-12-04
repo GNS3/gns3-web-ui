@@ -1,0 +1,96 @@
+@use '../../../../styles/buttons' as buttons;
+@use '../../../../styles/page-layout' as page;
+
+/**
+ * Discarded projects view — the parking list in front of the permanent
+ * delete. Same layout family as the projects page (header + buttons bar +
+ * table surface), leaner on purpose.
+ */
+
+:host {
+  display: block;
+  width: 100%;
+  background: transparent;
+}
+
+.discarded-projects__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 24px 20px 16px;
+}
+
+.discarded-projects__title {
+  @include page.page-title;
+}
+
+.discarded-projects__buttons-bar {
+  display: flex;
+  gap: var(--gns3-density-space-3);
+}
+
+.discarded-projects__button {
+  @include buttons.geometry;
+  margin: 12px 0;
+}
+
+.discarded-projects__content {
+  padding-bottom: 24px;
+}
+
+.discarded-projects__hint {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 20px 12px;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.discarded-projects__table-container {
+  @include page.table-surface;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.discarded-projects__table {
+  width: 100%;
+}
+
+.discarded-projects__name {
+  color: var(--mat-sys-on-surface);
+  font-weight: 500;
+}
+
+.discarded-projects__reason {
+  display: block; // ellipsis needs a block box with a width cap
+  max-width: 320px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.discarded-projects__actions {
+  display: flex;
+  gap: var(--gns3-density-space-1);
+}
+
+.discarded-projects__table-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.discarded-projects__empty {
+  @include page.empty-state;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 64px 20px;
+  gap: var(--gns3-density-space-3);
+}
+
+.discarded-projects__empty-icon {
+  font-size: 48px;
+  width: 48px;
+  height: 48px;
+}

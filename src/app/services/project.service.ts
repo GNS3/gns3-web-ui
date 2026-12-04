@@ -67,8 +67,31 @@ export class ProjectService {
     return this.httpController.post<Project>(controller, `/projects/${project_id}/close`, {});
   }
 
-  list(controller: Controller) {
-    return this.httpController.get<Project[]>(controller, '/projects');
+  /**
+   * The default list excludes discarded projects; `discarded = true` returns
+   * only them. Every other list consumer keeps the default (discarded
+   * projects must not show up anywhere until restored).
+   */
+  list(controller: Controller, discarded = false) {
+    return this.httpController.get<Project[]>(controller, '/projects', {
+      params: discarded ? { discarded: 'true' } : {},
+    });
+  }
+
+  /**
+   * Stop the project and move it to the discarded list. Nothing is removed:
+   * the real delete stays the only destructive step. Owner or superadmin
+   * only; a distributed template with live copies (or a running
+   * distribution) is refused with 409.
+   */
+  discard(controller: Controller, project_id: string, reason?: string) {
+    const body = reason && reason.trim().length > 0 ? { reason: reason.trim() } : {};
+    return this.httpController.post<Project>(controller, `/projects/${project_id}/discard`, body);
+  }
+
+  /** Clear the discard mark; 400 when the project is not discarded. */
+  restore(controller: Controller, project_id: string) {
+    return this.httpController.post<Project>(controller, `/projects/${project_id}/restore`, {});
   }
 
   nodes(controller: Controller, project_id: string) {

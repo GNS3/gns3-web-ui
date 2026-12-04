@@ -14,7 +14,14 @@ export interface ComputeNotification {
 }
 
 export interface ProjectNotification {
-  action: 'project.created' | 'project.opened' | 'project.closed' | 'project.updated' | 'project.deleted';
+  action:
+    | 'project.created'
+    | 'project.opened'
+    | 'project.closed'
+    | 'project.updated'
+    | 'project.deleted'
+    | 'project.discarded'
+    | 'project.restored';
   event: Project;
 }
 
@@ -422,6 +429,8 @@ export class NotificationService {
       case 'project.closed':
       case 'project.updated':
       case 'project.deleted':
+      case 'project.discarded':
+      case 'project.restored':
         this.projectNotificationEmitter.emit(message as ProjectNotification);
         break;
       case 'settings.updated':

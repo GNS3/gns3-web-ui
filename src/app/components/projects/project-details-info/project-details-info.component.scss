@@ -1,0 +1,122 @@
+/**
+ * Metadata rows of a project details panel (icon | label | value), shared by
+ * the projects page and the discarded projects view. Styles mirror the
+ * original .projects__detail-* family.
+ */
+
+.project-details-info__item {
+  min-height: 40px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--mat-sys-outline-variant) 45%, transparent);
+
+  &:last-child {
+    border-bottom: 0;
+  }
+}
+
+.project-details-info__item--secondary {
+  color: var(--mat-sys-on-surface-variant);
+}
+
+/* Icon column — fixed width */
+.project-details-info__icon {
+  width: 22px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 12px;
+
+  mat-icon {
+    font-size: 19px;
+    width: 19px;
+    height: 19px;
+    line-height: 19px;
+    color: var(--mat-sys-primary);
+  }
+}
+
+/* Label — fixed width, uppercase, left-aligned */
+.project-details-info__label {
+  flex: 0 0 84px;
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--mat-sys-on-surface-variant);
+  text-transform: uppercase;
+  letter-spacing: 0.65px;
+}
+
+/* Value — fills remaining space, right-aligned */
+.project-details-info__value {
+  flex: 1;
+  min-width: 0;
+  text-align: right;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--mat-sys-on-surface);
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+.project-details-info__value--mono {
+  font-family: var(--gns3-font-code);
+  font-size: 12px;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.project-details-info__value--path {
+  font-size: 12px;
+  color: var(--mat-sys-on-surface-variant);
+  word-break: break-all;
+}
+
+.project-details-info__item--description {
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.project-details-info__description {
+  --markdown-viewer-font-size: 13px;
+  --markdown-viewer-heading-scale: 0.85;
+  flex: 0 0 100%;
+  margin-top: 8px;
+  padding: 10px 12px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  background: var(--mat-sys-surface-container-low);
+  overflow-wrap: anywhere;
+  // No max-height/overflow here: the description grows with its content and
+  // the host panel body is the single scroll container.
+  // Markdown element typography lives in src/styles/_markdown.scss (runtime
+  // HTML carries no encapsulation attribute); the token scales it to 13px.
+}
+
+/* Status dot in the icon column */
+.project-details-info__status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.project-details-info__status-dot--opened {
+  background-color: var(--mat-sys-primary);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--mat-sys-primary) 50%, transparent);
+}
+
+.project-details-info__status-dot--closed {
+  background-color: var(--mat-sys-error);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--mat-sys-error) 50%, transparent);
+}
+
+/* Density-aware metadata rows (carried over from the projects page) */
+:host-context([data-density='compact']) {
+  .project-details-info__item {
+    min-height: 36px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+}
