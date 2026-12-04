@@ -49,7 +49,7 @@
 
     <mat-form-field>
       <mat-label>Text decoration</mat-label>
-      <mat-select [(value)]="element.text_decoration" (selectionChange)="changeTextDecoration($event)">
+      <mat-select [value]="element.text_decoration || 'none'" (selectionChange)="changeTextDecoration($event)">
         <mat-option value="none">None</mat-option>
         <mat-option value="underline">Underline</mat-option>
         <mat-option value="line-through">Line Through</mat-option>
