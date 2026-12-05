@@ -1,0 +1,49 @@
+<h2 mat-dialog-title>{{ data.project.name }}</h2>
+
+<div mat-dialog-content>
+  <!-- Static topology preview from the raw .gns3 file (reads stay available
+       while discarded) -->
+  @switch (previewState()) { @case ('loading') {
+  <div class="discarded-project-details__preview">
+    <mat-spinner class="discarded-project-details__preview-spinner" [diameter]="24"></mat-spinner>
+  </div>
+  } @case ('error') {
+  <div class="discarded-project-details__preview">
+    <span class="discarded-project-details__preview-note">Topology preview unavailable</span>
+  </div>
+  } @case ('empty') {
+  <div class="discarded-project-details__preview">
+    <span class="discarded-project-details__preview-note">Empty topology</span>
+  </div>
+  } @default {
+  <button
+    type="button"
+    class="discarded-project-details__preview discarded-project-details__preview--filled"
+    (click)="enlargePreview()"
+    matTooltip="Enlarge topology preview"
+    matTooltipPosition="below"
+    aria-label="Enlarge topology preview"
+  >
+    <app-topology-preview
+      variant="panel"
+      [controller]="data.controller"
+      [project]="data.project"
+      [nodes]="previewTopology()!.nodes"
+      [links]="previewTopology()!.links"
+      [drawings]="previewTopology()!.drawings"
+    />
+  </button>
+  } }
+
+  <!-- Metadata rows — same shared component as the projects page panel -->
+  <app-project-details-info [project]="data.project" [stats]="stats()" [description]="description()" />
+
+  <div class="discarded-project-details__note">
+    <mat-icon>info</mat-icon>
+    <span>This project is discarded and read-only. Restore or delete it from its table row.</span>
+  </div>
+</div>
+
+<div mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close>Close</button>
+</div>

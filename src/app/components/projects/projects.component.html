@@ -28,6 +28,16 @@
           <mat-icon>refresh</mat-icon>
           Refresh projects
         </button>
+        <button
+          mat-raised-button
+          class="projects__button"
+          color="primary"
+          *appHasPrivilege="'Project.Allocate'"
+          (click)="openDiscardedProjects()"
+        >
+          <mat-icon>delete_sweep</mat-icon>
+          Discarded projects
+        </button>
       </div>
     </div>
 
@@ -267,9 +277,9 @@
               <button
                 mat-button
                 *appHasPrivilege="'Project.Allocate'"
-                (click)="deleteAllFiles()"
+                (click)="discardSelected()"
                 color="warn"
-                matTooltip="Delete all selected"
+                matTooltip="Discard selected"
               >
                 <mat-icon>delete</mat-icon>
               </button>
@@ -281,10 +291,10 @@
                 mat-icon-button
                 class="projects__action-button projects__action-button--delete"
                 *appHasPrivilege="'Project.Allocate'"
-                (click)="delete(row)"
+                (click)="discard(row)"
                 color="warn"
-                matTooltip="Delete project"
-                aria-label="Delete project"
+                matTooltip="Discard project"
+                aria-label="Discard project"
                 [disabled]="isProjectLoading(row.project_id)"
               >
                 @if (isProjectLoading(row.project_id)) {
@@ -370,7 +380,7 @@
             (distribute)="distribute(project)"
             (share)="share(project)"
             (exportProject)="exportSelectProject(project)"
-            (deleteProject)="delete(project)"
+            (discardProject)="discard(project)"
           />
         </div>
         } @empty {
@@ -467,109 +477,12 @@
           </button>
           } } }
 
-          <!-- Project metadata: one item per row -->
-          <!-- Status -->
-          <div class="projects__detail-item">
-            <span class="projects__detail-icon">
-              <span
-                class="projects__detail-status-dot"
-                [class.projects__detail-status-dot--opened]="project.status === 'opened'"
-                [class.projects__detail-status-dot--closed]="project.status === 'closed'"
-              ></span>
-            </span>
-            <span class="projects__detail-label">Status</span>
-            <span class="projects__detail-value">{{ project.status === 'opened' ? 'Running' : 'Stopped' }}</span>
-          </div>
-
-          <!-- Owner -->
-          @if (project.created_by) {
-          <div class="projects__detail-item">
-            <span class="projects__detail-icon"><mat-icon>person</mat-icon></span>
-            <span class="projects__detail-label">Owner</span>
-            <span class="projects__detail-value">{{ project.created_by }}</span>
-          </div>
-          }
-
-          <!-- Access -->
-          <div class="projects__detail-item">
-            <span class="projects__detail-icon"><mat-icon>lock</mat-icon></span>
-            <span class="projects__detail-label">Access</span>
-            <span class="projects__detail-value">{{ project.readonly ? 'Read-only' : 'Read/Write' }}</span>
-          </div>
-
-          @if (isFrozen(project)) {
-          <div class="projects__detail-item">
-            <span class="projects__detail-icon"><mat-icon>ac_unit</mat-icon></span>
-            <span class="projects__detail-label">Distribution</span>
-            <span class="projects__detail-value">Frozen template — distributed copies exist</span>
-          </div>
-          }
-          @if (isProvidedByTeacher(project)) {
-          <div class="projects__detail-item">
-            <span class="projects__detail-icon"><mat-icon>school</mat-icon></span>
-            <span class="projects__detail-label">Distribution</span>
-            <span class="projects__detail-value">Provided by the teacher</span>
-          </div>
-          }
-
-          <!-- Node / link / drawing / snapshot counts come from the server
-               stats endpoint — it reads the .gns3 file for closed projects
-               (gns3-server issue 1836) -->
-          @if (projectStats(); as stats) {
-
-          <div class="projects__detail-item">
-            <span class="projects__detail-icon"><mat-icon>device_hub</mat-icon></span>
-            <span class="projects__detail-label">Nodes</span>
-            <span class="projects__detail-value">{{ stats.nodes }}</span>
-          </div>
-
-          <div class="projects__detail-item">
-            <span class="projects__detail-icon"><mat-icon>link</mat-icon></span>
-            <span class="projects__detail-label">Links</span>
-            <span class="projects__detail-value">{{ stats.links }}</span>
-          </div>
-
-          @if (stats.drawings > 0) {
-          <div class="projects__detail-item">
-            <span class="projects__detail-icon"><mat-icon>draw</mat-icon></span>
-            <span class="projects__detail-label">Drawings</span>
-            <span class="projects__detail-value">{{ stats.drawings }}</span>
-          </div>
-          } @if (stats.snapshots > 0) {
-          <div class="projects__detail-item">
-            <span class="projects__detail-icon"><mat-icon>camera_alt</mat-icon></span>
-            <span class="projects__detail-label">Snapshots</span>
-            <span class="projects__detail-value">{{ stats.snapshots }}</span>
-          </div>
-          } }
-
-          <!-- Project ID (secondary) -->
-          <div class="projects__detail-item projects__detail-item--secondary">
-            <span class="projects__detail-icon"><mat-icon>fingerprint</mat-icon></span>
-            <span class="projects__detail-label">Project ID</span>
-            <span class="projects__detail-value projects__detail-value--mono">{{ project.project_id }}</span>
-          </div>
-
-          <!-- Location (secondary) -->
-          @if (project.path) {
-          <div class="projects__detail-item projects__detail-item--secondary">
-            <span class="projects__detail-icon"><mat-icon>folder</mat-icon></span>
-            <span class="projects__detail-label">Location</span>
-            <span class="projects__detail-value projects__detail-value--path">{{ project.path }}</span>
-          </div>
-          }
-
-          <!-- Description from README -->
-          @if (projectDescription()) {
-          <div class="projects__detail-item projects__detail-item--description">
-            <span class="projects__detail-icon"><mat-icon>description</mat-icon></span>
-            <span class="projects__detail-label">Description</span>
-            <app-markdown-viewer
-              class="projects__detail-description"
-              [data]="projectDescription()"
-            ></app-markdown-viewer>
-          </div>
-          }
+          <!-- Project metadata: one item per row (shared display component) -->
+          <app-project-details-info
+            [project]="project"
+            [stats]="projectStats()"
+            [description]="projectDescription()"
+          />
         </div>
 
         <!-- Details Action Buttons — one compact icon row (tooltips carry the
@@ -591,7 +504,7 @@
           (distribute)="distribute(project)"
           (share)="share(project)"
           (exportProject)="exportSelectProject(project)"
-          (deleteProject)="delete(project); closeDetails()"
+          (discardProject)="discard(project); closeDetails()"
         />
         </div>
       </div>

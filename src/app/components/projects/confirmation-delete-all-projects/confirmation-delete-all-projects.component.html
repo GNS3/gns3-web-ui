@@ -1,5 +1,5 @@
 @if (!isUsedFiles()) {
-<h1 align="center" mat-dialog-title>Deleting projects</h1>
+<h1 align="center" mat-dialog-title>{{ operation === 'discard' ? 'Discarding projects' : 'Deleting projects' }}</h1>
 
 <div mat-dialog-content align="center">
   <mat-spinner color="accent"></mat-spinner>
@@ -9,7 +9,7 @@
   @if (successfulDeletions().length > 0) {
   <h3 class="deletion-result__section-title">
     ✓ {{ successfulDeletions().length }}
-    {{ successfulDeletions().length === 1 ? 'Project' : 'Projects' }} deleted successfully
+    {{ successfulDeletions().length === 1 ? 'Project' : 'Projects' }} {{ operation === 'discard' ? 'discarded' : 'deleted' }} successfully
   </h3>
   <ul class="deletion-result__list">
     @for (project of successfulDeletions(); track project; let i = $index) {
@@ -20,7 +20,8 @@
 
   @if (failedDeletions().length > 0) {
   <h3 class="deletion-result__section-title deletion-result__section-title--error">
-    ✗ {{ failedDeletions().length }} {{ failedDeletions().length === 1 ? 'Project' : 'Projects' }} failed to delete
+    ✗ {{ failedDeletions().length }} {{ failedDeletions().length === 1 ? 'Project' : 'Projects' }} failed to
+    {{ operation === 'discard' ? 'discard' : 'delete' }}
   </h3>
   <ul class="deletion-result__list">
     @for (failure of failedDeletions(); track $index; let i = $index) {

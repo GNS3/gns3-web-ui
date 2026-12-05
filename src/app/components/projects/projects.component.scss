@@ -643,97 +643,8 @@ mat-cell {
   gap: 0;
 }
 
-/* ── Metadata row: icon | label | value ───────────────────── */
-.projects__detail-item {
-  min-height: 40px;
-  box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  padding: 8px 0;
-  border-bottom: 1px solid color-mix(in srgb, var(--mat-sys-outline-variant) 45%, transparent);
-
-  &:last-child {
-    border-bottom: 0;
-  }
-}
-
-.projects__detail-item--secondary {
-  color: var(--mat-sys-on-surface-variant);
-}
-
-/* Icon column — fixed width */
-.projects__detail-icon {
-  width: 22px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-right: 12px;
-
-  mat-icon {
-    font-size: 19px;
-    width: 19px;
-    height: 19px;
-    line-height: 19px;
-    color: var(--mat-sys-primary);
-  }
-}
-
-/* Label — fixed width, uppercase, left-aligned */
-.projects__detail-label {
-  flex: 0 0 84px;
-  font-size: 12px;
-  font-weight: 650;
-  color: var(--mat-sys-on-surface-variant);
-  text-transform: uppercase;
-  letter-spacing: 0.65px;
-}
-
-/* Value — fills remaining space, right-aligned */
-.projects__detail-value {
-  flex: 1;
-  min-width: 0;
-  text-align: right;
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--mat-sys-on-surface);
-  line-height: 1.45;
-  word-break: break-word;
-}
-
-.projects__detail-value--mono {
-  font-family: var(--gns3-font-code);
-  font-size: 12px;
-  color: var(--mat-sys-on-surface-variant);
-}
-
-.projects__detail-value--path {
-  font-size: 12px;
-  color: var(--mat-sys-on-surface-variant);
-  word-break: break-all;
-}
-
-.projects__detail-item--description {
-  flex-wrap: wrap;
-  align-items: flex-start;
-}
-
-.projects__detail-description {
-  --markdown-viewer-font-size: 13px;
-  --markdown-viewer-heading-scale: 0.85;
-  flex: 0 0 100%;
-  margin-top: 8px;
-  padding: 10px 12px;
-  box-sizing: border-box;
-  border-radius: 10px;
-  background: var(--mat-sys-surface-container-low);
-  overflow-wrap: anywhere;
-  // No max-height/overflow here: the description grows with its content and
-  // .projects__details-body (flex: 1 + overflow-y: auto) is the single scroll
-  // container for the whole panel.
-  // Markdown element typography lives in src/styles/_markdown.scss (runtime
-  // HTML carries no encapsulation attribute); the token scales it to 13px.
-}
+/* Metadata rows live in the shared ProjectDetailsInfoComponent (used by this
+   panel and the discarded projects view). */
 
 /* ── Static topology preview card (top of the details panel) ── */
 /* Placeholder (loading / error / empty) and the clickable thumbnail share
@@ -783,23 +694,7 @@ mat-cell {
   }
 }
 
-/* Status dot in the icon column */
-.projects__detail-status-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  display: inline-block;
-}
-
-.projects__detail-status-dot--opened {
-  background-color: var(--mat-sys-primary);
-  box-shadow: 0 0 6px color-mix(in srgb, var(--mat-sys-primary) 50%, transparent);
-}
-
-.projects__detail-status-dot--closed {
-  background-color: var(--mat-sys-error);
-  box-shadow: 0 0 6px color-mix(in srgb, var(--mat-sys-error) 50%, transparent);
-}
+/* Status dot in the icon column lives in the shared ProjectDetailsInfoComponent. */
 
 /* Details action buttons — single centered icon row; tooltips carry the
    labels (five text buttons overflow the panel width) */
@@ -831,12 +726,6 @@ mat-cell {
   .projects__details-body {
     padding-top: 8px;
     padding-bottom: 8px;
-  }
-
-  .projects__detail-item {
-    min-height: 36px;
-    padding-top: 6px;
-    padding-bottom: 6px;
   }
 
   .projects__details-actions {

@@ -1,0 +1,144 @@
+<div class="discarded-projects">
+  <div class="discarded-projects__content">
+    <!-- Header with Title and Buttons -->
+    <div class="discarded-projects__header">
+      <h1 class="discarded-projects__title">Discarded projects</h1>
+      <div class="discarded-projects__buttons-bar">
+        <button mat-raised-button class="discarded-projects__button" color="primary" (click)="backToProjects()">
+          <mat-icon>arrow_back</mat-icon>
+          Back to projects
+        </button>
+        @if (ownedEntries().length > 0) {
+        <button
+          mat-raised-button
+          class="discarded-projects__button"
+          color="warn"
+          matTooltip="Permanently delete every discarded project you own"
+          (click)="deleteOwnedEntries()"
+        >
+          <mat-icon>delete_forever</mat-icon>
+          Delete my {{ ownedEntries().length }} discarded {{ ownedEntries().length === 1 ? 'project' : 'projects' }}
+        </button>
+        }
+      </div>
+    </div>
+
+    <p class="discarded-projects__hint">
+      Discarded projects are hidden from the projects list and read-only until restored. Restore brings a project
+      back; delete removes it and its files permanently.
+    </p>
+
+    @if (tableDataSource.data.length === 0) {
+    <div class="discarded-projects__empty">
+      <mat-icon class="discarded-projects__empty-icon">inventory_2</mat-icon>
+      <p>No discarded projects.</p>
+    </div>
+    } @else {
+    <div class="discarded-projects__table-container">
+      <mat-table [dataSource]="tableDataSource" class="discarded-projects__table">
+        <!-- Name -->
+        <ng-container matColumnDef="name">
+          <mat-header-cell *matHeaderCellDef>Name</mat-header-cell>
+          <mat-cell *matCellDef="let row">
+            <span class="discarded-projects__name">{{ row.name }}</span>
+          </mat-cell>
+        </ng-container>
+
+        <!-- Created by -->
+        <ng-container matColumnDef="created_by">
+          <mat-header-cell *matHeaderCellDef>Created by</mat-header-cell>
+          <mat-cell *matCellDef="let row">{{ row.created_by }}</mat-cell>
+        </ng-container>
+
+        <!-- Discarded at -->
+        <ng-container matColumnDef="discarded_at">
+          <mat-header-cell *matHeaderCellDef>Discarded</mat-header-cell>
+          <mat-cell *matCellDef="let row">
+            @if (row.discarded_at) {
+            <span>{{ row.discarded_at | date : 'medium' }}</span>
+            } @else {
+            <span>—</span>
+            }
+          </mat-cell>
+        </ng-container>
+
+        <!-- Discard reason -->
+        <ng-container matColumnDef="discard_reason">
+          <mat-header-cell *matHeaderCellDef>Reason</mat-header-cell>
+          <mat-cell *matCellDef="let row">
+            @if (row.discard_reason) {
+            <span class="discarded-projects__reason" [matTooltip]="row.discard_reason" matTooltipPosition="above">{{
+              row.discard_reason
+            }}</span>
+            } @else {
+            <span>—</span>
+            }
+          </mat-cell>
+        </ng-container>
+
+        <!-- Details: opens the read-only side panel — reads stay available
+             while discarded, so unlike the actions column this is not
+             owner-gated -->
+        <ng-container matColumnDef="details">
+          <mat-header-cell *matHeaderCellDef></mat-header-cell>
+          <mat-cell *matCellDef="let row">
+            <button
+              mat-icon-button
+              color="primary"
+              *appHasPrivilege="'Project.Audit'"
+              matTooltip="View project details"
+              aria-label="View project details"
+              (click)="viewDetails(row)"
+            >
+              <mat-icon>info</mat-icon>
+            </button>
+          </mat-cell>
+        </ng-container>
+
+        <!-- Actions: owner or superadmin only (server enforces the same rule) -->
+        <ng-container matColumnDef="actions">
+          <mat-header-cell *matHeaderCellDef></mat-header-cell>
+          <mat-cell *matCellDef="let row">
+            @if (isOwner(row)) {
+            <div class="discarded-projects__actions">
+              <button
+                mat-icon-button
+                color="primary"
+                matTooltip="Restore project"
+                aria-label="Restore project"
+                (click)="restore(row)"
+              >
+                <mat-icon>restore_from_trash</mat-icon>
+              </button>
+              <button
+                mat-icon-button
+                color="warn"
+                matTooltip="Delete permanently"
+                aria-label="Delete permanently"
+                (click)="deleteProject(row)"
+              >
+                <mat-icon>delete_forever</mat-icon>
+              </button>
+            </div>
+            }
+          </mat-cell>
+        </ng-container>
+
+        <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+        <mat-row *matRowDef="let row; columns: displayedColumns"></mat-row>
+      </mat-table>
+
+      <div class="discarded-projects__table-footer">
+        <mat-paginator
+          class="discarded-projects__paginator"
+          [length]="tableDataSource.data.length"
+          [pageSize]="10"
+          [pageSizeOptions]="[10, 25, 50]"
+          showFirstLastButtons
+        >
+        </mat-paginator>
+      </div>
+    </div>
+    }
+  </div>
+</div>

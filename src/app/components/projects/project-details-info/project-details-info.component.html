@@ -1,0 +1,121 @@
+<!-- Status -->
+<div class="project-details-info__item">
+  <span class="project-details-info__icon">
+    <span
+      class="project-details-info__status-dot"
+      [class.project-details-info__status-dot--opened]="project().status === 'opened'"
+      [class.project-details-info__status-dot--closed]="project().status === 'closed'"
+    ></span>
+  </span>
+  <span class="project-details-info__label">Status</span>
+  <span class="project-details-info__value">{{ project().status === 'opened' ? 'Running' : 'Stopped' }}</span>
+</div>
+
+<!-- Owner -->
+@if (project().created_by) {
+<div class="project-details-info__item">
+  <span class="project-details-info__icon"><mat-icon>person</mat-icon></span>
+  <span class="project-details-info__label">Owner</span>
+  <span class="project-details-info__value">{{ project().created_by }}</span>
+</div>
+}
+
+<!-- Access -->
+<div class="project-details-info__item">
+  <span class="project-details-info__icon"><mat-icon>lock</mat-icon></span>
+  <span class="project-details-info__label">Access</span>
+  <span class="project-details-info__value">{{ project().readonly ? 'Read-only' : 'Read/Write' }}</span>
+</div>
+
+@if (isFrozenTemplate(project())) {
+<div class="project-details-info__item">
+  <span class="project-details-info__icon"><mat-icon>ac_unit</mat-icon></span>
+  <span class="project-details-info__label">Distribution</span>
+  <span class="project-details-info__value">Frozen template — distributed copies exist</span>
+</div>
+}
+@if (isProvidedByTeacher(project())) {
+<div class="project-details-info__item">
+  <span class="project-details-info__icon"><mat-icon>school</mat-icon></span>
+  <span class="project-details-info__label">Distribution</span>
+  <span class="project-details-info__value">Provided by the teacher</span>
+</div>
+}
+
+<!-- Discard state: only a discarded project carries these fields, so these
+     rows render exclusively in the discarded projects view -->
+@if (isDiscarded(project())) {
+<div class="project-details-info__item">
+  <span class="project-details-info__icon"><mat-icon>delete_sweep</mat-icon></span>
+  <span class="project-details-info__label">Discarded</span>
+  <span class="project-details-info__value">
+    @if (project().discarded_at) {
+    <span>{{ project().discarded_at | date : 'medium' }}</span>
+    } @else {
+    <span>—</span>
+    }
+  </span>
+</div>
+@if (project().discard_reason) {
+<div class="project-details-info__item">
+  <span class="project-details-info__icon"><mat-icon>sticky_note_2</mat-icon></span>
+  <span class="project-details-info__label">Reason</span>
+  <span class="project-details-info__value">{{ project().discard_reason }}</span>
+</div>
+}
+}
+
+<!-- Node / link / drawing / snapshot counts come from the server
+     stats endpoint — it reads the .gns3 file for closed projects
+     (gns3-server issue 1836) -->
+@if (stats(); as s) {
+<div class="project-details-info__item">
+  <span class="project-details-info__icon"><mat-icon>device_hub</mat-icon></span>
+  <span class="project-details-info__label">Nodes</span>
+  <span class="project-details-info__value">{{ s.nodes }}</span>
+</div>
+
+<div class="project-details-info__item">
+  <span class="project-details-info__icon"><mat-icon>link</mat-icon></span>
+  <span class="project-details-info__label">Links</span>
+  <span class="project-details-info__value">{{ s.links }}</span>
+</div>
+
+@if (s.drawings > 0) {
+<div class="project-details-info__item">
+  <span class="project-details-info__icon"><mat-icon>draw</mat-icon></span>
+  <span class="project-details-info__label">Drawings</span>
+  <span class="project-details-info__value">{{ s.drawings }}</span>
+</div>
+} @if (s.snapshots > 0) {
+<div class="project-details-info__item">
+  <span class="project-details-info__icon"><mat-icon>camera_alt</mat-icon></span>
+  <span class="project-details-info__label">Snapshots</span>
+  <span class="project-details-info__value">{{ s.snapshots }}</span>
+</div>
+} }
+
+<!-- Project ID (secondary) -->
+<div class="project-details-info__item project-details-info__item--secondary">
+  <span class="project-details-info__icon"><mat-icon>fingerprint</mat-icon></span>
+  <span class="project-details-info__label">Project ID</span>
+  <span class="project-details-info__value project-details-info__value--mono">{{ project().project_id }}</span>
+</div>
+
+<!-- Location (secondary) -->
+@if (project().path) {
+<div class="project-details-info__item project-details-info__item--secondary">
+  <span class="project-details-info__icon"><mat-icon>folder</mat-icon></span>
+  <span class="project-details-info__label">Location</span>
+  <span class="project-details-info__value project-details-info__value--path">{{ project().path }}</span>
+</div>
+}
+
+<!-- Description from README -->
+@if (description()) {
+<div class="project-details-info__item project-details-info__item--description">
+  <span class="project-details-info__icon"><mat-icon>description</mat-icon></span>
+  <span class="project-details-info__label">Description</span>
+  <app-markdown-viewer class="project-details-info__description" [data]="description()"></app-markdown-viewer>
+</div>
+}

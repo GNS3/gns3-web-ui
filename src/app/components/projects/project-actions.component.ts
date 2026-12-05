@@ -17,7 +17,7 @@ export type ProjectActionVariant = 'card' | 'details';
  * vs `projects__details-action-btn`) and the two placement-specific
  * entries: the card overlay carries the details/info button, the details
  * panel the unfreeze button. Card clicks stop propagation so they never hit
- * the card link behind the overlay. The start/delete handlers of the
+ * the card link behind the overlay. The start/discard handlers of the
  * details panel additionally close the panel — that stays with the host's
  * event bindings.
  */
@@ -48,7 +48,7 @@ export class ProjectActionsComponent {
   readonly distribute = output<void>();
   readonly share = output<void>();
   readonly exportProject = output<void>();
-  readonly deleteProject = output<void>();
+  readonly discardProject = output<void>();
 
   private readonly buttonClass = computed(() =>
     this.variant() === 'card' ? 'projects__action-button' : 'projects__details-action-btn',

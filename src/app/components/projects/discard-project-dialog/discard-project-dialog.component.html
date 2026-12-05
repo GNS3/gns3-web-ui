@@ -1,0 +1,33 @@
+<h1 mat-dialog-title>Discard "{{ data.project.name }}"?</h1>
+
+<div mat-dialog-content>
+  <div class="gns3-form-stack">
+    <p class="discard-project-dialog__note">
+      The project stops and moves to the discarded projects list. Its files stay on the server — you can restore it
+      from there, or delete it permanently.
+    </p>
+
+    @if (shareCount > 0) {
+    <p class="discard-project-dialog__note">
+      This project is shared with {{ shareCount }} {{ shareCount === 1 ? 'recipient' : 'recipients' }}: discarding
+      also hides it from them until you restore it.
+    </p>
+    }
+
+    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+      <mat-label>Reason (optional)</mat-label>
+      <textarea
+        matInput
+        rows="3"
+        placeholder="e.g. finished lab, cleanup"
+        [value]="reason()"
+        (input)="reason.set($event.target.value)"
+      ></textarea>
+    </mat-form-field>
+  </div>
+</div>
+
+<div mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close class="cancel-button">Cancel</button>
+  <button mat-raised-button color="warn" (click)="confirm()">Discard project</button>
+</div>

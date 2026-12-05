@@ -1,0 +1,72 @@
+/**
+ * Discarded project details dialog — topology preview card + shared
+ * metadata rows + a read-only hint. The dialog body is the single scroll
+ * container (base-dialog-panel handles .mat-mdc-dialog-content scrolling).
+ */
+
+/* Static topology preview card (top of the dialog) */
+.discarded-project-details__preview {
+  box-sizing: border-box;
+  width: 100%;
+  height: 220px;
+  margin-bottom: var(--gns3-density-space-3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 10px;
+  background: var(--mat-sys-surface-container-low);
+}
+
+.discarded-project-details__preview--filled {
+  height: auto;
+  min-height: 160px;
+  // Button element resets: the card look comes from the shared rule above.
+  padding: 0;
+  cursor: zoom-in;
+  text-align: inherit;
+  flex-shrink: 0;
+  // The preview card is a flex column container: the map's svg carries its
+  // own aspect-ratio height (TopologyPreviewComponent), so the card grows.
+  flex-direction: column;
+  align-items: stretch;
+
+  app-topology-preview {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+}
+
+.discarded-project-details__preview-spinner {
+  color: var(--mat-sys-primary);
+}
+
+.discarded-project-details__preview-note {
+  font-size: 13px;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+/* Read-only hint under the metadata rows */
+.discarded-project-details__note {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--gns3-density-space-2);
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--mat-sys-surface-container) 72%, transparent);
+  color: var(--mat-sys-on-surface-variant);
+  font-size: 12px;
+  line-height: 1.5;
+
+  mat-icon {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    line-height: 16px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+}
