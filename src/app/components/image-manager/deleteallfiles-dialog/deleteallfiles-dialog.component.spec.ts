@@ -20,7 +20,10 @@ describe('DeleteAllImageFilesDialogComponent', () => {
 
   const mockDeleteData = {
     controller: { id: 1, name: 'Test Controller' },
-    deleteFilesPaths: [{ filename: 'image1.img' }, { filename: 'image2.img' }],
+    deleteFilesPaths: [
+      { filename: 'image.img', path: '/images/QEMU/a/image.img' },
+      { filename: 'image.img', path: '/images/QEMU/b/image.img' },
+    ],
     autoStart: false,
   };
 
@@ -99,12 +102,18 @@ describe('DeleteAllImageFilesDialogComponent', () => {
       expect(component.isDelete).toBe(true);
     });
 
-    it('should call deleteFile for each file path', () => {
+    it('should delete each image by path, so duplicate file names stay distinct', () => {
       mockImageManagerService.deleteFile.mockReturnValue(of(null));
       component.deleteAll();
       expect(mockImageManagerService.deleteFile).toHaveBeenCalledTimes(2);
-      expect(mockImageManagerService.deleteFile).toHaveBeenCalledWith(mockDeleteData.controller, 'image1.img');
-      expect(mockImageManagerService.deleteFile).toHaveBeenCalledWith(mockDeleteData.controller, 'image2.img');
+      expect(mockImageManagerService.deleteFile).toHaveBeenCalledWith(
+        mockDeleteData.controller,
+        '/images/QEMU/a/image.img'
+      );
+      expect(mockImageManagerService.deleteFile).toHaveBeenCalledWith(
+        mockDeleteData.controller,
+        '/images/QEMU/b/image.img'
+      );
     });
 
     it('should show spinner while deleting', () => {
@@ -248,7 +257,10 @@ describe('DeleteAllImageFilesDialogComponent', () => {
         'debian:latest',
         false
       );
-      expect(mockImageManagerService.deleteFile).toHaveBeenCalledWith(mockDeleteData.controller, 'image1.img');
+      expect(mockImageManagerService.deleteFile).toHaveBeenCalledWith(
+        mockDeleteData.controller,
+        '/images/QEMU/image1.img'
+      );
       expect(component.deletedCount).toBe(2);
       expect(component.failedMessages).toEqual([]);
     });

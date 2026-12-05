@@ -56,7 +56,7 @@ export class DeleteAllImageFilesDialogComponent implements OnInit {
           );
       }
       return this.imageService
-        .deleteFile(this.deleteData.controller, row.filename)
+        .deleteFile(this.deleteData.controller, row.path)
         .pipe(catchError((error) => of(error)));
     });
     forkJoin(calls).subscribe({
