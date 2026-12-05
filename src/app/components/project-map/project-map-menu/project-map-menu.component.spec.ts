@@ -460,6 +460,36 @@ describe('ProjectMapMenuComponent', () => {
     });
   });
 
+  describe('drawing tool release', () => {
+    const scheduler = () => vi.advanceTimersByTimeAsync(50); // runs zoneless change detection (timers are faked)
+    const choose = async (tool: string) => {
+      component.addDrawing(tool);
+      (component as any).cdr.markForCheck(); // a real click marks the view
+      await scheduler();
+    };
+
+    it('should deactivate the curve tool after a curve is drawn', async () => {
+      const emit = vi.spyOn(mockDrawingsEventSource.selected, 'emit');
+      await choose('curve');
+      mockDrawingsEventSource.drawingCompleted.next('curve');
+      await scheduler();
+      expect(emit).toHaveBeenLastCalledWith('');
+    });
+
+    it.each(['curve>rectangle', 'curve>ellipse', 'curve>line', 'curve>text', 'line>text', 'text>rectangle'])(
+      'should leave only the new tool active: %s',
+      async (change) => {
+        const [from, to] = change.split('>');
+        const emit = vi.spyOn(mockDrawingsEventSource.selected, 'emit');
+        await choose(from);
+        await choose(to);
+        expect(Object.values(component.drawTools).filter(Boolean)).toHaveLength(1);
+        expect(mockToolsService.textAddingToolActivation).toHaveBeenLastCalledWith(to === 'text');
+        expect(emit).toHaveBeenLastCalledWith(to === 'text' ? '' : to);
+      }
+    );
+  });
+
   describe('resetDrawToolChoice', () => {
     it('should reset all draw tools to false', () => {
       component.drawTools = {

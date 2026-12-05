@@ -124,6 +124,8 @@ export class ProjectMapMenuComponent implements OnInit, OnDestroy {
       this.drawingsEventSource.drawingCompleted.subscribe((toolType) => {
         if (toolType === 'curve') {
           this.resetDrawToolChoice();
+          // Emitted from a document mouseup listener, so mark the view for the zoneless scheduler
+          this.cdr.markForCheck();
         }
       })
     );
@@ -434,18 +436,21 @@ export class ProjectMapMenuComponent implements OnInit, OnDestroy {
         this.drawTools.isEllipseChosen = false;
         this.drawTools.isRectangleChosen = !this.drawTools.isRectangleChosen;
         this.drawTools.isLineChosen = false;
+        this.drawTools.isCurveChosen = false;
         break;
       case 'ellipse':
         this.drawTools.isTextChosen = false;
         this.drawTools.isEllipseChosen = !this.drawTools.isEllipseChosen;
         this.drawTools.isRectangleChosen = false;
         this.drawTools.isLineChosen = false;
+        this.drawTools.isCurveChosen = false;
         break;
       case 'line':
         this.drawTools.isTextChosen = false;
         this.drawTools.isEllipseChosen = false;
         this.drawTools.isRectangleChosen = false;
         this.drawTools.isLineChosen = !this.drawTools.isLineChosen;
+        this.drawTools.isCurveChosen = false;
         break;
       case 'curve':
         this.drawTools.isTextChosen = false;
@@ -459,9 +464,12 @@ export class ProjectMapMenuComponent implements OnInit, OnDestroy {
         this.drawTools.isEllipseChosen = false;
         this.drawTools.isRectangleChosen = false;
         this.drawTools.isLineChosen = false;
-        this.toolsService.textAddingToolActivation(this.drawTools.isTextChosen);
+        this.drawTools.isCurveChosen = false;
         break;
     }
+
+    // Called for every tool, so that switching away from text also turns text adding off
+    this.toolsService.textAddingToolActivation(this.drawTools.isTextChosen);
 
     this.selectedDrawing = this.selectedDrawing === selectedObject ? '' : selectedObject;
   }

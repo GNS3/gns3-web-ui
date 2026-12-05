@@ -170,7 +170,7 @@ describe('DrawingAddedComponent', () => {
       expect(mockDrawingsEventSource.selected.emit).toHaveBeenCalledWith('rectangle');
     });
 
-    it('should NOT emit drawingsEventSource.selected when selectedDrawing changes to text', () => {
+    it('should release the previous tool when selectedDrawing changes to text', () => {
       fixture.componentRef.setInput('controller', mockController);
       fixture.componentRef.setInput('project', mockProject);
       fixture.detectChanges();
@@ -185,7 +185,7 @@ describe('DrawingAddedComponent', () => {
         },
       });
 
-      expect(mockDrawingsEventSource.selected.emit).not.toHaveBeenCalled();
+      expect(mockDrawingsEventSource.selected.emit).toHaveBeenCalledWith('');
     });
 
     it('should not react to first change of selectedDrawing', () => {
