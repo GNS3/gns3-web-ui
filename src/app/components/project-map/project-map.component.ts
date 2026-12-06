@@ -92,6 +92,11 @@ import { ToolsService } from '@services/tools.service';
 import { ThemeService } from '@services/theme.service';
 import { WindowManagementService } from '@services/window-management.service';
 import { ConfirmationDialogComponent } from '@components/dialogs/confirmation-dialog/confirmation-dialog.component';
+import {
+  DiscardProjectDialogComponent,
+  DiscardProjectDialogData,
+  DiscardProjectDialogResult,
+} from '@components/projects/discard-project-dialog/discard-project-dialog.component';
 import { AddBlankProjectDialogComponent } from '../projects/add-blank-project-dialog/add-blank-project-dialog.component';
 import { EditProjectDialogComponent } from '../projects/edit-project-dialog/edit-project-dialog.component';
 import { ImportProjectDialogComponent } from '../projects/import-project-dialog/import-project-dialog.component';
@@ -2111,27 +2116,21 @@ export class ProjectMapComponent implements OnInit, OnDestroy {
     });
   }
 
-  public deleteProject() {
-    const dialogRef = this.dialog.open(ConfirmationDialogComponent, {
-      panelClass: ['base-confirmation-dialog-panel', 'dialog-small-panel', 'confirmation-danger-panel'],
+  public discardProject() {
+    const dialogRef = this.dialog.open(DiscardProjectDialogComponent, {
+      panelClass: ['base-dialog-panel', 'dialog-small-panel'],
       autoFocus: '.cancel-button',
-      data: {
-        title: 'Delete project?',
-        message: `"${this.project.name}" and its project files will be permanently deleted.`,
-        note: 'This action cannot be undone.',
-        confirmButtonText: 'Delete project',
-        tone: 'danger',
-      },
+      data: { project: this.project } satisfies DiscardProjectDialogData,
     });
-    dialogRef.afterClosed().subscribe((result: boolean) => {
+    dialogRef.afterClosed().subscribe((result?: DiscardProjectDialogResult) => {
       if (result) {
-        this.projectService.delete(this.controller, this.project.project_id).subscribe({
+        this.projectService.discard(this.controller, this.project.project_id, result.reason).subscribe({
           next: () => {
-            this.toasterService.success(`Project "${this.project.name}" deleted.`);
+            this.toasterService.success(`Project "${this.project.name}" discarded.`);
             this.router.navigate(['/controller', this.controller.id, 'projects']);
           },
           error: (err) => {
-            const message = err.error?.message || err.message || 'Failed to delete project';
+            const message = err.error?.message || err.message || 'Failed to discard project';
             this.toasterService.error(message);
             this.cd.markForCheck();
           },

@@ -1317,6 +1317,21 @@ describe('ProjectMapComponent', () => {
     });
   });
 
+  describe('Discard Project', () => {
+    it('should discard the project with the reason instead of deleting it', () => {
+      mockProjectService.discard = vi.fn().mockReturnValue(of({}));
+      mockProjectService.delete = vi.fn().mockReturnValue(of({}));
+      mockMatDialog.open.mockReturnValue({ afterClosed: () => of({ reason: 'cleanup' }) });
+      component.controller = { id: 1 } as any;
+      component.project = { project_id: 'p1', name: 'Lab' } as any;
+
+      component.discardProject();
+
+      expect(mockProjectService.discard).toHaveBeenCalledWith(component.controller, 'p1', 'cleanup');
+      expect(mockProjectService.delete).not.toHaveBeenCalled();
+    });
+  });
+
   describe('Menu Visibility', () => {
     describe('showMenu', () => {
       it('should show project map menu', () => {
