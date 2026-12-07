@@ -59,8 +59,10 @@ export class DiscardedProjectsComponent implements OnInit {
   private readonly _projects = signal<Project[]>([]);
   readonly tableDataSource = new MatTableDataSource<Project>([]);
 
-  /** Entries the signed-in user may act on (owner or superadmin). */
-  readonly ownedEntries = computed(() => this._projects().filter((project) => this.isOwner(project)));
+  /** Entries the signed-in user created; the bulk delete covers only these. */
+  readonly ownedEntries = computed(() =>
+    this._projects().filter((project) => project.created_by === this.permissionService.username()),
+  );
 
   private readonly paginator = viewChild(MatPaginator);
 
