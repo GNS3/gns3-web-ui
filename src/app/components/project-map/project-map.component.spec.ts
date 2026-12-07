@@ -147,6 +147,7 @@ import { MapNode } from '../../cartography/models/map/map-node';
 import { MapDrawing } from '../../cartography/models/map/map-drawing';
 import { MapLink } from '../../cartography/models/map/map-link';
 import { NodeContextMenu } from '../../cartography/events/nodes';
+import { DrawingContextMenu } from '../../cartography/events/event-source';
 import { MapLabel } from '../../cartography/models/map/map-label';
 import { LabelContextMenu } from '../../cartography/events/event-source';
 import { D3MapComponent } from '../../cartography/components/d3-map/d3-map.component';
@@ -383,7 +384,7 @@ describe('ProjectMapComponent', () => {
     };
 
     mockDrawingsWidget = {
-      onContextMenu: of(null),
+      onContextMenu: new Subject<DrawingContextMenu>(),
     };
 
     mockLinkWidget = {
@@ -951,6 +952,7 @@ describe('ProjectMapComponent', () => {
     beforeEach(() => {
       mockContextMenu = {
         openMenuForNode: vi.fn(),
+        openMenuForDrawing: vi.fn(),
         openMenuForLabel: vi.fn(),
         openMenuForListOfElements: vi.fn(),
       };
@@ -978,6 +980,28 @@ describe('ProjectMapComponent', () => {
       expect(mockContextMenu.openMenuForListOfElements).toHaveBeenCalledWith(
         [],
         [firstConvertedNode, secondConvertedNode],
+        [],
+        [],
+        20,
+        10
+      );
+    });
+
+    it('should preserve a multi-selection when right-clicking one of its drawings', () => {
+      const firstDrawing = Object.assign(new MapDrawing(), { id: 'drawing-1' });
+      const secondDrawing = Object.assign(new MapDrawing(), { id: 'drawing-2' });
+      mockSelectionManager.getSelected.mockReturnValue([firstDrawing, secondDrawing]);
+      mockSelectionManager.isSelected.mockReturnValue(true);
+      mockMapDrawingToDrawing.convert.mockImplementation((drawing: MapDrawing) => ({ drawing_id: drawing.id }));
+      component.setUpMapCallbacks();
+
+      mockDrawingsWidget.onContextMenu.next(
+        new DrawingContextMenu(new MouseEvent('contextmenu', { clientX: 10, clientY: 20 }), firstDrawing)
+      );
+
+      expect(mockContextMenu.openMenuForListOfElements).toHaveBeenCalledWith(
+        [{ drawing_id: 'drawing-1' }, { drawing_id: 'drawing-2' }],
+        [],
         [],
         [],
         20,

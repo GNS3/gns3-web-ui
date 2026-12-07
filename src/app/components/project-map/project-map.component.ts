@@ -1109,6 +1109,13 @@ export class ProjectMapComponent implements OnInit, OnDestroy {
     });
 
     const onDrawingContextMenu = this.drawingsWidget.onContextMenu.subscribe((eventDrawing: DrawingContextMenu) => {
+      if (
+        this.selectionManager.isSelected(eventDrawing.drawing) &&
+        this.openMenuForSelection(this.selectionManager.getSelected(), eventDrawing.event)
+      ) {
+        return;
+      }
+
       const drawing = this.mapDrawingToDrawing.convert(eventDrawing.drawing);
       this.contextMenu().openMenuForDrawing(drawing, eventDrawing.event.clientY, eventDrawing.event.clientX);
     });
