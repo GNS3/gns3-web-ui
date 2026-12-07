@@ -7,7 +7,7 @@ import { startupMediaProfileDeviceType, StartupProfileLookup } from '@models/sta
  * asks this module instead of keeping its own node-type list.
  */
 
-const CONFIGURATION_EXPORT_DRIVERS = [
+export const CONFIGURATION_EXPORT_DRIVERS = [
   'cisco_ios_telnet',
   'cisco_nxos',
   'cisco_asa',

@@ -24,7 +24,10 @@
       <mat-option [value]="type.name">
         {{ type.name }}
         @if (type.telnet) {
-        <span class="netmiko-device-type-select__telnet">telnet</span>
+        <span class="netmiko-device-type-select__telnet">Netmiko console</span>
+        }
+        @if (configurationExportDriver(type.name)) {
+        <span class="netmiko-device-type-select__telnet">Config export</span>
         }
       </mat-option>
       }
