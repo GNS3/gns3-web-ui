@@ -322,4 +322,21 @@ describe('ImportProjectDialogComponent', () => {
       expect(mockToasterService.error).toHaveBeenCalledWith('Failed to list projects');
     });
   });
+
+  it('should keep the overwritten project and show the error when the import fails', () => {
+    vi.spyOn((component as any).dialog, 'open').mockReturnValue({ afterClosed: () => of(true) });
+    vi.spyOn((component as any).snackBar, 'openFromComponent').mockReturnValue({} as any);
+    component.uploader.queue = [{} as any];
+    // ng2-file-upload reports the error and then always reports completion
+    component.uploader.uploadItem = () => {
+      component.uploader.onErrorItem({} as any, '{"message":"invalid zip"}', 409, {});
+      component.uploader.onCompleteItem({} as any, '{"message":"invalid zip"}', 409, {});
+    };
+    component.projectName.set('TestProject');
+
+    component.openConfirmationDialog(mockProject);
+
+    expect(mockProjectService.delete).not.toHaveBeenCalled();
+    expect(component.resultMessage()).toBe('An error has occurred: invalid zip');
+  });
 });

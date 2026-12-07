@@ -8,6 +8,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import { switchMap } from 'rxjs/operators';
 import { v4 as uuid } from 'uuid';
 import { ToasterService } from '@services/toaster.service';
 import { FileItem, FileUploader, ParsedResponseHeaders, FileUploadModule } from 'ng2-file-upload';
@@ -51,6 +52,7 @@ export class ImportProjectDialogComponent implements OnInit {
 
   uploader: FileUploader;
   controller: Controller;
+  private projectToOverwrite?: Project;
 
   readonly uploadProgress = signal(0);
   readonly isImportEnabled = signal(false);
@@ -99,15 +101,17 @@ export class ImportProjectDialogComponent implements OnInit {
       this.isFinishEnabled.set(true);
     };
 
-    this.uploader.onCompleteItem = (
+    this.uploader.onSuccessItem = (
       item: FileItem,
       response: string,
       status: number,
       headers: ParsedResponseHeaders
     ) => {
-      this.onImportProject.emit(this.uuid());
-      this.resultMessage.set('Project was imported succesfully!');
-      this.isFinishEnabled.set(true);
+      if (this.projectToOverwrite) {
+        this.replaceProject(this.projectToOverwrite, JSON.parse(response));
+      } else {
+        this.onImportSucceeded();
+      }
     };
 
     this.uploader.onProgressItem = (progress: any) => {
@@ -193,15 +197,9 @@ export class ImportProjectDialogComponent implements OnInit {
       if (answer) {
         this.projectService.close(this.controller, existingProject.project_id).subscribe({
           next: () => {
-            this.projectService.delete(this.controller, existingProject.project_id).subscribe({
-              next: () => {
-                this.importProject();
-              },
-              error: (err) => {
-                const message = err.error?.message || err.message || 'Failed to delete project';
-                this.toasterService.error(message);
-              },
-            });
+            // The existing project is only removed once the upload has succeeded
+            this.projectToOverwrite = existingProject;
+            this.importProject();
           },
           error: (err) => {
             const message = err.error?.message || err.message || 'Failed to close project';
@@ -210,6 +208,33 @@ export class ImportProjectDialogComponent implements OnInit {
         });
       }
     });
+  }
+
+  private replaceProject(existingProject: Project, importedProject: Project): void {
+    this.projectService
+      .delete(this.controller, existingProject.project_id)
+      .pipe(
+        // the controller imported under a free name, because the old one was still taken
+        switchMap(() =>
+          this.projectService.update(this.controller, { ...importedProject, name: existingProject.name })
+        )
+      )
+      .subscribe({
+        next: () => this.onImportSucceeded(),
+        error: (err) => {
+          const message = err.error?.message || err.message;
+          this.resultMessage.set(
+            `Project was imported as "${importedProject.name}", but replacing "${existingProject.name}" failed: ${message}`
+          );
+          this.isFinishEnabled.set(true);
+        },
+      });
+  }
+
+  private onImportSucceeded(): void {
+    this.onImportProject.emit(this.uuid());
+    this.resultMessage.set('Project was imported succesfully!');
+    this.isFinishEnabled.set(true);
   }
 
   onNoClick(): void {
