@@ -11,6 +11,9 @@ import { environment } from 'environments/environment';
 
 const CACHE_SIZE = 1;
 
+// encodeURI keeps "#" and "?", which would cut a symbol name short in the URL
+const encodeSymbolPath = (path: string) => encodeURI(path).replace(/#/g, '%23').replace(/\?/g, '%3F');
+
 @Injectable()
 export class SymbolService {
   public symbols: BehaviorSubject<Symbol[]> = new BehaviorSubject<Symbol[]>([]);
@@ -35,7 +38,7 @@ export class SymbolService {
   getDimensions(controller: Controller, symbol_id: string): Observable<SymbolDimension> {
     const cacheKey = `${controller.host}:${controller.port}:${symbol_id}`;
     if (!this.dimensionsCache.has(cacheKey)) {
-      const encoded_uri = encodeURI(symbol_id);
+      const encoded_uri = encodeSymbolPath(symbol_id);
       this.dimensionsCache.set(
         cacheKey,
         this.httpController.get<SymbolDimension>(controller, `/symbols/${encoded_uri}/dimensions`).pipe(shareReplay(1))
@@ -48,7 +51,7 @@ export class SymbolService {
     if (!this.blobUrlCache.has(symbolRawUrl)) {
       this.blobUrlCache.set(
         symbolRawUrl,
-        this.httpController.getBlob(controller, symbolRawUrl).pipe(
+        this.httpController.getBlob(controller, encodeSymbolPath(symbolRawUrl)).pipe(
           map((blob) => URL.createObjectURL(blob)),
           shareReplay(1)
         )
@@ -73,21 +76,21 @@ export class SymbolService {
     // Only invalidate regular cache, builtin cache stays valid
     this.cache = null;
     this.cachedControllerKey = '';
-    return this.httpController.post(controller, `/symbols/${symbolName}/raw`, symbol);
+    return this.httpController.post(controller, `/symbols/${encodeSymbolPath(symbolName)}/raw`, symbol);
   }
 
   addFile(controller: Controller, symbolName: string, file: Blob) {
     // Only invalidate regular cache, builtin cache stays valid
     this.cache = null;
     this.cachedControllerKey = '';
-    return this.httpController.postBlob(controller, `/symbols/${symbolName}/raw`, file);
+    return this.httpController.postBlob(controller, `/symbols/${encodeSymbolPath(symbolName)}/raw`, file);
   }
 
   delete(controller: Controller, symbolId: string) {
     // Only invalidate regular cache, builtin cache stays valid
     this.cache = null;
     this.cachedControllerKey = '';
-    const encoded_uri = encodeURI(symbolId);
+    const encoded_uri = encodeSymbolPath(symbolId);
     return this.httpController.delete(controller, `/symbols/${encoded_uri}`);
   }
 
@@ -128,7 +131,7 @@ export class SymbolService {
   }
 
   raw(controller: Controller, symbol_id: string) {
-    const encoded_uri = encodeURI(symbol_id);
+    const encoded_uri = encodeSymbolPath(symbol_id);
     return this.httpController.getText(controller, `/symbols/${encoded_uri}/raw`);
   }
 
