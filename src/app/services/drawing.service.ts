@@ -39,7 +39,7 @@ export class DrawingService {
     let xPosition: number = Math.round(x);
     let yPosition: number = Math.round(y);
 
-    if (project.snap_to_grid) {
+    if (project.snap_to_grid && project.drawing_grid_size > 0) {
       drawing.element = this.svgToDrawingConverter.convert(drawing.svg);
 
       xPosition =

@@ -95,7 +95,7 @@ export class NodeService {
     let xPosition: number = Math.round(x);
     let yPosition: number = Math.round(y);
 
-    if (project.snap_to_grid) {
+    if (project.snap_to_grid && project.grid_size > 0) {
       xPosition = Math.round((xPosition + node.width / 2) / project.grid_size) * project.grid_size;
       yPosition = Math.round((yPosition + node.height / 2) / project.grid_size) * project.grid_size;
 

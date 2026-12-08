@@ -88,8 +88,10 @@ export class EditProjectDialogComponent implements OnInit {
       this.projectName().trim().length > 0 &&
       +this.width() >= 0 &&
       +this.height() >= 0 &&
-      +this.nodeGridSize() >= 0 &&
-      +this.drawingGridSize() >= 0
+      +this.nodeGridSize() >= 5 &&
+      +this.nodeGridSize() <= 150 &&
+      +this.drawingGridSize() >= 5 &&
+      +this.drawingGridSize() <= 100
     );
   });
 
@@ -182,6 +184,11 @@ export class EditProjectDialogComponent implements OnInit {
   onYesClick(): void {
     if (!this.isFormValid()) {
       this.toasterService.error('Fill all required fields with correct values.');
+      return;
+    }
+
+    if (+this.nodeGridSize() % +this.drawingGridSize() !== 0) {
+      this.toasterService.error('Node grid size must be a multiple of drawing grid size.');
       return;
     }
 

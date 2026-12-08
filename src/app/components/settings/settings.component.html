@@ -234,8 +234,9 @@
                 <input
                   matInput
                   type="number"
-                  min="0"
-                  step="1"
+                  min="5"
+                  max="150"
+                  step="5"
                   inputmode="numeric"
                   [value]="defaultGridSize()"
                   (input)="setDefaultGridSize(+$event.target.value)"
@@ -247,8 +248,9 @@
                 <input
                   matInput
                   type="number"
-                  min="0"
-                  step="1"
+                  min="5"
+                  max="100"
+                  step="5"
                   inputmode="numeric"
                   [value]="defaultDrawingGridSize()"
                   (input)="setDefaultDrawingGridSize(+$event.target.value)"
