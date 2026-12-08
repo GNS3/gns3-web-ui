@@ -368,4 +368,18 @@ describe('LockActionComponent', () => {
       expect(mockToasterService.error).toHaveBeenCalledWith('Failed to process lock confirmation');
     });
   });
+  describe('mixed selection', () => {
+    it('should lock every item instead of toggling each one', () => {
+      const nodes = [createMockNode(true), createMockNode(false)];
+      const drawings = [createMockDrawing(true), createMockDrawing(false)];
+      fixture.componentRef.setInput('nodes', nodes);
+      fixture.componentRef.setInput('drawings', drawings);
+      fixture.componentRef.setInput('controller', mockController);
+
+      component.performLockUnlock();
+
+      expect([...nodes, ...drawings].map((item) => item.locked)).toEqual([true, true, true, true]);
+    });
+  });
+
 });
