@@ -2207,6 +2207,7 @@ export class ProjectMapComponent implements OnInit, OnDestroy {
       if (this.ws.OPEN) this.ws.close();
     }
     this.projectMapSubscription.unsubscribe();
+    Mousetrap.reset();
     this.startedNodeIds.clear();
   }
 

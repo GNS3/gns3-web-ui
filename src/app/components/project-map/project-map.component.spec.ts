@@ -1597,6 +1597,19 @@ describe('ProjectMapComponent', () => {
   });
 
   describe('ngOnDestroy', () => {
+    it('should remove the keyboard shortcuts', () => {
+      component.addKeyboardListeners();
+      component.ngOnDestroy();
+      const visibility = component.toolbarVisibility;
+      const ctrlH = { keyCode: 72, which: 72, ctrlKey: true, cancelable: true, bubbles: true };
+      const event = new KeyboardEvent('keydown', ctrlH);
+
+      document.dispatchEvent(event);
+
+      expect(component.toolbarVisibility).toBe(visibility);
+      expect(event.defaultPrevented).toBe(false);
+    });
+
     it('should call onLeaveProject', () => {
       const onLeaveProjectSpy = vi.spyOn(component, 'onLeaveProject');
 
