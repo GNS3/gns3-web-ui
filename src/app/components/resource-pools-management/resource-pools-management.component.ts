@@ -113,13 +113,13 @@ export class ResourcePoolsManagementComponent implements OnInit, AfterViewInit {
   }
 
   isAllSelected() {
-    const numSelected = this.selection.selected.length;
-    const numRows = this.resourcePools().length;
-    return numSelected === numRows;
+    const rows = this.dataSource.filteredData;
+    return rows.length > 0 && rows.every((row) => this.selection.isSelected(row));
   }
 
   masterToggle() {
-    this.isAllSelected() ? this.selection.clear() : this.resourcePools().forEach((row) => this.selection.select(row));
+    const rows = this.dataSource.filteredData;
+    this.isAllSelected() ? this.selection.deselect(...rows) : this.selection.select(...rows);
   }
 
   addResourcePool() {

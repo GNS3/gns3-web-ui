@@ -181,33 +181,41 @@ describe('GroupManagementComponent', () => {
 
   describe('isAllSelected', () => {
     it('should return true when all groups are selected', () => {
-      component.groups = [createMockGroup({ user_group_id: '1' }), createMockGroup({ user_group_id: '2' })];
-      component.selection.select(component.groups[0], component.groups[1]);
+      component.dataSource.data = [createMockGroup({ user_group_id: '1' }), createMockGroup({ user_group_id: '2' })];
+      component.selection.select(component.dataSource.data[0], component.dataSource.data[1]);
       expect(component.isAllSelected()).toBe(true);
     });
 
     it('should return false when only some groups are selected', () => {
-      component.groups = [createMockGroup({ user_group_id: '1' }), createMockGroup({ user_group_id: '2' })];
-      component.selection.select(component.groups[0]);
+      component.dataSource.data = [createMockGroup({ user_group_id: '1' }), createMockGroup({ user_group_id: '2' })];
+      component.selection.select(component.dataSource.data[0]);
       expect(component.isAllSelected()).toBe(false);
     });
 
     it('should return false when no groups are selected', () => {
-      component.groups = [createMockGroup({ user_group_id: '1' }), createMockGroup({ user_group_id: '2' })];
+      component.dataSource.data = [createMockGroup({ user_group_id: '1' }), createMockGroup({ user_group_id: '2' })];
       expect(component.isAllSelected()).toBe(false);
     });
   });
 
   describe('masterToggle', () => {
+    it('should not select groups hidden by the search', () => {
+      const shown = createMockGroup({ user_group_id: '1', name: 'zz-temp' });
+      component.dataSource.data = [shown, createMockGroup({ user_group_id: '2', name: 'students' })];
+      component.dataSource.filter = 'zz';
+      component.masterToggle();
+      expect(component.selection.selected).toEqual([shown]);
+    });
+
     it('should select all groups when none are selected', () => {
-      component.groups = [createMockGroup({ user_group_id: '1' }), createMockGroup({ user_group_id: '2' })];
+      component.dataSource.data = [createMockGroup({ user_group_id: '1' }), createMockGroup({ user_group_id: '2' })];
       component.masterToggle();
       expect(component.selection.selected.length).toBe(2);
     });
 
     it('should clear selection when all groups are selected', () => {
-      component.groups = [createMockGroup({ user_group_id: '1' }), createMockGroup({ user_group_id: '2' })];
-      component.selection.select(component.groups[0], component.groups[1]);
+      component.dataSource.data = [createMockGroup({ user_group_id: '1' }), createMockGroup({ user_group_id: '2' })];
+      component.selection.select(component.dataSource.data[0], component.dataSource.data[1]);
       component.masterToggle();
       expect(component.selection.isEmpty()).toBe(true);
     });
