@@ -79,6 +79,15 @@ describe('GroupFilterPipe', () => {
       });
     });
 
+    it('should remove the previous filter when the search is cleared', () => {
+      const dataSource = createMockDataSource([createMockGroup()]);
+
+      pipe.transform(dataSource, 'students');
+      pipe.transform(dataSource, '');
+
+      expect(dataSource.filter).toBe('');
+    });
+
     describe('when searchText is provided', () => {
       it('should set filter on dataSource with trimmed lowercase searchText', () => {
         // Arrange
