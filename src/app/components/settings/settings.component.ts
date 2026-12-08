@@ -324,6 +324,11 @@ export class SettingsComponent implements OnInit {
   }
 
   saveSettings(): void {
+    if (this.defaultGridSize() < 5 || this.defaultDrawingGridSize() < 5) {
+      this.toaster.error('Grid sizes must be at least 5.');
+      return;
+    }
+
     this.settings = {
       ...this.settings,
       crash_reports: this.crashReports(),

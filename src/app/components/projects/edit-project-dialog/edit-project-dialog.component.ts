@@ -88,8 +88,8 @@ export class EditProjectDialogComponent implements OnInit {
       this.projectName().trim().length > 0 &&
       +this.width() >= 0 &&
       +this.height() >= 0 &&
-      +this.nodeGridSize() >= 0 &&
-      +this.drawingGridSize() >= 0
+      +this.nodeGridSize() >= 5 &&
+      +this.drawingGridSize() >= 5
     );
   });
 

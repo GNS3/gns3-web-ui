@@ -115,6 +115,7 @@ describe('SettingsComponent', () => {
 
     mockToasterService = {
       success: vi.fn(),
+      error: vi.fn(),
     };
 
     mockUpdatesService = {};
@@ -305,6 +306,14 @@ describe('SettingsComponent', () => {
       component.setDefaultDrawingGridSize(40);
       component.saveSettings();
       expect(mockMapSettingsService.setDefaultDrawingGridSize).toHaveBeenCalledWith(40);
+    });
+
+    it('should not save a grid size below 5', () => {
+      component.setDefaultDrawingGridSize(4);
+      component.saveSettings();
+
+      expect(mockToasterService.error).toHaveBeenCalledWith('Grid sizes must be at least 5.');
+      expect(mockMapSettingsService.setDefaultDrawingGridSize).not.toHaveBeenCalled();
     });
 
     it('should persist default label, note, and link styles', () => {

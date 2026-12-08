@@ -52,6 +52,8 @@
               (input)="nodeGridSize.set(+$event.target.value)"
               placeholder="25"
               type="number"
+              min="5"
+              step="5"
             />
           </mat-form-field>
 
@@ -63,6 +65,8 @@
               (input)="drawingGridSize.set(+$event.target.value)"
               placeholder="25"
               type="number"
+              min="5"
+              step="5"
             />
           </mat-form-field>
         </div>

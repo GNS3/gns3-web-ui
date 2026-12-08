@@ -348,6 +348,17 @@ describe('EditProjectDialogComponent', () => {
       expect(mockToastService.error).toHaveBeenCalledWith('Fill all required fields with correct values.');
     });
 
+    it('should reject a grid size below 5', () => {
+      initializeComponent();
+      component.nodeGridSize.set(4);
+      component.onYesClick();
+      component.nodeGridSize.set(25);
+      component.drawingGridSize.set(4);
+      component.onYesClick();
+
+      expect(mockProjectService.update).not.toHaveBeenCalled();
+    });
+
     it('should not call update when projectName is empty', () => {
       initializeComponent();
       component.projectName.set('');
