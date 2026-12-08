@@ -359,6 +359,19 @@ describe('EditProjectDialogComponent', () => {
       expect(mockProjectService.update).not.toHaveBeenCalled();
     });
 
+    it.each([
+      [175, 25],
+      [105, 105],
+      [75, 10],
+    ])('should reject node grid size %i with drawing grid size %i', (node, drawing) => {
+      initializeComponent();
+      component.nodeGridSize.set(node);
+      component.drawingGridSize.set(drawing);
+      component.onYesClick();
+
+      expect(mockProjectService.update).not.toHaveBeenCalled();
+    });
+
     it('should not call update when projectName is empty', () => {
       initializeComponent();
       component.projectName.set('');

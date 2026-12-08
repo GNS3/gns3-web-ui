@@ -303,17 +303,32 @@ describe('SettingsComponent', () => {
     });
 
     it('should persist default drawing grid size via MapSettingsService (local prefs)', () => {
-      component.setDefaultDrawingGridSize(40);
+      component.setDefaultDrawingGridSize(15);
       component.saveSettings();
-      expect(mockMapSettingsService.setDefaultDrawingGridSize).toHaveBeenCalledWith(40);
+      expect(mockMapSettingsService.setDefaultDrawingGridSize).toHaveBeenCalledWith(15);
     });
 
     it('should not save a grid size below 5', () => {
       component.setDefaultDrawingGridSize(4);
       component.saveSettings();
 
-      expect(mockToasterService.error).toHaveBeenCalledWith('Grid sizes must be at least 5.');
+      expect(mockToasterService.error).toHaveBeenCalledWith(
+        'Node grid size must be 5-150 and drawing grid size 5-100.',
+      );
       expect(mockMapSettingsService.setDefaultDrawingGridSize).not.toHaveBeenCalled();
+    });
+
+    it.each([
+      [175, 25],
+      [105, 105],
+      [75, 10],
+    ])('should not save node grid size %i with drawing grid size %i', (node, drawing) => {
+      component.setDefaultGridSize(node);
+      component.setDefaultDrawingGridSize(drawing);
+      component.saveSettings();
+
+      expect(mockToasterService.error).toHaveBeenCalled();
+      expect(mockMapSettingsService.setDefaultGridSize).not.toHaveBeenCalled();
     });
 
     it('should persist default label, note, and link styles', () => {

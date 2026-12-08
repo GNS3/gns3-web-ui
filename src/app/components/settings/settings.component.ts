@@ -324,8 +324,14 @@ export class SettingsComponent implements OnInit {
   }
 
   saveSettings(): void {
-    if (this.defaultGridSize() < 5 || this.defaultDrawingGridSize() < 5) {
-      this.toaster.error('Grid sizes must be at least 5.');
+    const nodeGrid = this.defaultGridSize();
+    const drawingGrid = this.defaultDrawingGridSize();
+    if (nodeGrid < 5 || nodeGrid > 150 || drawingGrid < 5 || drawingGrid > 100) {
+      this.toaster.error('Node grid size must be 5-150 and drawing grid size 5-100.');
+      return;
+    }
+    if (nodeGrid % drawingGrid !== 0) {
+      this.toaster.error('Node grid size must be a multiple of drawing grid size.');
       return;
     }
 
