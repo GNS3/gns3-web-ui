@@ -8,12 +8,7 @@ import { MatTableDataSource } from '@angular/material/table';
 })
 export class ResourcePoolsFilterPipe implements PipeTransform {
   transform(resourcePool: MatTableDataSource<ResourcePool>, searchText: string): MatTableDataSource<ResourcePool> {
-    if (!searchText) {
-      return resourcePool;
-    }
-
-    searchText = searchText.trim().toLowerCase();
-    resourcePool.filter = searchText;
+    resourcePool.filter = (searchText || '').trim().toLowerCase();
     return resourcePool;
   }
 }

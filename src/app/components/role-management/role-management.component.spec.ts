@@ -207,6 +207,13 @@ describe('RoleManagementComponent', () => {
   });
 
   describe('masterToggle', () => {
+    it('should not select roles hidden by the search', () => {
+      component.dataSource.data = mockRoles;
+      component.dataSource.filter = 'admin';
+      component.masterToggle();
+      expect(component.selection.selected).toEqual([mockRoles[0]]);
+    });
+
     it('should select all rows when none are selected', () => {
       component.masterToggle();
       expect(component.selection.selected.length).toBe(mockRoles.length);

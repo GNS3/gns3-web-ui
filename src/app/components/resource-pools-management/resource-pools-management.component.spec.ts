@@ -131,27 +131,27 @@ describe('ResourcePoolsManagementComponent', () => {
 
   describe('isAllSelected', () => {
     it('should return true when all resource pools are selected', () => {
-      component.resourcePools.set(mockResourcePools);
+      component.dataSource.data = mockResourcePools;
       mockResourcePools.forEach((pool) => component.selection.select(pool));
 
       expect(component.isAllSelected()).toBe(true);
     });
 
     it('should return false when not all resource pools are selected', () => {
-      component.resourcePools.set(mockResourcePools);
+      component.dataSource.data = mockResourcePools;
       component.selection.select(mockResourcePools[0]);
 
       expect(component.isAllSelected()).toBe(false);
     });
 
     it('should return false when no resource pools are selected', () => {
-      component.resourcePools.set(mockResourcePools);
+      component.dataSource.data = mockResourcePools;
 
       expect(component.isAllSelected()).toBe(false);
     });
 
     it('should return true when only one pool exists and is selected', () => {
-      component.resourcePools.set([mockResourcePools[0]]);
+      component.dataSource.data = [mockResourcePools[0]];
       component.selection.select(mockResourcePools[0]);
 
       expect(component.isAllSelected()).toBe(true);
@@ -159,15 +159,23 @@ describe('ResourcePoolsManagementComponent', () => {
   });
 
   describe('masterToggle', () => {
+    it('should not select pools hidden by the search', () => {
+      component.dataSource.data = mockResourcePools;
+      component.dataSource.filter = 'two';
+      component.masterToggle();
+
+      expect(component.selection.selected).toEqual([mockResourcePools[1]]);
+    });
+
     it('should select all pools when none are selected', () => {
-      component.resourcePools.set(mockResourcePools);
+      component.dataSource.data = mockResourcePools;
       component.masterToggle();
 
       expect(component.selection.selected).toEqual(mockResourcePools);
     });
 
     it('should clear selection when all pools are selected', () => {
-      component.resourcePools.set(mockResourcePools);
+      component.dataSource.data = mockResourcePools;
       mockResourcePools.forEach((pool) => component.selection.select(pool));
 
       component.masterToggle();
@@ -176,7 +184,7 @@ describe('ResourcePoolsManagementComponent', () => {
     });
 
     it('should clear selection when some pools are selected', () => {
-      component.resourcePools.set(mockResourcePools);
+      component.dataSource.data = mockResourcePools;
       component.selection.select(mockResourcePools[0]);
 
       component.masterToggle();

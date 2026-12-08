@@ -20,12 +20,7 @@ import { MatTableDataSource } from '@angular/material/table';
 })
 export class GroupFilterPipe implements PipeTransform {
   transform(groups: MatTableDataSource<Group>, searchText: string): MatTableDataSource<Group> {
-    if (!searchText) {
-      return groups;
-    }
-
-    searchText = searchText.trim().toLowerCase();
-    groups.filter = searchText;
+    groups.filter = (searchText || '').trim().toLowerCase();
     return groups;
   }
 }

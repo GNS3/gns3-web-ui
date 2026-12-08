@@ -21,11 +21,7 @@ import { MatTableDataSource } from '@angular/material/table';
 })
 export class RoleFilterPipe implements PipeTransform {
   transform(roles: MatTableDataSource<Role[]>, searchText: string): MatTableDataSource<Role[]> {
-    if (!searchText) {
-      return roles;
-    }
-    searchText = searchText.trim().toLowerCase();
-    roles.filter = searchText;
+    roles.filter = (searchText || '').trim().toLowerCase();
     return roles;
   }
 }
