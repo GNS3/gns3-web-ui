@@ -112,7 +112,7 @@
     "vite": "^8.4.0",
     "vite-tsconfig-paths": "^6.1.1",
     "vitest": "^5.1.2",
-    "webpack": "^5.72.0",
+    "webpack": "^5.113.0",
     "yarn-upgrade-all": "^0.7.1"
   },
   "greenkeeper": {
