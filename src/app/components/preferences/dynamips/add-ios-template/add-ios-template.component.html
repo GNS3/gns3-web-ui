@@ -164,7 +164,7 @@
                 </mat-form-field>
                 }
               </div>
-              @if (platformsWithEtherSwitchRouterOption()[iosTemplate().platform]) {
+              @if (platformsWithEtherSwitchRouterOption()[platform()]) {
               <mat-checkbox
                 [checked]="isEtherSwitchRouter()"
                 (change)="isEtherSwitchRouter.set($event.checked)"
