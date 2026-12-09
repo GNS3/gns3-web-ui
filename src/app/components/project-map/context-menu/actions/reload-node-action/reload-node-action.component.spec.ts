@@ -120,38 +120,13 @@ describe('ReloadNodeActionComponent', () => {
       expect(component.filteredNodes).toEqual([]);
     });
 
-    it('should contain virtualbox nodes', () => {
-      const nodes = [createMockNode('virtualbox'), createMockNode('dynamips')];
-      fixture.componentRef.setInput('nodes', nodes);
-      fixture.componentRef.setInput('controller', mockController);
-      fixture.detectChanges();
-
-      expect(component.filteredNodes).toHaveLength(1);
-      expect(component.filteredNodes[0].node_type).toBe('virtualbox');
-    });
-
-    it('should contain vmware nodes', () => {
-      const nodes = [createMockNode('vmware'), createMockNode('iou')];
-      fixture.componentRef.setInput('nodes', nodes);
-      fixture.componentRef.setInput('controller', mockController);
-      fixture.detectChanges();
-
-      expect(component.filteredNodes).toHaveLength(1);
-      expect(component.filteredNodes[0].node_type).toBe('vmware');
-    });
-
     it('should contain multiple supported node types', () => {
-      const nodes = [
-        createMockNode('vpcs'),
-        createMockNode('qemu'),
-        createMockNode('virtualbox'),
-        createMockNode('vmware'),
-      ];
+      const nodes = [createMockNode('vpcs'), createMockNode('qemu')];
       fixture.componentRef.setInput('nodes', nodes);
       fixture.componentRef.setInput('controller', mockController);
       fixture.detectChanges();
 
-      expect(component.filteredNodes).toHaveLength(4);
+      expect(component.filteredNodes).toHaveLength(2);
     });
 
     it('should exclude unsupported node types', () => {

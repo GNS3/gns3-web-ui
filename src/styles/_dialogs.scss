@@ -909,8 +909,6 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
       app-configurator-docker,
       app-configurator-ios,
       app-configurator-iou,
-      app-configurator-virtualbox,
-      app-configurator-vmware,
       app-configurator-vpcs,
       app-configurator-nat,
       app-configurator-cloud,
@@ -930,8 +928,6 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
       app-configurator-docker,
       app-configurator-ios,
       app-configurator-iou,
-      app-configurator-virtualbox,
-      app-configurator-vmware,
       app-configurator-vpcs,
       app-configurator-cloud
     ):has(mat-tab-group) {

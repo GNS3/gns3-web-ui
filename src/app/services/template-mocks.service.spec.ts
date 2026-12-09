@@ -101,30 +101,6 @@ describe('TemplateMocksService', () => {
     });
   });
 
-  describe('getVirtualBoxTemplate', () => {
-    let template: any;
-
-    beforeEach(async () => {
-      template = await firstValueFrom(service.getVirtualBoxTemplate());
-    });
-
-    it('should have correct template_type', () => {
-      expect(template.template_type).toBe('virtualbox');
-    });
-
-    it('should have linked_clone set to false', () => {
-      expect(template.linked_clone).toBe(false);
-    });
-
-    it('should have correct symbol', () => {
-      expect(template.symbol).toBe('vbox_guest');
-    });
-
-    it('should have console_type none', () => {
-      expect(template.console_type).toBe('none');
-    });
-  });
-
   describe('getCloudNodeTemplate', () => {
     let template: any;
 
@@ -238,30 +214,6 @@ describe('TemplateMocksService', () => {
 
     it('should have system_id', () => {
       expect(template.system_id).toBe('FTX0945W0MY');
-    });
-  });
-
-  describe('getVmwareTemplate', () => {
-    let template: any;
-
-    beforeEach(async () => {
-      template = await firstValueFrom(service.getVmwareTemplate());
-    });
-
-    it('should have correct template_type', () => {
-      expect(template.template_type).toBe('vmware');
-    });
-
-    it('should have correct category', () => {
-      expect(template.category).toBe('guest');
-    });
-
-    it('should have correct symbol', () => {
-      expect(template.symbol).toBe('vmware_guest');
-    });
-
-    it('should have linked_clone set to false', () => {
-      expect(template.linked_clone).toBe(false);
     });
   });
 

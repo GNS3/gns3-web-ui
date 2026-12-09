@@ -25,8 +25,6 @@ const NODE_TYPE_LABELS: Record<string, string> = {
   dynamips: 'Dynamips router',
   iou: 'IOU device',
   qemu: 'QEMU VM',
-  virtualbox: 'VirtualBox VM',
-  vmware: 'VMware VM',
   vpcs: 'VPCS host',
 };
 

@@ -94,8 +94,6 @@ describe('InfoService', () => {
     describe('Status-Bearing Node Types', () => {
       it.each([
         ['docker', 'Docker container'],
-        ['virtualbox', 'VirtualBox VM'],
-        ['vmware', 'VMware VM'],
         ['qemu', 'QEMU VM'],
         ['vpcs', 'VPCS host'],
       ])('should report %s status', (nodeType, label) => {
@@ -123,8 +121,8 @@ describe('InfoService', () => {
       });
 
       it('should fall back to the raw status string for unknown statuses', () => {
-        const vmwareNode = { ...mockNode, node_type: 'vmware' as any, status: 'running' };
-        const result = service.getInfoAboutNode(vmwareNode, mockController);
+        const unknownNode = { ...mockNode, node_type: 'unknown-type' as any, status: 'running' };
+        const result = service.getInfoAboutNode(unknownNode, mockController);
 
         expect(result.statusLabel).toBe('running');
       });
@@ -271,8 +269,6 @@ describe('InfoService', () => {
       });
 
       it.each([
-        ['virtualbox', 'VBoxHeadless --startvm vm1'],
-        ['vmware', 'vmrun -T ws start vm1'],
         ['qemu', 'qemu-system-x86_64 -m 2048'],
         ['vpcs', 'vpcs -p 5000'],
       ])('should return command line for %s node when available', (nodeType, commandLine) => {

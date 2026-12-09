@@ -8,8 +8,6 @@ import { EthernetSwitchTemplate } from '@models/templates/ethernet-switch-templa
 import { IosTemplate } from '@models/templates/ios-template';
 import { IouTemplate } from '@models/templates/iou-template';
 import { QemuTemplate } from '@models/templates/qemu-template';
-import { VirtualBoxTemplate } from '@models/templates/virtualbox-template';
-import { VmwareTemplate } from '@models/templates/vmware-template';
 import { VpcsTemplate } from '@models/templates/vpcs-template';
 
 @Injectable()
@@ -82,37 +80,6 @@ export class TemplateMocksService {
       symbol: 'vpcs_guest',
       template_id: '',
       template_type: 'vpcs',
-      tags: [],
-    };
-
-    return of(template);
-  }
-
-  getVirtualBoxTemplate(): Observable<VirtualBoxTemplate> {
-    let template: VirtualBoxTemplate = {
-      adapter_type: 'Intel PRO/1000 MT Desktop (82540EM)',
-      adapters: 1,
-      builtin: false,
-      category: 'guest',
-      compute_id: 'local',
-      console_auto_start: false,
-      console_type: 'none',
-      custom_adapters: [],
-      default_name_format: '{name}-{0}',
-      first_port_name: '',
-      headless: false,
-      linked_clone: false,
-      name: '',
-      on_close: 'power_off',
-      port_name_format: 'Ethernet{0}',
-      port_segment_size: 0,
-      ram: 0,
-      symbol: 'vbox_guest',
-      template_id: '',
-      template_type: 'virtualbox',
-      usage: '',
-      use_any_adapter: false,
-      vmname: '',
       tags: [],
     };
 
@@ -203,36 +170,6 @@ export class TemplateMocksService {
       template_id: '',
       template_type: 'dynamips',
       usage: '',
-      tags: [],
-    };
-
-    return of(template);
-  }
-
-  getVmwareTemplate(): Observable<VmwareTemplate> {
-    let template: VmwareTemplate = {
-      adapter_type: 'e1000',
-      adapters: 1,
-      builtin: false,
-      category: 'guest',
-      compute_id: 'local',
-      console_auto_start: false,
-      console_type: 'none',
-      custom_adapters: [],
-      default_name_format: '{name}-{0}',
-      first_port_name: '',
-      headless: false,
-      linked_clone: false,
-      name: '',
-      on_close: 'power_off',
-      port_name_format: 'Ethernet{0}',
-      port_segment_size: 0,
-      symbol: 'vmware_guest',
-      template_id: '',
-      template_type: 'vmware',
-      usage: '',
-      use_any_adapter: false,
-      vmx_path: '',
       tags: [],
     };
 

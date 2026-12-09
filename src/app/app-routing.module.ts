@@ -23,12 +23,6 @@ import { PreferencesComponent } from '@components/preferences/preferences.compon
 import { NewTemplateDialogComponent } from '@components/project-map/new-template-dialog/new-template-dialog.component';
 import { AddQemuVmTemplateComponent } from '@components/preferences/qemu/add-qemu-vm-template/add-qemu-vm-template.component';
 import { QemuVmTemplateDetailsComponent } from '@components/preferences/qemu/qemu-vm-template-details/qemu-vm-template-details.component';
-// VirtualBox support deprecated since 3.1.0
-// import { AddVirtualBoxTemplateComponent } from '@components/preferences/virtual-box/add-virtual-box-template/add-virtual-box-template.component';
-// import { VirtualBoxTemplateDetailsComponent } from '@components/preferences/virtual-box/virtual-box-template-details/virtual-box-template-details.component';
-// VMware support deprecated since 3.1.0
-// import { AddVmwareTemplateComponent } from '@components/preferences/vmware/add-vmware-template/add-vmware-template.component';
-// import { VmwareTemplateDetailsComponent } from '@components/preferences/vmware/vmware-template-details/vmware-template-details.component';
 import { AddVpcsTemplateComponent } from '@components/preferences/vpcs/add-vpcs-template/add-vpcs-template.component';
 import { VpcsTemplateDetailsComponent } from '@components/preferences/vpcs/vpcs-template-details/vpcs-template-details.component';
 import { ProjectMapComponent } from '@components/project-map/project-map.component';
@@ -239,32 +233,6 @@ const routes: Routes = [
         canActivate: [LoginGuard, PrivilegeGuard],
         data: { privileges: ['Template.Allocate'] },
       },
-
-      // VirtualBox support deprecated since 3.1.0 - routes removed
-      // { path: 'controller/:controller_id/preferences/virtualbox', component: VirtualBoxPreferencesComponent },
-      // {
-      //   path: 'controller/:controller_id/preferences/virtualbox/templates/:template_id',
-      //   component: VirtualBoxTemplateDetailsComponent,
-      //   canActivate: [LoginGuard],
-      // },
-      // {
-      //   path: 'controller/:controller_id/preferences/virtualbox/addtemplate',
-      //   component: AddVirtualBoxTemplateComponent,
-      //   canActivate: [LoginGuard],
-      // },
-
-      // VMware support deprecated since 3.1.0 - routes removed
-      // { path: 'controller/:controller_id/preferences/vmware', component: VmwarePreferencesComponent },
-      // {
-      //   path: 'controller/:controller_id/preferences/vmware/templates/:template_id',
-      //   component: VmwareTemplateDetailsComponent,
-      //   canActivate: [LoginGuard],
-      // },
-      // {
-      //   path: 'controller/:controller_id/preferences/vmware/addtemplate',
-      //   component: AddVmwareTemplateComponent,
-      //   canActivate: [LoginGuard],
-      // },
 
       {
         path: 'controller/:controller_id/preferences/docker/templates/:template_id',

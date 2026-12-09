@@ -197,7 +197,7 @@ describe('ConsoleDeviceActionBrowserComponent', () => {
 
     it('should not render Auxiliary console button for other node types', () => {
       fixture.componentRef.setInput('controller', mockController);
-      fixture.componentRef.setInput('node', createMockNode({ node_type: 'virtualbox' }));
+      fixture.componentRef.setInput('node', createMockNode({ node_type: 'iou' }));
       fixture.detectChanges();
 
       const buttons = fixture.nativeElement.querySelectorAll('button[mat-menu-item]');

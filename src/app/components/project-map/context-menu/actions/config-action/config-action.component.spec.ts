@@ -14,8 +14,6 @@ import { ConfiguratorDialogCloudComponent } from '../../../node-editors/configur
 import { ConfiguratorDialogIosComponent } from '../../../node-editors/configurator/ios/configurator-ios.component';
 import { ConfiguratorDialogIouComponent } from '../../../node-editors/configurator/iou/configurator-iou.component';
 import { ConfiguratorDialogQemuComponent } from '../../../node-editors/configurator/qemu/configurator-qemu.component';
-import { ConfiguratorDialogVirtualBoxComponent } from '../../../node-editors/configurator/virtualbox/configurator-virtualbox.component';
-import { ConfiguratorDialogVmwareComponent } from '../../../node-editors/configurator/vmware/configurator-vmware.component';
 import { ConfiguratorDialogDockerComponent } from '../../../node-editors/configurator/docker/configurator-docker.component';
 import { ConfiguratorDialogNatComponent } from '../../../node-editors/configurator/nat/configurator-nat.component';
 import { ConfiguratorDialogSwitchComponent } from '../../../node-editors/configurator/switch/configurator-switch.component';
@@ -164,26 +162,6 @@ describe('ConfigActionComponent', () => {
       component.configureNode();
 
       expect(mockDialog.open).toHaveBeenCalledWith(ConfiguratorDialogQemuComponent, baseDialogConfig);
-    });
-
-    it('should open VirtualBox configurator for virtualbox node type', () => {
-      const node = createMockNode('virtualbox');
-      fixture.componentRef.setInput('node', node);
-      fixture.componentRef.setInput('controller', mockController);
-
-      component.configureNode();
-
-      expect(mockDialog.open).toHaveBeenCalledWith(ConfiguratorDialogVirtualBoxComponent, baseDialogConfig);
-    });
-
-    it('should open VMware configurator for vmware node type', () => {
-      const node = createMockNode('vmware');
-      fixture.componentRef.setInput('node', node);
-      fixture.componentRef.setInput('controller', mockController);
-
-      component.configureNode();
-
-      expect(mockDialog.open).toHaveBeenCalledWith(ConfiguratorDialogVmwareComponent, baseDialogConfig);
     });
 
     it('should open Docker configurator for docker node type', () => {
