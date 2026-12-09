@@ -39,6 +39,8 @@ import { TemplateMetadataSectionComponent } from '../../template-metadata-sectio
 import { DialogConfigService } from '@services/dialog-config.service';
 import { IouValidationService } from '@services/validation';
 
+import { UsageMarkdownEditorComponent } from '../../common/usage-markdown-editor/usage-markdown-editor.component';
+
 @Component({
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -50,6 +52,7 @@ import { IouValidationService } from '@services/validation';
     '../../common/template-edit-page.scss',
   ],
   imports: [
+    UsageMarkdownEditorComponent,
     CommonModule,
     FormsModule,
     RouterModule,

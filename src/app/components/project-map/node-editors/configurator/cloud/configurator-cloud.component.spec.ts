@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { MarkdownModule } from 'ngx-markdown';
 import { MatDialogRef, MatDialogModule } from '@angular/material/dialog';
 import { MatCardModule } from '@angular/material/card';
 import { MatTabsModule } from '@angular/material/tabs';
@@ -133,6 +134,7 @@ describe('ConfiguratorDialogCloudComponent', () => {
 
     await TestBed.configureTestingModule({
       imports: [
+        MarkdownModule.forRoot(),
         MatDialogModule,
         MatCardModule,
         MatTabsModule,

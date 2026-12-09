@@ -49,6 +49,8 @@ import { NetmikoDeviceTypeSelectComponent } from '@components/netmiko-device-typ
 import { NodeConfigurationComponent } from '../../node-configuration/node-configuration.component';
 import { configurationAllowsLeaving } from '../configurator-configuration-tab';
 
+import { UsageMarkdownEditorComponent } from '@components/preferences/common/usage-markdown-editor/usage-markdown-editor.component';
+
 @Component({
   standalone: true,
   selector: 'app-configurator-qemu',
@@ -56,6 +58,7 @@ import { configurationAllowsLeaving } from '../configurator-configuration-tab';
   // Styles centralized in src/styles/_dialogs.scss via panelClass: 'configurator-dialog-panel'
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    UsageMarkdownEditorComponent,
     NodeConfigurationComponent,
     CommonModule,
     FormsModule,

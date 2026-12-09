@@ -26,6 +26,8 @@ import { TemplateSymbolDialogComponent } from '@components/project-map/template-
 import { DialogConfigService } from '@services/dialog-config.service';
 import type { NetworkInterface } from '../../../../../cartography/models/node';
 
+import { UsageMarkdownEditorComponent } from '../../../common/usage-markdown-editor/usage-markdown-editor.component';
+
 @Component({
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -37,6 +39,7 @@ import type { NetworkInterface } from '../../../../../cartography/models/node';
     '../../../common/template-edit-page.scss',
   ],
   imports: [
+    UsageMarkdownEditorComponent,
     CommonModule,
     FormsModule,
     RouterModule,

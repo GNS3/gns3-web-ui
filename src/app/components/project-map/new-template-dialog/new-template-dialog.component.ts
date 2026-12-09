@@ -94,6 +94,8 @@ const IMAGE_SLOTS: (keyof Images)[] = [
   'cdrom2_image',
 ];
 
+import { MarkdownViewerComponent } from '../../../common/markdown-viewer/markdown-viewer.component';
+
 @Component({
   standalone: true,
   selector: 'app-new-template-dialog',
@@ -102,6 +104,7 @@ const IMAGE_SLOTS: (keyof Images)[] = [
   providers: [ProjectNameValidator, DockerImagePullService],
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    MarkdownViewerComponent,
     CommonModule,
     ReactiveFormsModule,
     MatDialogModule,

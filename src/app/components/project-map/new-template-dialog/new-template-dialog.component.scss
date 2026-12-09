@@ -550,8 +550,8 @@ button.new-template-wizard__method-option--selected {
   }
 }
 
-/* Usage notes below the summary list: appliance `usage` field, often
-   multi-line, so preserve line breaks and wrap anywhere. */
+/* Usage notes below the summary list: appliance `usage` field,
+   rendered as markdown. */
 .new-template-wizard__usage {
   margin-top: var(--gns3-density-space-4);
 }
@@ -563,12 +563,10 @@ button.new-template-wizard__method-option--selected {
   font-weight: 500;
 }
 
-.new-template-wizard__usage-text {
-  margin: 0;
+.new-template-wizard__usage-viewer {
   color: var(--mat-sys-on-surface);
   font-size: 14px;
   line-height: 1.5;
-  white-space: pre-line;
   overflow-wrap: anywhere;
 }
 

@@ -33,6 +33,8 @@ import { NetmikoDeviceTypeSelectComponent } from '@components/netmiko-device-typ
 import { NodeConfigurationComponent } from '../../node-configuration/node-configuration.component';
 import { configurationAllowsLeaving, saveConfigurationThenUpdate } from '../configurator-configuration-tab';
 
+import { UsageMarkdownEditorComponent } from '@components/preferences/common/usage-markdown-editor/usage-markdown-editor.component';
+
 @Component({
   standalone: true,
   selector: 'app-configurator-ios',
@@ -40,6 +42,7 @@ import { configurationAllowsLeaving, saveConfigurationThenUpdate } from '../conf
   styleUrls: ['../configurator.component.scss', './configurator-ios.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    UsageMarkdownEditorComponent,
     NodeConfigurationComponent,
     CommonModule,
     FormsModule,

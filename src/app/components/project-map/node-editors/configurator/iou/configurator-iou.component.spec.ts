@@ -1,5 +1,6 @@
 import { expectApplyToWaitForTheConfigurationTab } from '../configuration-editor.stub';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { MarkdownModule } from 'ngx-markdown';
 import { MatDialogRef, MatDialogModule } from '@angular/material/dialog';
 import { MatChipsModule, MatChipInputEvent } from '@angular/material/chips';
 import { MatIconModule } from '@angular/material/icon';
@@ -154,6 +155,7 @@ describe('ConfiguratorDialogIouComponent', () => {
 
     await TestBed.configureTestingModule({
       imports: [
+        MarkdownModule.forRoot(),
         ConfiguratorDialogIouComponent,
         MatDialogModule,
         MatChipsModule,
@@ -210,6 +212,7 @@ describe('ConfiguratorDialogIouComponent', () => {
 
       await TestBed.configureTestingModule({
         imports: [
+          MarkdownModule.forRoot(),
           ConfiguratorDialogIouComponent,
 
           MatDialogModule,
@@ -247,6 +250,7 @@ describe('ConfiguratorDialogIouComponent', () => {
       await TestBed.resetTestingModule();
       await TestBed.configureTestingModule({
         imports: [
+          MarkdownModule.forRoot(),
           ConfiguratorDialogIouComponent,
 
           MatDialogModule,
@@ -306,6 +310,7 @@ describe('ConfiguratorDialogIouComponent', () => {
       await TestBed.resetTestingModule();
       await TestBed.configureTestingModule({
         imports: [
+          MarkdownModule.forRoot(),
           ConfiguratorDialogIouComponent,
 
           MatDialogModule,
@@ -369,6 +374,7 @@ describe('ConfiguratorDialogIouComponent', () => {
       await TestBed.resetTestingModule();
       await TestBed.configureTestingModule({
         imports: [
+          MarkdownModule.forRoot(),
           ConfiguratorDialogIouComponent,
 
           MatDialogModule,

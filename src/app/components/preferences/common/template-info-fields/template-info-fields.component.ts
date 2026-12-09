@@ -4,11 +4,13 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 
+import { UsageMarkdownEditorComponent } from '../usage-markdown-editor/usage-markdown-editor.component';
+
 @Component({
   selector: 'app-template-info-fields',
   templateUrl: './template-info-fields.component.html',
   styleUrl: './template-info-fields.component.scss',
-  imports: [MatButtonModule, MatFormFieldModule, MatIconModule, MatInputModule],
+  imports: [UsageMarkdownEditorComponent, MatButtonModule, MatFormFieldModule, MatIconModule, MatInputModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TemplateInfoFieldsComponent {

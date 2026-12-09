@@ -43,6 +43,8 @@ import { TemplateMetadataSectionComponent } from '../../template-metadata-sectio
 import { DialogConfigService } from '@services/dialog-config.service';
 import { ConfigureCustomAdaptersDialogComponent } from '../../../project-map/node-editors/configurator/docker/configure-custom-adapters/configure-custom-adapters.component';
 
+import { UsageMarkdownEditorComponent } from '../../common/usage-markdown-editor/usage-markdown-editor.component';
+
 @Component({
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -54,6 +56,7 @@ import { ConfigureCustomAdaptersDialogComponent } from '../../../project-map/nod
     '../../common/template-edit-page.scss',
   ],
   imports: [
+    UsageMarkdownEditorComponent,
     CommonModule,
     FormsModule,
     RouterModule,
