@@ -757,7 +757,7 @@ describe('ProjectService', () => {
       { name: 'none', value: '', hasSelectionValues: false },
       { name: 'zip', value: 6, hasSelectionValues: true },
       { name: 'bzip2', value: 9, hasSelectionValues: true },
-      { name: 'lzma', value: ' ', hasSelectionValues: false },
+      { name: 'lzma', value: '', hasSelectionValues: false },
       { name: 'zstd', value: 3, hasSelectionValues: true },
     ])('should have correct config for $name', ({ name, value, hasSelectionValues }) => {
       const result = service.getCompressionLevel();
@@ -770,6 +770,17 @@ describe('ProjectService', () => {
   });
 
   describe('getexportPortableProjectPath', () => {
+    it('should omit compression level for lzma', () => {
+      const lzma = service.getCompressionLevel().find((l: any) => l.name === 'lzma');
+
+      const result = service.getexportPortableProjectPath(mockController, 'p1', {
+        compression: 'lzma',
+        compression_level: lzma.value,
+      });
+
+      expect(result).not.toContain('compression_level');
+    });
+
     it('should construct URL with compression level when provided', () => {
       const formData = {
         compression: 'zip',
