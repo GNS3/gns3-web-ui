@@ -121,6 +121,7 @@
                   </mat-select>
                 </mat-form-field>
 
+                @if (isVncConsole()) {
                 <mat-form-field appearance="outline" subscriptSizing="fixed" class="form-field">
                   <mat-label>VNC console resolution</mat-label>
                   <mat-select [value]="consoleResolution()" (valueChange)="consoleResolution.set($event)">
@@ -131,7 +132,9 @@
                     }
                   </mat-select>
                 </mat-form-field>
+                }
 
+                @if (isHttpConsole()) {
                 <mat-form-field appearance="outline" subscriptSizing="fixed" class="form-field">
                   <mat-label>HTTP port in the container</mat-label>
                   <input
@@ -151,6 +154,7 @@
                     type="text"
                   />
                 </mat-form-field>
+                }
 
                 <div class="three-column-grid grid-span-2">
                   <app-netmiko-device-type-select

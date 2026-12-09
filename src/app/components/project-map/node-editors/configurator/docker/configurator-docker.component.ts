@@ -3,6 +3,7 @@ import {
   ChangeDetectorRef,
   Component,
   OnInit,
+  computed,
   inject,
   model,
   signal,
@@ -133,6 +134,11 @@ export class ConfiguratorDialogDockerComponent implements OnInit {
   // inherited values shown as placeholders when the node fields are empty
   readonly defaultUsernamePlaceholder = signal('');
   readonly defaultPasswordPlaceholder = signal('');
+
+  // console-type dependent fields: resolution is a VNC-only setting,
+  // HTTP port/path are only used by the http/https console types (server contract)
+  readonly isVncConsole = computed(() => this.consoleType() === 'vnc');
+  readonly isHttpConsole = computed(() => this.consoleType() === 'http' || this.consoleType() === 'https');
 
   ngOnInit() {
     this.nodeService.getNode(this.controller, this.node).subscribe({
@@ -288,17 +294,18 @@ export class ConfiguratorDialogDockerComponent implements OnInit {
       return;
     }
 
-    // Validate console HTTP port (required)
-    if (!this.consoleHttpPort() || this.consoleHttpPort().trim() === '') {
-      this.toasterService.error('Console HTTP port is required');
-      return;
-    }
+    // Validate console HTTP port and path (only used by the http/https console types)
+    if (this.isHttpConsole()) {
+      if (!this.consoleHttpPort() || this.consoleHttpPort().trim() === '') {
+        this.toasterService.error('Console HTTP port is required');
+        return;
+      }
 
-    // Validate console HTTP path (required)
-    const httpPathValidation = this.validationService.validateConsoleHttpPath(this.consoleHttpPath());
-    if (!httpPathValidation.isValid) {
-      this.toasterService.error(httpPathValidation.errorMessage);
-      return;
+      const httpPathValidation = this.validationService.validateConsoleHttpPath(this.consoleHttpPath());
+      if (!httpPathValidation.isValid) {
+        this.toasterService.error(httpPathValidation.errorMessage);
+        return;
+      }
     }
 
     // Validate environment variables format if provided

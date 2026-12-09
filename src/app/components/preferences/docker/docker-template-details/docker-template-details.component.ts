@@ -129,6 +129,10 @@ export class DockerTemplateDetailsComponent implements OnInit {
   readonly defaultUsername = computed(() => applianceCredentialValue(this.applianceMetadata(), 'default_username'));
   readonly defaultPassword = computed(() => applianceCredentialValue(this.applianceMetadata(), 'default_password'));
   readonly isPulling = signal(false);
+  // console-type dependent fields: resolution is a VNC-only setting,
+  // HTTP port/path are only used by the http/https console types (server contract)
+  readonly isVncConsole = computed(() => this.consoleType() === 'vnc');
+  readonly isHttpConsole = computed(() => this.consoleType() === 'http' || this.consoleType() === 'https');
 
   constructor() {}
 
