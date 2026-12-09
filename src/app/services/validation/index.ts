@@ -32,6 +32,4 @@ export { QemuValidationService } from './nodes/qemu-validation.service';
 // export { IouValidationService } from './nodes/iou-validation.service';
 // export { NatValidationService } from './nodes/nat-validation.service';
 // export { QemuValidationService } from './nodes/qemu-validation.service';
-// export { VirtualBoxValidationService } from './nodes/virtualbox-validation.service';
-// export { VmwareValidationService } from './nodes/vmware-validation.service';
 // export { VpcsValidationService } from './nodes/vpcs-validation.service';

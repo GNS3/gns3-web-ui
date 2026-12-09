@@ -63,14 +63,6 @@ import { IouTemplateDetailsComponent } from '@components/preferences/ios-on-unix
 import { PreferencesComponent } from '@components/preferences/preferences.component';
 import { AddQemuVmTemplateComponent } from '@components/preferences/qemu/add-qemu-vm-template/add-qemu-vm-template.component';
 import { QemuVmTemplateDetailsComponent } from '@components/preferences/qemu/qemu-vm-template-details/qemu-vm-template-details.component';
-// VirtualBox support deprecated since 3.1.0
-// import { AddVirtualBoxTemplateComponent } from '@components/preferences/virtual-box/add-virtual-box-template/add-virtual-box-template.component';
-// import { VirtualBoxPreferencesComponent } from '@components/preferences/virtual-box/virtual-box-preferences/virtual-box-preferences.component';
-// import { VirtualBoxTemplateDetailsComponent } from '@components/preferences/virtual-box/virtual-box-template-details/virtual-box-template-details.component';
-// VMware support deprecated since 3.1.0
-// import { AddVmwareTemplateComponent } from '@components/preferences/vmware/add-vmware-template/add-vmware-template.component';
-// import { VmwarePreferencesComponent } from '@components/preferences/vmware/vmware-preferences/vmware-preferences.component';
-// import { VmwareTemplateDetailsComponent } from '@components/preferences/vmware/vmware-template-details/vmware-template-details.component';
 import { AddVpcsTemplateComponent } from '@components/preferences/vpcs/add-vpcs-template/add-vpcs-template.component';
 import { VpcsTemplateDetailsComponent } from '@components/preferences/vpcs/vpcs-template-details/vpcs-template-details.component';
 import { ChangeHostnameDialogComponent } from '@components/project-map/change-hostname-dialog/change-hostname-dialog.component';
@@ -144,10 +136,6 @@ import { ConfiguratorDialogNatComponent } from '@components/project-map/node-edi
 import { ConfiguratorDialogQemuComponent } from '@components/project-map/node-editors/configurator/qemu/configurator-qemu.component';
 import { QemuImageCreatorComponent } from '@components/project-map/node-editors/configurator/qemu/qemu-image-creator/qemu-image-creator.component';
 import { ConfiguratorDialogSwitchComponent } from '@components/project-map/node-editors/configurator/switch/configurator-switch.component';
-// VirtualBox support deprecated since 3.1.0
-// import { ConfiguratorDialogVirtualBoxComponent } from '@components/project-map/node-editors/configurator/virtualbox/configurator-virtualbox.component';
-// VMware support deprecated since 3.1.0
-// import { ConfiguratorDialogVmwareComponent } from '@components/project-map/node-editors/configurator/vmware/configurator-vmware.component';
 import { ConfiguratorDialogVpcsComponent } from '@components/project-map/node-editors/configurator/vpcs/configurator-vpcs.component';
 import { NodeSelectInterfaceComponent } from '@components/project-map/node-select-interface/node-select-interface.component';
 import { NodesMenuComponent } from '@components/project-map/nodes-menu/nodes-menu.component';
@@ -248,12 +236,6 @@ import { ToolsService } from '@services/tools.service';
 import { UpdatesService } from '@services/updates.service';
 import { InterfaceDensityService } from '@services/interface-density.service';
 import { VersionService } from '@services/version.service';
-// VirtualBox support deprecated since 3.1.0
-// import { VirtualBoxConfigurationService } from '@services/virtual-box-configuration.service';
-// import { VirtualBoxService } from '@services/virtual-box.service';
-// VMware support deprecated since 3.1.0
-// import { VmwareConfigurationService } from '@services/vmware-configuration.service';
-// import { VmwareService } from '@services/vmware.service';
 import { VpcsConfigurationService } from '@services/vpcs-configuration.service';
 import { VpcsService } from '@services/vpcs.service';
 import { NonNegativeValidator } from './validators/non-negative-validator';
@@ -486,10 +468,6 @@ import { GlobalUploadIndicatorComponent } from '@components/global-upload-indica
     ConfiguratorDialogEthernetHubComponent,
     ConfiguratorDialogVpcsComponent,
     ConfiguratorDialogCloudComponent,
-    // VMware support deprecated since 3.1.0
-    // ConfiguratorDialogVmwareComponent,
-    // VirtualBox support deprecated since 3.1.0
-    // ConfiguratorDialogVirtualBoxComponent,
     ConfiguratorDialogQemuComponent,
     ConfiguratorDialogIouComponent,
     ConfiguratorDialogIosComponent,
@@ -500,18 +478,12 @@ import { GlobalUploadIndicatorComponent } from '@components/global-upload-indica
     QemuVmTemplateDetailsComponent,
     AddVpcsTemplateComponent,
     VpcsTemplateDetailsComponent,
-    // VirtualBox support deprecated since 3.1.0
-    // AddVirtualBoxTemplateComponent,
-    // VirtualBoxTemplateDetailsComponent,
     EthernetHubsAddTemplateComponent,
     EthernetHubsTemplateDetailsComponent,
     CloudNodesAddTemplateComponent,
     CloudNodesTemplateDetailsComponent,
     EthernetSwitchesAddTemplateComponent,
     EthernetSwitchesTemplateDetailsComponent,
-    // VMware support deprecated since 3.1.0
-    // AddVmwareTemplateComponent,
-    // VmwareTemplateDetailsComponent,
     AddIosTemplateComponent,
     AddDockerTemplateComponent,
     DockerTemplateDetailsComponent,
@@ -546,13 +518,7 @@ import { GlobalUploadIndicatorComponent } from '@components/global-upload-indica
     DirectLinkComponent,
     PreferencesComponent,
     PortsComponent,
-    // VMware support deprecated since 3.1.0
-    // VmwarePreferencesComponent,
-    // VirtualBox support deprecated since 3.1.0
-    // VirtualBoxPreferencesComponent,
     DeleteTemplateComponent,
-    // VirtualBox support deprecated since 3.1.0
-    // VMware support deprecated since 3.1.0
     IosTemplateDetailsComponent,
     AddQemuVmTemplateComponent,
     CdkTableModule,
@@ -609,8 +575,6 @@ import { GlobalUploadIndicatorComponent } from '@components/global-upload-indica
     QemuService,
     VpcsService,
     TemplateMocksService,
-    // VirtualBox support deprecated since 3.1.0
-    // VirtualBoxService,
     BuiltInTemplatesService,
     IosService,
     InstalledSoftwareService,
@@ -618,13 +582,8 @@ import { GlobalUploadIndicatorComponent } from '@components/global-upload-indica
     PlatformService,
     IosConfigurationService,
     QemuConfigurationService,
-    // VirtualBox support deprecated since 3.1.0
-    // VirtualBoxConfigurationService,
     VpcsConfigurationService,
     BuiltInTemplatesConfigurationService,
-    // VMware support deprecated since 3.1.0
-    // VmwareService,
-    // VmwareConfigurationService,
     DockerService,
     DockerConfigurationService,
     IouService,

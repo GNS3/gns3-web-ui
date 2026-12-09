@@ -14,8 +14,6 @@ const NODE_TYPE_LABELS: Record<string, string> = {
   iou: 'IOU node',
   nat: 'NAT node',
   qemu: 'QEMU VM',
-  virtualbox: 'VirtualBox VM',
-  vmware: 'VMware VM',
   vpcs: 'VPCS node',
 };
 

@@ -146,8 +146,6 @@ export class SystemStatusComponent implements OnInit, OnDestroy {
       iou: 'IOL',
       docker: 'Docker',
       vpcs: 'VPCS',
-      virtualbox: 'VirtualBox',
-      vmware: 'VMware',
     };
     return labels[type] || type;
   }

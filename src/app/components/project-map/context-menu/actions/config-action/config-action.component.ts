@@ -15,8 +15,6 @@ import { ConfiguratorDialogIouComponent } from '../../../node-editors/configurat
 import { ConfiguratorDialogNatComponent } from '../../../node-editors/configurator/nat/configurator-nat.component';
 import { ConfiguratorDialogQemuComponent } from '../../../node-editors/configurator/qemu/configurator-qemu.component';
 import { ConfiguratorDialogSwitchComponent } from '../../../node-editors/configurator/switch/configurator-switch.component';
-import { ConfiguratorDialogVirtualBoxComponent } from '../../../node-editors/configurator/virtualbox/configurator-virtualbox.component';
-import { ConfiguratorDialogVmwareComponent } from '../../../node-editors/configurator/vmware/configurator-vmware.component';
 import { ConfiguratorDialogVpcsComponent } from '../../../node-editors/configurator/vpcs/configurator-vpcs.component';
 
 @Component({
@@ -55,10 +53,6 @@ export class ConfigActionComponent {
       this.dialogRef = this.dialog.open(ConfiguratorDialogIouComponent, this.conf);
     } else if (node.node_type === 'qemu') {
       this.dialogRef = this.dialog.open(ConfiguratorDialogQemuComponent, this.conf);
-    } else if (node.node_type === 'virtualbox') {
-      this.dialogRef = this.dialog.open(ConfiguratorDialogVirtualBoxComponent, this.conf);
-    } else if (node.node_type === 'vmware') {
-      this.dialogRef = this.dialog.open(ConfiguratorDialogVmwareComponent, this.conf);
     } else if (node.node_type === 'docker') {
       this.dialogRef = this.dialog.open(ConfiguratorDialogDockerComponent, {
         ...this.conf,

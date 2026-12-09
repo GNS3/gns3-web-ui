@@ -113,7 +113,7 @@ describe('DeleteTemplateComponent', () => {
     expect((component as any).dialog.open.mock.calls[0][1].data.checkbox?.checked).toBe(false);
   });
 
-  it.each(['docker', 'vpcs', 'cloud', 'nat', 'ethernet_hub', 'ethernet_switch', 'virtualbox', 'vmware', undefined])(
+  it.each(['docker', 'vpcs', 'cloud', 'nat', 'ethernet_hub', 'ethernet_switch', undefined])(
     'does not offer image cleanup for %s templates', (type) => {
       mockDialogRef.afterClosed.mockReturnValue(of(true));
       component.deleteItem(templateName, templateId, type);

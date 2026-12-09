@@ -715,8 +715,6 @@ html[data-density='compact'] {
       .docker-add__form,
       .ios-add__form,
       .iou-add__form,
-      .virtualbox-add__form,
-      .vmware-add__form,
       .vpcs-add__form,
       .cloud-nodes-add__form,
       .ethernet-hub-add__form,
@@ -756,7 +754,7 @@ html[data-density='compact'] {
     margin-top: 10px;
   }
 
-  .template-wizard.template-wizard :is(.ios-add__checkbox, .virtualbox-add__checkbox) {
+  .template-wizard.template-wizard .ios-add__checkbox {
     margin-top: 4px;
   }
 
