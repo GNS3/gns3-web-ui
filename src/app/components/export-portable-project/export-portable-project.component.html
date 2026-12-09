@@ -22,6 +22,7 @@
         </mat-select>
       </mat-form-field>
 
+      @if (compression_filter_value.length) {
       <mat-form-field subscriptSizing="dynamic">
         <mat-label>Compression level</mat-label>
         <mat-select formControlName="compression_level">
@@ -30,6 +31,7 @@
           }
         </mat-select>
       </mat-form-field>
+      }
     </div>
 
     <div class="export-portable-project__options">

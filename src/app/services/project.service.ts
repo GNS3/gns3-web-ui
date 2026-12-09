@@ -25,7 +25,7 @@ export class ProjectService {
     { id: 1, name: 'none', value: '', selectionValues: [] },
     { id: 2, name: 'zip', value: 6, selectionValues: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] },
     { id: 3, name: 'bzip2', value: 9, selectionValues: [1, 2, 3, 4, 5, 6, 7, 8, 9] },
-    { id: 4, name: 'lzma', value: ' ', selectionValues: [] },
+    { id: 4, name: 'lzma', value: '', selectionValues: [] },
     {
       id: 5,
       name: 'zstd',
