@@ -744,4 +744,20 @@ describe('SymbolService', () => {
       expect(mockHttpController.get).toHaveBeenCalledWith(mockController, expect.stringContaining('symbols'));
     });
   });
+  describe('symbol names containing # or ?', () => {
+    it('should encode them in upload, display and delete requests', () => {
+      const file = new Blob(['<svg/>']);
+      mockHttpController.getBlob.mockReturnValue(of(file));
+
+      service.addFile(mockController, 'router#1?.svg', file);
+      service.getSymbolBlobUrl(mockController, '/symbols/router#1?.svg/raw');
+      service.delete(mockController, 'router#1?.svg');
+
+      const encoded = '/symbols/router%231%3F.svg';
+      expect(mockHttpController.postBlob).toHaveBeenCalledWith(mockController, `${encoded}/raw`, file);
+      expect(mockHttpController.getBlob).toHaveBeenCalledWith(mockController, `${encoded}/raw`);
+      expect(mockHttpController.delete).toHaveBeenCalledWith(mockController, encoded);
+    });
+  });
+
 });
