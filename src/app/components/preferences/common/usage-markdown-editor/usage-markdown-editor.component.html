@@ -1,0 +1,36 @@
+<div class="usage-markdown-editor">
+  <div class="usage-markdown-editor__toolbar">
+    <mat-button-toggle-group
+      class="usage-markdown-editor__mode-toggle"
+      hideSingleSelectionIndicator
+      [value]="showPreview() ? 'preview' : 'write'"
+      (change)="previewChoice.set($event.value === 'preview')"
+    >
+      <mat-button-toggle value="write" aria-label="Edit usage notes as markdown">Write</mat-button-toggle>
+      <mat-button-toggle value="preview" aria-label="Preview rendered usage notes">Preview</mat-button-toggle>
+    </mat-button-toggle-group>
+    <span class="usage-markdown-editor__hint">Markdown supported</span>
+  </div>
+
+  @if (!showPreview()) {
+  <mat-form-field appearance="outline" subscriptSizing="dynamic" class="usage-markdown-editor__field">
+    <mat-label>Usage notes</mat-label>
+    <textarea
+      matInput
+      rows="4"
+      cdkTextareaAutosize
+      cdkAutosizeMinRows="4"
+      cdkAutosizeMaxRows="20"
+      [value]="usage()"
+      (input)="usage.set($event.target.value)"
+      placeholder="Optional notes that help identify and use this template"
+    ></textarea>
+  </mat-form-field>
+  } @else {
+  @if (usage()) {
+  <app-markdown-viewer class="usage-markdown-editor__preview" [data]="usage()"></app-markdown-viewer>
+  } @else {
+  <p class="usage-markdown-editor__empty">Nothing to preview yet.</p>
+  }
+  }
+</div>

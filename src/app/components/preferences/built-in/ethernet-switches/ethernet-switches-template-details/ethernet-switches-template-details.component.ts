@@ -22,6 +22,8 @@ import { DialogConfigService } from '@services/dialog-config.service';
 
 type EthernetSwitchTemplateSection = 'general' | 'ports' | 'usage';
 
+import { UsageMarkdownEditorComponent } from '../../../common/usage-markdown-editor/usage-markdown-editor.component';
+
 @Component({
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -33,6 +35,7 @@ type EthernetSwitchTemplateSection = 'general' | 'ports' | 'usage';
     '../../../common/template-edit-page.scss',
   ],
   imports: [
+    UsageMarkdownEditorComponent,
     RouterModule,
     MatIconModule,
     MatButtonModule,

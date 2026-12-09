@@ -25,6 +25,8 @@ import { NodeService } from '@services/node.service';
 import { ToasterService } from '@services/toaster.service';
 import { CloudValidationService } from '@services/validation';
 
+import { UsageMarkdownEditorComponent } from '@components/preferences/common/usage-markdown-editor/usage-markdown-editor.component';
+
 @Component({
   standalone: true,
   selector: 'app-configurator-cloud',
@@ -32,6 +34,7 @@ import { CloudValidationService } from '@services/validation';
   // Styles centralized in src/styles/_dialogs.scss via panelClass: 'configurator-dialog-panel'
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    UsageMarkdownEditorComponent,
     CommonModule,
     FormsModule,
     MatDialogModule,

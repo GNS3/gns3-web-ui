@@ -180,10 +180,7 @@
     <section class="vpcs-template-details__form-card" [class.template-edit-panel-active]="activeSection === 'usage'">
       <h3 class="vpcs-template-details__section-title">Usage</h3>
       <div class="preferences__usage-form">
-        <mat-form-field appearance="outline" subscriptSizing="dynamic" class="preferences__usage-field--full">
-          <mat-label>Usage notes</mat-label>
-          <textarea matInput [value]="usage()" (input)="usage.set($event.target.value)" type="text"></textarea>
-        </mat-form-field>
+        <app-usage-markdown-editor [(usage)]="usage" />
       </div>
     </section>
 

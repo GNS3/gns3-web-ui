@@ -41,6 +41,8 @@ import { TemplateSymbolDialogComponent } from '@components/project-map/template-
 import { TemplateMetadataSectionComponent } from '../../template-metadata-section/template-metadata-section.component';
 import { DialogConfigService } from '@services/dialog-config.service';
 
+import { UsageMarkdownEditorComponent } from '../../common/usage-markdown-editor/usage-markdown-editor.component';
+
 @Component({
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -52,6 +54,7 @@ import { DialogConfigService } from '@services/dialog-config.service';
     '../../common/template-edit-page.scss',
   ],
   imports: [
+    UsageMarkdownEditorComponent,
     CommonModule,
     FormsModule,
     RouterModule,

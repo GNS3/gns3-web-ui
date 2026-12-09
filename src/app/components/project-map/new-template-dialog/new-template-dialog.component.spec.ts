@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { MarkdownModule } from 'ngx-markdown';
 import { HttpEventType } from '@angular/common/http';
 import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -308,7 +309,7 @@ describe('NewTemplateDialogComponent', () => {
     };
 
     await TestBed.configureTestingModule({
-      imports: [NewTemplateDialogComponent],
+      imports: [NewTemplateDialogComponent, MarkdownModule.forRoot()],
       providers: [
         { provide: MatDialog, useValue: mockDialog },
         { provide: Router, useValue: mockRouter },

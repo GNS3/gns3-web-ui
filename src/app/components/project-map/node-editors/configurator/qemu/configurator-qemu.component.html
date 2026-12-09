@@ -802,15 +802,7 @@
                 <span class="node-config__tab-label"><mat-icon>bar_chart</mat-icon>Usage</span>
               </ng-template>
               <h2 class="node-config__section-heading">Usage notes</h2>
-              <mat-form-field appearance="outline" subscriptSizing="dynamic" class="form-field">
-                <mat-label>Usage</mat-label>
-                <textarea
-                  matInput
-                  class="node-config__usage-textarea"
-                  [value]="usage()"
-                  (input)="usage.set($event.target.value)"
-                ></textarea>
-              </mat-form-field>
+              <app-usage-markdown-editor [(usage)]="usage" />
             </mat-tab>
           </mat-tab-group>
         </div>

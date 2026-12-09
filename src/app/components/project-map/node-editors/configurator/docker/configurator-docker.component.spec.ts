@@ -1,5 +1,6 @@
 import { expectApplyToWaitForTheConfigurationTab } from '../configuration-editor.stub';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { MarkdownModule } from 'ngx-markdown';
 import { of, Subject, throwError } from 'rxjs';
 import { MatDialogRef, MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatChipsModule } from '@angular/material/chips';
@@ -157,6 +158,7 @@ describe('ConfiguratorDialogDockerComponent', () => {
 
     await TestBed.configureTestingModule({
       imports: [
+        MarkdownModule.forRoot(),
         ConfiguratorDialogDockerComponent,
         MatDialogModule,
         MatChipsModule,

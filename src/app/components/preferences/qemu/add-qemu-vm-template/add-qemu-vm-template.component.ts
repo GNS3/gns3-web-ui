@@ -37,11 +37,14 @@ import { TemplateMocksService } from '@services/template-mocks.service';
 import { ToasterService } from '@services/toaster.service';
 import { ValidationService } from '@services/validation';
 
+import { UsageMarkdownEditorComponent } from '../../common/usage-markdown-editor/usage-markdown-editor.component';
+
 @Component({
   selector: 'app-add-qemu-virtual-machine-template',
   templateUrl: './add-qemu-vm-template.component.html',
   styleUrls: ['./add-qemu-vm-template.component.scss', '../../preferences.component.scss'],
   imports: [
+    UsageMarkdownEditorComponent,
     NetmikoDeviceTypeSelectComponent,
     MatIconModule,
     MatButtonModule,

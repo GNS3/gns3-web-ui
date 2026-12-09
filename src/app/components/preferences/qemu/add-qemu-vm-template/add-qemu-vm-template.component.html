@@ -86,20 +86,7 @@
                 <mat-hint>Use a unique, descriptive name.</mat-hint>
               </mat-form-field>
 
-              <mat-form-field
-                appearance="outline"
-                subscriptSizing="dynamic"
-                class="qemu-add__field template-wizard__field"
-              >
-                <mat-label>Usage notes</mat-label>
-                <textarea
-                  matInput
-                  rows="3"
-                  [value]="usage()"
-                  (input)="usage.set($event.target.value)"
-                  placeholder="e.g. Ubuntu appliance with 2 GB RAM and a VirtIO disk"
-                ></textarea>
-              </mat-form-field>
+              <app-usage-markdown-editor [(usage)]="usage" />
             </section>
 
             <section class="template-wizard__section">
