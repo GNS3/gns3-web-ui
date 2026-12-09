@@ -192,6 +192,19 @@ describe('ImportConfigActionComponent', () => {
       expect(mockDialogRef.afterClosed).toHaveBeenCalled();
     });
 
+    it('should not open the file chooser when the dialog is cancelled', () => {
+      mockDialogRef.afterClosed.mockReturnValue(of(undefined));
+      const node = createMockNode({ node_type: 'dynamips' });
+      fixture.componentRef.setInput('node', node);
+      fixture.componentRef.setInput('controller', mockController);
+      fixture.detectChanges();
+      const clickSpy = vi.spyOn(component.fileInput().nativeElement, 'click');
+
+      component.triggerClick();
+
+      expect(clickSpy).not.toHaveBeenCalled();
+    });
+
     it('should show error toast when afterClosed fails', async () => {
       mockDialogRef.afterClosed.mockReturnValue(throwError(() => ({ error: { message: 'Dialog failed' } })));
       const node = createMockNode({ node_type: 'dynamips' });
