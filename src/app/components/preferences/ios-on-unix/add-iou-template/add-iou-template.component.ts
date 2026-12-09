@@ -230,6 +230,7 @@ export class AddIouTemplateComponent implements OnInit, OnDestroy {
 
       this.iouService.addTemplate(this.controller(), template).subscribe({
         next: () => {
+          this.toasterService.success('Template added successfully');
           this.goBack();
         },
         error: (err) => {

@@ -290,6 +290,7 @@ export class AddIosTemplateComponent implements OnInit, OnDestroy {
 
       this.iosService.addTemplate(this.controller(), template).subscribe({
         next: () => {
+          this.toasterService.success('Template added successfully');
           this.goBack();
         },
         error: (err) => {

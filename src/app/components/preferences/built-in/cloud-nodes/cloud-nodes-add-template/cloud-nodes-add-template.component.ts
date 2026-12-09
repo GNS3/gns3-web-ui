@@ -104,6 +104,7 @@ export class CloudNodesAddTemplateComponent implements OnInit {
 
           this.builtInTemplatesService.addTemplate(this.controller, cloudTemplate).subscribe({
             next: () => {
+              this.toasterService.success('Template added successfully');
               this.goBack();
             },
             error: (err) => {
