@@ -102,8 +102,11 @@ export class LockActionComponent implements OnChanges {
       }
     });
 
+    // Same rule as the confirmation: lock everything unless all items are already locked
+    const locked = !this.nodes().every((n) => n.locked) || !this.drawings().every((d) => d.locked);
+
     this.nodes().forEach((node) => {
-      node.locked = !node.locked;
+      node.locked = locked;
       this.nodeService.updateNode(this.controller(), node).subscribe({
         next: (node) => {
           this.nodesDataSource.update(node);
@@ -120,7 +123,7 @@ export class LockActionComponent implements OnChanges {
     });
 
     this.drawings().forEach((drawing) => {
-      drawing.locked = !drawing.locked;
+      drawing.locked = locked;
       this.drawingService.update(this.controller(), drawing).subscribe({
         next: (drawing) => {
           this.drawingsDataSource.update(drawing);
