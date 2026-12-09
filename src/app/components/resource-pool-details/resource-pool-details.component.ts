@@ -88,7 +88,9 @@ export class ResourcePoolDetailsComponent implements OnInit {
 
   addResource(): void {
     const selected = this.addResourceFormControl.value;
-    const project = this.projects().filter((p) => p.name.includes(selected));
+    // An exact name wins, even when it is also part of other project names
+    const exact = this.projects().filter((p) => p.name === selected);
+    const project = exact.length === 1 ? exact : this.projects().filter((p) => p.name.includes(selected));
     if (project.length === 1) {
       this.resourcePoolsService.addResource(this.controller, this.pool(), project[0]).subscribe({
         next: () => {

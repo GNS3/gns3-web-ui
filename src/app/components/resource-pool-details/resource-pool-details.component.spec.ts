@@ -214,6 +214,17 @@ describe('ResourcePoolDetailsComponent', () => {
       expect(mockResourcePoolsService.addResource).not.toHaveBeenCalled();
     });
 
+    it('should add the exact match when its name is part of another', () => {
+      const lab = createMockProject('lab');
+      component.projects.set([lab, createMockProject('lab-2')]);
+      mockResourcePoolsService.addResource.mockReturnValue(of(undefined));
+
+      component.addResourceFormControl.setValue('lab');
+      component.addResource();
+
+      expect(mockResourcePoolsService.addResource).toHaveBeenCalledWith(mockController, component.pool(), lab);
+    });
+
     it('should show error when multiple matching projects are found', () => {
       const duplicateProject1 = createMockProject('Test Project');
       const duplicateProject2 = createMockProject('Test Project');
