@@ -128,7 +128,7 @@ export class UserDetailDialogComponent implements OnInit {
       full_name: new UntypedFormControl(this.user.full_name),
       email: new UntypedFormControl(
         this.user.email,
-        [Validators.email, Validators.required],
+        this.user.email ? [Validators.email, Validators.required] : [Validators.email],
         [userEmailAsyncValidator(this.controller, this.userService, this.user.email)],
       ),
       is_active: new UntypedFormControl(this.user.is_active),
