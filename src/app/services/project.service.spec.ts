@@ -769,6 +769,14 @@ describe('ProjectService', () => {
     });
   });
 
+  describe('zstd compression levels', () => {
+    it('should offer every integer level from 1 to 22', () => {
+      const zstd = service.getCompressionLevel().find((l: any) => l.name === 'zstd');
+
+      expect(zstd.selectionValues).toEqual(Array.from({ length: 22 }, (_, i) => i + 1));
+    });
+  });
+
   describe('getexportPortableProjectPath', () => {
     it('should construct URL with compression level when provided', () => {
       const formData = {
