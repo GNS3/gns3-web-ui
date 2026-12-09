@@ -171,6 +171,7 @@ describe('SystemStatusComponent', () => {
     expect(component.formatBytes(1536)).toBe('1.5 KB');
     expect(component.formatUptime(90061)).toBe('1d 1h 1m 1s');
     expect(component.formatNodeType('qemu')).toBe('QEMU');
+    expect(component.formatNodeType('ethernet_switch')).toBe('Ethernet switch');
     expect(component.formatStatus('started')).toBe('Running');
     expect(component.clampPercentage(125)).toBe(100);
     expect(component.clampPercentage(-4)).toBe(0);
