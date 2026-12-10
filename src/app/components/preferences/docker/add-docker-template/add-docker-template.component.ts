@@ -73,7 +73,7 @@ export class AddDockerTemplateComponent implements OnInit {
   templateName = model('');
   adapters = model(1);
   startCommand = model('');
-  consoleType = model('');
+  consoleType = model('telnet');
   auxConsoleType = model('');
   environment = model('');
   netmikoDeviceType = model('');

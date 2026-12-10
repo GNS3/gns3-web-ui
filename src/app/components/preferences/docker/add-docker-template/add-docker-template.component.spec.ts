@@ -176,8 +176,8 @@ describe('AddDockerTemplateComponent', () => {
       expect(component.startCommand()).toBe('');
     });
 
-    it('should have empty consoleType model', () => {
-      expect(component.consoleType()).toBe('');
+    it('should default consoleType to telnet', () => {
+      expect(component.consoleType()).toBe('telnet');
     });
 
     it('should have empty auxConsoleType model', () => {
