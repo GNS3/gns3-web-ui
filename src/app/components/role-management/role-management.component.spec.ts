@@ -252,6 +252,17 @@ describe('RoleManagementComponent', () => {
       component.onDelete(mockRoles);
       expect(mockRoleService.delete).not.toHaveBeenCalled();
     });
+
+    it('should reload the list when a deletion fails', () => {
+      vi.spyOn(component.dialog, 'open').mockReturnValue({ afterClosed: () => of(true) } as any);
+      mockRoleService.delete.mockReturnValue(throwError(() => ({ error: { message: 'Built-in role' } })));
+      const refreshSpy = vi.spyOn(component, 'refresh');
+
+      component.onDelete(mockRoles);
+
+      expect(mockToasterService.error).toHaveBeenCalledWith('Built-in role');
+      expect(refreshSpy).toHaveBeenCalled();
+    });
   });
 
   describe('refresh', () => {

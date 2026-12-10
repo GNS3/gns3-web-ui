@@ -215,6 +215,7 @@ export class GroupManagementComponent implements OnInit, AfterViewInit {
             error: (err) => {
               const message = err.error?.message || err.message || 'Failed to delete groups';
               this.toasterService.error(message);
+              this.refresh();
               this.cd.markForCheck();
             },
           });

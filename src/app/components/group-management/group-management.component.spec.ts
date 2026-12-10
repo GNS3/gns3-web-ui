@@ -253,6 +253,17 @@ describe('GroupManagementComponent', () => {
     it('should be defined', () => {
       expect(component.onDelete).toBeDefined();
     });
+
+    it('should reload the list when a deletion fails', () => {
+      vi.spyOn(component.dialog, 'open').mockReturnValue({ afterClosed: () => of(true) } as any);
+      mockGroupService.delete.mockReturnValue(throwError(() => ({ error: { message: 'Built-in group' } })));
+      const refreshSpy = vi.spyOn(component, 'refresh');
+
+      component.onDelete([createMockGroup()]);
+
+      expect(mockToasterService.error).toHaveBeenCalledWith('Built-in group');
+      expect(refreshSpy).toHaveBeenCalled();
+    });
   });
 
   describe('openGroupDetailDialog', () => {
