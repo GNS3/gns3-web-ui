@@ -61,7 +61,7 @@ export class MapDrawingToSvgConverter implements Converter<MapDrawing, string> {
       const textDecoration = mapDrawing.element.text_decoration
         ? ` text-decoration=\"${mapDrawing.element.text_decoration}\"`
         : '';
-      elem = `<text fill=\"${mapDrawing.element.fill}\" fill-opacity=\"1.0\" font-family=\"${mapDrawing.element.font_family}\" font-size=\"${mapDrawing.element.font_size}\" font-weight=\"${mapDrawing.element.font_weight}\"${textDecoration}>${mapDrawing.element.text}</text>`;
+      elem = `<text fill=\"${mapDrawing.element.fill}\" fill-opacity=\"1.0\" font-family=\"${mapDrawing.element.font_family}\" font-size=\"${mapDrawing.element.font_size}\" font-weight=\"${mapDrawing.element.font_weight}\"${textDecoration}>${(mapDrawing.element.text ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</text>`;
     } else return '';
 
     return `<svg height=\"${mapDrawing.element.height}\" width=\"${mapDrawing.element.width}\">${elem}</svg>`;
