@@ -340,6 +340,15 @@ describe('AddIosTemplateComponent', () => {
       expect(component.platformsWithEtherSwitchRouterOption()['c2600']).toBe(true);
     });
 
+    it('should show the EtherSwitch router option once a supporting platform is chosen', () => {
+      expect(fixture.nativeElement.textContent).not.toContain('This is an EtherSwitch router');
+
+      component.platform.set('c2600');
+      fixture.detectChanges();
+
+      expect(fixture.nativeElement.textContent).toContain('This is an EtherSwitch router');
+    });
+
     it('should set chassisOptions from iosConfigurationService', () => {
       expect(mockIosConfigurationService.getChassis).toHaveBeenCalled();
       expect(component.chassisOptions()['c2600']).toBeDefined();
