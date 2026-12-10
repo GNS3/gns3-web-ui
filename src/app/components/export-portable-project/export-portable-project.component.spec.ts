@@ -2,6 +2,8 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { ExportPortableProjectComponent } from './export-portable-project.component';
 import { ProjectService } from '@services/project.service';
+import { ToasterService } from '@services/toaster.service';
+import { of } from 'rxjs';
 import { Controller } from '@models/controller';
 import { Project } from '@models/project';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
@@ -12,6 +14,7 @@ describe('ExportPortableProjectComponent', () => {
 
   let mockProjectService: any;
   let mockDialogRef: any;
+  let mockToasterService: any;
   let mockController: Controller;
   let mockProject: Project;
 
@@ -56,6 +59,11 @@ describe('ExportPortableProjectComponent', () => {
       getCompression: vi.fn().mockReturnValue(compression_methods),
       getCompressionLevel: vi.fn().mockReturnValue(compression_level),
       getexportPortableProjectPath: vi.fn().mockReturnValue('http://localhost:3080/v4/projects/proj1/export'),
+      nodes: vi.fn().mockReturnValue(of([])),
+    };
+
+    mockToasterService = {
+      error: vi.fn(),
     };
 
     mockDialogRef = {
@@ -106,6 +114,7 @@ describe('ExportPortableProjectComponent', () => {
       providers: [
         { provide: ProjectService, useValue: mockProjectService },
         { provide: MatDialogRef, useValue: mockDialogRef },
+        { provide: ToasterService, useValue: mockToasterService },
         { provide: MAT_DIALOG_DATA, useValue: { controllerDetails: mockController, projectDetails: mockProject } },
       ],
     }).compileComponents();
@@ -276,6 +285,17 @@ describe('ExportPortableProjectComponent', () => {
           compression: 'zstd',
         })
       );
+    });
+
+    it('should not start the download and should show an error when a node is running', () => {
+      mockProjectService.nodes.mockReturnValue(of([{ node_type: 'vpcs', status: 'started' }]));
+
+      component.exportPortableProject();
+
+      expect(window.location.assign).not.toHaveBeenCalled();
+      expect(mockToasterService.error).toHaveBeenCalledWith('Project with running nodes cannot be exported.');
+      expect(mockDialogRef.close).not.toHaveBeenCalled();
+      expect(component.isExport()).toBe(false);
     });
 
     it('should use zstd as default compression when compression value is undefined', () => {

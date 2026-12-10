@@ -10,7 +10,13 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { Project } from '@models/project';
 import { Controller } from '@models/controller';
+import { Node } from '../../cartography/models/node';
 import { ProjectService } from '@services/project.service';
+import { ToasterService } from '@services/toaster.service';
+
+// Node types the server counts when it refuses to export a running project;
+// other types (switches, hubs, clouds...) are always running.
+const STOPPABLE_NODE_TYPES = ['qemu', 'docker', 'dynamips', 'vpcs', 'vmware', 'virtualbox', 'iou'];
 
 interface CompressionMethod {
   id: number;
@@ -66,6 +72,7 @@ export class ExportPortableProjectComponent implements OnInit {
   public dialogRef = inject(MatDialogRef<ExportPortableProjectComponent>);
   private projectService = inject(ProjectService);
   private _fb = inject(UntypedFormBuilder);
+  private toasterService = inject(ToasterService);
 
   constructor(@Inject(MAT_DIALOG_DATA) public data: ExportDialogData) {
     this.controller = data.controllerDetails;
@@ -110,6 +117,23 @@ export class ExportPortableProjectComponent implements OnInit {
       ...formValue,
       compression: compressionValue ?? 'zstd',
     };
+    // The export is a browser download, so a refusal would replace the app
+    // with the server's JSON error: check the most common one first.
+    this.projectService.nodes(this.controller, this.project.project_id).subscribe({
+      next: (nodes: Node[]) => {
+        const running = nodes.some((n) => n.status !== 'stopped' && STOPPABLE_NODE_TYPES.includes(n.node_type));
+        if (running) {
+          this.toasterService.error('Project with running nodes cannot be exported.');
+          this.isExport.set(false);
+          return;
+        }
+        this.startDownload(exportData);
+      },
+      error: () => this.startDownload(exportData),
+    });
+  }
+
+  private startDownload(exportData: any) {
     window.location.assign(
       this.projectService.getexportPortableProjectPath(this.controller, this.project.project_id, exportData)
     );
