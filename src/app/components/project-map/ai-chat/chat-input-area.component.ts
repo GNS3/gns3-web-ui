@@ -6,7 +6,6 @@ import {
   OnInit,
   OnDestroy,
   ElementRef,
-  ChangeDetectorRef,
   inject,
   input,
   model,
@@ -18,7 +17,7 @@ import { MatRippleModule } from '@angular/material/core';
 import { MatMenuModule, MatMenuTrigger } from '@angular/material/menu';
 import { MatDividerModule } from '@angular/material/divider';
 import { Subject } from 'rxjs';
-import { debounceTime, distinctUntilChanged, takeUntil } from 'rxjs/operators';
+import { takeUntil } from 'rxjs/operators';
 import { LLMModelConfigWithSource, CopilotMode } from '@models/ai-profile';
 import { getModelDisplayName as getModelDisplayNameUtil, shortenModelName } from '@utils/ai-profile.util';
 import { ThemeService } from '@services/theme.service';
@@ -65,7 +64,6 @@ export class ChatInputAreaComponent implements OnInit, OnDestroy {
   private currentTheme: string = '';
 
   private themeService = inject(ThemeService);
-  private cdr = inject(ChangeDetectorRef);
   private overlayContainer = inject(OverlayContainer);
 
   constructor() {

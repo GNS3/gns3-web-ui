@@ -29,12 +29,11 @@ import { User } from '@models/users/user';
 import { ToasterService } from '@services/toaster.service';
 import { userNameAsyncValidator } from '@components/user-management/add-user-dialog/userNameAsyncValidator';
 import { userEmailAsyncValidator } from '@components/user-management/add-user-dialog/userEmailAsyncValidator';
-import { BehaviorSubject, Observable } from 'rxjs';
+import { Observable } from 'rxjs';
 import { Group } from '@models/groups/group';
 import { GroupService } from '@services/group.service';
 import { startWith, map } from 'rxjs/operators';
 import { matchingPassword } from '@components/user-management/ConfirmPasswordValidator';
-import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
   standalone: true,

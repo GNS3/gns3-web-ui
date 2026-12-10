@@ -1,21 +1,11 @@
-import {
-  Component,
-  Inject,
-  OnDestroy,
-  OnInit,
-  ChangeDetectionStrategy,
-  inject,
-  model,
-  signal,
-  computed,
-} from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy, inject, model, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatDialogRef, MAT_DIALOG_DATA, MatDialogModule } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatButtonToggleModule } from '@angular/material/button-toggle';
-import { Observable, Subject, takeUntil } from 'rxjs';
+import { Subject, takeUntil } from 'rxjs';
 
 import { Controller } from '@models/controller';
 import { Project } from '@models/project';

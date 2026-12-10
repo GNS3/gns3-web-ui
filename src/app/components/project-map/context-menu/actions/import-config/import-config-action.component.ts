@@ -44,7 +44,6 @@ export class ImportConfigActionComponent {
         autoFocus: false,
         disableClose: false,
       });
-      let instance = dialogRef.componentInstance;
       dialogRef.afterClosed().subscribe({
         next: (configType: string) => {
           if (!configType) {

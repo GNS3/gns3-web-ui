@@ -1,8 +1,7 @@
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Input, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject, input, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
-import { DeviceDetectorService } from 'ngx-device-detector';
 import { Node } from '../../../../../cartography/models/node';
 import { Controller } from '@models/controller';
 import { NodeService } from '@services/node.service';
@@ -20,7 +19,6 @@ import * as ipaddr from 'ipaddr.js';
 export class ConsoleDeviceActionBrowserComponent {
   private toasterService = inject(ToasterService);
   private nodeService = inject(NodeService);
-  private deviceService = inject(DeviceDetectorService);
   private protocolHandlerService = inject(ProtocolHandlerService);
   private cd = inject(ChangeDetectorRef);
 

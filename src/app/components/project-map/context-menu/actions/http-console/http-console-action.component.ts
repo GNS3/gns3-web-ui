@@ -6,9 +6,7 @@ import { Node } from '../../../../../cartography/models/node';
 import { Controller } from '@models/controller';
 import { Project } from '@models/project';
 import { NodeConsoleService } from '@services/nodeConsole.service';
-import { VncConsoleService } from '@services/vnc-console.service';
 import { ToasterService } from '@services/toaster.service';
-import { Router } from '@angular/router';
 import { MapSettingsService } from '@services/mapsettings.service';
 
 @Component({
@@ -19,9 +17,7 @@ import { MapSettingsService } from '@services/mapsettings.service';
 })
 export class HttpConsoleActionComponent {
   private nodeConsoleService = inject(NodeConsoleService);
-  private vncConsoleService = inject(VncConsoleService);
   private toasterService = inject(ToasterService);
-  private router = inject(Router);
   private mapSettingsService = inject(MapSettingsService);
   private cdr = inject(ChangeDetectorRef);
 

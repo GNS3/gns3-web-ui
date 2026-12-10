@@ -16,7 +16,6 @@ import {
   Component,
   OnInit,
   QueryList,
-  ViewChild,
   ViewChildren,
   inject,
   signal,
@@ -25,8 +24,8 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { RouterModule, ActivatedRoute, Router } from '@angular/router';
-import { MatSort, MatSortModule, Sort } from '@angular/material/sort';
+import { RouterModule, ActivatedRoute } from '@angular/router';
+import { MatSort, MatSortModule } from '@angular/material/sort';
 import { MatDialogModule, MatDialog } from '@angular/material/dialog';
 import { MatTableModule, MatTableDataSource } from '@angular/material/table';
 import { MatPaginator } from '@angular/material/paginator';
@@ -50,10 +49,6 @@ import {
   GroupDetailDialogComponent,
   GroupDetailDialogData,
 } from '@components/group-management/group-detail-dialog/group-detail-dialog.component';
-import {
-  AiProfileDialogComponent,
-  AiProfileDialogData,
-} from '@components/user-management/ai-profile-dialog/ai-profile-dialog.component';
 import {
   GroupAiProfileDialogComponent,
   GroupAiProfileDialogData,

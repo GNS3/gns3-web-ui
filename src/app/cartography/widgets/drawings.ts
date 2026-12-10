@@ -1,6 +1,5 @@
 import { EventEmitter, Injectable } from '@angular/core';
 import { drag } from 'd3-drag';
-import { select } from 'd3-selection';
 
 import { Draggable } from '../events/draggable';
 import { DrawingContextMenu } from '../events/event-source';

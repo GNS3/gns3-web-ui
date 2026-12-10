@@ -2,7 +2,6 @@ import { Injectable } from '@angular/core';
 import { Template } from '@models/template';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { map, shareReplay } from 'rxjs/operators';
-import { forkJoin } from 'rxjs';
 import { Node } from '../cartography/models/node';
 import { Controller } from '@models/controller';
 import { Symbol } from '@models/symbol';

@@ -151,48 +151,6 @@ describe('AiChatService', () => {
     });
   });
 
-  describe('createChatError', () => {
-    it('should create UNAUTHORIZED error for 401 status', () => {
-      const error = { status: 401, message: 'Unauthorized' };
-      const chatError = (service as any).createChatError(error);
-
-      expect(chatError.type).toBe(ChatErrorType.UNAUTHORIZED);
-      expect(chatError.message).toBe('Unauthorized access');
-    });
-
-    it('should create SESSION_NOT_FOUND error for 404 status', () => {
-      const error = { status: 404, message: 'Not found' };
-      const chatError = (service as any).createChatError(error);
-
-      expect(chatError.type).toBe(ChatErrorType.SESSION_NOT_FOUND);
-      expect(chatError.message).toBe('Session not found');
-    });
-
-    it('should create NETWORK_ERROR for fetch errors', () => {
-      const error = { message: 'fetch failed' };
-      const chatError = (service as any).createChatError(error);
-
-      expect(chatError.type).toBe(ChatErrorType.NETWORK_ERROR);
-      expect(chatError.message).toBe('Network connection failed');
-    });
-
-    it('should create UNKNOWN_ERROR for other errors', () => {
-      const error = { message: 'Some other error' };
-      const chatError = (service as any).createChatError(error);
-
-      expect(chatError.type).toBe(ChatErrorType.UNKNOWN_ERROR);
-      expect(chatError.message).toBe('Some other error');
-    });
-
-    it('should handle error without message', () => {
-      const error = { status: 500 };
-      const chatError = (service as any).createChatError(error);
-
-      expect(chatError.type).toBe(ChatErrorType.UNKNOWN_ERROR);
-      expect(chatError.message).toBe('Unknown error');
-    });
-  });
-
   describe('getSessions', () => {
     it('should call httpController.get with correct URL', () => {
       const mockSessions: ChatSession[] = [];

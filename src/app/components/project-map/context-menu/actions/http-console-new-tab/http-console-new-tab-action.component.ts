@@ -2,7 +2,6 @@ import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
-import { NodeConsoleService } from '@services/nodeConsole.service';
 import { VncConsoleService } from '@services/vnc-console.service';
 import { ToasterService } from '@services/toaster.service';
 import { Node } from '../../../../../cartography/models/node';
@@ -16,7 +15,6 @@ import { Router } from '@angular/router';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HttpConsoleNewTabActionComponent {
-  private nodeConsoleService = inject(NodeConsoleService);
   private vncConsoleService = inject(VncConsoleService);
   private toasterService = inject(ToasterService);
   private router = inject(Router);

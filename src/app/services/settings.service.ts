@@ -1,5 +1,4 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
 import { UserPreferencesService } from './user-preferences.service';
 
 export interface Settings {

@@ -483,16 +483,6 @@ export class TemplateComponent implements OnInit, OnDestroy {
     this.cd.markForCheck();
   }
 
-  private getCreatingNodeScreenPosition(node: CreatingNodeState) {
-    const k = this.context.transformation.k;
-    const zeroZero = this.context.getZeroZeroTransformationPoint();
-
-    const screenX = node.x * k + zeroZero.x + this.context.transformation.x;
-    const screenY = node.y * k + zeroZero.y + this.context.transformation.y;
-
-    return { x: screenX, y: screenY };
-  }
-
   private startNodeCreation(creationId: string, computeId: string) {
     const node = this.creatingNodes().get(creationId);
     if (!node) {

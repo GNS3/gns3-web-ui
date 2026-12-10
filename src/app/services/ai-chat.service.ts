@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
-import { Observable, Observer, throwError, BehaviorSubject } from 'rxjs';
-import { catchError, map, tap, finalize } from 'rxjs/operators';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { Observable, throwError, BehaviorSubject } from 'rxjs';
+import { catchError } from 'rxjs/operators';
 import { HttpController } from './http-controller.service';
 import { ControllerService } from './controller.service';
 import { Controller } from '@models/controller';
@@ -11,8 +11,6 @@ import {
   ConversationHistory,
   ChatRequest,
   RenameSessionRequest,
-  ChatErrorType,
-  ChatError,
 } from '@models/ai-chat.interface';
 
 /**
@@ -513,42 +511,5 @@ export class AiChatService {
     }
 
     return headers;
-  }
-
-  /**
-   * Create chat error object
-   * @param error Original error
-   * @returns Chat error
-   */
-  private createChatError(error: any): ChatError {
-    if (error.status === 401) {
-      return {
-        type: ChatErrorType.UNAUTHORIZED,
-        message: 'Unauthorized access',
-        details: error,
-      };
-    }
-
-    if (error.status === 404) {
-      return {
-        type: ChatErrorType.SESSION_NOT_FOUND,
-        message: 'Session not found',
-        details: error,
-      };
-    }
-
-    if (error.message && error.message.includes('fetch')) {
-      return {
-        type: ChatErrorType.NETWORK_ERROR,
-        message: 'Network connection failed',
-        details: error,
-      };
-    }
-
-    return {
-      type: ChatErrorType.UNKNOWN_ERROR,
-      message: error.message || 'Unknown error',
-      details: error,
-    };
   }
 }

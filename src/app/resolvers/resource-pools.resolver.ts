@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Router, Resolve, RouterStateSnapshot, ActivatedRouteSnapshot } from '@angular/router';
+import { Resolve, RouterStateSnapshot, ActivatedRouteSnapshot } from '@angular/router';
 import { Observable, from, throwError, catchError } from 'rxjs';
 import { switchMap } from 'rxjs/operators';
 import { ControllerService } from '@services/controller.service';

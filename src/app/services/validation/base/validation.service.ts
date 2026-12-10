@@ -1,5 +1,4 @@
-import { Injectable, signal } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Injectable } from '@angular/core';
 
 /**
  * Validation result type

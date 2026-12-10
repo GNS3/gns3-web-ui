@@ -16,7 +16,6 @@ import { DrawingsDataSource } from '../../../cartography/datasources/drawings-da
 import { DrawingsEventSource } from '../../../cartography/events/drawings-event-source';
 import { TextAddedDataEvent } from '../../../cartography/events/event-source';
 import { DefaultDrawingsFactory } from '../../../cartography/helpers/default-drawings-factory';
-import { Context } from '../../../cartography/models/context';
 import { Drawing } from '../../../cartography/models/drawing';
 import { TextElement } from '../../../cartography/models/drawings/text-element';
 import { Project } from '@models/project';
@@ -42,7 +41,6 @@ export class TextAddedComponent implements OnInit, OnDestroy {
   private drawingsEventSource = inject(DrawingsEventSource);
   private drawingsFactory = inject(DefaultDrawingsFactory);
   private mapDrawingToSvgConverter = inject(MapDrawingToSvgConverter);
-  private context = inject(Context);
   private toasterService = inject(ToasterService);
   private cdr = inject(ChangeDetectorRef);
 

@@ -21,11 +21,10 @@ import { FloatingWindowResizeHandlesComponent } from '../../floating-window/floa
 import { clampRect, clampWindowSize } from '../../floating-window/floating-window-geometry';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
-import { environment } from '../../../../environments/environment';
 
 import { Project } from '@models/project';
 import { Controller } from '@models/controller';
-import { ChatMessage, ChatSession, ChatEvent, ToolCall, ToolResult } from '@models/ai-chat.interface';
+import { ChatMessage, ChatSession, ChatEvent, ToolCall } from '@models/ai-chat.interface';
 import { LLMModelConfigWithSource, CopilotMode } from '@models/ai-profile';
 import { AiChatService } from '@services/ai-chat.service';
 import { ControllerService } from '@services/controller.service';
@@ -33,7 +32,7 @@ import { AiProfilesService } from '@services/ai-profiles.service';
 import { LoginService } from '@services/login.service';
 import { ToasterService } from '@services/toaster.service';
 import { AiChatStore } from '../../../stores/ai-chat.store';
-import { getModelDisplayName, shortenModelName } from '@utils/ai-profile.util';
+import { shortenModelName } from '@utils/ai-profile.util';
 import { ChatSessionListComponent } from './chat-session-list.component';
 import { ChatMessageListComponent } from './chat-message-list.component';
 import { ChatInputAreaComponent } from './chat-input-area.component';
@@ -69,9 +68,6 @@ interface HttpErrorLike {
 })
 export class AiChatComponent implements OnInit, OnDestroy, OnChanges {
   // Layout constants
-  private static readonly TOOLBAR_HEIGHT_DESKTOP = 64;
-  private static readonly TOOLBAR_HEIGHT_MOBILE = 56;
-  private static readonly MOBILE_BREAKPOINT = 768;
   private static readonly MIN_PANEL_WIDTH = 500;
   private static readonly MIN_PANEL_HEIGHT = 400;
 

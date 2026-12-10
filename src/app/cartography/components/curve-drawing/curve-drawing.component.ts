@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject, input, OnDestroy, OnInit } from '@angular/core';
 import { select, Selection } from 'd3-selection';
-import { line, curveCatmullRom } from 'd3-shape';
 import { Subscription } from 'rxjs';
 import { DrawingsDataSource } from '../../datasources/drawings-datasource';
 import { DrawingsEventSource } from '../../events/drawings-event-source';
@@ -122,7 +121,6 @@ export class CurveDrawingComponent implements OnInit, OnDestroy {
   }
 
   private getCanvasCoordinates(event: MouseEvent): [number, number] {
-    const node = this.canvasGroup.node();
     const transform = this.context.transformation;
     const zeroZero = this.context.getZeroZeroTransformationPoint();
 

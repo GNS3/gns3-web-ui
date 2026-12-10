@@ -6,7 +6,6 @@ import { MatDialog } from '@angular/material/dialog';
 import { Node } from '../../../../../cartography/models/node';
 import { Controller } from '@models/controller';
 import { IdlePCDialogComponent } from '@components/project-map/context-menu/dialogs/idle-pc-dialog/idle-pc-dialog.component';
-import { NodeService } from '@services/node.service';
 
 @Component({
   selector: 'app-idle-pc-action',
@@ -15,7 +14,6 @@ import { NodeService } from '@services/node.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class IdlePcActionComponent {
-  private nodeService = inject(NodeService);
   private dialog = inject(MatDialog);
 
   readonly controller = input<Controller>(undefined);

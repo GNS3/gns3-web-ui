@@ -100,7 +100,6 @@ export class GraphLayout implements Widget {
 
     drawingBodies.each(function (drawing: MapDrawing, index, elements) {
       const groupElement = elements[index];
-      const isSelected = drawing.element && this.selectionManager.isSelected(drawing);
       const group = d3.select(groupElement);
 
       // Update curve path selection state

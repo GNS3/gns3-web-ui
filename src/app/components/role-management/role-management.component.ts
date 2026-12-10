@@ -16,7 +16,6 @@ import {
   Component,
   OnInit,
   QueryList,
-  ViewChild,
   ViewChildren,
   inject,
   signal,
@@ -37,7 +36,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatDialogModule, MatDialog } from '@angular/material/dialog';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { ActivatedRoute, Router, RouterModule } from '@angular/router';
+import { ActivatedRoute, RouterModule } from '@angular/router';
 import { ProgressService } from '../../common/progress/progress.service';
 import { ControllerService } from '@services/controller.service';
 import { ToasterService } from '@services/toaster.service';
@@ -74,7 +73,6 @@ import { forkJoin } from 'rxjs';
 })
 export class RoleManagementComponent implements OnInit, AfterViewInit {
   private route = inject(ActivatedRoute);
-  private router = inject(Router);
   private roleService = inject(RoleService);
   private progressService = inject(ProgressService);
   private controllerService = inject(ControllerService);
@@ -142,7 +140,7 @@ export class RoleManagementComponent implements OnInit, AfterViewInit {
   }
 
   addRole() {
-    const dialogRef = this.dialog
+    this.dialog
       .open(AddRoleDialogComponent, {
         panelClass: ['base-dialog-panel', 'dialog-small-panel'],
         autoFocus: false,

@@ -11,7 +11,6 @@ import { SymbolService } from '@services/symbol.service';
 import { ToasterService } from '@services/toaster.service';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { forkJoin } from 'rxjs';
-import { environment } from 'environments/environment';
 
 @Component({
   standalone: true,

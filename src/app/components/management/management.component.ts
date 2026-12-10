@@ -12,7 +12,7 @@
  */
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit, computed, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ActivatedRoute, Route, Router, RouterModule } from '@angular/router';
+import { ActivatedRoute, Route, RouterModule } from '@angular/router';
 import { MatTabsModule } from '@angular/material/tabs';
 import { MatIconModule } from '@angular/material/icon';
 import { Controller } from '@models/controller';
@@ -30,7 +30,6 @@ import { routeDataAllows } from '../../guards/route-privileges';
 })
 export class ManagementComponent implements OnInit {
   private route = inject(ActivatedRoute);
-  private router = inject(Router);
   private controllerService = inject(ControllerService);
   private toasterService = inject(ToasterService);
   private permissionService = inject(PermissionService);

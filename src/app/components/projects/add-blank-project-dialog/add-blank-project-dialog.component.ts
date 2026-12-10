@@ -26,7 +26,6 @@ import { ProjectService } from '@services/project.service';
 import { ToasterService } from '@services/toaster.service';
 import { MapSettingsService } from '@services/mapsettings.service';
 import { ResourcePoolsService } from '@services/resource-pools.service';
-import { PermissionService } from '@services/permission.service';
 import { ProjectNameValidator } from '../models/projectNameValidator';
 
 @Component({
@@ -54,7 +53,6 @@ export class AddBlankProjectDialogComponent implements OnInit {
   private readonly toasterService = inject(ToasterService);
   private readonly mapSettingsService = inject(MapSettingsService);
   private readonly resourcePoolsService = inject(ResourcePoolsService);
-  private readonly permissionService = inject(PermissionService);
   private readonly projectNameValidator = inject(ProjectNameValidator);
   private readonly cd = inject(ChangeDetectorRef);
 

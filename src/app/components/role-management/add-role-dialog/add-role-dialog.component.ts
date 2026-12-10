@@ -12,21 +12,12 @@
  */
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Inject, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import {
-  ReactiveFormsModule,
-  UntypedFormBuilder,
-  UntypedFormControl,
-  UntypedFormGroup,
-  Validators,
-} from '@angular/forms';
+import { ReactiveFormsModule, UntypedFormBuilder, UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogRef, MatDialogModule } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { Controller } from '@models/controller';
-import { GroupNameValidator } from '@components/group-management/add-group-dialog/GroupNameValidator';
-import { GroupService } from '@services/group.service';
-import { groupNameAsyncValidator } from '@components/group-management/add-group-dialog/groupNameAsyncValidator';
 
 @Component({
   standalone: true,

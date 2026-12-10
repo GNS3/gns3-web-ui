@@ -9,7 +9,6 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatOptionModule } from '@angular/material/core';
 import { MatButtonModule } from '@angular/material/button';
 import { Controller } from '@models/controller';
-import { ControllerDatabase } from '@services/controller.database';
 import { ControllerService } from '@services/controller.service';
 import { ToasterService } from '@services/toaster.service';
 import { ChangeDetectorRef } from '@angular/core';
@@ -33,7 +32,6 @@ import { ChangeDetectorRef } from '@angular/core';
 })
 export class DirectLinkComponent implements OnInit {
   private controllerService = inject(ControllerService);
-  private controllerDatabase = inject(ControllerDatabase);
   private route = inject(ActivatedRoute);
   private router = inject(Router);
   private toasterService = inject(ToasterService);

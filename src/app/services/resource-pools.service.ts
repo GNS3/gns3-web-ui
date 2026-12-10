@@ -1,10 +1,10 @@
 import { Injectable } from '@angular/core';
 import { Controller } from '@models/controller';
-import { Observable, of, forkJoin } from 'rxjs';
+import { Observable, forkJoin } from 'rxjs';
 import { ResourcePool } from '@models/resourcePools/ResourcePool';
 import { HttpController } from '@services/http-controller.service';
 import { Resource } from '@models/resourcePools/Resource';
-import { filter, map, mergeAll, switchMap, tap } from 'rxjs/operators';
+import { map, switchMap } from 'rxjs/operators';
 import { Project } from '@models/project';
 import { ProjectService } from '@services/project.service';
 

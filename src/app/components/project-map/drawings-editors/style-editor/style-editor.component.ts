@@ -17,7 +17,6 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { DrawingToMapDrawingConverter } from '../../../../cartography/converters/map/drawing-to-map-drawing-converter';
 import { MapDrawingToSvgConverter } from '../../../../cartography/converters/map/map-drawing-to-svg-converter';
 import { DrawingsDataSource } from '../../../../cartography/datasources/drawings-datasource';
-import { QtDasharrayFixer } from '../../../../cartography/helpers/qt-dasharray-fixer';
 import { Drawing } from '../../../../cartography/models/drawing';
 import { CurveElement, CurveType } from '../../../../cartography/models/drawings/curve-element';
 import { EllipseElement } from '../../../../cartography/models/drawings/ellipse-element';
@@ -57,7 +56,6 @@ export class StyleEditorDialogComponent implements OnInit {
   private toasterService = inject(ToasterService);
   private nonNegativeValidator = inject(NonNegativeValidator);
   private rotationValidator = inject(RotationValidator);
-  private qtDasharrayFixer = inject(QtDasharrayFixer);
   private cd = inject(ChangeDetectorRef);
 
   readonly isApplying = signal(false);
@@ -99,7 +97,6 @@ export class StyleEditorDialogComponent implements OnInit {
   }
 
   ngOnInit() {
-    let dasharray_find_value;
     this.element = new ElementData();
     if (this.drawing.element instanceof RectElement || this.drawing.element instanceof EllipseElement) {
       this.element.fill = this.drawing.element.fill;
