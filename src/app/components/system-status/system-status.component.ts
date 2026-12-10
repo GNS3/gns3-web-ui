@@ -146,6 +146,12 @@ export class SystemStatusComponent implements OnInit, OnDestroy {
       iou: 'IOL',
       docker: 'Docker',
       vpcs: 'VPCS',
+      cloud: 'Cloud',
+      nat: 'NAT',
+      ethernet_hub: 'Ethernet hub',
+      ethernet_switch: 'Ethernet switch',
+      frame_relay_switch: 'Frame relay switch',
+      atm_switch: 'ATM switch',
     };
     return labels[type] || type;
   }
