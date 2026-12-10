@@ -757,6 +757,7 @@ export class MarkerManagerComponent implements OnInit, OnDestroy {
     // with the user before sending the PUT so they can back out.
     const origDlt = editing ? this.definitions().find((d) => d.name === editing)?.data_link_type ?? null : null;
     const dltChanged = !!editing && origDlt !== (v.data_link_type ?? null);
+    if (dltChanged && !v.data_link_type) body.data_link_type = 'DLT_EN10MB';
     const done = () => {
       this.submittingDefinition.set(false);
       this.toasterService.success(`Marker definition "${body.name}" ${editing ? 'updated' : 'created'}.`);

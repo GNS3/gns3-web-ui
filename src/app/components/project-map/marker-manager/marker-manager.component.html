@@ -89,6 +89,7 @@
                 <mat-form-field appearance="outline" subscriptSizing="dynamic" class="form-field">
                   <mat-label>Serial encapsulation</mat-label>
                   <mat-select formControlName="data_link_type" placeholder="Ethernet only">
+                    <mat-option [value]="null">Ethernet only</mat-option>
                     @for (dlt of serialDataLinkTypes; track dlt.value) {
                     <mat-option [value]="dlt.value">{{ dlt.label }}</mat-option>
                     }
