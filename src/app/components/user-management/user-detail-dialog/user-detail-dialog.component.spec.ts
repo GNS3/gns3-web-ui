@@ -216,6 +216,13 @@ describe('UserDetailDialogComponent', () => {
       expect(component.editUserForm.get('email')).toBeTruthy();
     });
 
+    it('should not require an email', () => {
+      component.user = { ...mockUser, email: undefined };
+      component.ngOnInit();
+
+      expect(component.editUserForm.get('email')?.hasError('required')).toBe(false);
+    });
+
     it('should create form with full_name field', () => {
       component.ngOnInit();
       expect(component.editUserForm.get('full_name')).toBeTruthy();
