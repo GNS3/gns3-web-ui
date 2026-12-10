@@ -47,6 +47,9 @@ export class ImportConfigActionComponent {
       let instance = dialogRef.componentInstance;
       dialogRef.afterClosed().subscribe({
         next: (configType: string) => {
+          if (!configType) {
+            return;
+          }
           this.configType = configType;
           this.cdr.markForCheck();
           this.fileInput().nativeElement.click();
