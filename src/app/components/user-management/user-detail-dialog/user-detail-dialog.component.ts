@@ -1,6 +1,13 @@
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Inject, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule, ReactiveFormsModule, UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
+import {
+  AbstractControl,
+  FormsModule,
+  ReactiveFormsModule,
+  UntypedFormControl,
+  UntypedFormGroup,
+  Validators,
+} from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { MatDialogRef, MAT_DIALOG_DATA, MatDialogModule, MatDialog } from '@angular/material/dialog';
 import { MatTableModule, MatTableDataSource } from '@angular/material/table';
@@ -119,10 +126,17 @@ export class UserDetailDialogComponent implements OnInit {
   }
 
   initForm() {
+    // A username the server already holds (e.g. "john.doe" from a directory)
+    // must not block other edits: only check the pattern when it is changed.
+    const usernamePattern = Validators.pattern('[a-zA-Z0-9_-]+$');
     this.editUserForm = new UntypedFormGroup({
       username: new UntypedFormControl(
         this.user.username,
-        [Validators.required, Validators.minLength(3), Validators.pattern('[a-zA-Z0-9_-]+$')],
+        [
+          Validators.required,
+          Validators.minLength(3),
+          (control: AbstractControl) => (control.value === this.user.username ? null : usernamePattern(control)),
+        ],
         [userNameAsyncValidator(this.controller, this.userService, this.user.username)],
       ),
       full_name: new UntypedFormControl(this.user.full_name),

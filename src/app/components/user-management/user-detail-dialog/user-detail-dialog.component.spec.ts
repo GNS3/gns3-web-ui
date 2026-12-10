@@ -223,6 +223,16 @@ describe('UserDetailDialogComponent', () => {
       expect(component.editUserForm.get('email')?.hasError('required')).toBe(false);
     });
 
+    it('should accept an existing username with a dot but check a changed one', () => {
+      component.user = { ...mockUser, username: 'john.doe' };
+      component.ngOnInit();
+      const username = component.editUserForm.get('username');
+
+      expect(username?.hasError('pattern')).toBe(false);
+      username?.setValue('jane.doe');
+      expect(username?.hasError('pattern')).toBe(true);
+    });
+
     it('should create form with full_name field', () => {
       component.ngOnInit();
       expect(component.editUserForm.get('full_name')).toBeTruthy();
