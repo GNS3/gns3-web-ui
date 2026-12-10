@@ -307,15 +307,16 @@ describe('ConsoleDeviceActionBrowserComponent', () => {
       );
     });
 
-    it('should use auxiliary port when auxiliary is true', () => {
+    it('should open the auxiliary console with its own port and type', () => {
       const mockNode = createMockNode({
         console_host: '192.168.1.1',
         console: 5000,
-        console_type: 'telnet',
+        console_type: 'vnc',
+        aux: 5002,
+        aux_type: 'telnet',
         name: 'Router1',
         project_id: '2cb4374b-ad11-49fc-a814-0da0a34e82f4',
         node_id: '1034b8d1-27da-42cb-b3eb-1d3728230084',
-        properties: { aux: 5002 } as any,
       });
 
       fixture.componentRef.setInput('controller', mockController);
@@ -350,10 +351,11 @@ describe('ConsoleDeviceActionBrowserComponent', () => {
       );
     });
 
-    it('should show error when auxiliary port is undefined', () => {
+    it('should show error when the node has no auxiliary console', () => {
       const mockNode = createMockNode({
         console_type: 'telnet',
-        properties: { aux: undefined } as any,
+        aux: null,
+        aux_type: 'none',
       });
 
       fixture.componentRef.setInput('controller', mockController);
