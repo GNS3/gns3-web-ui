@@ -227,6 +227,7 @@ export class AddDockerTemplateComponent implements OnInit {
 
     this.dockerService.addTemplate(controller, template).subscribe({
       next: () => {
+        this.toasterService.success('Template added successfully');
         this.goBack();
       },
       error: (err) => {

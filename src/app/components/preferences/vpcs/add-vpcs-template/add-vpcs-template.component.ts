@@ -116,6 +116,7 @@ export class AddVpcsTemplateComponent implements OnInit {
 
           this.vpcsService.addTemplate(this.controller, vpcsTemplate).subscribe({
             next: () => {
+              this.toasterService.success('Template added successfully');
               this.goBack();
             },
             error: (err) => {

@@ -109,6 +109,7 @@ export class EthernetHubsAddTemplateComponent implements OnInit {
 
           this.builtInTemplatesService.addTemplate(this.controller, ethernetHubTemplate).subscribe({
             next: () => {
+              this.toasterService.success('Template added successfully');
               this.goBack();
             },
             error: (err) => {

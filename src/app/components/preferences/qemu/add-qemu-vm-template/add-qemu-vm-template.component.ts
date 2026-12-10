@@ -311,6 +311,7 @@ export class AddQemuVmTemplateComponent implements OnInit, OnDestroy {
 
       this.qemuService.addTemplate(this.controller(), template).subscribe({
         next: () => {
+          this.toasterService.success('Template added successfully');
           this.goBack();
         },
         error: (err) => {

@@ -81,6 +81,7 @@ describe('AddVpcsTemplateComponent', () => {
     };
 
     mockToasterService = {
+      success: vi.fn(),
       error: vi.fn(),
     };
 
@@ -234,6 +235,16 @@ describe('AddVpcsTemplateComponent', () => {
       await fixture.whenStable();
 
       expect(mockVpcsService.addTemplate).toHaveBeenCalled();
+    });
+
+    it('should confirm that the template was added', async () => {
+      component.templateNameForm.get('templateName').setValue('Test Template');
+      fixture.detectChanges();
+
+      component.addTemplate();
+      await fixture.whenStable();
+
+      expect(mockToasterService.success).toHaveBeenCalledWith('Template added successfully');
     });
 
     it('should navigate to goBack after successful template addition', async () => {
