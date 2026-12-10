@@ -104,7 +104,7 @@ export class ReadmeEditorComponent implements OnInit, OnDestroy {
           this.cd.markForCheck();
         }, 2000);
       },
-      error: (err) => {
+      error: () => {
         this.saveStatus.set('error');
         this.cd.markForCheck();
 

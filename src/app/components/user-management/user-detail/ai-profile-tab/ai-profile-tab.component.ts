@@ -270,7 +270,7 @@ export class AiProfileTabComponent implements OnInit, OnDestroy {
         },
         error: (error) => {
           if (error.status === 409) {
-            this.handleConflict(error);
+            this.handleConflict();
           } else {
             this.handleError(error, 'Failed to update configuration');
           }
@@ -375,7 +375,7 @@ export class AiProfileTabComponent implements OnInit, OnDestroy {
             this.settingDefault$.next(new Set(this.settingDefaultConfigs));
 
             if (error.status === 409) {
-              this.handleConflict(error);
+              this.handleConflict();
             } else {
               this.handleError(error, 'Failed to remove default configuration');
             }
@@ -406,7 +406,7 @@ export class AiProfileTabComponent implements OnInit, OnDestroy {
             this.settingDefault$.next(new Set(this.settingDefaultConfigs));
 
             if (error.status === 409) {
-              this.handleConflict(error);
+              this.handleConflict();
             } else {
               this.handleError(error, 'Failed to set default configuration');
             }
@@ -438,7 +438,7 @@ export class AiProfileTabComponent implements OnInit, OnDestroy {
   /**
    * Handle 409 conflict error
    */
-  private handleConflict(error: any): void {
+  private handleConflict(): void {
     // Reload data
     this.loadConfigs();
     this.showWarning('Data has been modified by another user, auto-refreshed');

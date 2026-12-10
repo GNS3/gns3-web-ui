@@ -5,7 +5,7 @@ import { ResourcePoolsService } from '@services/resource-pools.service';
 import { Controller } from '@models/controller';
 import { ResourcePool } from '@models/resourcePools/ResourcePool';
 import { of, Observable } from 'rxjs';
-import { ActivatedRouteSnapshot, RouterStateSnapshot } from '@angular/router';
+import { ActivatedRouteSnapshot } from '@angular/router';
 
 /**
  * Helper function to create mock Controller
@@ -108,13 +108,12 @@ describe('ResourcePoolsResolver', () => {
             controller_id: controllerId,
             pool_id: poolId,
           });
-          const mockState = {} as RouterStateSnapshot;
 
           mockControllerService.get.mockResolvedValue(mockController);
           mockResourcePoolsService.get.mockReturnValue(of(mockResourcePool));
 
           // Act
-          const result = resolver.resolve(mockRoute, mockState);
+          const result = resolver.resolve(mockRoute);
 
           // Assert
           await new Promise<void>((resolve) => {
@@ -136,13 +135,12 @@ describe('ResourcePoolsResolver', () => {
       it('should extract controller_id from route params', async () => {
         // Arrange
         const mockRoute = createMockRouteSnapshot({ controller_id: '42', pool_id: 'pool-1' });
-        const mockState = {} as RouterStateSnapshot;
 
         mockControllerService.get.mockResolvedValue(mockController);
         mockResourcePoolsService.get.mockReturnValue(of(mockResourcePool));
 
         // Act
-        const result = resolver.resolve(mockRoute, mockState);
+        const result = resolver.resolve(mockRoute);
 
         // Assert
         await new Promise<void>((resolve) => {
@@ -158,13 +156,12 @@ describe('ResourcePoolsResolver', () => {
       it('should extract pool_id from route params', async () => {
         // Arrange
         const mockRoute = createMockRouteSnapshot({ controller_id: '1', pool_id: 'test-pool' });
-        const mockState = {} as RouterStateSnapshot;
 
         mockControllerService.get.mockResolvedValue(mockController);
         mockResourcePoolsService.get.mockReturnValue(of(mockResourcePool));
 
         // Act
-        const result = resolver.resolve(mockRoute, mockState);
+        const result = resolver.resolve(mockRoute);
 
         // Assert
         await new Promise<void>((resolve) => {
@@ -182,13 +179,12 @@ describe('ResourcePoolsResolver', () => {
       it('should call controllerService.get with parsed controller ID', async () => {
         // Arrange
         const mockRoute = createMockRouteSnapshot({ controller_id: '123', pool_id: 'pool-1' });
-        const mockState = {} as RouterStateSnapshot;
 
         mockControllerService.get.mockResolvedValue(mockController);
         mockResourcePoolsService.get.mockReturnValue(of(mockResourcePool));
 
         // Act
-        const result = resolver.resolve(mockRoute, mockState);
+        const result = resolver.resolve(mockRoute);
 
         // Assert
         await new Promise<void>((resolve) => {
@@ -205,13 +201,12 @@ describe('ResourcePoolsResolver', () => {
       it('should call resourcePoolsService.get with controller and pool ID', async () => {
         // Arrange
         const mockRoute = createMockRouteSnapshot({ controller_id: '1', pool_id: 'main-pool' });
-        const mockState = {} as RouterStateSnapshot;
 
         mockControllerService.get.mockResolvedValue(mockController);
         mockResourcePoolsService.get.mockReturnValue(of(mockResourcePool));
 
         // Act
-        const result = resolver.resolve(mockRoute, mockState);
+        const result = resolver.resolve(mockRoute);
 
         // Assert
         await new Promise<void>((resolve) => {
@@ -230,13 +225,12 @@ describe('ResourcePoolsResolver', () => {
       it('should handle controllerService.get errors', async () => {
         // Arrange
         const mockRoute = createMockRouteSnapshot({ controller_id: '1', pool_id: 'pool-1' });
-        const mockState = {} as RouterStateSnapshot;
 
         const error = new Error('Controller not found');
         mockControllerService.get.mockRejectedValue(error);
 
         // Act
-        const result = resolver.resolve(mockRoute, mockState);
+        const result = resolver.resolve(mockRoute);
 
         // Assert
         await new Promise<void>((resolve) => {
@@ -257,7 +251,6 @@ describe('ResourcePoolsResolver', () => {
       it('should handle resourcePoolsService.get errors', async () => {
         // Arrange
         const mockRoute = createMockRouteSnapshot({ controller_id: '1', pool_id: 'pool-1' });
-        const mockState = {} as RouterStateSnapshot;
 
         mockControllerService.get.mockResolvedValue(mockController);
 
@@ -268,7 +261,7 @@ describe('ResourcePoolsResolver', () => {
         mockResourcePoolsService.get.mockReturnValue(errorObservable);
 
         // Act
-        const result = resolver.resolve(mockRoute, mockState);
+        const result = resolver.resolve(mockRoute);
 
         // Assert
         await new Promise<void>((resolve) => {
@@ -289,13 +282,12 @@ describe('ResourcePoolsResolver', () => {
       it('should handle both controller and pool service errors', async () => {
         // Arrange
         const mockRoute = createMockRouteSnapshot({ controller_id: '1', pool_id: 'pool-1' });
-        const mockState = {} as RouterStateSnapshot;
 
         const error = new Error('Service unavailable');
         mockControllerService.get.mockRejectedValue(error);
 
         // Act
-        const result = resolver.resolve(mockRoute, mockState);
+        const result = resolver.resolve(mockRoute);
 
         // Assert
         await new Promise<void>((resolve) => {
@@ -318,13 +310,12 @@ describe('ResourcePoolsResolver', () => {
       it('should handle non-numeric controller_id', async () => {
         // Arrange
         const mockRoute = createMockRouteSnapshot({ controller_id: 'abc', pool_id: 'pool-1' });
-        const mockState = {} as RouterStateSnapshot;
 
         mockControllerService.get.mockResolvedValue(mockController);
         mockResourcePoolsService.get.mockReturnValue(of(mockResourcePool));
 
         // Act
-        const result = resolver.resolve(mockRoute, mockState);
+        const result = resolver.resolve(mockRoute);
 
         // Assert
         await new Promise<void>((resolve) => {
@@ -341,13 +332,12 @@ describe('ResourcePoolsResolver', () => {
       it('should handle missing controller_id parameter', async () => {
         // Arrange
         const mockRoute = createMockRouteSnapshot({ controller_id: null, pool_id: 'pool-1' });
-        const mockState = {} as RouterStateSnapshot;
 
         mockControllerService.get.mockResolvedValue(mockController);
         mockResourcePoolsService.get.mockReturnValue(of(mockResourcePool));
 
         // Act
-        const result = resolver.resolve(mockRoute, mockState);
+        const result = resolver.resolve(mockRoute);
 
         // Assert
         await new Promise<void>((resolve) => {
@@ -364,13 +354,12 @@ describe('ResourcePoolsResolver', () => {
       it('should handle missing pool_id parameter', async () => {
         // Arrange
         const mockRoute = createMockRouteSnapshot({ controller_id: '1', pool_id: null });
-        const mockState = {} as RouterStateSnapshot;
 
         mockControllerService.get.mockResolvedValue(mockController);
         mockResourcePoolsService.get.mockReturnValue(of(mockResourcePool));
 
         // Act
-        const result = resolver.resolve(mockRoute, mockState);
+        const result = resolver.resolve(mockRoute);
 
         // Assert
         await new Promise<void>((resolve) => {
@@ -388,13 +377,12 @@ describe('ResourcePoolsResolver', () => {
         // Note: paramMap.get() returns null for empty strings in Angular
         // Empty string parameters are treated as missing
         const mockRoute = createMockRouteSnapshot({ controller_id: '', pool_id: '' });
-        const mockState = {} as RouterStateSnapshot;
 
         mockControllerService.get.mockResolvedValue(mockController);
         mockResourcePoolsService.get.mockReturnValue(of(mockResourcePool));
 
         // Act
-        const result = resolver.resolve(mockRoute, mockState);
+        const result = resolver.resolve(mockRoute);
 
         // Assert
         await new Promise<void>((resolve) => {
@@ -415,13 +403,12 @@ describe('ResourcePoolsResolver', () => {
       it('should return a cold Observable that emits once', async () => {
         // Arrange
         const mockRoute = createMockRouteSnapshot({ controller_id: '1', pool_id: 'pool-1' });
-        const mockState = {} as RouterStateSnapshot;
 
         mockControllerService.get.mockResolvedValue(mockController);
         mockResourcePoolsService.get.mockReturnValue(of(mockResourcePool));
 
         // Act
-        const result = resolver.resolve(mockRoute, mockState);
+        const result = resolver.resolve(mockRoute);
 
         // Assert
         const emissions: ResourcePool[] = [];
@@ -441,13 +428,12 @@ describe('ResourcePoolsResolver', () => {
       it('should complete the Observable after emitting resource pool', async () => {
         // Arrange
         const mockRoute = createMockRouteSnapshot({ controller_id: '1', pool_id: 'pool-1' });
-        const mockState = {} as RouterStateSnapshot;
 
         mockControllerService.get.mockResolvedValue(mockController);
         mockResourcePoolsService.get.mockReturnValue(of(mockResourcePool));
 
         // Act
-        const result = resolver.resolve(mockRoute, mockState);
+        const result = resolver.resolve(mockRoute);
 
         // Assert
         let completed = false;
@@ -469,7 +455,6 @@ describe('ResourcePoolsResolver', () => {
       it('should handle the full happy path: get controller then get resource pool', async () => {
         // Arrange
         const mockRoute = createMockRouteSnapshot({ controller_id: '5', pool_id: 'main' });
-        const mockState = {} as RouterStateSnapshot;
 
         const expectedController = createMockController({ id: 5, name: 'Controller-5' });
         const expectedPool = createMockResourcePool({ resource_pool_id: 'main', name: 'Main Pool' });
@@ -478,7 +463,7 @@ describe('ResourcePoolsResolver', () => {
         mockResourcePoolsService.get.mockReturnValue(of(expectedPool));
 
         // Act
-        const result = resolver.resolve(mockRoute, mockState);
+        const result = resolver.resolve(mockRoute);
 
         // Assert
         await new Promise<void>((resolve) => {
@@ -496,7 +481,6 @@ describe('ResourcePoolsResolver', () => {
       it('should maintain call order: controllerService before resourcePoolsService', async () => {
         // Arrange
         const mockRoute = createMockRouteSnapshot({ controller_id: '1', pool_id: 'pool-1' });
-        const mockState = {} as RouterStateSnapshot;
 
         let callOrder: string[] = [];
         mockControllerService.get.mockImplementation(() => {
@@ -509,7 +493,7 @@ describe('ResourcePoolsResolver', () => {
         });
 
         // Act
-        const result = resolver.resolve(mockRoute, mockState);
+        const result = resolver.resolve(mockRoute);
 
         // Assert
         await new Promise<void>((resolve) => {

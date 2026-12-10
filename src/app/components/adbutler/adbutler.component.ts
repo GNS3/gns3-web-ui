@@ -61,7 +61,7 @@ export class AdbutlerComponent implements OnInit {
 
           this.isVisible.set(true);
         },
-        (error) => {}
+        () => {}
       );
 
     this.themeService.getActualTheme() === 'light'

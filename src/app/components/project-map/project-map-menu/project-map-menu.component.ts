@@ -587,7 +587,7 @@ export class ProjectMapMenuComponent implements OnInit, OnDestroy {
     this.isLocked = true;
     this.cdr.markForCheck();
     this.drawingService.lockAllNodes(this.controller(), this.project()).subscribe({
-      next: (res) => {
+      next: () => {
         this.toaster.success('All topology objects locked.');
         // Ensure update happens in next tick
         setTimeout(() => {
@@ -609,7 +609,7 @@ export class ProjectMapMenuComponent implements OnInit, OnDestroy {
     this.isLocked = false;
     this.cdr.markForCheck();
     this.drawingService.unLockAllNodes(this.controller(), this.project()).subscribe({
-      next: (res) => {
+      next: () => {
         this.toaster.success('All topology objects unlocked.');
         // Ensure update happens in next tick
         setTimeout(() => {

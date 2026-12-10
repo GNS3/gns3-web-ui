@@ -271,7 +271,7 @@ export class DefaultLayoutComponent implements OnInit, OnDestroy {
       this.sessionReset.reset();
 
       controller.authToken = null;
-      this.controllerService.update(controller).then((val) => {
+      this.controllerService.update(controller).then(() => {
         // Disconnect WebSocket connection on logout
         this.connectionManager.disconnect();
         this.router.navigate(['/controller', controller.id, 'login']);

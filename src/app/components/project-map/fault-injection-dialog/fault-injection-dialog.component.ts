@@ -306,7 +306,7 @@ export class FaultInjectionDialogComponent implements OnInit, OnDestroy {
   /**
    * Track event by ID for optimized list rendering
    */
-  trackByEventId(index: number, event: FaultEvent): string {
+  trackByEventId(_index: number, event: FaultEvent): string {
     return event.id;
   }
 }

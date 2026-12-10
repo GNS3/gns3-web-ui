@@ -1,7 +1,6 @@
 import { Injectable } from '@angular/core';
 import { pointer } from 'd3-selection';
 import { line } from 'd3-shape';
-import { Context } from '../models/context';
 import { DrawingLine } from '../models/drawing-line';
 import { Point } from '../models/point';
 import { SVGSelection } from '../models/types';
@@ -20,7 +19,7 @@ export class DrawingLineWidget {
     this.data = data;
     this.drawingLine.points = [new Point(x, y)];
 
-    const over = function (this: SVGGElement, event: MouseEvent, d: unknown) {
+    const over = function (this: SVGGElement, event: MouseEvent) {
       const node = self.selection.select<SVGGElement>('g.canvas').node();
       const coordinates = pointer(event, node);
       // Update with only start point and current mouse position for straight line
@@ -30,10 +29,10 @@ export class DrawingLineWidget {
           new Point(coordinates[0], coordinates[1]) // Current mouse position
         ];
       }
-      self.draw(null, null);
+      self.draw();
     };
 
-    const keydown = function (this: SVGGElement, event: KeyboardEvent, d: unknown) {
+    const keydown = function (this: SVGGElement, event: KeyboardEvent) {
       if (event.key === 'Escape') {
         self.cancel();
       }
@@ -42,7 +41,7 @@ export class DrawingLineWidget {
     // In zoneless mode, mousemove events run without Angular CD
     this.selection.on('mousemove', over);
     this.selection.on('keydown', keydown);
-    this.draw(null, null);
+    this.draw();
   }
 
   public isDrawing() {
@@ -54,22 +53,22 @@ export class DrawingLineWidget {
     this.drawingLine.points = [];
     this.selection.on('mousemove', null);
     this.selection.on('keydown', null);
-    this.draw(null, null);
+    this.draw();
   }
 
   public stop() {
     this.drawing = false;
     this.selection.on('mousemove', null);
     this.selection.on('keydown', null);
-    this.draw(null, null);
+    this.draw();
     return this.data;
   }
 
-  public connect(selection: SVGSelection, context: Context) {
+  public connect(selection: SVGSelection) {
     this.selection = selection;
   }
 
-  public draw(selection: SVGSelection, context: Context) {
+  public draw() {
     const canvas = this.selection.select<SVGGElement>('g.canvas');
     if (!canvas.select<SVGGElement>('g.drawing-line-tool').node()) {
       canvas.append<SVGGElement>('g').attr('class', 'drawing-line-tool');

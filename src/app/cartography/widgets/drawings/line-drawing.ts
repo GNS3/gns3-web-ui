@@ -67,10 +67,10 @@ export class LineDrawingWidget implements DrawingShapeWidget {
 
       // Create arrow markers with unique IDs per drawing
       if (line.arrow_end) {
-        self.createOrUpdateArrowMarkerForLine(defs, mapDrawing.id, 'end', line.stroke, line.stroke_width);
+        self.createOrUpdateArrowMarkerForLine(defs, mapDrawing.id, 'end', line.stroke);
       }
       if (line.arrow_start) {
-        self.createOrUpdateArrowMarkerForLine(defs, mapDrawing.id, 'start', line.stroke, line.stroke_width);
+        self.createOrUpdateArrowMarkerForLine(defs, mapDrawing.id, 'start', line.stroke);
       }
 
       select(this)
@@ -156,17 +156,17 @@ export class LineDrawingWidget implements DrawingShapeWidget {
 
       // Create arrow markers with unique IDs per drawing
       if (line.arrow_end) {
-        self.createOrUpdateArrowMarkerForLine(defs, mapDrawing.id, 'end', line.stroke, line.stroke_width);
+        self.createOrUpdateArrowMarkerForLine(defs, mapDrawing.id, 'end', line.stroke);
       }
       if (line.arrow_start) {
-        self.createOrUpdateArrowMarkerForLine(defs, mapDrawing.id, 'start', line.stroke, line.stroke_width);
+        self.createOrUpdateArrowMarkerForLine(defs, mapDrawing.id, 'start', line.stroke);
       }
 
       // Calculate path data
       const source: [number, number] = [line.x1, line.y1];
       const target: [number, number] = [line.x2, line.y2];
       const controlOffset = line.control_offset || [(line.x1 + line.x2) / 2, (line.y1 + line.y2) / 2];
-      const pathData = StyleTranslator.getFreeformBezierPath(source, target, undefined, undefined, controlOffset);
+      const pathData = StyleTranslator.getFreeformBezierPath(source, target, controlOffset);
 
       select(this)
         .attr('d', pathData)
@@ -244,10 +244,10 @@ export class LineDrawingWidget implements DrawingShapeWidget {
 
         // Create arrow markers if needed
         if (curve.arrow_end) {
-          self.createOrUpdateArrowMarker(defs, mapDrawing.id, 'end', curve.stroke, curve.stroke_width);
+          self.createOrUpdateArrowMarker(defs, mapDrawing.id, 'end', curve.stroke);
         }
         if (curve.arrow_start) {
-          self.createOrUpdateArrowMarker(defs, mapDrawing.id, 'start', curve.stroke, curve.stroke_width);
+          self.createOrUpdateArrowMarker(defs, mapDrawing.id, 'start', curve.stroke);
         }
 
         // Store original stroke color for hover effect
@@ -311,13 +311,7 @@ export class LineDrawingWidget implements DrawingShapeWidget {
     });
   }
 
-  private createOrUpdateArrowMarkerForLine(
-    defs: any,
-    drawingId: string,
-    position: 'start' | 'end',
-    color: string,
-    strokeWidth: number
-  ) {
+  private createOrUpdateArrowMarkerForLine(defs: any, drawingId: string, position: 'start' | 'end', color: string) {
     const markerId = `line-${position}-${drawingId}`;
     let marker = defs.select(`marker#${markerId}`);
 
@@ -341,13 +335,7 @@ export class LineDrawingWidget implements DrawingShapeWidget {
     }
   }
 
-  private createOrUpdateArrowMarker(
-    defs: any,
-    drawingId: string,
-    position: 'start' | 'end',
-    color: string,
-    strokeWidth: number
-  ) {
+  private createOrUpdateArrowMarker(defs: any, drawingId: string, position: 'start' | 'end', color: string) {
     const markerId = `arrow-${position}-${drawingId}`;
     let marker = defs.select(`marker#${markerId}`);
 

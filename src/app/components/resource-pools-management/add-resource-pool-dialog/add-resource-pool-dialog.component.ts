@@ -70,7 +70,7 @@ export class AddResourcePoolDialogComponent implements OnInit {
     const poolName = this.poolNameForm.controls['poolName'].value;
 
     this.resourcePoolsService.add(this.controller, poolName).subscribe({
-      next: (pool) => {
+      next: () => {
         this.dialogRef.close(true);
       },
       error: (err) => {

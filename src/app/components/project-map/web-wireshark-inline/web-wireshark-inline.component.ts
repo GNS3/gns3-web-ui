@@ -192,7 +192,7 @@ export class WebWiresharkInlineComponent implements OnInit, OnDestroy {
     this.cdr.markForCheck();
 
     this.linkService.restartWiresharkCapture(this.controller(), this.link()).subscribe({
-      next: (response) => {
+      next: () => {
         this.isRestartingSignal.set(false);
 
         // Reload the iframe by triggering a new URL build

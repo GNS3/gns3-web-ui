@@ -258,16 +258,16 @@ export class NodeWidget implements Widget {
         if (!n.height) return 60;
         return n.height;
       })
-      .attr('x', (n: MapNode) => {
+      .attr('x', () => {
         return 0;
       })
-      .attr('y', (n: MapNode) => {
+      .attr('y', () => {
         return 0;
       })
-      .on('mouseover', function (this, n: MapNode) {
+      .on('mouseover', function (this) {
         select(this).attr('class', 'over');
       })
-      .on('mouseout', function (this, n: MapNode) {
+      .on('mouseout', function (this) {
         select(this).attr('class', '');
       });
 

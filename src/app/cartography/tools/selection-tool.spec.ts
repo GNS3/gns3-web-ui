@@ -26,7 +26,7 @@ describe('SelectionTool context menu', () => {
     const listener = vi.fn();
     tool.contextMenuOpened.subscribe(listener);
     tool.setEnabled(true);
-    tool.draw(svg, null);
+    tool.draw(svg);
 
     const event = new MouseEvent('mousedown', { button: 2 });
     svg.node().dispatchEvent(event);
@@ -37,7 +37,7 @@ describe('SelectionTool context menu', () => {
 
   it('should prevent the browser context menu while enabled', () => {
     tool.setEnabled(true);
-    tool.draw(svg, null);
+    tool.draw(svg);
     const event = new MouseEvent('contextmenu', { cancelable: true });
 
     svg.node().dispatchEvent(event);
@@ -47,7 +47,7 @@ describe('SelectionTool context menu', () => {
 
   it('should prevent default on left-button mousedown so the marquee drag cannot start a native text selection', () => {
     tool.setEnabled(true);
-    tool.draw(svg, null);
+    tool.draw(svg);
     const event = new MouseEvent('mousedown', { button: 0, cancelable: true });
 
     svg.node().dispatchEvent(event);
@@ -59,7 +59,7 @@ describe('SelectionTool context menu', () => {
 
   it('should not prevent default on right-button mousedown (context-menu branch returns early)', () => {
     tool.setEnabled(true);
-    tool.draw(svg, null);
+    tool.draw(svg);
     const event = new MouseEvent('mousedown', { button: 2, cancelable: true });
 
     svg.node().dispatchEvent(event);
@@ -71,9 +71,9 @@ describe('SelectionTool context menu', () => {
     const listener = vi.fn();
     tool.contextMenuOpened.subscribe(listener);
     tool.setEnabled(true);
-    tool.draw(svg, null);
+    tool.draw(svg);
     tool.setEnabled(false);
-    tool.draw(svg, null);
+    tool.draw(svg);
 
     const mouseDown = new MouseEvent('mousedown', { button: 2 });
     const contextMenu = new MouseEvent('contextmenu', { cancelable: true });

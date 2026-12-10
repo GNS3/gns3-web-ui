@@ -82,7 +82,7 @@ export class DrawingsWidget implements Widget {
     let bottomEdge: number;
     let isReflectedVertical: boolean = false;
     let bottom = drag()
-      .on('start', (event: any, datum: MapDrawing) => {
+      .on('start', (_event: any, datum: MapDrawing) => {
         document.body.style.cursor = 'ns-resize';
         topEdge = datum.y;
       })
@@ -137,7 +137,7 @@ export class DrawingsWidget implements Widget {
 
         this.redrawDrawing(view, datum);
       })
-      .on('end', (event: any, datum: MapDrawing) => {
+      .on('end', (_event: any, datum: MapDrawing) => {
         document.body.style.cursor = 'initial';
         this.resizingFinished.emit(this.createResizingEvent(datum));
       });
@@ -199,7 +199,7 @@ export class DrawingsWidget implements Widget {
 
         this.redrawDrawing(view, datum);
       })
-      .on('end', (event: any, datum: MapDrawing) => {
+      .on('end', (_event: any, datum: MapDrawing) => {
         document.body.style.cursor = 'initial';
         this.resizingFinished.emit(this.createResizingEvent(datum));
       });
@@ -265,13 +265,13 @@ export class DrawingsWidget implements Widget {
 
         this.redrawDrawing(view, datum);
       })
-      .on('end', (event: any, datum: MapDrawing) => {
+      .on('end', (_event: any, datum: MapDrawing) => {
         document.body.style.cursor = 'initial';
         this.resizingFinished.emit(this.createResizingEvent(datum));
       });
 
     let left = drag()
-      .on('start', (event: any, datum: MapDrawing) => {
+      .on('start', (_event: any, datum: MapDrawing) => {
         document.body.style.cursor = 'ew-resize';
         rightEdge = datum.x;
       })
@@ -325,7 +325,7 @@ export class DrawingsWidget implements Widget {
 
         this.redrawDrawing(view, datum);
       })
-      .on('end', (event: any, datum: MapDrawing) => {
+      .on('end', (_event: any, datum: MapDrawing) => {
         document.body.style.cursor = 'initial';
         this.resizingFinished.emit(this.createResizingEvent(datum));
       });
@@ -342,7 +342,7 @@ export class DrawingsWidget implements Widget {
         (datum.element as LineElement).y2 += evt.dy;
         this.redrawDrawing(view, datum);
       })
-      .on('end', (event: any, datum: MapDrawing) => {
+      .on('end', (_event: any, datum: MapDrawing) => {
         document.body.style.cursor = 'initial';
         this.resizingFinished.emit(this.createResizingEvent(datum));
       });
@@ -359,7 +359,7 @@ export class DrawingsWidget implements Widget {
         (datum.element as LineElement).y1 += evt.dy;
         this.redrawDrawing(view, datum);
       })
-      .on('end', (event: any, datum: MapDrawing) => {
+      .on('end', (_event: any, datum: MapDrawing) => {
         document.body.style.cursor = 'initial';
         this.resizingFinished.emit(this.createResizingEvent(datum));
       });
@@ -423,12 +423,12 @@ export class DrawingsWidget implements Widget {
                 // Recalculate path
                 const source: [number, number] = [line.x1, line.y1];
                 const target: [number, number] = [line.x2, line.y2];
-                const newPath = StyleTranslator.getFreeformBezierPath(source, target, undefined, undefined, [controlX, controlY]);
+                const newPath = StyleTranslator.getFreeformBezierPath(source, target, [controlX, controlY]);
                 pathElement.attr('d', newPath);
 
                 this.redrawDrawing(view, datum);
               })
-              .on('end', (event: any) => {
+              .on('end', () => {
                 document.body.style.cursor = 'initial';
                 this.resizingFinished.emit(this.createResizingEvent(datum));
               })
@@ -471,7 +471,7 @@ export class DrawingsWidget implements Widget {
         datum.rotation = Math.round(newRotation);
         this.redrawDrawing(view, datum);
       })
-      .on('end', (event: any, datum: MapDrawing) => {
+      .on('end', (_event: any, datum: MapDrawing) => {
         document.body.style.cursor = 'initial';
         const evt = this.createResizingEvent(datum);
         evt.rotation = datum.rotation;

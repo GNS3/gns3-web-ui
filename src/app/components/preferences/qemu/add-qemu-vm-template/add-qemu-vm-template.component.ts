@@ -23,7 +23,7 @@ import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { MatStepperModule } from '@angular/material/stepper';
 import { UploadServiceService } from '../../../../common/uploading-processbar/upload-service.service';
 import { UploadingProcessbarComponent } from 'app/common/uploading-processbar/uploading-processbar.component';
-import { FileItem, FileUploader, ParsedResponseHeaders, FileUploadModule } from 'ng2-file-upload';
+import { FileItem, FileUploader, FileUploadModule } from 'ng2-file-upload';
 import { Subscription } from 'rxjs';
 import { v4 as uuid } from 'uuid';
 import { QemuImage } from '@models/qemu/qemu-image';
@@ -150,20 +150,10 @@ export class AddQemuVmTemplateComponent implements OnInit, OnDestroy {
     this.uploader().onAfterAddingFile = (file) => {
       file.withCredentials = false;
     };
-    this.uploader().onErrorItem = (
-      item: FileItem,
-      response: string,
-      status: number,
-      headers: ParsedResponseHeaders
-    ) => {
+    this.uploader().onErrorItem = (_item: FileItem, response: string) => {
       this.toasterService.error('An error occured: ' + response);
     };
-    this.uploader().onSuccessItem = (
-      item: FileItem,
-      response: string,
-      status: number,
-      headers: ParsedResponseHeaders
-    ) => {
+    this.uploader().onSuccessItem = () => {
       this.qemuService.getImages(this.controller()).subscribe((qemuImages: QemuImage[]) => {
         this.qemuImages.set(qemuImages);
         this.filteredImages.set(qemuImages);

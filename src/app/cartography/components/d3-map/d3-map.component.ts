@@ -199,7 +199,7 @@ export class D3MapComponent implements OnInit, OnChanges, OnDestroy {
     ) {
       if (this.svg.empty && !this.svg.empty()) {
         if (changes['symbols']) {
-          this.onSymbolsChange(changes['symbols']);
+          this.onSymbolsChange();
         }
         this.changeLayout();
       }
@@ -263,14 +263,14 @@ export class D3MapComponent implements OnInit, OnChanges, OnDestroy {
         // Apply the drag-binding change directly via the tool's draw() — a tool
         // switch changes no rendering, so a full redraw is pure waste (and is
         // very slow with thousands of nodes).
-        this.movingToolWidget.draw(this.svg, this.context);
+        this.movingToolWidget.draw(this.svg);
       })
     );
 
     this.subscriptions.push(
       this.toolsService.isSelectionToolActivated.subscribe((value: boolean) => {
         this.selectionToolWidget.setEnabled(value);
-        this.selectionToolWidget.draw(this.svg, this.context);
+        this.selectionToolWidget.draw(this.svg);
       })
     );
 
@@ -406,7 +406,7 @@ export class D3MapComponent implements OnInit, OnChanges, OnDestroy {
     // an empty canvas.
     this.graphDataManager.reset();
     this.context.size = new Size(0, 0);
-    this.graphLayout.connect(this.svg, this.context);
+    this.graphLayout.connect(this.svg);
     this.graphLayout.draw(this.svg, this.context);
     this.mapChangeDetectorRef.hasBeenDrawn = true;
   }
@@ -503,7 +503,7 @@ export class D3MapComponent implements OnInit, OnChanges, OnDestroy {
     this.scheduleRedraw();
   }
 
-  private onSymbolsChange(change: SimpleChange) {
+  private onSymbolsChange() {
     this.graphDataManager.setSymbols(this.symbols());
   }
 
@@ -584,8 +584,8 @@ export class D3MapComponent implements OnInit, OnChanges, OnDestroy {
     }
   }
 
-  @HostListener('window:resize', ['$event'])
-  onResize(event) {
+  @HostListener('window:resize')
+  onResize() {
     // A viewport change alters the viewport term of getSize() (halfViewW/H).
     // Re-anchor the origin BEFORE the redraw — otherwise the redraw() origin
     // lock (#1696) freezes the stale pre-resize value, the content renders

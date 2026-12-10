@@ -68,7 +68,7 @@ export class ImportConfigActionComponent {
   importConfig(event) {
     let file: File = event.target.files[0];
     let fileReader: FileReader = new FileReader();
-    fileReader.onload = (e) => {
+    fileReader.onload = () => {
       let content: string | ArrayBuffer = fileReader.result;
       if (typeof content !== 'string') {
         content = content.toString();

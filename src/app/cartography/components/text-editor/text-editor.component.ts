@@ -207,7 +207,7 @@ export class TextEditorComponent implements OnInit, OnDestroy {
           let link: Link = self.linksDataSource.get(self.editedLink.linkId);
           link.nodes.find((n) => n.node_id === self.editedNode.node_id).label.text = innerText;
 
-          self.linkService.updateLink(self.controller(), link).subscribe((link: Link) => {
+          self.linkService.updateLink(self.controller(), link).subscribe(() => {
             rootElement
               .selectAll<SVGTextElement, TextElement>('text.editingMode')
               .attr('visibility', 'visible')

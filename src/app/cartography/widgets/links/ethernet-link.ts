@@ -155,13 +155,7 @@ export class EthernetLinkWidget implements Widget {
         // Use freeform bezier if link_type is freeform OR if control_offset exists
         // (control_offset is only set for freeform links when user drags to adjust curve)
         if (ethernet.style.link_type === 'freeform' || ethernet.controlOffset) {
-          return StyleTranslator.getFreeformBezierPath(
-            ethernet.source,
-            ethernet.target,
-            ethernet.sourceOrientation,
-            ethernet.targetOrientation,
-            ethernet.controlOffset
-          );
+          return StyleTranslator.getFreeformBezierPath(ethernet.source, ethernet.target, ethernet.controlOffset);
         }
         return StyleTranslator.getLinkPath(ethernet.source, ethernet.target, ethernet.style, {
           bezierVariation: ethernet.bezierVariation,

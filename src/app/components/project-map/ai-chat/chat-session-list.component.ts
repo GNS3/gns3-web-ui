@@ -233,7 +233,7 @@ export class ChatSessionListComponent {
    * @param session Session
    * @returns Session ID
    */
-  trackBySessionId(index: number, session: ChatSession): string {
+  trackBySessionId(_index: number, session: ChatSession): string {
     return session.thread_id;
   }
 

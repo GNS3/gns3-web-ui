@@ -280,15 +280,7 @@ export class LinkWidget implements Widget, OnDestroy {
               // Update path in real-time using freeform bezier
               const sourceCenter: [number, number] = [sourceCenterX, sourceCenterY];
               const targetCenter: [number, number] = [targetCenterX, targetCenterY];
-              const sourceOrientation = StyleTranslator.getContinuousOrientation(sourceCenter, targetCenter);
-              const targetOrientation = StyleTranslator.getContinuousOrientation(targetCenter, sourceCenter);
-              const newPath = StyleTranslator.getFreeformBezierPath(
-                sourceCenter,
-                targetCenter,
-                sourceOrientation,
-                targetOrientation,
-                [controlX, controlY]
-              );
+              const newPath = StyleTranslator.getFreeformBezierPath(sourceCenter, targetCenter, [controlX, controlY]);
               select(this).attr('d', newPath);
 
               // Update capture icons position to follow the control point
@@ -316,7 +308,7 @@ export class LinkWidget implements Widget, OnDestroy {
               }
               l.link_style.control_offset = [controlX, controlY];
             })
-            .on('end', function (event: D3DragEvent<SVGPathElement, MapLink, MapLink>) {
+            .on('end', function () {
               select(this).attr('cursor', 'grab');
               // Emit edited event to persist changes
               self.linksEventSource.edited.next(l);

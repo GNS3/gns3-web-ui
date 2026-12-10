@@ -18,7 +18,7 @@ export class AuthImageFilter implements PipeTransform {
     let url = src.split(`${environment.current_version}`)[1];
     const imageBlob: Blob = await this.httpController.getBlob(controller, url).toPromise();
     const reader = new FileReader();
-    return new Promise((resolve, reject) => {
+    return new Promise((resolve) => {
       reader.onloadend = () => resolve(this.domSanitizer.bypassSecurityTrustUrl(reader.result as string));
       reader.readAsDataURL(imageBlob);
     });

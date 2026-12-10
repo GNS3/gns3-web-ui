@@ -120,8 +120,6 @@ export class StyleTranslator {
   static getFreeformBezierPath(
     source: [number, number],
     target: [number, number],
-    sourceOrientation?: ConnectorOrientation,
-    targetOrientation?: ConnectorOrientation,
     mousePoint?: [number, number]
   ): string {
     const lineGenerator = path();

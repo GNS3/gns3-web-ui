@@ -11,7 +11,7 @@ import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { switchMap } from 'rxjs/operators';
 import { v4 as uuid } from 'uuid';
 import { ToasterService } from '@services/toaster.service';
-import { FileItem, FileUploader, ParsedResponseHeaders, FileUploadModule } from 'ng2-file-upload';
+import { FileItem, FileUploader, FileUploadModule } from 'ng2-file-upload';
 import { Project } from '@models/project';
 import { Controller } from '@models/controller';
 import { ControllerResponse } from '@models/controllerResponse';
@@ -95,18 +95,13 @@ export class ImportProjectDialogComponent implements OnInit {
       file.withCredentials = false;
     };
 
-    this.uploader.onErrorItem = (item: FileItem, response: string, status: number, headers: ParsedResponseHeaders) => {
+    this.uploader.onErrorItem = (_item: FileItem, response: string) => {
       const controllerResponse: ControllerResponse = JSON.parse(response);
       this.resultMessage.set('An error has occurred: ' + controllerResponse.message);
       this.isFinishEnabled.set(true);
     };
 
-    this.uploader.onSuccessItem = (
-      item: FileItem,
-      response: string,
-      status: number,
-      headers: ParsedResponseHeaders
-    ) => {
+    this.uploader.onSuccessItem = (_item: FileItem, response: string) => {
       if (this.projectToOverwrite) {
         this.replaceProject(this.projectToOverwrite, JSON.parse(response));
       } else {

@@ -27,7 +27,7 @@ export class InstalledSoftwareComponent implements OnInit {
     this.dataSource.set(new InstalledSoftwareDataSource(this.installedSoftwareService));
   }
 
-  onInstalled(event) {
+  onInstalled() {
     this.dataSource()?.refresh();
     /**
      * During software installation we are not performing any user action
