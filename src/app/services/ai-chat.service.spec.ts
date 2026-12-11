@@ -90,14 +90,12 @@ describe('AiChatService', () => {
   });
 
   describe('resetCurrentSession', () => {
-    it('should reset session and project IDs', () => {
+    it('should reset the session ID', () => {
       (service as any).currentSessionId = 'test-session';
-      (service as any).currentProjectId = 'test-project';
 
       service.resetCurrentSession();
 
       expect((service as any).currentSessionId).toBeNull();
-      expect((service as any).currentProjectId).toBeNull();
     });
   });
 
@@ -401,10 +399,6 @@ describe('AiChatService', () => {
   });
 
   describe('Internal State Management', () => {
-    it('should track current project ID', () => {
-      expect((service as any).currentProjectId).toBeNull();
-    });
-
     it('should track current session ID', () => {
       expect((service as any).currentSessionId).toBeNull();
     });

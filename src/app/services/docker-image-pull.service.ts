@@ -57,7 +57,6 @@ export class DockerImagePullService implements OnDestroy {
   /** Emits the image reference once the pull completed. */
   readonly completed = new Subject<string>();
 
-  private progressId: string | null = null;
   private settled = true;
   private requestSubscription?: Subscription;
   private notificationSubscription?: Subscription;
@@ -68,7 +67,6 @@ export class DockerImagePullService implements OnDestroy {
     }
 
     const progressId = uuid();
-    this.progressId = progressId;
     this.settled = false;
     this.imageName.set(image);
     this.layersDone.set(0);
@@ -132,7 +130,6 @@ export class DockerImagePullService implements OnDestroy {
     this.requestSubscription = undefined;
     this.notificationSubscription?.unsubscribe();
     this.notificationSubscription = undefined;
-    this.progressId = null;
   }
 
   private reset(): void {

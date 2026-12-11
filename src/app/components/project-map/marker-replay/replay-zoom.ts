@@ -123,7 +123,7 @@ export class ReplayZoomController {
 
   constructor(
     private readonly kind: 'main' | 'pin' | 'peek',
-    private readonly get: (key: string) => string | null,
+    get: (key: string) => string | null,
     private readonly set: (key: string, value: string) => void
   ) {
     this.zoom = signal(loadReplayZoom(kind, get));

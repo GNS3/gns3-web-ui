@@ -332,9 +332,6 @@ export class MarkerManagerComponent implements OnInit, OnDestroy {
   readonly definitionForm = new UntypedFormGroup({
     name: new UntypedFormControl('', [Validators.required, notGlobalName]),
     bpf: new UntypedFormControl('', [Validators.required]),
-    // `tag` is reserved for the upcoming traffic-replay feature. There's no UI for it
-    // on definitions yet, so it stays null and submitDefinition()'s tag read is a no-op
-    // until the field ships — kept here deliberately, not dead code.
     tag: new UntypedFormControl(null),
     color: new UntypedFormControl(null),
     highlight_duration: new UntypedFormControl(800, {

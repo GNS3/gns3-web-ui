@@ -1,14 +1,12 @@
 import { Injectable } from '@angular/core';
 import { DeviceDetectorService } from 'ngx-device-detector';
 import { ToasterService } from './toaster.service';
-import { LoginService } from './login.service';
 
 @Injectable()
 export class ProtocolHandlerService {
   constructor(
     private toasterService: ToasterService,
-    private deviceService: DeviceDetectorService,
-    private loginService: LoginService
+    private deviceService: DeviceDetectorService
   ) {}
 
   createHiddenIframe(target: Element, uri: string) {

@@ -2,13 +2,11 @@ import { describe, it, expect, beforeEach, afterEach, afterAll, vi } from 'vites
 import { ProtocolHandlerService } from './protocol-handler.service';
 import { DeviceDetectorService } from 'ngx-device-detector';
 import { ToasterService } from './toaster.service';
-import { LoginService } from './login.service';
 
 describe('ProtocolHandlerService', () => {
   let service: ProtocolHandlerService;
   let mockToasterService: any;
   let mockDeviceService: any;
-  let mockLoginService: any;
 
   beforeEach(() => {
     mockToasterService = {
@@ -22,8 +20,6 @@ describe('ProtocolHandlerService', () => {
         deviceType: 'desktop',
       })),
     };
-
-    mockLoginService = {};
 
     console.log = vi.fn();
 
@@ -70,7 +66,7 @@ describe('ProtocolHandlerService', () => {
       },
     });
 
-    service = new ProtocolHandlerService(mockToasterService, mockDeviceService, mockLoginService);
+    service = new ProtocolHandlerService(mockToasterService, mockDeviceService);
   });
 
   describe('Service Creation', () => {
