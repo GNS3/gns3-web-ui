@@ -199,7 +199,7 @@
                   step="1"
                   inputmode="numeric"
                   [value]="defaultSceneWidth()"
-                  (input)="setDefaultSceneWidth(+$event.target.value)"
+                  (input)="setDefaultSceneWidth(+$any($event.target).value)"
                 />
                 <span matSuffix>px</span>
               </mat-form-field>
@@ -212,7 +212,7 @@
                   step="1"
                   inputmode="numeric"
                   [value]="defaultSceneHeight()"
-                  (input)="setDefaultSceneHeight(+$event.target.value)"
+                  (input)="setDefaultSceneHeight(+$any($event.target).value)"
                 />
                 <span matSuffix>px</span>
               </mat-form-field>
@@ -239,7 +239,7 @@
                   step="5"
                   inputmode="numeric"
                   [value]="defaultGridSize()"
-                  (input)="setDefaultGridSize(+$event.target.value)"
+                  (input)="setDefaultGridSize(+$any($event.target).value)"
                 />
                 <span matSuffix>px</span>
               </mat-form-field>
@@ -253,7 +253,7 @@
                   step="5"
                   inputmode="numeric"
                   [value]="defaultDrawingGridSize()"
-                  (input)="setDefaultDrawingGridSize(+$event.target.value)"
+                  (input)="setDefaultDrawingGridSize(+$any($event.target).value)"
                 />
                 <span matSuffix>px</span>
               </mat-form-field>
@@ -286,7 +286,7 @@
                   max="200"
                   step="0.5"
                   [value]="defaultLabelStyle().fontSize"
-                  (input)="setDefaultLabelStyle({ fontSize: +$event.target.value })"
+                  (input)="setDefaultLabelStyle({ fontSize: +$any($event.target).value })"
                 />
                 <span matSuffix>pt</span>
               </mat-form-field>
@@ -307,7 +307,7 @@
                   type="color"
                   aria-label="Default label color"
                   [value]="defaultLabelStyle().color"
-                  (input)="setDefaultLabelStyle({ color: $event.target.value })"
+                  (input)="setDefaultLabelStyle({ color: $any($event.target).value })"
                 />
                 <code>{{ defaultLabelStyle().color }}</code>
               </label>
@@ -340,7 +340,7 @@
                   max="200"
                   step="0.5"
                   [value]="defaultNoteStyle().fontSize"
-                  (input)="setDefaultNoteStyle({ fontSize: +$event.target.value })"
+                  (input)="setDefaultNoteStyle({ fontSize: +$any($event.target).value })"
                 />
                 <span matSuffix>pt</span>
               </mat-form-field>
@@ -361,7 +361,7 @@
                   type="color"
                   aria-label="Default note color"
                   [value]="defaultNoteStyle().color"
-                  (input)="setDefaultNoteStyle({ color: $event.target.value })"
+                  (input)="setDefaultNoteStyle({ color: $any($event.target).value })"
                 />
                 <code>{{ defaultNoteStyle().color }}</code>
               </label>
@@ -380,7 +380,7 @@
                   type="color"
                   aria-label="Default link color"
                   [value]="defaultLinkStyle().color"
-                  (input)="setDefaultLinkStyle({ color: $event.target.value })"
+                  (input)="setDefaultLinkStyle({ color: $any($event.target).value })"
                 />
                 <code>{{ defaultLinkStyle().color }}</code>
               </label>
@@ -393,7 +393,7 @@
                   max="20"
                   step="1"
                   [value]="defaultLinkStyle().width"
-                  (input)="setDefaultLinkStyle({ width: +$event.target.value })"
+                  (input)="setDefaultLinkStyle({ width: +$any($event.target).value })"
                 />
                 <span matSuffix>px</span>
               </mat-form-field>
@@ -476,7 +476,7 @@
                 matInput
                 rows="3"
                 [value]="consoleCommand()"
-                (input)="setConsoleCommand($event.target.value)"
+                (input)="setConsoleCommand($any($event.target).value)"
               ></textarea>
             </mat-form-field>
             <div class="settings__variables">

@@ -32,7 +32,6 @@
             [attr.aria-label]="'Type for adapter ' + adapter.adapter_number"
             [value]="adapter.adapter_type"
             (selectionChange)="onAdapterTypeChange(adapter.adapter_number, $event.value)"
-            name="adapter_type_{{ i }}"
           >
             @for (type of networkTypes; track type.value) {
             <mat-option [value]="type.value">{{ type.name }}</mat-option>

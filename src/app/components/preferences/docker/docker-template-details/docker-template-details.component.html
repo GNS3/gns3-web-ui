@@ -48,7 +48,7 @@
             <input
               matInput
               [value]="name()"
-              (input)="name.set($event.target.value)"
+              (input)="name.set($any($event.target).value)"
               type="text"
               placeholder="Template name"
             />
@@ -58,7 +58,7 @@
             <input
               matInput
               [value]="defaultNameFormat()"
-              (input)="defaultNameFormat.set($event.target.value)"
+              (input)="defaultNameFormat.set($any($event.target).value)"
               type="text"
               placeholder="Default name format"
             />
@@ -70,7 +70,7 @@
             <input
               matInput
               [value]="image()"
-              (input)="image.set($event.target.value)"
+              (input)="image.set($any($event.target).value)"
               type="text"
               placeholder="Docker image name"
             />
@@ -101,7 +101,7 @@
             <input
               matInput
               [value]="symbol()"
-              (input)="symbol.set($event.target.value)"
+              (input)="symbol.set($any($event.target).value)"
               type="text"
               placeholder="Symbol"
             />
@@ -145,7 +145,7 @@
             <input
               matInput
               [value]="adaptersCount()"
-              (input)="adaptersCount.set(+$event.target.value)"
+              (input)="adaptersCount.set(+$any($event.target).value)"
               type="text"
               placeholder="Adapters"
             />
@@ -155,7 +155,7 @@
             <input
               matInput
               [value]="macAddress()"
-              (input)="macAddress.set($event.target.value)"
+              (input)="macAddress.set($any($event.target).value)"
               type="text"
               placeholder="Base MAC"
             />
@@ -165,7 +165,7 @@
             <input
               matInput
               [value]="memory()"
-              (input)="memory.set($event.target.value)"
+              (input)="memory.set(+$any($event.target).value)"
               type="text"
               min="0"
               placeholder="Memory"
@@ -177,7 +177,7 @@
             <input
               matInput
               [value]="cpus()"
-              (input)="cpus.set($event.target.value)"
+              (input)="cpus.set(+$any($event.target).value)"
               type="text"
               min="0"
               placeholder="CPUs"
@@ -228,7 +228,7 @@
             <input
               matInput
               [value]="consoleHttpPort()"
-              (input)="consoleHttpPort.set($event.target.value)"
+              (input)="consoleHttpPort.set(+$any($event.target).value)"
               type="text"
               placeholder="HTTP port in the container"
             />
@@ -238,7 +238,7 @@
             <input
               matInput
               [value]="consoleHttpPath()"
-              (input)="consoleHttpPath.set($event.target.value)"
+              (input)="consoleHttpPath.set($any($event.target).value)"
               type="text"
               placeholder="HTTP path"
             />
@@ -310,7 +310,7 @@
             cdkAutosizeMinRows="1"
             cdkAutosizeMaxRows="12"
             [value]="startCommand()"
-            (input)="startCommand.set($event.target.value)"
+            (input)="startCommand.set($any($event.target).value)"
             type="text"
             placeholder='Command to run when the container starts (overrides image default CMD). E.g., python app.py, nginx -g "daemon off;"'
           ></textarea>
@@ -324,7 +324,7 @@
             cdkAutosizeMinRows="1"
             cdkAutosizeMaxRows="12"
             [value]="environment()"
-            (input)="environment.set($event.target.value)"
+            (input)="environment.set($any($event.target).value)"
             type="text"
             placeholder="Environment variables (one per line, KEY=VALUE format). Supports: %vm-name%, %vm-id%, %project-id%, %project-path%"
           ></textarea>
@@ -338,7 +338,7 @@
             cdkAutosizeMinRows="1"
             cdkAutosizeMaxRows="12"
             [value]="extraVolumes()"
-            (input)="extraVolumes.set($event.target.value)"
+            (input)="extraVolumes.set($any($event.target).value)"
             type="text"
             placeholder="Container directories to persist, one per line (e.g., /data/config)"
           ></textarea>
@@ -352,7 +352,7 @@
             cdkAutosizeMinRows="1"
             cdkAutosizeMaxRows="12"
             [value]="extraHosts()"
-            (input)="extraHosts.set($event.target.value)"
+            (input)="extraHosts.set($any($event.target).value)"
             type="text"
             placeholder="Hostname to IP mappings, one per line (e.g., gns3.com:192.168.100.10)"
           ></textarea>
@@ -378,7 +378,7 @@
             matInput
             type="text"
             [value]="config.target"
-            (input)="updateExtraConfigTarget($index, $event.target.value)"
+            (input)="updateExtraConfigTarget($index, $any($event.target).value)"
             placeholder="/first_boot.cfg"
           />
           <button
@@ -400,7 +400,7 @@
             cdkAutosizeMinRows="1"
             cdkAutosizeMaxRows="12"
             [value]="config.content || ''"
-            (input)="updateExtraConfigContent($index, $event.target.value)"
+            (input)="updateExtraConfigContent($index, $any($event.target).value)"
             placeholder="File contents injected (read-only) into the container at the target path"
           ></textarea>
         </mat-form-field>

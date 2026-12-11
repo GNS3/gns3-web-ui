@@ -78,8 +78,8 @@ export class TemplateComponent implements OnInit, OnDestroy {
   constructor(@Inject(DOCUMENT) private document: Document) {}
 
   // Track mouse position during drag using signals (zoneless compatible)
-  private lastPageX = signal<number>(0);
-  private lastPageY = signal<number>(0);
+  protected lastPageX = signal<number>(0);
+  protected lastPageY = signal<number>(0);
   private dragStartClientX = 0;
   private dragStartClientY = 0;
   private isDragging = signal<boolean>(false);
@@ -450,6 +450,20 @@ export class TemplateComponent implements OnInit, OnDestroy {
     current.set(node.id, node);
     this.creatingNodes.set(current);
     this.cd.markForCheck();
+  }
+
+  /**
+   * Convert the world coordinates of a node being created into screen
+   * coordinates so the ghost icon can be positioned over the map canvas.
+   */
+  protected getCreatingNodeScreenPosition(node: CreatingNodeState) {
+    const k = this.context.transformation.k;
+    const zeroZero = this.context.getZeroZeroTransformationPoint();
+
+    const screenX = node.x * k + zeroZero.x + this.context.transformation.x;
+    const screenY = node.y * k + zeroZero.y + this.context.transformation.y;
+
+    return { x: screenX, y: screenY };
   }
 
   private updateCreatingNodeCompute(creationId: string, computeId: string) {

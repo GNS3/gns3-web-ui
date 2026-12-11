@@ -97,6 +97,7 @@ export class ConfiguratorDialogQemuComponent implements OnInit {
   auxConsoleTypes: string[] = [];
   onCloseOptions = [];
   bootPriorities = [];
+  priorities: string[] = [];
   diskInterfaces: string[] = [];
 
   displayedColumns: string[] = ['adapter_number', 'port_name', 'adapter_type', 'actions'];
@@ -295,6 +296,16 @@ export class ConfiguratorDialogQemuComponent implements OnInit {
       },
     });
 
+    this.refreshQemuImages();
+    this.selectPlatform = this.qemuConfigurationService.getPlatform();
+    this.priorities = this.qemuConfigurationService.getPriorities();
+  }
+
+  /**
+   * Load (or reload) the QEMU images available on the controller.
+   * Called on init and when an image autocomplete gains focus to refresh the lists.
+   */
+  protected refreshQemuImages() {
     this.qemuService.getImages(this.controller).subscribe({
       next: (qemuImages: QemuImage[]) => {
         this.qemuImages = qemuImages;
@@ -308,7 +319,6 @@ export class ConfiguratorDialogQemuComponent implements OnInit {
         this.cd.markForCheck();
       },
     });
-    this.selectPlatform = this.qemuConfigurationService.getPlatform();
   }
 
   openQemuImageCreator() {
@@ -342,7 +352,7 @@ export class ConfiguratorDialogQemuComponent implements OnInit {
     }
   }
 
-  private refreshNodeFiles() {
+  protected refreshNodeFiles() {
     this.nodeService.getNodeFiles(this.controller, this.node.project_id, this.node.node_id).subscribe({
       next: (files: any[]) => {
         this.allNodeFiles = files.map((f: any) => f.path);
@@ -371,7 +381,7 @@ export class ConfiguratorDialogQemuComponent implements OnInit {
     });
   }
 
-  private refreshGlobalImages() {
+  protected refreshGlobalImages() {
     this.imageManagerService.getImages(this.controller).subscribe({
       next: (images: any[]) => {
         this.globalIsoImages = images.filter(isAvailableIsoImage).map((img: any) => qemuImagePath(img));

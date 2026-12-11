@@ -21,7 +21,7 @@
         rows="3"
         placeholder="e.g. finished lab, cleanup"
         [value]="reason()"
-        (input)="reason.set($event.target.value)"
+        (input)="reason.set($any($event.target).value)"
       ></textarea>
     </mat-form-field>
   </div>

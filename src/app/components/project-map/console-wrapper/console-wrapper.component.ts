@@ -552,7 +552,7 @@ export class ConsoleWrapperComponent implements OnInit, AfterViewInit, OnDestroy
   @HostListener('window:keydown.alt.7', ['$event'])
   @HostListener('window:keydown.alt.8', ['$event'])
   @HostListener('window:keydown.alt.9', ['$event'])
-  handleTabShortcut(event: KeyboardEvent): void {
+  handleTabShortcut(event: Event): void {
     // Only handle shortcuts when console is active
     if (!this.isConsoleActiveSignal()) {
       return;
@@ -560,7 +560,7 @@ export class ConsoleWrapperComponent implements OnInit, AfterViewInit, OnDestroy
 
     event.preventDefault();
     event.stopPropagation();
-    const key = event.key;
+    const key = (event as KeyboardEvent).key;
 
     // Alt+1-8 = device consoles (tab 0-7), Alt+9 = GNS3 console (last tab)
     if (key === '9') {
@@ -578,7 +578,7 @@ export class ConsoleWrapperComponent implements OnInit, AfterViewInit, OnDestroy
    * This is needed because xterm captures keyboard events
    */
   @HostListener('document:consoleTabShortcut', ['$event'])
-  onXtermTabShortcut(event: CustomEvent): void {
+  onXtermTabShortcut(event: Event): void {
     // Only handle shortcuts when console is active
     if (!this.isConsoleActiveSignal()) {
       return;
@@ -586,7 +586,7 @@ export class ConsoleWrapperComponent implements OnInit, AfterViewInit, OnDestroy
 
     event.preventDefault();
     event.stopPropagation();
-    const key = event.detail.key;
+    const key = (event as CustomEvent).detail.key;
     const tabIndex = parseInt(key) - 1;
     this.switchToTab(tabIndex);
   }
