@@ -424,7 +424,9 @@
                                       [aria-label]="field.label"
                                     />
                                   }
-                                  @if (field.hint) {
+                                  @if (rangeErrorOf(section, field); as error) {
+                                    <mat-hint class="server-settings__field-error">{{ error }}</mat-hint>
+                                  } @else if (field.hint) {
                                     <mat-hint>{{ field.hint }}</mat-hint>
                                   }
                                 </mat-form-field>
@@ -462,7 +464,7 @@
               color="primary"
               type="button"
               (click)="save()"
-              [disabled]="!isDirty() || isSaving()"
+              [disabled]="!isDirty() || isSaving() || hasInvalidValues()"
               *appHasPrivilege="'Server.Modify'"
             >
               @if (isSaving()) {

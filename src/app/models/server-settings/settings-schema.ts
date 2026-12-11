@@ -150,7 +150,7 @@ function enrichField(field: SettingsFieldMeta, spec: OpenApiSchemaObject | undef
 
 // Pydantic's gt/lt surface as exclusiveMinimum/exclusiveMaximum. Our numeric
 // fields are integers, where "greater than 0" means "at least 1" — enough for
-// the HTML min/max attributes and the save-time clamp.
+// the HTML min/max attributes and the range check.
 function lowerBound(spec: OpenApiSchemaObject): number | undefined {
   if (typeof spec.minimum === 'number') {
     return spec.minimum;
