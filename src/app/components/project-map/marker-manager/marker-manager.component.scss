@@ -477,3 +477,10 @@
     gap: 8px;
   }
 }
+
+.marker-manager__selector-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gns3-form-row-gap);
+  align-items: start;
+}
