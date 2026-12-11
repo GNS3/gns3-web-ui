@@ -674,7 +674,7 @@ html[data-density='compact'] mat-form-field:has(mat-chip-grid) .mat-mdc-form-fie
   min-height: var(--gns3-menu-item-min-height);
 }
 
-html[data-density='compact'] .mat-mdc-menu-panel {
+:where(html[data-density='compact']) .mat-mdc-menu-panel {
   --gns3-menu-item-min-height: 40px;
 }
 
@@ -684,7 +684,7 @@ html[data-density='compact'] .mat-mdc-menu-panel {
 }
 
 .mat-mdc-menu-panel:is(.context-menu-items, .interface-menu-panel, .map-settings-menu) {
-  --gns3-menu-item-min-height: 36px;
+  --gns3-menu-item-min-height: var(--gns3-density-control-height-sm);
 
   .mat-mdc-menu-content {
     padding: 4px 0;
