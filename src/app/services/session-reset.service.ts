@@ -1,9 +1,11 @@
 import { Injectable, Injector, inject } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
 import { PermissionService } from '@services/permission.service';
 import { UserPreferencesService } from '@services/user-preferences.service';
 import { ProjectDistributionService } from '@services/project-distribution.service';
 import { NotificationCenterService } from '@services/notification-center.service';
 import { AiProfilesService } from '@services/ai-profiles.service';
+import { ConnectionManagerService } from '@services/connection-manager.service';
 
 /** localStorage key prefix of the per-project item-lock visibility flag. */
 export const ITEM_LOCK_STATUS_KEY_PREFIX = 'itemLockStatusVisibility_';
@@ -40,6 +42,8 @@ export class SessionResetService {
     this.notificationCenter.invalidate();
     this.injector.get(AiProfilesService).invalidate();
     this.wipeItemLockStatusKeys();
+    this.injector.get(MatDialog).closeAll();
+    this.injector.get(ConnectionManagerService).disconnect();
   }
 
   /**

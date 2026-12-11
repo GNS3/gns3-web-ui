@@ -5,6 +5,8 @@ import { MAT_DIALOG_DATA, MatDialogRef, MatDialogModule } from '@angular/materia
 import { ReactiveFormsModule } from '@angular/forms';
 import { UserService } from '@services/user.service';
 import { ToasterService } from '@services/toaster.service';
+import { HttpController } from '@services/http-controller.service';
+import { ConnectionManagerService } from '@services/connection-manager.service';
 import { User } from '@models/users/user';
 import { Controller } from '@models/controller';
 import { of, throwError } from 'rxjs';
@@ -16,6 +18,7 @@ describe('ChangeUserPasswordComponent', () => {
   let mockDialogRef: any;
   let mockUserService: any;
   let mockToasterService: any;
+  let mockHttpController: any;
 
   const mockUser: User = {
     user_id: 'user-123',
@@ -64,6 +67,7 @@ describe('ChangeUserPasswordComponent', () => {
       success: vi.fn(),
       error: vi.fn(),
     };
+    mockHttpController = { redirectToLogin: vi.fn() };
 
     await TestBed.configureTestingModule({
       imports: [ChangeUserPasswordComponent, ReactiveFormsModule, MatDialogModule],
@@ -72,6 +76,8 @@ describe('ChangeUserPasswordComponent', () => {
         { provide: MAT_DIALOG_DATA, useValue: dialogData },
         { provide: UserService, useValue: mockUserService },
         { provide: ToasterService, useValue: mockToasterService },
+        { provide: HttpController, useValue: mockHttpController },
+        { provide: ConnectionManagerService, useValue: { disconnect: vi.fn() } },
         { provide: ChangeDetectorRef, useValue: { markForCheck: vi.fn() } },
       ],
     }).compileComponents();
@@ -178,6 +184,17 @@ describe('ChangeUserPasswordComponent', () => {
 
       expect(mockToasterService.success).toHaveBeenCalledTimes(1);
       expect(mockToasterService.success).toHaveBeenCalledWith('User testuser password updated');
+    });
+
+    it('should explain the sign-out before going to the login page after changing their own password', () => {
+      mockUserService.update.mockReturnValue(of(mockUser));
+      const open = vi.spyOn(component['dialog'], 'open').mockReturnValue({ afterClosed: () => of(false) } as any);
+      component.data = { ...dialogData, self_update: true };
+
+      component.onPasswordSave();
+
+      expect((open.mock.calls[0][1].data as any).title).toBe('Password changed');
+      expect(mockHttpController.redirectToLogin).toHaveBeenCalledWith(mockController);
     });
 
     it('should reset form after successful update', () => {
