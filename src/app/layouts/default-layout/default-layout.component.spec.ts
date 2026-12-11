@@ -97,7 +97,7 @@ describe('DefaultLayoutComponent (sidebar privilege links)', () => {
                     { path: 'groups', data: { privileges: ['Group.Audit'] } },
                     { path: 'roles', data: { privileges: ['Role.Audit'] } },
                     { path: 'pools', data: { privileges: ['Pool.Audit'] } },
-                    { path: 'ACL', data: { privileges: ['ACE.Audit'] } },
+                    { path: 'acl', data: { privileges: ['ACE.Audit'] } },
                   ],
                 },
               ],

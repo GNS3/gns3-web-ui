@@ -298,7 +298,7 @@ const routes: Routes = [
             data: { privileges: ['Pool.Audit'] },
           },
           {
-            path: 'ACL',
+            path: 'acl',
             component: AclManagementComponent,
             canActivate: [PrivilegeGuard],
             data: { privileges: ['ACE.Audit'] },
@@ -310,6 +310,11 @@ const routes: Routes = [
             data: { privileges: ['Server.Audit'] },
           },
         ],
+      },
+      {
+        path: 'controller/:controller_id/management/ACL',
+        redirectTo: 'controller/:controller_id/management/acl',
+        pathMatch: 'full',
       },
       {
         path: 'controller/:controller_id/management/roles/:role_id',
