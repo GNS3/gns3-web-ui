@@ -270,6 +270,27 @@ readonly value = input<string>('');
 
 ---
 
+## Template Safety Rules
+
+Templates are compiled with `strictTemplates` (see `src/tsconfig.app.json`) and CI runs
+`yarn ng build` on every push, so template/type mismatches fail the build instead of
+crashing at runtime. Keep it that way:
+
+- **Before removing any component member** (method, property, signal) that looks unused,
+  grep the templates first: `grep -rn "<memberName>" src/app --include="*.html"`.
+  References inside `@for`/`@if` blocks (`@let`) and event bindings are invisible to
+  basic compilation and to cleanup tooling — only the strict build catches them.
+- **Never rely on `ng test` or `ng lint` to catch template errors**: the Vitest builder
+  transpiles without type checking, and ESLint does not type check templates.
+  Only `yarn ng build` / `ng serve` do.
+- Event binding values need a cast: use `$any($event.target).value` (existing repo
+  convention), or `Number($any($event.target).value)` for numeric model signals.
+- Dropdown option arrays must have an explicit source (a service such as
+  `QemuConfigurationService.getPriorities()` or an exported constant) — never a bare
+  empty array member.
+
+---
+
 ## Pre-commit Checklist
 
 ### CSS/Style
@@ -287,6 +308,7 @@ readonly value = input<string>('');
 
 ### Code Quality
 - [ ] No TypeScript/lint errors
+- [ ] Template compiles under strictTemplates (`yarn ng build` passes)
 - [ ] **NEVER commit/push without explicit user instruction**
 
 ---

@@ -5,7 +5,7 @@
       [placeholder]="placeholder()"
       [disabled]="disabled()"
       [value]="message()"
-      (input)="onInputChange($event.target.value)"
+      (input)="onInputChange($any($event.target).value)"
       (keydown)="handleKeyDown($event)"
       [rows]="1"
       [maxLength]="maxLength()"

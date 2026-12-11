@@ -22,7 +22,7 @@
       cdkAutosizeMinRows="4"
       cdkAutosizeMaxRows="20"
       [value]="usage()"
-      (input)="usage.set($event.target.value)"
+      (input)="usage.set($any($event.target).value)"
       placeholder="Optional notes that help identify and use this template"
     ></textarea>
   </mat-form-field>

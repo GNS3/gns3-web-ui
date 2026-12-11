@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, OnInit, inject, ChangeDetectorRef, 
 import { MatDialogRef, MatDialogModule } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatTabsModule } from '@angular/material/tabs';
 import { Node } from '../../../../cartography/models/node';
 import { Project } from '@models/project';
 import { Controller } from '@models/controller';
@@ -12,7 +13,7 @@ import { ToasterService } from '@services/toaster.service';
   selector: 'app-config-editor',
   templateUrl: './config-editor.component.html',
   styleUrl: './config-editor.component.scss',
-  imports: [MatDialogModule, MatButtonModule, MatProgressSpinnerModule],
+  imports: [MatDialogModule, MatButtonModule, MatProgressSpinnerModule, MatTabsModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ConfigEditorDialogComponent implements OnInit {

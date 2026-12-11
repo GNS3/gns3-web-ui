@@ -104,7 +104,7 @@ export class ChatSessionListComponent {
    */
   renameSession(session: ChatSession): void {
     // Add editing flag
-    (session as any).editing = true;
+    session.editing = true;
   }
 
   /**
@@ -120,7 +120,7 @@ export class ChatSessionListComponent {
         title: trimmedValue,
       });
     }
-    (session as any).editing = false;
+    session.editing = false;
   }
 
   /**
@@ -128,7 +128,7 @@ export class ChatSessionListComponent {
    * @param session Session
    */
   cancelRename(session: ChatSession): void {
-    (session as any).editing = false;
+    session.editing = false;
   }
 
   /**

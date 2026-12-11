@@ -71,6 +71,7 @@ export interface ChatSession {
   metadata?: SessionMetadata | string; // Metadata object or JSON string (legacy)
   stats?: string; // Additional statistics JSON string
   pinned: boolean; // Whether pinned
+  editing?: boolean; // UI-only flag: session title is being renamed
 }
 
 /**

@@ -99,7 +99,7 @@
                       class="filename"
                       type="text"
                       [value]="filename()"
-                      (input)="filename.set($event.target.value)"
+                      (input)="filename.set($any($event.target).value)"
                       placeholder="Image name"
                     />
                   </mat-form-field>
@@ -149,7 +149,7 @@
                     class="templatename"
                     type="text"
                     [value]="templateName()"
-                    (input)="templateName.set($event.target.value)"
+                    (input)="templateName.set($any($event.target).value)"
                     placeholder="Container name"
                   />
                 </mat-form-field>
@@ -183,7 +183,7 @@
                     type="number"
                     min="1"
                     [value]="adapters()"
-                    (input)="adapters.set(+$event.target.value)"
+                    (input)="adapters.set(+$any($event.target).value)"
                     placeholder="Adapters"
                   />
                 </mat-form-field>
@@ -212,7 +212,7 @@
                   matInput
                   type="text"
                   [value]="startCommand()"
-                  (input)="startCommand.set($event.target.value)"
+                  (input)="startCommand.set($any($event.target).value)"
                   placeholder="Start command"
                 />
               </mat-form-field>
@@ -304,7 +304,7 @@
                   cdkAutosizeMaxRows="12"
                   type="text"
                   [value]="environment()"
-                  (input)="environment.set($event.target.value)"
+                  (input)="environment.set($any($event.target).value)"
                   placeholder="Environment variables (one per line, KEY=VALUE format). Supports: %vm-name%, %vm-id%, %project-id%, %project-path%"
                 ></textarea>
               </mat-form-field>

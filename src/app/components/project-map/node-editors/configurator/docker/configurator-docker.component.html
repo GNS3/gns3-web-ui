@@ -35,7 +35,7 @@
             <div class="form-container">
               <mat-form-field appearance="outline" subscriptSizing="dynamic" class="form-field">
                 <mat-label>Name</mat-label>
-                <input matInput [value]="nodeName()" (input)="nodeName.set($event.target.value)" type="text" />
+                <input matInput [value]="nodeName()" (input)="nodeName.set($any($event.target).value)" type="text" />
               </mat-form-field>
 
               <div class="gns3-chip-field">
@@ -74,29 +74,29 @@
 
               <mat-form-field appearance="outline" subscriptSizing="dynamic" class="form-field">
                 <mat-label>Image</mat-label>
-                <input matInput [value]="dockerImage()" (input)="dockerImage.set($event.target.value)" type="text" />
+                <input matInput [value]="dockerImage()" (input)="dockerImage.set($any($event.target).value)" type="text" />
               </mat-form-field>
 
               <div class="two-column-grid">
                 <mat-form-field appearance="outline" subscriptSizing="fixed" class="form-field">
                   <mat-label>Adapters</mat-label>
-                  <input [value]="adapter()" (input)="adapter.set($event.target.value)" matInput type="text" />
+                  <input [value]="adapter()" (input)="adapter.set($any($event.target).value)" matInput type="text" />
                 </mat-form-field>
 
                 <mat-form-field appearance="outline" subscriptSizing="fixed" class="form-field">
                   <mat-label>Base MAC</mat-label>
-                  <input matInput [value]="macAddress()" (input)="macAddress.set($event.target.value)" type="text" />
+                  <input matInput [value]="macAddress()" (input)="macAddress.set($any($event.target).value)" type="text" />
                 </mat-form-field>
 
                 <mat-form-field appearance="outline" subscriptSizing="fixed" class="form-field">
                   <mat-label>Maximum memory</mat-label>
-                  <input [value]="memory()" (input)="memory.set($event.target.value)" matInput type="text" min="0" />
+                  <input [value]="memory()" (input)="memory.set($any($event.target).value)" matInput type="text" min="0" />
                   <span matSuffix>MB</span>
                 </mat-form-field>
 
                 <mat-form-field appearance="outline" subscriptSizing="fixed" class="form-field">
                   <mat-label>Maximum CPUs</mat-label>
-                  <input [value]="cpus()" (input)="cpus.set($event.target.value)" matInput type="text" min="0" />
+                  <input [value]="cpus()" (input)="cpus.set($any($event.target).value)" matInput type="text" min="0" />
                 </mat-form-field>
 
                 <mat-form-field appearance="outline" subscriptSizing="fixed" class="form-field">
@@ -139,7 +139,7 @@
                   <mat-label>HTTP port in the container</mat-label>
                   <input
                     [value]="consoleHttpPort()"
-                    (input)="consoleHttpPort.set($event.target.value)"
+                    (input)="consoleHttpPort.set($any($event.target).value)"
                     matInput
                     type="text"
                   />
@@ -150,7 +150,7 @@
                   <input
                     matInput
                     [value]="consoleHttpPath()"
-                    (input)="consoleHttpPath.set($event.target.value)"
+                    (input)="consoleHttpPath.set($any($event.target).value)"
                     type="text"
                   />
                 </mat-form-field>
@@ -168,7 +168,7 @@
                     <input
                       matInput
                       [value]="defaultUsername()"
-                      (input)="defaultUsername.set($event.target.value)"
+                      (input)="defaultUsername.set($any($event.target).value)"
                       type="text"
                       [placeholder]="defaultUsernamePlaceholder() || 'Username to log into this node'"
                     />
@@ -178,7 +178,7 @@
                     <input
                       matInput
                       [value]="defaultPassword()"
-                      (input)="defaultPassword.set($event.target.value)"
+                      (input)="defaultPassword.set($any($event.target).value)"
                       type="text"
                       [placeholder]="defaultPasswordPlaceholder() || 'Password to log into this node'"
                     />
@@ -244,7 +244,7 @@
                   cdkAutosizeMinRows="1"
                   cdkAutosizeMaxRows="12"
                   [value]="startCommand()"
-                  (input)="startCommand.set($event.target.value)"
+                  (input)="startCommand.set($any($event.target).value)"
                 ></textarea>
                 <mat-hint
                   >Command to run when the container starts (overrides image default CMD). E.g., python app.py, nginx -g
@@ -260,7 +260,7 @@
                   cdkAutosizeMinRows="1"
                   cdkAutosizeMaxRows="12"
                   [value]="environment()"
-                  (input)="environment.set($event.target.value)"
+                  (input)="environment.set($any($event.target).value)"
                 ></textarea>
                 <mat-hint
                   >Environment variables (one per line, KEY=VALUE format). Supports: %vm-name%, %vm-id%, %project-id%,
@@ -277,7 +277,7 @@
                   cdkAutosizeMinRows="1"
                   cdkAutosizeMaxRows="12"
                   [value]="extraHosts()"
-                  (input)="extraHosts.set($event.target.value)"
+                  (input)="extraHosts.set($any($event.target).value)"
                 ></textarea>
                 <mat-hint>Hostname to IP mappings, one per line (e.g., gns3.com:192.168.100.10)</mat-hint>
               </mat-form-field>
@@ -291,7 +291,7 @@
                   cdkAutosizeMinRows="1"
                   cdkAutosizeMaxRows="12"
                   [value]="extraVolumes()"
-                  (input)="extraVolumes.set($event.target.value)"
+                  (input)="extraVolumes.set($any($event.target).value)"
                 ></textarea>
                 <mat-hint>Container directories to persist, one per line (e.g., /data; /config)</mat-hint>
               </mat-form-field>
@@ -312,7 +312,7 @@
                   matInput
                   type="text"
                   [value]="config.target"
-                  (input)="updateExtraConfigTarget($index, $event.target.value)"
+                  (input)="updateExtraConfigTarget($index, $any($event.target).value)"
                   placeholder="/first_boot.cfg"
                 />
                 <button
@@ -334,7 +334,7 @@
                   cdkAutosizeMinRows="1"
                   cdkAutosizeMaxRows="12"
                   [value]="config.content || ''"
-                  (input)="updateExtraConfigContent($index, $event.target.value)"
+                  (input)="updateExtraConfigContent($index, $any($event.target).value)"
                 ></textarea>
                 <mat-hint>File contents injected (read-only) into the container at the target path</mat-hint>
               </mat-form-field>

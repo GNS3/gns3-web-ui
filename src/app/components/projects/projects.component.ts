@@ -438,7 +438,7 @@ export class ProjectsComponent implements OnInit {
    * visible projects, mirroring the Image Manager table behavior.
    */
   private _pageIndex = signal(0);
-  private _pageSize = signal(25);
+  protected _pageSize = signal(25);
 
   onPageChange(event: PageEvent): void {
     this._pageIndex.set(event.pageIndex);

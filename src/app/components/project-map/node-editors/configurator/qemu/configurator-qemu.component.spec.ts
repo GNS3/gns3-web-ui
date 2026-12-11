@@ -212,6 +212,7 @@ describe('ConfiguratorDialogQemuComponent', () => {
       ]),
       getDiskInterfaces: vi.fn().mockReturnValue(['ide', 'sata', 'scsi', 'virtio']),
       getPlatform: vi.fn().mockReturnValue(['x86_64', 'aarch64', 'i386']),
+      getPriorities: vi.fn().mockReturnValue(['realtime', 'very high', 'high', 'normal', 'low', 'very low']),
       getMacAddrRegex: vi.fn().mockReturnValue('^[0-9a-fA-F]{2}(:[0-9a-fA-F]{2}){5}$'),
     };
 

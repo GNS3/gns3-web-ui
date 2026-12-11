@@ -104,7 +104,7 @@
       <textarea
         class="editor-textarea"
         [value]="editContent()"
-        (input)="onContentChange($event.target.value)"
+        (input)="onContentChange($any($event.target).value)"
         (scroll)="onEditorScroll($event)"
         spellcheck="false"
       ></textarea>
@@ -186,7 +186,7 @@
             row.isDir ? '-' : formatDate(row.modified_at)
           }}</mat-cell>
         </ng-container>
-        <mat-header-row *matHeaderRowDef="displayedColumns" [sticky]="true"></mat-header-row>
+        <mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></mat-header-row>
         <mat-row
           *matRowDef="let row; columns: displayedColumns"
           (contextmenu)="onRowContextMenu($event, row)"

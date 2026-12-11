@@ -8,7 +8,7 @@
       placeholder="Description"
       rows="4"
       [value]="description()"
-      (input)="description.set($event.target.value)"
+      (input)="description.set($any($event.target).value)"
     ></textarea>
     <mat-hint>Leave empty to reset to the default description</mat-hint>
   </mat-form-field>

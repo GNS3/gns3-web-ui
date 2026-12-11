@@ -14,6 +14,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatInputModule } from '@angular/material/input';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatSelectModule } from '@angular/material/select';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import { FormsModule } from '@angular/forms';
 import { Controller } from '@models/controller';
 import { Node } from '../../../../../cartography/models/node';
@@ -26,7 +27,7 @@ import { ToasterService } from '@services/toaster.service';
   templateUrl: './idle-pc-dialog.component.html',
   styleUrls: ['./idle-pc-dialog.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [MatDialogModule, MatButtonModule, MatProgressSpinnerModule, MatInputModule, MatRadioModule, MatSelectModule, FormsModule],
+  imports: [MatDialogModule, MatButtonModule, MatProgressSpinnerModule, MatInputModule, MatRadioModule, MatSelectModule, MatTooltipModule, FormsModule],
 })
 export class IdlePCDialogComponent implements OnInit {
   private nodeService = inject(NodeService);

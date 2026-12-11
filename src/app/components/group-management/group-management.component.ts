@@ -35,6 +35,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatCardModule } from '@angular/material/card';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { SelectionModel } from '@angular/cdk/collections';
 import { forkJoin } from 'rxjs';
 import { ControllerService } from '@services/controller.service';
@@ -77,6 +78,7 @@ import { HasPrivilegeDirective } from '@directives/has-privilege.directive';
     MatFormFieldModule,
     MatInputModule,
     MatCardModule,
+    MatProgressSpinnerModule,
     GroupFilterPipe,
     HasPrivilegeDirective,
   ],

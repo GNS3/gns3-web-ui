@@ -5,7 +5,7 @@
     <!-- Row 1: Basic color and font settings -->
     <mat-form-field>
       <mat-label>Fill color</mat-label>
-      <input matInput type="color" [value]="element.fill" (input)="changeTextColor($event.target.value)" />
+      <input matInput type="color" [value]="element.fill" (input)="changeTextColor($any($event.target).value)" />
     </mat-form-field>
 
     <mat-form-field>
@@ -24,7 +24,7 @@
 
     <mat-form-field>
       <mat-label>Font size</mat-label>
-      <input matInput type="number" [value]="element.font_size" (input)="changeFontSize($event.target.value)" min="1" max="200" step="0.5" />
+      <input matInput type="number" [value]="element.font_size" (input)="changeFontSize($any($event.target).value)" min="1" max="200" step="0.5" />
     </mat-form-field>
 
     <!-- Row 2: Font style and other settings -->
@@ -66,7 +66,7 @@
 
     <!-- Full width textarea -->
     <div class="text-editor-textarea">
-      <textarea #textArea id="textArea" class="text" [value]="element.text" (input)="onTextChange($event.target.value)" [readonly]="!isTextEditable"></textarea>
+      <textarea #textArea id="textArea" class="text" [value]="element.text" (input)="onTextChange($any($event.target).value)" [readonly]="!isTextEditable"></textarea>
     </div>
   </div>
 </div>

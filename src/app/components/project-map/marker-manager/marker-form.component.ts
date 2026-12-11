@@ -157,7 +157,7 @@ export class MarkerFormComponent {
   /** Endpoint options for the Capture node dropdown (the link's nodes). */
   readonly captureOptions = input<MarkerCaptureOption[]>([]);
   /** Encapsulation (uBridge DLT) options for the Data link type dropdown. */
-  readonly dataLinkOptions = input<{ label: string; value: string }[]>([]);
+  readonly dataLinkOptions = input<readonly { label: string; value: string }[]>([]);
   /** Protocol `link_type` of the link this form targets (`'ethernet'` / `'serial`). */
   readonly linkType = input<string>('ethernet');
   /** WAN encapsulation only applies to serial links — hide the picker on Ethernet. */

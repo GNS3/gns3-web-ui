@@ -37,7 +37,7 @@
                 rows="4"
                 placeholder="tcp port 80&#10;host 192.168.1.1"
                 [value]="param.value"
-                (input)="onParamChange(param, $event.target.value)"
+                (input)="onParamChange(param, $any($event.target).value)"
               ></textarea>
             }
             @case ('number') {
@@ -48,11 +48,11 @@
                 [min]="param.minimum"
                 [max]="param.maximum"
                 [errorStateMatcher]="param.errorMatcher"
-                (input)="onParamChange(param, $event.target.value)"
+                (input)="onParamChange(param, $any($event.target).value)"
               />
             }
             @default {
-              <input matInput type="text" [value]="param.value" (input)="onParamChange(param, $event.target.value)" />
+              <input matInput type="text" [value]="param.value" (input)="onParamChange(param, $any($event.target).value)" />
             }
           }
           @if (param.unit && param.kind !== 'select') {

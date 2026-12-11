@@ -8,7 +8,7 @@
       <input
         matInput
         [value]="searchText()"
-        (input)="searchText.set($event.target.value)"
+        (input)="searchText.set($any($event.target).value)"
         placeholder="Name, expression or category"
       />
     </mat-form-field>
@@ -44,7 +44,7 @@
         <input
           matInput
           [value]="editorName()"
-          (input)="editorName.set($event.target.value)"
+          (input)="editorName.set($any($event.target).value)"
           placeholder="e.g. BGP to lab router"
         />
       </mat-form-field>
@@ -57,7 +57,7 @@
           cdkAutosizeMinRows="2"
           cdkAutosizeMaxRows="6"
           [value]="editorExpression()"
-          (input)="editorExpression.set($event.target.value)"
+          (input)="editorExpression.set($any($event.target).value)"
           placeholder="tcp port 179"
         ></textarea>
       </mat-form-field>
