@@ -206,6 +206,16 @@ describe('MarkerManagerComponent', () => {
       expect(component.editingDefinition()).toBeNull();
     });
 
+    it('sends DLT_EN10MB when a definition is set back to Ethernet only', () => {
+      markerService.updateDefinition.mockReturnValue(of({}));
+      vi.spyOn(component['dialog'], 'open').mockReturnValue({ afterClosed: () => of(true) } as any);
+      component.definitions.set([{ name: 'icmp', data_link_type: 'DLT_C_HDLC' } as any]);
+      component.editingDefinition.set('icmp');
+      component.definitionForm.patchValue({ name: 'icmp', bpf: 'icmp', data_link_type: null });
+      component.submitDefinition();
+      expect(markerService.updateDefinition.mock.calls[0][3].data_link_type).toBe('DLT_EN10MB');
+    });
+
     it('rejects a name starting with "global"', () => {
       component.definitionForm.setValue({
         name: 'global-foo',
