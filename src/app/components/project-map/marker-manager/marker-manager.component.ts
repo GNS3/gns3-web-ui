@@ -757,7 +757,7 @@ export class MarkerManagerComponent implements OnInit, OnDestroy {
     const v = this.definitionForm.getRawValue();
     const body: MarkerDefinitionCreateBody = { name: v.name.trim(), bpf: v.bpf.trim() };
     const tag = this.asNumber(v.tag);
-    if (tag !== null) body.tag = tag;
+    if (tag !== null || this.editingDefinition()) body.tag = tag;
     if (v.color) body.color = v.color;
     const hd = this.asNumber(v.highlight_duration);
     if (hd !== null) body.highlight_duration = hd;
@@ -1151,9 +1151,7 @@ export class MarkerManagerComponent implements OnInit, OnDestroy {
     this.submittingEditMarker.set(true);
 
     const v = this.markerEditForm.getRawValue();
-    const body: MarkerWriteBody = { bpf: v.bpf.trim() };
-    const tag = this.asNumber(v.tag);
-    if (tag !== null) body.tag = tag;
+    const body: MarkerWriteBody = { bpf: v.bpf.trim(), tag: this.asNumber(v.tag) };
     if (v.color) body.color = v.color;
     const hd = this.asNumber(v.highlight_duration);
     if (hd !== null) body.highlight_duration = hd;
