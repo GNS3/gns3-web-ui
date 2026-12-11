@@ -25,6 +25,12 @@ jobs:
           cache: 'yarn'
       - name: Install JS dependencies
         run: yarn install --frozen-lockfile --immutable
+      - name: Build
+        # The build runs the Angular AOT compiler with strictTemplates
+        # (src/tsconfig.app.json): template errors such as references to
+        # deleted component members, missing Material imports, or mistyped
+        # event bindings fail here instead of surfacing at runtime.
+        run: yarn ng build
       - name: Test
         run: yarn ng test --watch=false
         env:

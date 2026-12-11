@@ -14,6 +14,9 @@
     },
     "types": []
   },
+  "angularCompilerOptions": {
+    "strictTemplates": true
+  },
   "files": [
     "main.ts"
   ],
