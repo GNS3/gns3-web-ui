@@ -503,7 +503,7 @@ export class HttpController {
     localStorage.setItem(`controller-${controller.id}`, controllerStorageJson(controller));
   }
 
-  private redirectToLogin(controller: Controller): void {
+  redirectToLogin(controller: Controller): void {
     // An in-app Router navigation does not reset singletons the way a full-page
     // reload would, so explicitly tear down the refresh-token flow state and
     // persisted auth first. Otherwise LoginComponent sees the stale authToken
