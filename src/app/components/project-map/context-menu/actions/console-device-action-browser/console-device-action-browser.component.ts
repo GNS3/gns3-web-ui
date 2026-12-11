@@ -63,18 +63,14 @@ export class ConsoleDeviceActionBrowserComponent {
         if (ipaddr.IPv6.isValid(host)) {
           host = `[${host}]`;
         }
-        if (node.console_type === 'telnet' || node.console_type === 'ssh' || node.console_type === 'docker_exec') {
-          var console_port;
-          if (auxiliary === true) {
-            console_port = node.properties.aux;
-            if (console_port === undefined) {
-              this.toasterService.error('Auxiliary console port is not set.');
-              return;
-            }
-          } else {
-            console_port = node.console;
+        if (auxiliary === true) {
+          if (!node.aux || !node.aux_type || node.aux_type === 'none') {
+            this.toasterService.error('Auxiliary console port is not set.');
+            return;
           }
-          uri = `gns3+${node.console_type}://${host}:${console_port}?name=${encodeURIComponent(node.name)}&project_id=${node.project_id}&node_id=${node.node_id}`;
+          uri = `gns3+${node.aux_type}://${host}:${node.aux}?name=${encodeURIComponent(node.name)}&project_id=${node.project_id}&node_id=${node.node_id}`;
+        } else if (node.console_type === 'telnet' || node.console_type === 'ssh' || node.console_type === 'docker_exec') {
+          uri = `gns3+${node.console_type}://${host}:${node.console}?name=${encodeURIComponent(node.name)}&project_id=${node.project_id}&node_id=${node.node_id}`;
         } else if (node.console_type === 'vnc') {
           uri = `gns3+vnc://${host}:${node.console}?name=${node.name}&project_id=${node.project_id}&node_id=${node.node_id}`;
         } else if (node.console_type && node.console_type.startsWith('spice')) {
