@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { arraysEqual, buildSettingsUpdate, collectDirtyKeys, valuesEqual } from './settings-diff';
+import { arraysEqual, buildSettingsUpdate, collectDirtyKeys, hasRangeErrors, valuesEqual } from './settings-diff';
 import { SETTINGS_METADATA, RESTART_REQUIRED } from '@models/server-settings/settings-metadata';
 import { ServerSettings } from '@models/server-settings/server-settings';
 
@@ -207,15 +207,13 @@ describe('buildSettingsUpdate', () => {
     expect(update.Server).toBeUndefined();
   });
 
-  it('should coerce and clamp numeric values', () => {
+  it('should report out-of-range numbers instead of clamping them', () => {
     const initial = baseSettings();
-    const current = {
-      ...initial,
-      Server: { ...initial.Server, port: 99999 as number, marker_listen_port: -5 as number },
-    };
+    const current = { ...initial, Server: { ...initial.Server, port: 99999 as number } };
     const update = buildSettingsUpdate(SETTINGS_METADATA, initial, current, new Set(), {});
-    expect(update.Server?.port).toBe(65535);
-    expect(update.Server?.marker_listen_port).toBe(0);
+    expect(update.Server?.port).toBe(99999);
+    expect(hasRangeErrors(SETTINGS_METADATA, current)).toBe(true);
+    expect(hasRangeErrors(SETTINGS_METADATA, initial)).toBe(false);
   });
 
   it('should submit changed lists as arrays', () => {

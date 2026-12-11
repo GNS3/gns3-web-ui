@@ -31,22 +31,30 @@ function sectionFields(section: SettingsSectionMeta): SettingsFieldMeta[] {
   return section.groups.reduce<SettingsFieldMeta[]>((fields, group) => fields.concat(group.fields), []);
 }
 
-function clamp(value: number, min?: number, max?: number): number {
-  let clamped = value;
-  if (min !== undefined && clamped < min) {
-    clamped = min;
+export function rangeError(field: SettingsFieldMeta, value: SettingsFieldValue): string | null {
+  if ((field.type !== 'int' && field.type !== 'float') || value === null || value === '') {
+    return null;
   }
-  if (max !== undefined && clamped > max) {
-    clamped = max;
+  const number = Number(value);
+  if ((field.min !== undefined && number < field.min) || (field.max !== undefined && number > field.max)) {
+    if (field.min !== undefined && field.max !== undefined) {
+      return `Enter a value from ${field.min} to ${field.max}`;
+    }
+    return field.min !== undefined ? `Enter a value of at least ${field.min}` : `Enter a value of at most ${field.max}`;
   }
-  return clamped;
+  return null;
 }
 
-// Normalize an edited value before it goes on the wire: numeric fields are
-// coerced and clamped to their metadata range.
+export function hasRangeErrors(metadata: SettingsSectionMeta[], current: ServerSettings): boolean {
+  return metadata.some((section) =>
+    sectionFields(section).some((field) => rangeError(field, current[section.name][field.key]) !== null),
+  );
+}
+
+// Normalize an edited value before it goes on the wire: numeric fields are coerced.
 function normalize(field: { type: string; min?: number; max?: number }, value: SettingsFieldValue): SettingsFieldValue {
   if ((field.type === 'int' || field.type === 'float') && value !== null && value !== '') {
-    return clamp(Number(value), field.min, field.max);
+    return Number(value);
   }
   return value;
 }

@@ -39,7 +39,15 @@ import {
   SettingsFieldValue,
 } from '@models/server-settings/settings-metadata';
 import { SettingsSectionSchemas, enrichSettingsMetadata } from '@models/server-settings/settings-schema';
-import { SecretState, buildSettingsUpdate, collectDirtyKeys, fieldId, valuesEqual } from './settings-diff';
+import {
+  SecretState,
+  buildSettingsUpdate,
+  collectDirtyKeys,
+  fieldId,
+  hasRangeErrors,
+  rangeError,
+  valuesEqual,
+} from './settings-diff';
 import { ControllerService } from '@services/controller.service';
 import { NotificationService } from '@services/notification.service';
 import { ServerSettingsService } from '@services/server-settings.service';
@@ -145,6 +153,10 @@ export class ServerSettingsComponent implements OnInit, OnDestroy {
   });
 
   readonly isDirty = computed(() => this.dirtyKeys().size > 0);
+  readonly hasInvalidValues = computed(() => {
+    const form = this.formValues();
+    return !!form && hasRangeErrors(this.sections(), form);
+  });
   readonly restartChangeCount = computed(() =>
     this.sections().reduce(
       (count, section) =>
@@ -294,6 +306,10 @@ export class ServerSettingsComponent implements OnInit, OnDestroy {
     return (form[section.name] as unknown as Record<string, SettingsFieldValue>)[field.key] ?? null;
   }
 
+  rangeErrorOf(section: SettingsSectionMeta, field: SettingsFieldMeta): string | null {
+    return rangeError(field, this.valueOf(section, field));
+  }
+
   listValueOf(section: SettingsSectionMeta, field: SettingsFieldMeta): string[] {
     const value = this.valueOf(section, field);
     return Array.isArray(value) ? value : [];
@@ -408,7 +424,7 @@ export class ServerSettingsComponent implements OnInit, OnDestroy {
 
   save() {
     const form = this.formValues();
-    if (!this.controller || !this.initialValues || !form) {
+    if (!this.controller || !this.initialValues || !form || this.hasInvalidValues()) {
       return;
     }
     const payload = buildSettingsUpdate(

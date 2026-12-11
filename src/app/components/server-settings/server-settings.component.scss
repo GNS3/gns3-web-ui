@@ -413,6 +413,10 @@
   @include workspace.setting-title;
 }
 
+.server-settings__field-error {
+  color: var(--mat-sys-error);
+}
+
 .server-settings__field-hint {
   color: var(--mat-sys-on-surface-variant);
   font-size: 14px;
