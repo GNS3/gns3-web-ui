@@ -8,11 +8,7 @@
   <button mat-button disabled color="accent">Cancel</button>
   <button mat-button disabled mat-raised-button color="primary">Starting...</button>
 </div>
-} @else { @if (errorMessage()) {
-<div class="error-message">
-  <p>{{ errorMessage() }}</p>
-</div>
-}
+} @else {
 <h1 mat-dialog-title>Packet capture</h1>
 
 <div class="modal-form-container">

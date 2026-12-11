@@ -27,16 +27,3 @@
   }
 }
 
-.error-message {
-  padding: 16px;
-  margin-bottom: 16px;
-  background: var(--mat-sys-error-container);
-  border-radius: 4px;
-
-  p {
-    margin: 0;
-    color: var(--mat-sys-on-error-container);
-    font-size: 14px;
-  }
-}
-
