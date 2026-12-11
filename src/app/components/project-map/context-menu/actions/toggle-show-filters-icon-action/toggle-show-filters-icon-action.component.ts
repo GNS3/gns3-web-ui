@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
 import { Link } from '@models/link';
+import { hasActiveFilters } from '@models/filter';
 import { Controller } from '@models/controller';
 import { LinkService } from '@services/link.service';
 import { ToasterService } from '@services/toaster.service';
@@ -31,6 +32,11 @@ export class ToggleShowFiltersIconActionComponent {
     // Always read from data source to get the latest state
     const currentLink = this.linksDataSource.get(link.link_id);
     return currentLink?.show_filters_icon ?? true;
+  }
+
+  get hasFilters(): boolean {
+    const link = this.link();
+    return !!link && hasActiveFilters((this.linksDataSource.get(link.link_id) ?? link).filters);
   }
 
   toggleShowFiltersIcon() {
