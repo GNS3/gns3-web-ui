@@ -369,6 +369,16 @@ describe('ToggleShowFiltersIconActionComponent', () => {
       expect(span.textContent.trim()).toBe('Hide filter icons');
     });
 
+    it('should not display the button when the link has no filters', () => {
+      const link = { ...createMockLink(true), filters: {} };
+      mockLinksDataSource.get.mockReturnValue(link);
+
+      fixture.componentRef.setInput('link', link);
+      fixture.detectChanges();
+
+      expect(fixture.nativeElement.querySelector('button')).toBeNull();
+    });
+
     it('should call toggleShowFiltersIcon when button is clicked', () => {
       const link = createMockLink(true);
       mockLinksDataSource.get.mockReturnValue(link);
