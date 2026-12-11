@@ -23,7 +23,7 @@ import { MatStepperModule } from '@angular/material/stepper';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { UploadServiceService } from 'app/common/uploading-processbar/upload-service.service';
 import { UploadingProcessbarComponent } from 'app/common/uploading-processbar/uploading-processbar.component';
-import { FileItem, FileUploader, ParsedResponseHeaders, FileUploadModule } from 'ng2-file-upload';
+import { FileItem, FileUploader, FileUploadModule } from 'ng2-file-upload';
 import { Subscription } from 'rxjs';
 import { v4 as uuid } from 'uuid';
 import { IosImage } from '@models/images/ios-image';
@@ -135,20 +135,10 @@ export class AddIosTemplateComponent implements OnInit, OnDestroy {
     this.uploader().onAfterAddingFile = (file) => {
       file.withCredentials = false;
     };
-    this.uploader().onErrorItem = (
-      item: FileItem,
-      response: string,
-      status: number,
-      headers: ParsedResponseHeaders
-    ) => {
+    this.uploader().onErrorItem = (_item: FileItem, response: string) => {
       this.toasterService.error('An error occured: ' + response);
     };
-    this.uploader().onSuccessItem = (
-      item: FileItem,
-      response: string,
-      status: number,
-      headers: ParsedResponseHeaders
-    ) => {
+    this.uploader().onSuccessItem = () => {
       this.getImages();
       this.toasterService.success('Image uploaded');
     };
@@ -455,7 +445,7 @@ export class AddIosTemplateComponent implements OnInit, OnDestroy {
           this.toasterService.success(`Idle-PC value found: ${result.idlepc}`);
         }
       },
-      (error) => {
+      () => {
         this.progressService.deactivate();
         this.toasterService.error(`Error while finding an idle-PC value`);
       }

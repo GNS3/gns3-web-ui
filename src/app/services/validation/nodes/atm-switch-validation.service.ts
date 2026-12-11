@@ -255,15 +255,10 @@ export class AtmSwitchValidationService {
    * Used for final validation before sending to server
    *
    * @param portIn - Input mapping string
-   * @param portOut - Output mapping string
    * @param useVpiOnly - Whether using VP format
    * @returns Validation result
    */
-  validateGeneratedMapping(
-    portIn: string,
-    portOut: string,
-    useVpiOnly: boolean
-  ): ValidationResult {
+  validateGeneratedMapping(portIn: string, useVpiOnly: boolean): ValidationResult {
     if (useVpiOnly) {
       return this.validateVpMapping(portIn);
     } else {

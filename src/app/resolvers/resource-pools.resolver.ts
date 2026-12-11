@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Router, Resolve, RouterStateSnapshot, ActivatedRouteSnapshot } from '@angular/router';
+import { Resolve, ActivatedRouteSnapshot } from '@angular/router';
 import { Observable, from, throwError, catchError } from 'rxjs';
 import { switchMap } from 'rxjs/operators';
 import { ControllerService } from '@services/controller.service';
@@ -13,7 +13,7 @@ import { Controller } from '@models/controller';
 export class ResourcePoolsResolver implements Resolve<ResourcePool> {
   constructor(private controllerService: ControllerService, private resourcePoolsService: ResourcePoolsService) {}
 
-  resolve(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): Observable<ResourcePool> {
+  resolve(route: ActivatedRouteSnapshot): Observable<ResourcePool> {
     const controllerId = route.paramMap.get('controller_id');
     const poolId = route.paramMap.get('pool_id');
 

@@ -26,7 +26,7 @@ export class MovingTool {
     this.enabled = enabled;
   }
 
-  public draw(selection: SVGSelection, context: Context) {
+  public draw(selection: SVGSelection) {
     if (this.needsActivate) {
       this.activate(selection);
       this.needsActivate = false;

@@ -39,8 +39,8 @@ export class GraphLayout implements Widget {
     return this.selectionTool;
   }
 
-  connect(view: SVGSelection, context: Context) {
-    this.drawingLineTool.connect(view, context);
+  connect(view: SVGSelection) {
+    this.drawingLineTool.connect(view);
   }
 
   /**
@@ -66,9 +66,9 @@ export class GraphLayout implements Widget {
 
     this.layersWidget.draw(canvas, this.layersManager.getLayersList());
 
-    this.drawingLineTool.draw(view, context);
-    this.selectionTool.draw(view, context);
-    this.movingTool.draw(view, context);
+    this.drawingLineTool.draw();
+    this.selectionTool.draw(view);
+    this.movingTool.draw(view);
   }
 
   public updateSelectionHighlights(view: SVGSelection) {
@@ -100,7 +100,6 @@ export class GraphLayout implements Widget {
 
     drawingBodies.each(function (drawing: MapDrawing, index, elements) {
       const groupElement = elements[index];
-      const isSelected = drawing.element && this.selectionManager.isSelected(drawing);
       const group = d3.select(groupElement);
 
       // Update curve path selection state

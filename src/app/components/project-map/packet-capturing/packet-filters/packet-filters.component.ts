@@ -177,7 +177,7 @@ export class PacketFiltersDialogComponent implements OnInit {
     this.link.filters = {};
 
     this.linkService.updateLink(this.controller, this.link).subscribe({
-      next: (link: Link) => {
+      next: () => {
         this.toasterService.success('Packet filters reset.');
         this.dialogRef.close();
         this.cdr.markForCheck();
@@ -202,7 +202,7 @@ export class PacketFiltersDialogComponent implements OnInit {
     this.isApplying.set(true);
     this.dialogRef.disableClose = true;
     this.linkService.updateLink(this.controller, this.link).subscribe({
-      next: (link: Link) => {
+      next: () => {
         this.toasterService.success('Packet filters applied.');
         this.dialogRef.close();
         this.cdr.markForCheck();

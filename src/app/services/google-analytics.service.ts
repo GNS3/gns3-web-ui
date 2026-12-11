@@ -6,7 +6,6 @@ declare var gtag: Function;
 
 @Injectable()
 export class GoogleAnalyticsService {
-  private settingsService: SettingsService;
 
   constructor(router: Router, settingsService: SettingsService) {
     if (!environment.production) return;

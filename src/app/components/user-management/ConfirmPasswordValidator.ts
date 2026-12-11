@@ -1,4 +1,4 @@
-import { AbstractControl, FormGroup, ValidationErrors, ValidatorFn } from '@angular/forms';
+import { AbstractControl, ValidationErrors } from '@angular/forms';
 
 export function matchingPassword(control: AbstractControl): ValidationErrors | null {
   if (control.get('password').value !== control.get('confirmPassword').value) {

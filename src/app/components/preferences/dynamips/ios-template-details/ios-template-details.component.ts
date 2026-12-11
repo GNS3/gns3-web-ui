@@ -195,7 +195,7 @@ export class IosTemplateDetailsComponent implements OnInit {
           this.toasterService.success(`Idle-PC value found: ${result.idlepc}`);
         }
       },
-      (error) => {
+      () => {
         this.progressService.deactivate();
         this.toasterService.error(`Error while finding an idle-PC value`);
       }

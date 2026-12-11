@@ -1,5 +1,4 @@
 import { Injectable } from '@angular/core';
-import { Subject } from 'rxjs';
 import { Observable } from 'rxjs';
 import { Controller } from '@models/controller';
 import { HttpController } from './http-controller.service';
@@ -7,7 +6,6 @@ import { User } from '@models/users/user';
 import { UserGroupMembersResponse } from '@models/users/user-group-members';
 import { UserQuotaUsage } from '@models/users/user-quota-usage';
 import { Group } from '@models/groups/group';
-import { Image } from '@models/images';
 
 @Injectable()
 export class UserService {

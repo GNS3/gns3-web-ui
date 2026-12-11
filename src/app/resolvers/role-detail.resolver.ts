@@ -11,7 +11,7 @@
  * Author: Sylvain MATHIEU, Elise LEBEAU
  */
 import { Injectable } from '@angular/core';
-import { Router, Resolve, RouterStateSnapshot, ActivatedRouteSnapshot } from '@angular/router';
+import { Resolve, ActivatedRouteSnapshot } from '@angular/router';
 import { Observable, from, throwError, catchError } from 'rxjs';
 import { switchMap } from 'rxjs/operators';
 import { Controller } from '@models/controller';
@@ -25,7 +25,7 @@ import { RoleService } from '@services/role.service';
 export class RoleDetailResolver implements Resolve<Role> {
   constructor(private controllerService: ControllerService, private roleService: RoleService) {}
 
-  resolve(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): Observable<Role> {
+  resolve(route: ActivatedRouteSnapshot): Observable<Role> {
     const controllerId = route.paramMap.get('controller_id');
     const roleId = route.paramMap.get('role_id');
 

@@ -1,4 +1,14 @@
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit, inject, input, signal, output, Output, OnDestroy } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  ChangeDetectorRef,
+  Component,
+  OnInit,
+  inject,
+  input,
+  signal,
+  output,
+  OnDestroy,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
@@ -94,7 +104,7 @@ export class ReadmeEditorComponent implements OnInit, OnDestroy {
           this.cd.markForCheck();
         }, 2000);
       },
-      error: (err) => {
+      error: () => {
         this.saveStatus.set('error');
         this.cd.markForCheck();
 

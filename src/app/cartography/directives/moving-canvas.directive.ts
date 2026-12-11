@@ -41,8 +41,8 @@ export class MovingCanvasDirective implements OnInit, OnDestroy {
     this.removelisteners();
   }
 
-  @HostListener('mousedown', ['$event'])
-  onMouseDown(event: MouseEvent) {
+  @HostListener('mousedown')
+  onMouseDown() {
     if (this.activated && !this.isDragging) {
       this.isDragging = true;
 
@@ -66,7 +66,7 @@ export class MovingCanvasDirective implements OnInit, OnDestroy {
         this.gridAnchor.apply(this.element.nativeElement, this.context, this.project);
       };
 
-      this.mouseupListener = (event: MouseEvent) => {
+      this.mouseupListener = () => {
         this.isDragging = false;
         this.removelisteners();
       };

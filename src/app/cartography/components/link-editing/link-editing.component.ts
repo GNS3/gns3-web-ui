@@ -8,7 +8,6 @@ import { MapLink } from '../../models/map/map-link';
 import { LinksWidget } from '../../widgets/links';
 import { LinksDataSource } from '../../datasources/links-datasource';
 import { LinkService } from '@services/link.service';
-import { StyleTranslator } from '../../widgets/links/style-translator';
 
 @Component({
   selector: 'app-link-editing',

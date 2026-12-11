@@ -12,7 +12,7 @@
  */
 import { UntypedFormControl } from '@angular/forms';
 import { timer } from 'rxjs';
-import { map, switchMap, tap } from 'rxjs/operators';
+import { map, switchMap } from 'rxjs/operators';
 import { Controller } from '@models/controller';
 import { ResourcePoolsService } from '@services/resource-pools.service';
 import { ResourcePool } from '@models/resourcePools/ResourcePool';

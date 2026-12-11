@@ -32,11 +32,10 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { UserService } from '@services/user.service';
 import { Controller } from '@models/controller';
-import { BehaviorSubject, forkJoin, observable, Observable, timer } from 'rxjs';
+import { BehaviorSubject, forkJoin, timer } from 'rxjs';
 import { User } from '@models/users/user';
 import { GroupService } from '@services/group.service';
 import { Group } from '@models/groups/group';
-import { tap } from 'rxjs/operators';
 import { ToasterService } from '@services/toaster.service';
 
 @Component({

@@ -20,7 +20,6 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { Subject } from 'rxjs';
-import { takeUntil } from 'rxjs/operators';
 import { ResizableDirective } from 'angular-resizable-element';
 import { FloatingWindowResizeHandlesComponent } from '../../floating-window/floating-window-resize-handles.component';
 import { Link } from '@models/link';
@@ -193,7 +192,7 @@ export class WebWiresharkInlineComponent implements OnInit, OnDestroy {
     this.cdr.markForCheck();
 
     this.linkService.restartWiresharkCapture(this.controller(), this.link()).subscribe({
-      next: (response) => {
+      next: () => {
         this.isRestartingSignal.set(false);
 
         // Reload the iframe by triggering a new URL build

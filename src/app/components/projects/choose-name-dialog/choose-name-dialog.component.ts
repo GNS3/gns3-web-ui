@@ -22,7 +22,6 @@ import { ResourcePool } from '@models/resourcePools/ResourcePool';
 import { ProjectService } from '@services/project.service';
 import { ToasterService } from '@services/toaster.service';
 import { ResourcePoolsService } from '@services/resource-pools.service';
-import { PermissionService } from '@services/permission.service';
 
 @Component({
   standalone: true,
@@ -46,7 +45,6 @@ export class ChooseNameDialogComponent implements OnInit {
   private projectService = inject(ProjectService);
   private toasterService = inject(ToasterService);
   private resourcePoolsService = inject(ResourcePoolsService);
-  private permissionService = inject(PermissionService);
   private cd = inject(ChangeDetectorRef);
 
   @Input() controller: Controller;

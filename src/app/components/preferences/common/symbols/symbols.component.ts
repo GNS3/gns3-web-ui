@@ -21,7 +21,6 @@ import { MatExpansionModule } from '@angular/material/expansion';
 import { MatDialog } from '@angular/material/dialog';
 import { MatDialogModule } from '@angular/material/dialog';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import { environment } from 'environments/environment';
 import { Controller } from '@models/controller';
 import { Symbol } from '@models/symbol';
 import { SymbolService } from '@services/symbol.service';

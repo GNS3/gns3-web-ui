@@ -27,7 +27,6 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { COMMA, ENTER } from '@angular/cdk/keycodes';
 import { Node } from '../../../../../cartography/models/node';
 import { CustomAdapter } from '@models/qemu/qemu-custom-adapter';
-import { QemuBinary } from '@models/qemu/qemu-binary';
 import { QemuImage, qemuImagePath, isAvailableIsoImage } from '@models/qemu/qemu-image';
 import { Controller } from '@models/controller';
 import { NodeService } from '@services/node.service';
@@ -341,18 +340,6 @@ export class ConfiguratorDialogQemuComponent implements OnInit {
     if (trigger && trigger.openPanel) {
       trigger.openPanel();
     }
-  }
-
-  private refreshQemuImages() {
-    this.qemuService.getImages(this.controller).subscribe({
-      next: (qemuImages: QemuImage[]) => {
-        this.qemuImages = qemuImages;
-        this.filteredImages = qemuImages;
-        this.allGlobalFiles = qemuImages.map((img) => img.filename);
-        this.cd.markForCheck();
-      },
-      error: () => {},
-    });
   }
 
   private refreshNodeFiles() {

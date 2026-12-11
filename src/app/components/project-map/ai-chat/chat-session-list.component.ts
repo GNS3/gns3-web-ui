@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatMenuModule, MatMenuTrigger } from '@angular/material/menu';
+import { MatMenuModule } from '@angular/material/menu';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialogModule, MatDialog } from '@angular/material/dialog';
 import { MatDividerModule } from '@angular/material/divider';
@@ -11,10 +11,7 @@ import { ChatSession, isFaultInjectionSession } from '@models/ai-chat.interface'
 import { Controller } from '@models/controller';
 import { AiChatService } from '@services/ai-chat.service';
 import { ToasterService } from '@services/toaster.service';
-import {
-  ConfirmationDialogComponent,
-  ConfirmationDialogData,
-} from '@components/dialogs/confirmation-dialog/confirmation-dialog.component';
+import { ConfirmationDialogComponent } from '@components/dialogs/confirmation-dialog/confirmation-dialog.component';
 
 /**
  * AI Chat Session List Component
@@ -236,7 +233,7 @@ export class ChatSessionListComponent {
    * @param session Session
    * @returns Session ID
    */
-  trackBySessionId(index: number, session: ChatSession): string {
+  trackBySessionId(_index: number, session: ChatSession): string {
     return session.thread_id;
   }
 

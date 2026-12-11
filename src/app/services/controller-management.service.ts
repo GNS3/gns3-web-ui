@@ -31,7 +31,7 @@ export class ControllerManagementService {
     return Promise.resolve();
   }
 
-  async stop(controller: Controller) {
+  async stop() {
     // Web application - controller management is handled by the server
     return Promise.resolve();
   }

@@ -12,7 +12,6 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatInputModule } from '@angular/material/input';
 import { MatCardModule } from '@angular/material/card';
 import { MatRadioModule } from '@angular/material/radio';
-import { ToasterService } from '@services/toaster.service';
 
 @Component({
   standalone: true,
@@ -32,7 +31,6 @@ import { ToasterService } from '@services/toaster.service';
 })
 export class ScreenshotDialogComponent implements OnInit {
   public dialogRef = inject(MatDialogRef<ScreenshotDialogComponent>);
-  private toasterService = inject(ToasterService);
   private formBuilder = inject(UntypedFormBuilder);
   private cd = inject(ChangeDetectorRef);
 

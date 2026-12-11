@@ -22,7 +22,6 @@ import * as Mousetrap from 'mousetrap';
 import { from, fromEvent, Observable, Subscription } from 'rxjs';
 import { map, mergeMap, tap } from 'rxjs/operators';
 import { D3MapComponent } from '../../cartography/components/d3-map/d3-map.component';
-import * as d3 from 'd3';
 import { MapDrawingToDrawingConverter } from '../../cartography/converters/map/map-drawing-to-drawing-converter';
 import { MapLabelToLabelConverter } from '../../cartography/converters/map/map-label-to-label-converter';
 import { MapLinkNodeToLinkNodeConverter } from '../../cartography/converters/map/map-link-node-to-link-node-converter';
@@ -1713,7 +1712,6 @@ export class ProjectMapComponent implements OnInit, OnDestroy {
     const consoleOffset = this.TASKBAR_ICON_WIDTH + this.TASKBAR_ICON_GAP;
     const wiresharkCount = this.webWiresharkInlineWindows.size;
     const webConsoleCount = this.webConsoleInlineWindows.size;
-    const fileMgrCount = this.fileManagerInlineWindows.size;
     let baseOffset = this.TASKBAR_BASE_LEFT;
     if (this.isConsoleVisible) baseOffset += consoleOffset;
     baseOffset += wiresharkCount * consoleOffset;

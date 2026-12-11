@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Inject, inject, model, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { MatDialog, MatDialogModule, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatDialog, MatDialogModule, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
@@ -40,7 +40,6 @@ import { DateFilter } from '@filters/dateFilter.pipe';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SnapshotDialogComponent {
-  private dialogRef = inject(MatDialogRef<SnapshotDialogComponent>);
   private snapshotService = inject(SnapshotService);
   private progressDialogService = inject(ProgressDialogService);
   private toaster = inject(ToasterService);

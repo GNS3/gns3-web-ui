@@ -1,14 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { UserPreferencesService } from '@services/user-preferences.service';
-import {
-  ChatSession,
-  ChatMessage,
-  ToolCall,
-  ChatPanelState,
-  SessionUIState,
-  ToolCallUIState,
-} from '@models/ai-chat.interface';
+import { ChatSession, ChatMessage, ToolCall, ChatPanelState, SessionUIState } from '@models/ai-chat.interface';
 
 /**
  * AI Chat State Management Service

@@ -88,10 +88,9 @@ export class ChatMessageListComponent implements OnChanges, AfterViewChecked, Af
 
   /**
    * Check if tool call is executing
-   * @param toolCallId Tool call ID
    * @returns Whether is executing
    */
-  isToolCallExecuting(toolCallId: string): boolean {
+  isToolCallExecuting(): boolean {
     // Can get from state management
     return false;
   }
@@ -161,7 +160,7 @@ export class ChatMessageListComponent implements OnChanges, AfterViewChecked, Af
    * @param message Message
    * @returns Message ID
    */
-  trackByMessageId(index: number, message: ChatMessage): string {
+  trackByMessageId(_index: number, message: ChatMessage): string {
     return message.id;
   }
 

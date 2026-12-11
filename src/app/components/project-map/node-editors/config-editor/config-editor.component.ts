@@ -72,10 +72,10 @@ export class ConfigEditorDialogComponent implements OnInit {
     this.isApplying.set(true);
     this.dialogRef.disableClose = true;
     this.nodeService.saveConfiguration(this.controller, this.node, this.config()).subscribe({
-      next: (response) => {
+      next: () => {
         if (this.node.node_type === 'iou' || this.node.node_type === 'dynamips') {
           this.nodeService.savePrivateConfiguration(this.controller, this.node, this.privateConfig()).subscribe({
-            next: (resp) => {
+            next: () => {
               this.dialogRef.close();
               this.toasterService.success(`Configuration for node ${this.node.name} saved.`);
               this.cdr.markForCheck();

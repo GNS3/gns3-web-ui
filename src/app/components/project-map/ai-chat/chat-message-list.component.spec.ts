@@ -129,7 +129,7 @@ describe('ChatMessageListComponent', () => {
 
   describe('isToolCallExecuting', () => {
     it('should return false (placeholder implementation)', () => {
-      expect(component.isToolCallExecuting('tc-1')).toBe(false);
+      expect(component.isToolCallExecuting()).toBe(false);
     });
   });
 

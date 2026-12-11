@@ -53,7 +53,6 @@ import { MapLinksDataSource } from '../../../cartography/datasources/map-datasou
 import { NodesDataSource } from '../../../cartography/datasources/nodes-datasource';
 import { MarkerRegistryService } from '@services/marker-registry.service';
 import { ToasterService } from '@services/toaster.service';
-import { ProjectPermissionService } from '@services/project-permission.service';
 import { HasProjectPrivilegeDirective } from '@directives/has-project-privilege.directive';
 import { WindowManagementService } from '@services/window-management.service';
 import { FloatingWindowChrome } from '../../floating-window/floating-window-chrome';
@@ -404,7 +403,6 @@ export class MarkerManagerComponent implements OnInit, OnDestroy {
   private nodesDataSource = inject(NodesDataSource);
   private markerRegistryService = inject(MarkerRegistryService);
   private toasterService = inject(ToasterService);
-  private projectPermissionService = inject(ProjectPermissionService);
   private dialog = inject(MatDialog);
 
   readonly windowWrapper = viewChild<ElementRef>('windowWrapper');

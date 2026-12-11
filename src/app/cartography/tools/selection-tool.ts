@@ -58,7 +58,7 @@ export class SelectionTool {
     selection.on('mousedown.selection', null).on('contextmenu.selection', null);
   }
 
-  public draw(selection: SVGSelection, context: Context) {
+  public draw(selection: SVGSelection) {
     const canvas = selection.select<SVGGElement>('g.canvas');
 
     if (!canvas.select<SVGGElement>('g.selection-line-tool').node()) {

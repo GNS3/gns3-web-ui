@@ -5,7 +5,7 @@ import { RoleService } from '@services/role.service';
 import { Controller } from '@models/controller';
 import { Role } from '@models/api/role';
 import { of, Observable, throwError } from 'rxjs';
-import { ActivatedRouteSnapshot, RouterStateSnapshot } from '@angular/router';
+import { ActivatedRouteSnapshot } from '@angular/router';
 
 /**
  * Helper function to create mock Controller
@@ -107,13 +107,12 @@ describe('RoleDetailResolver', () => {
             controller_id: controllerId,
             role_id: roleId,
           });
-          const mockState = {} as RouterStateSnapshot;
 
           mockControllerService.get.mockResolvedValue(mockController);
           mockRoleService.getById.mockReturnValue(of(mockRole));
 
           // Act
-          const result = resolver.resolve(mockRoute, mockState);
+          const result = resolver.resolve(mockRoute);
 
           // Assert
           await new Promise<void>((resolve) => {
@@ -135,13 +134,12 @@ describe('RoleDetailResolver', () => {
       it('should extract controller_id from route params', async () => {
         // Arrange
         const mockRoute = createMockRouteSnapshot({ controller_id: '42', role_id: 'role-1' });
-        const mockState = {} as RouterStateSnapshot;
 
         mockControllerService.get.mockResolvedValue(mockController);
         mockRoleService.getById.mockReturnValue(of(mockRole));
 
         // Act
-        const result = resolver.resolve(mockRoute, mockState);
+        const result = resolver.resolve(mockRoute);
 
         // Assert
         await new Promise<void>((resolve) => {
@@ -157,13 +155,12 @@ describe('RoleDetailResolver', () => {
       it('should extract role_id from route params', async () => {
         // Arrange
         const mockRoute = createMockRouteSnapshot({ controller_id: '1', role_id: 'test-role' });
-        const mockState = {} as RouterStateSnapshot;
 
         mockControllerService.get.mockResolvedValue(mockController);
         mockRoleService.getById.mockReturnValue(of(mockRole));
 
         // Act
-        const result = resolver.resolve(mockRoute, mockState);
+        const result = resolver.resolve(mockRoute);
 
         // Assert
         await new Promise<void>((resolve) => {
@@ -181,13 +178,12 @@ describe('RoleDetailResolver', () => {
       it('should call controllerService.get with parsed controller ID', async () => {
         // Arrange
         const mockRoute = createMockRouteSnapshot({ controller_id: '123', role_id: 'role-1' });
-        const mockState = {} as RouterStateSnapshot;
 
         mockControllerService.get.mockResolvedValue(mockController);
         mockRoleService.getById.mockReturnValue(of(mockRole));
 
         // Act
-        const result = resolver.resolve(mockRoute, mockState);
+        const result = resolver.resolve(mockRoute);
 
         // Assert
         await new Promise<void>((resolve) => {
@@ -204,13 +200,12 @@ describe('RoleDetailResolver', () => {
       it('should call roleService.getById with controller and role ID', async () => {
         // Arrange
         const mockRoute = createMockRouteSnapshot({ controller_id: '1', role_id: 'admin' });
-        const mockState = {} as RouterStateSnapshot;
 
         mockControllerService.get.mockResolvedValue(mockController);
         mockRoleService.getById.mockReturnValue(of(mockRole));
 
         // Act
-        const result = resolver.resolve(mockRoute, mockState);
+        const result = resolver.resolve(mockRoute);
 
         // Assert
         await new Promise<void>((resolve) => {
@@ -229,13 +224,12 @@ describe('RoleDetailResolver', () => {
       it('should handle controllerService.get errors', async () => {
         // Arrange
         const mockRoute = createMockRouteSnapshot({ controller_id: '1', role_id: 'role-1' });
-        const mockState = {} as RouterStateSnapshot;
 
         const error = new Error('Controller not found');
         mockControllerService.get.mockRejectedValue(error);
 
         // Act
-        const result = resolver.resolve(mockRoute, mockState);
+        const result = resolver.resolve(mockRoute);
 
         // Assert
         await new Promise<void>((resolve) => {
@@ -256,7 +250,6 @@ describe('RoleDetailResolver', () => {
       it('should handle roleService.getById errors', async () => {
         // Arrange
         const mockRoute = createMockRouteSnapshot({ controller_id: '1', role_id: 'role-1' });
-        const mockState = {} as RouterStateSnapshot;
 
         mockControllerService.get.mockResolvedValue(mockController);
 
@@ -267,7 +260,7 @@ describe('RoleDetailResolver', () => {
         mockRoleService.getById.mockReturnValue(errorObservable);
 
         // Act
-        const result = resolver.resolve(mockRoute, mockState);
+        const result = resolver.resolve(mockRoute);
 
         // Assert
         await new Promise<void>((resolve) => {
@@ -288,13 +281,12 @@ describe('RoleDetailResolver', () => {
       it('should handle both controller and role service errors', async () => {
         // Arrange
         const mockRoute = createMockRouteSnapshot({ controller_id: '1', role_id: 'role-1' });
-        const mockState = {} as RouterStateSnapshot;
 
         const error = new Error('Service unavailable');
         mockControllerService.get.mockRejectedValue(error);
 
         // Act
-        const result = resolver.resolve(mockRoute, mockState);
+        const result = resolver.resolve(mockRoute);
 
         // Assert
         await new Promise<void>((resolve) => {
@@ -317,13 +309,12 @@ describe('RoleDetailResolver', () => {
       it('should handle non-numeric controller_id', async () => {
         // Arrange
         const mockRoute = createMockRouteSnapshot({ controller_id: 'abc', role_id: 'role-1' });
-        const mockState = {} as RouterStateSnapshot;
 
         mockControllerService.get.mockResolvedValue(mockController);
         mockRoleService.getById.mockReturnValue(of(mockRole));
 
         // Act
-        const result = resolver.resolve(mockRoute, mockState);
+        const result = resolver.resolve(mockRoute);
 
         // Assert
         await new Promise<void>((resolve) => {
@@ -340,13 +331,12 @@ describe('RoleDetailResolver', () => {
       it('should handle missing controller_id parameter', async () => {
         // Arrange
         const mockRoute = createMockRouteSnapshot({ controller_id: null, role_id: 'role-1' });
-        const mockState = {} as RouterStateSnapshot;
 
         mockControllerService.get.mockResolvedValue(mockController);
         mockRoleService.getById.mockReturnValue(of(mockRole));
 
         // Act
-        const result = resolver.resolve(mockRoute, mockState);
+        const result = resolver.resolve(mockRoute);
 
         // Assert
         await new Promise<void>((resolve) => {
@@ -363,13 +353,12 @@ describe('RoleDetailResolver', () => {
       it('should handle missing role_id parameter', async () => {
         // Arrange
         const mockRoute = createMockRouteSnapshot({ controller_id: '1', role_id: null });
-        const mockState = {} as RouterStateSnapshot;
 
         mockControllerService.get.mockResolvedValue(mockController);
         mockRoleService.getById.mockReturnValue(of(mockRole));
 
         // Act
-        const result = resolver.resolve(mockRoute, mockState);
+        const result = resolver.resolve(mockRoute);
 
         // Assert
         await new Promise<void>((resolve) => {
@@ -387,13 +376,12 @@ describe('RoleDetailResolver', () => {
         // Note: paramMap.get() returns null for empty strings in Angular
         // Empty string parameters are treated as missing
         const mockRoute = createMockRouteSnapshot({ controller_id: '', role_id: '' });
-        const mockState = {} as RouterStateSnapshot;
 
         mockControllerService.get.mockResolvedValue(mockController);
         mockRoleService.getById.mockReturnValue(of(mockRole));
 
         // Act
-        const result = resolver.resolve(mockRoute, mockState);
+        const result = resolver.resolve(mockRoute);
 
         // Assert
         await new Promise<void>((resolve) => {
@@ -414,13 +402,12 @@ describe('RoleDetailResolver', () => {
       it('should return a cold Observable that emits once', async () => {
         // Arrange
         const mockRoute = createMockRouteSnapshot({ controller_id: '1', role_id: 'role-1' });
-        const mockState = {} as RouterStateSnapshot;
 
         mockControllerService.get.mockResolvedValue(mockController);
         mockRoleService.getById.mockReturnValue(of(mockRole));
 
         // Act
-        const result = resolver.resolve(mockRoute, mockState);
+        const result = resolver.resolve(mockRoute);
 
         // Assert
         const emissions: Role[] = [];
@@ -440,13 +427,12 @@ describe('RoleDetailResolver', () => {
       it('should complete the Observable after emitting role', async () => {
         // Arrange
         const mockRoute = createMockRouteSnapshot({ controller_id: '1', role_id: 'role-1' });
-        const mockState = {} as RouterStateSnapshot;
 
         mockControllerService.get.mockResolvedValue(mockController);
         mockRoleService.getById.mockReturnValue(of(mockRole));
 
         // Act
-        const result = resolver.resolve(mockRoute, mockState);
+        const result = resolver.resolve(mockRoute);
 
         // Assert
         let completed = false;
@@ -468,7 +454,6 @@ describe('RoleDetailResolver', () => {
       it('should handle the full happy path: get controller then get role', async () => {
         // Arrange
         const mockRoute = createMockRouteSnapshot({ controller_id: '5', role_id: 'admin' });
-        const mockState = {} as RouterStateSnapshot;
 
         const expectedController = createMockController({ id: 5, name: 'Controller-5' });
         const expectedRole = createMockRole({ name: 'Admin', role_id: 'admin' });
@@ -477,7 +462,7 @@ describe('RoleDetailResolver', () => {
         mockRoleService.getById.mockReturnValue(of(expectedRole));
 
         // Act
-        const result = resolver.resolve(mockRoute, mockState);
+        const result = resolver.resolve(mockRoute);
 
         // Assert
         await new Promise<void>((resolve) => {
@@ -495,7 +480,6 @@ describe('RoleDetailResolver', () => {
       it('should maintain call order: controllerService before roleService', async () => {
         // Arrange
         const mockRoute = createMockRouteSnapshot({ controller_id: '1', role_id: 'role-1' });
-        const mockState = {} as RouterStateSnapshot;
 
         let callOrder: string[] = [];
         mockControllerService.get.mockImplementation(() => {
@@ -508,7 +492,7 @@ describe('RoleDetailResolver', () => {
         });
 
         // Act
-        const result = resolver.resolve(mockRoute, mockState);
+        const result = resolver.resolve(mockRoute);
 
         // Assert
         await new Promise<void>((resolve) => {

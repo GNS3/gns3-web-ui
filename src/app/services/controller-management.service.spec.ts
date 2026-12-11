@@ -133,20 +133,12 @@ describe('ControllerManagementService', () => {
 
   describe('stop', () => {
     it('should return a Promise', () => {
-      const result = service.stop(mockController);
+      const result = service.stop();
       expect(result).toBeInstanceOf(Promise);
     });
 
     it('should resolve the Promise', async () => {
-      await expect(service.stop(mockController)).resolves.toBeUndefined();
-    });
-
-    it('should handle stop for any controller', async () => {
-      const controller1 = { ...mockController, name: 'Controller 1' };
-      const controller2 = { ...mockController, name: 'Controller 2' };
-
-      await expect(service.stop(controller1)).resolves.toBeUndefined();
-      await expect(service.stop(controller2)).resolves.toBeUndefined();
+      await expect(service.stop()).resolves.toBeUndefined();
     });
   });
 
@@ -238,7 +230,7 @@ describe('ControllerManagementService', () => {
     });
 
     it('should handle concurrent stop calls', async () => {
-      await Promise.all([service.stop(mockController), service.stop(mockController), service.stop(mockController)]);
+      await Promise.all([service.stop(), service.stop(), service.stop()]);
 
       // Should not throw
       expect(true).toBe(true);

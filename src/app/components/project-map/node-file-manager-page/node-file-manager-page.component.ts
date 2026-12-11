@@ -195,7 +195,7 @@ export class NodeFileManagerPageComponent implements OnInit {
     }
   }
 
-  private addToTree(dirPath: string, entries: any[]) {
+  private addToTree(dirPath: string) {
     const tree = this.treeNodes();
     const exists = tree.some((n) => n.path === dirPath);
     if (exists) return;
@@ -284,7 +284,7 @@ export class NodeFileManagerPageComponent implements OnInit {
       next: (entries) => {
         this.setDirCache('', entries);
         for (const e of entries) {
-          if (e.file_type === 'directory') this.addToTree(e.path, []);
+          if (e.file_type === 'directory') this.addToTree(e.path);
         }
         this.loading.set(false);
         this.cd.markForCheck();
@@ -304,7 +304,7 @@ export class NodeFileManagerPageComponent implements OnInit {
       next: (entries) => {
         this.setDirCache(dirPath, entries);
         for (const e of entries) {
-          if (e.file_type === 'directory') this.addToTree(e.path, []);
+          if (e.file_type === 'directory') this.addToTree(e.path);
         }
         this.cd.markForCheck();
       },

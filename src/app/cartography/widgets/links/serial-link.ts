@@ -180,13 +180,7 @@ export class SerialLinkWidget implements Widget {
         // Use freeform bezier if link_type is freeform OR if control_offset exists
         // (control_offset is only set for freeform links when user drags to adjust curve)
         if (serial.style.link_type === 'freeform' || serial.controlOffset) {
-          return StyleTranslator.getFreeformBezierPath(
-            serial.source,
-            serial.target,
-            serial.sourceOrientation,
-            serial.targetOrientation,
-            serial.controlOffset
-          );
+          return StyleTranslator.getFreeformBezierPath(serial.source, serial.target, serial.controlOffset);
         }
 
         return StyleTranslator.getLinkPath(serial.source, serial.target, serial.style, {

@@ -29,13 +29,10 @@ import { groupNameAsyncValidator } from '@components/group-management/add-group-
 import { GroupNameValidator } from '@components/group-management/add-group-dialog/GroupNameValidator';
 import { GroupService } from '@services/group.service';
 import { Controller } from '@models/controller';
-import { BehaviorSubject, forkJoin, timer } from 'rxjs';
 import { User } from '@models/users/user';
 import { UserService } from '@services/user.service';
 import { ToasterService } from '@services/toaster.service';
-import { PageEvent } from '@angular/material/paginator';
 import { Observable } from 'rxjs';
-import { Group } from '@models/groups/group';
 import { map, startWith } from 'rxjs/operators';
 
 @Component({
