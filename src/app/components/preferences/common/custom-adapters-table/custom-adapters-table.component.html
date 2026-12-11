@@ -12,7 +12,7 @@
         [value]="element.port_name"
         (input)="onPortNameChange(element.adapter_number, $event.target.value)"
         placeholder="Port name"
-        style="width: 120px"
+        class="custom-adapters__port-name-input"
       />
     </td>
   </ng-container>
@@ -42,7 +42,7 @@
         [value]="element.mac_address"
         (input)="onMacAddressChange(element.adapter_number, $event.target.value)"
         placeholder="XX:XX:XX:XX:XX:XX"
-        style="width: 150px"
+        class="custom-adapters__mac-input"
       />
     </td>
   </ng-container>

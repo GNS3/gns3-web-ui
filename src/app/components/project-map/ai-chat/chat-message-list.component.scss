@@ -434,3 +434,13 @@ app-markdown-viewer.gns3-chat-message-list__text {
     animation: none;
   }
 }
+
+.gns3-chat-message-list__gradient-start {
+  stop-color: var(--mat-sys-primary);
+  stop-opacity: 1;
+}
+
+.gns3-chat-message-list__gradient-end {
+  stop-color: var(--mat-sys-primary);
+  stop-opacity: 0.6;
+}

@@ -34,6 +34,38 @@
   }
 }
 
+.editor-gutter {
+  min-width: 52px;
+  padding: 12px 0;
+  overflow: hidden;
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-right: none;
+  border-radius: 8px 0 0 8px;
+  background: var(--mat-sys-surface-container);
+  font-family: var(--gns3-font-code);
+  font-size: 13px;
+  line-height: 1.5;
+  user-select: none;
+}
+
+.editor-gutter__row {
+  display: flex;
+  align-items: center;
+}
+
+.editor-gutter__number {
+  flex: 1;
+  padding: 0 8px;
+  color: var(--mat-sys-on-surface-variant);
+  text-align: right;
+}
+
+.editor-line-marker {
+  flex-shrink: 0;
+  width: 4px;
+  height: 1.5em;
+}
+
 .editor-line-marker--modified {
   background: var(--mat-sys-error);
 }
@@ -42,9 +74,11 @@
 }
 
 .node-file-browser__table-container {
+  flex: 1;
   width: 100%;
   min-width: 0;
   overflow-x: auto;
+  overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: var(--mat-sys-outline) var(--mat-sys-surface);
 }
@@ -86,6 +120,22 @@
   left: 0;
   height: 100%;
   transition: width var(--gns3-motion-duration-standard) ease;
+}
+
+.node-file-manager__progress-fill--download {
+  background: var(--mat-sys-tertiary-container);
+}
+
+.node-file-manager__progress-fill--upload {
+  background: var(--mat-sys-primary-container);
+}
+
+.node-file-manager__upload-button {
+  position: relative;
+  z-index: 1;
+  border: none;
+  background: transparent;
+  font-size: 14px;
 }
 
 .node-file-manager__progress-label {
@@ -172,6 +222,11 @@
   flex-shrink: 0;
 }
 
+.node-file-manager__folder-icon {
+  margin: 0 4px;
+  color: var(--mat-sys-primary);
+}
+
 .node-file-manager__tree-name {
   font-size: 13px;
   overflow: hidden;
@@ -195,6 +250,29 @@
   gap: 4px;
   flex-wrap: wrap;
   margin-bottom: 8px;
+}
+
+.node-file-manager__crumb-separator {
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.node-file-manager__crumb {
+  min-width: 0;
+  padding: 0 4px;
+  font-size: 13px;
+  line-height: 24px;
+}
+
+.node-file-manager__row-icon {
+  font-size: 20px;
+}
+
+.node-file-manager__menu-trigger {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .node-file-manager__edit-area {

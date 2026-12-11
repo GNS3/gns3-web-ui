@@ -820,6 +820,10 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
     color: var(--mat-sys-on-surface-variant);
   }
 
+  .add-image-dialog-field {
+    width: 100%;
+  }
+
   .add-image-dialog-hint-icon {
     font-size: 18px;
     height: 18px;
