@@ -276,8 +276,8 @@
 
   .network-editor__nav-button {
     min-height: 40px;
-    gap: 9px;
-    padding: 7px 10px;
+    gap: 8px;
+    padding: 8px 10px;
     font-size: 13px;
 
     mat-icon {
@@ -299,7 +299,7 @@
     }
 
     p {
-      margin-top: 3px;
+      margin-top: 4px;
       font-size: 13px;
     }
   }
@@ -310,7 +310,7 @@
 
   .network-editor__interface-header {
     min-height: 48px;
-    padding: 7px 12px;
+    padding: 8px 12px;
   }
 
   .network-editor__interface-body {
@@ -320,7 +320,7 @@
 
   .network-editor__subsection {
     h4 {
-      margin-bottom: 7px;
+      margin-bottom: 8px;
     }
 
     + .network-editor__subsection {

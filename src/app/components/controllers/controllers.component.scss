@@ -302,7 +302,7 @@ mat-header-cell .mat-sort-header-container {
 
 .controllers-page__location {
   gap: var(--gns3-density-space-2);
-  padding: 4px 9px;
+  padding: 4px 8px;
   border-radius: 16px;
   color: var(--mat-sys-secondary);
   background: color-mix(in srgb, var(--mat-sys-secondary) 10%, transparent);
@@ -389,7 +389,7 @@ button.controllers-page__action--delete {
   }
 
   p {
-    margin: 5px 0 16px;
+    margin: 4px 0 16px;
     font-size: 14px;
   }
 }

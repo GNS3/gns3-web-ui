@@ -402,7 +402,7 @@ mat-header-cell {
   display: inline-flex;
   align-items: center;
   width: fit-content;
-  padding: 4px 9px;
+  padding: 4px 8px;
   border-radius: 16px;
   font-size: 12px;
   font-weight: 600;
@@ -496,7 +496,7 @@ mat-header-cell {
 .templates-page__card-actions {
   display: flex;
   align-items: center;
-  gap: 3px;
+  gap: 4px;
 }
 
 button.templates-page__action {
@@ -582,7 +582,7 @@ button.templates-page__action--delete {
   h3 {
     display: -webkit-box;
     overflow: hidden;
-    margin: 0 0 9px;
+    margin: 0 0 8px;
     color: var(--mat-sys-on-surface);
     font-size: 17px;
     font-weight: 650;
@@ -681,7 +681,7 @@ button.templates-page__action--delete {
   }
 
   p {
-    margin: 5px 0 0;
+    margin: 4px 0 0;
     font-size: 14px;
   }
 }
@@ -843,12 +843,12 @@ button.templates-page__action--delete {
     display: flex;
     flex-wrap: wrap;
     justify-content: flex-end;
-    gap: 7px;
+    gap: 8px;
   }
 }
 
 .templates-page__tag {
-  padding: 5px 9px;
+  padding: 4px 8px;
   border-radius: 14px;
   color: var(--mat-sys-on-secondary-container);
   background: var(--mat-sys-secondary-container);

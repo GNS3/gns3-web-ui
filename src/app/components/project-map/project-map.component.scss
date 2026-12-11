@@ -323,7 +323,7 @@ g.node:hover {
     justify-content: center;
     align-items: center;
     border-top: 1px solid var(--mat-sys-outline-variant);
-    padding: 5px 0;
+    padding: 4px 0;
 
     &:first-child {
       border: none;
@@ -428,7 +428,7 @@ img {
 mat-divider.divider {
   height: 40px;
   margin-left: 1px;
-  margin-right: 7px;
+  margin-right: 8px;
   width: 10px;
   color: var(--mat-sys-outline-variant);
 }

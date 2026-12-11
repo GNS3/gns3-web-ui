@@ -445,7 +445,7 @@
   display: flex;
   min-width: 0;
   flex-direction: column;
-  gap: 5px;
+  gap: 4px;
 }
 
 .template-wizard__step-label-title {
@@ -613,7 +613,7 @@ html[data-density='compact'] {
 
   .template-wizard__stepper .mat-horizontal-stepper-header {
     min-height: 68px;
-    padding: 9px 12px;
+    padding: 8px 12px;
   }
 
   .template-wizard__stepper .mat-stepper-horizontal-line {
@@ -629,7 +629,7 @@ html[data-density='compact'] {
 
   .template-wizard__step-label {
     grid-template-columns: 26px minmax(0, 1fr);
-    gap: 9px;
+    gap: 8px;
   }
 
   .template-wizard__step-label > mat-icon {
@@ -833,7 +833,7 @@ html[data-density='compact'] {
 
   .template-wizard__single-step--detailed {
     min-height: 68px;
-    padding: 9px 12px;
+    padding: 8px 12px;
   }
 }
 

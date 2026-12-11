@@ -314,7 +314,7 @@ mat-header-cell {
 }
 
 .users-page__role {
-  padding: 4px 9px;
+  padding: 4px 8px;
   border-radius: 16px;
   color: var(--mat-sys-secondary);
   background: color-mix(in srgb, var(--mat-sys-secondary) 11%, transparent);
@@ -358,7 +358,7 @@ mat-header-cell {
 
 .users-page__actions-cell,
 .users-page__card-actions {
-  gap: 3px;
+  gap: 4px;
 }
 
 button.users-page__action {
@@ -534,7 +534,7 @@ button.users-page__action--delete {
   }
 
   p {
-    margin: 5px 0 0;
+    margin: 4px 0 0;
     font-size: 14px;
   }
 }

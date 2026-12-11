@@ -328,9 +328,9 @@ mat-header-cell {
 .image-manager__type-badge {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   min-width: 0;
-  padding: 4px 9px;
+  padding: 4px 8px;
   border-radius: 16px;
   color: var(--mat-sys-secondary);
   background: color-mix(in srgb, var(--mat-sys-secondary) 10%, transparent);
@@ -492,7 +492,7 @@ button.image-manager__action-button--cancel {
   display: inline-flex;
   align-items: center;
   gap: var(--gns3-density-space-2);
-  margin-top: 9px;
+  margin-top: 8px;
   padding: 4px 10px;
   border-radius: 20px;
   color: var(--mat-sys-primary);
@@ -521,7 +521,7 @@ button.image-manager__action-button--cancel {
 
 .image-manager__card-metadata {
   display: grid;
-  gap: 7px;
+  gap: 8px;
   margin: 14px 0 0;
 
   div {
