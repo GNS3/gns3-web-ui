@@ -15,7 +15,7 @@ import { Group } from '@models/groups/group';
 import { User } from '@models/users/user';
 import { ChangeDetectorRef } from '@angular/core';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { forkJoin, of, throwError } from 'rxjs';
+import { Subject, forkJoin, of, throwError } from 'rxjs';
 
 describe('AddUserToGroupDialogComponent', () => {
   let fixture: ComponentFixture<AddUserToGroupDialogComponent>;
@@ -214,6 +214,20 @@ describe('AddUserToGroupDialogComponent', () => {
       expect(fixture.componentInstance.selectedCount()).toBe(0);
     });
 
+    it('should deselect all users when the list loads after the first render', () => {
+      const users$ = new Subject<User[]>();
+      mockUserService.list.mockReturnValue(users$);
+      fixture = TestBed.createComponent(AddUserToGroupDialogComponent);
+      fixture.detectChanges();
+      users$.next(mockUsers);
+      users$.complete();
+
+      fixture.componentInstance.toggleSelectAll();
+      fixture.componentInstance.toggleSelectAll();
+
+      expect(fixture.componentInstance.selectedCount()).toBe(0);
+    });
+
     it('should enable Add Selected button when users are selected', () => {
       fixture.componentInstance.toggleUserSelection('2');
       fixture.detectChanges();
@@ -237,6 +251,14 @@ describe('AddUserToGroupDialogComponent', () => {
       fixture.detectChanges();
       fixture.componentInstance.addSelectedUsers();
       fixture.detectChanges();
+
+      expect(mockGroupService.addMemberToGroup).toHaveBeenCalledTimes(2);
+    });
+
+    it('should add selected users hidden by the search', () => {
+      fixture.componentInstance.toggleSelectAll();
+      fixture.componentInstance.displayedUsers.next([mockUsers[1]]);
+      fixture.componentInstance.addSelectedUsers();
 
       expect(mockGroupService.addMemberToGroup).toHaveBeenCalledTimes(2);
     });
