@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Inject, OnInit, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, Inject, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { UntypedFormBuilder, UntypedFormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA, MatDialogModule } from '@angular/material/dialog';
@@ -8,6 +8,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatCheckboxModule } from '@angular/material/checkbox';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Project } from '@models/project';
 import { Controller } from '@models/controller';
 import { Node } from '../../cartography/models/node';
@@ -72,6 +73,7 @@ export class ExportPortableProjectComponent implements OnInit {
   public dialogRef = inject(MatDialogRef<ExportPortableProjectComponent>);
   private projectService = inject(ProjectService);
   private _fb = inject(UntypedFormBuilder);
+  private destroyRef = inject(DestroyRef);
   private toasterService = inject(ToasterService);
 
   constructor(@Inject(MAT_DIALOG_DATA) public data: ExportDialogData) {
@@ -119,18 +121,21 @@ export class ExportPortableProjectComponent implements OnInit {
     };
     // The export is a browser download, so a refusal would replace the app
     // with the server's JSON error: check the most common one first.
-    this.projectService.nodes(this.controller, this.project.project_id).subscribe({
-      next: (nodes: Node[]) => {
-        const running = nodes.some((n) => n.status !== 'stopped' && STOPPABLE_NODE_TYPES.includes(n.node_type));
-        if (running) {
-          this.toasterService.error('Project with running nodes cannot be exported.');
-          this.isExport.set(false);
-          return;
-        }
-        this.startDownload(exportData);
-      },
-      error: () => this.startDownload(exportData),
-    });
+    this.projectService
+      .nodes(this.controller, this.project.project_id)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (nodes: Node[]) => {
+          const running = nodes.some((n) => n.status !== 'stopped' && STOPPABLE_NODE_TYPES.includes(n.node_type));
+          if (running) {
+            this.toasterService.error('Project with running nodes cannot be exported.');
+            this.isExport.set(false);
+            return;
+          }
+          this.startDownload(exportData);
+        },
+        error: () => this.startDownload(exportData),
+      });
   }
 
   private startDownload(exportData: any) {
