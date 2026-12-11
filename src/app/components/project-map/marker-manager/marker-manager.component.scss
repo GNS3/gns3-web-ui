@@ -261,7 +261,7 @@
   &__row-bpf {
     font-size: 11px;
     color: var(--mat-sys-on-surface-variant);
-    font-family: var(--mat-sys-label-large-font, monospace);
+    font-family: var(--mat-sys-label-large-font);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;

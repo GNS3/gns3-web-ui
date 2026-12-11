@@ -10,7 +10,7 @@
 
 :host {
   @include page.page-host;
-  font-family: var(--mat-sys-body-medium-font, Roboto), sans-serif;
+  font-family: var(--mat-sys-body-medium-font), sans-serif;
   container: settings-page / inline-size;
 }
 

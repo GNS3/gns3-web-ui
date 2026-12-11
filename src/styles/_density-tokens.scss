@@ -78,7 +78,7 @@
   /* ---- Typography (density-responsive) ---- */
   --gns3-density-page-title-size: 32px;
   --gns3-density-section-title-size: 21px;
-  --gns3-density-section-header-font: var(--mat-sys-title-large-font, Roboto, sans-serif);
+  --gns3-density-section-header-font: var(--mat-sys-title-large-font), sans-serif;
   --gns3-density-section-header-title-size: calc(var(--gns3-density-section-title-size) + 2px);
 }
 
@@ -129,6 +129,6 @@ html[data-density='compact'] {
   /* ---- Typography ---- */
   --gns3-density-page-title-size: 24px;
   --gns3-density-section-title-size: 18px;
-  --gns3-density-section-header-font: var(--mat-sys-title-large-font, Roboto, sans-serif);
+  --gns3-density-section-header-font: var(--mat-sys-title-large-font), sans-serif;
   --gns3-density-section-header-title-size: calc(var(--gns3-density-section-title-size) + 2px);
 }
