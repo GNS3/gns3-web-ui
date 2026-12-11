@@ -222,9 +222,14 @@
   font-size: 13px;
 }
 
+.acl-group__grid--header span:last-child {
+  text-align: center;
+}
+
 .acl-group__cell-actions {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 3px;
 }
 
