@@ -125,7 +125,7 @@ export class SettingsComponent implements OnInit {
     { id: 'appearance', label: 'Appearance', icon: 'palette' },
     { id: 'workspace', label: 'Project workspace', icon: 'account_tree' },
     { id: 'console', label: 'Console', icon: 'terminal' },
-    { id: 'privacy', label: 'Privacy and diagnostics', icon: 'shield' },
+    { id: 'privacy', label: 'Miscellaneous', icon: 'more_horiz' },
     { id: 'updates', label: 'Updates', icon: 'system_update' },
     { id: 'ai', label: 'AI', icon: 'auto_awesome' },
   ];
