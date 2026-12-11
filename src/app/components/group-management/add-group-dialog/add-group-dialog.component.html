@@ -33,6 +33,7 @@
       </mat-autocomplete>
     </mat-form-field>
 
+    @if (usersToAdd.size > 0) {
     <div class="users">
       @for (user of usersToAdd; track user.username) {
       <div>
@@ -52,6 +53,7 @@
       </div>
       }
     </div>
+    }
   </div>
 
   <div mat-dialog-actions align="end">
