@@ -229,6 +229,23 @@ describe('MarkerManagerComponent', () => {
       expect(markerService.updateDefinition.mock.calls[0][3].data_link_type).toBe('DLT_EN10MB');
     });
 
+    it('sends tag null when the tag is cleared on edit', () => {
+      markerService.updateDefinition.mockReturnValue(of({}));
+      component.startEditDefinition({
+        name: 'icmp', bpf: 'icmp', tag: 7, color: null, highlight_duration: 800,
+        direction: null, data_link_type: null, linkCount: 1, paused: false,
+      });
+      component.definitionForm.get('tag')!.setValue(null);
+      component.submitDefinition();
+
+      expect(markerService.updateDefinition).toHaveBeenCalledWith(
+        controller,
+        'proj-1',
+        'icmp',
+        expect.objectContaining({ tag: null })
+      );
+    });
+
     it('rejects a name starting with "global"', () => {
       component.definitionForm.setValue({
         name: 'global-foo',
@@ -292,6 +309,22 @@ describe('MarkerManagerComponent', () => {
       expect(linkService.getLink).toHaveBeenCalledWith(controller, 'proj-1', 'l1');
       expect(registry.reconcileLink).toHaveBeenCalled();
       expect(markerService.aggregateList).toHaveBeenCalled();
+    });
+
+    it('sends tag null when a private marker tag is cleared on edit', () => {
+      markerService.update.mockReturnValue(of({}));
+      linkService.getLink.mockReturnValue(of({ link_id: 'l1', markers: {} }));
+      component.startEditMarker('l1', { name: 'private-1', bpf: 'tcp', link_id: 'l1', tag: 9 } as any);
+      component.markerEditForm.get('tag')!.setValue(null);
+      component.submitEditMarker('l1');
+
+      expect(markerService.update).toHaveBeenCalledWith(
+        controller,
+        'proj-1',
+        'l1',
+        'private-1',
+        expect.objectContaining({ tag: null })
+      );
     });
   });
 
