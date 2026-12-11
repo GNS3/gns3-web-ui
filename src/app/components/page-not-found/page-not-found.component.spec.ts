@@ -29,6 +29,12 @@ describe('PageNotFoundComponent', () => {
     expect(button).toBeTruthy();
   });
 
+  it('should render the homepage button as a Material button', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+    const button = compiled.querySelector('button[routerLink="/controllers"]');
+    expect(button?.classList).toContain('mat-mdc-button-base');
+  });
+
   it('should display 404 message', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.textContent).toContain('404');

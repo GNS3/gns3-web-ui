@@ -1,3 +1,39 @@
-div {
+:host {
+  display: block;
+  min-height: 100vh;
+  background-color: var(--mat-sys-background);
+  color: var(--mat-sys-on-background);
+}
+
+.gns3-not-found {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 100vh;
+  padding: 24px;
   text-align: center;
+
+  &__logo {
+    width: 96px;
+    height: 96px;
+  }
+
+  &__code {
+    margin: 0;
+    font: var(--mat-sys-display-large);
+    color: var(--mat-sys-primary);
+  }
+
+  &__title {
+    margin: 0;
+    font: var(--mat-sys-headline-small);
+  }
+
+  &__text {
+    margin: 0 0 16px;
+    font: var(--mat-sys-body-large);
+    color: var(--mat-sys-on-surface-variant);
+  }
 }
