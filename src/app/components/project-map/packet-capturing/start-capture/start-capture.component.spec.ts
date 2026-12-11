@@ -258,7 +258,7 @@ describe('StartCaptureDialogComponent', () => {
       setupWithEthernetLink();
       const fileNameControl = fixture.componentInstance.inputForm.get('fileName');
       // Slashes are replaced with hyphens, so Eth0/0 becomes Eth0-0
-      expect(fileNameControl?.value).toBe('Router1_Eth0-0_to_Router2_Eth0-0');
+      expect(fileNameControl?.value).toBe('Router1_Eth0-0_to_Router2_Eth0-0.pcap');
     });
 
     it('should auto-select first linkType option and be valid', () => {
