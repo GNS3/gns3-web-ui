@@ -219,7 +219,7 @@
 
 .new-template-wizard .template-wizard__stepper .mat-horizontal-content-container {
   // Fit the registry header, filters, five appliance rows and paginator.
-  height: 700px;
+  height: min(700px, max(480px, calc(100vh - 280px)));
   display: flex;
   flex-direction: column;
   overflow-y: auto;
