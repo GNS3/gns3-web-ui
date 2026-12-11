@@ -11,7 +11,7 @@
   box-sizing: border-box;
   width: calc(100% - 40px);
   max-width: 1600px;
-  margin: 24px auto 20px;
+  margin: var(--gns3-density-space-5) auto 20px;
   overflow: hidden;
   border: 1px solid var(--mat-sys-outline-variant);
   border-radius: 20px;
@@ -89,7 +89,7 @@
   align-items: stretch;
   justify-content: flex-start;
   min-width: 0;
-  padding: 24px 16px 24px 24px;
+  padding: var(--gns3-density-space-5) var(--gns3-density-space-4) var(--gns3-density-space-5) var(--gns3-density-space-5);
   /* Long wizards (e.g. Docker's nine steps) must not stretch the card beyond
      the viewport: cap the step rail at the visible height so it scrolls
      internally instead of forcing page-level scrolling on short screens.
@@ -108,7 +108,7 @@
   width: 100%;
   min-height: 88px;
   height: auto;
-  padding: 14px 16px;
+  padding: 14px var(--gns3-density-space-4);
   border-radius: 14px;
   transition: color var(--gns3-motion-duration-standard) ease,
     background-color var(--gns3-motion-duration-standard) ease;
@@ -198,7 +198,7 @@
   align-self: start;
   width: 100%;
   min-width: 0;
-  padding: 24px;
+  padding: var(--gns3-density-space-5);
   /* Deliberately keep Material's default overflow clipping here: the stepper's
      built-in step-content transition slides the incoming panel in from
      translateX(-100%). Without clipping, that panel renders on top of the
@@ -326,7 +326,7 @@
 }
 
 .template-wizard__stepper .mat-horizontal-stepper-content-current:not(:has(.template-wizard__panel)) {
-  padding: 24px;
+  padding: var(--gns3-density-space-5);
   border: 1px solid var(--mat-sys-outline-variant);
   border-radius: 16px;
   background: var(--mat-sys-surface-container-lowest);
@@ -334,7 +334,7 @@
 
 .template-wizard.template-wizard .template-wizard__panel {
   box-sizing: border-box;
-  padding: 24px;
+  padding: var(--gns3-density-space-5);
   border: 1px solid var(--mat-sys-outline-variant);
   border-radius: 16px;
   background: var(--mat-sys-surface-container-lowest);
@@ -344,7 +344,7 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 16px 18px;
+  padding: var(--gns3-density-space-4) 18px;
   border: 1px solid color-mix(in srgb, var(--mat-sys-primary) 28%, var(--mat-sys-outline-variant));
   border-radius: 13px;
   color: var(--mat-sys-on-surface-variant);
@@ -411,7 +411,7 @@
   box-sizing: border-box;
   align-self: stretch;
   align-items: center;
-  padding: 0 12px 0 8px;
+  padding: 0 var(--gns3-density-space-3) 0 var(--gns3-density-space-2);
 }
 
 .template-wizard__unit-suffix {
@@ -424,7 +424,7 @@
   display: grid;
   grid-template-columns: 30px minmax(0, 1fr);
   align-items: start;
-  gap: 12px;
+  gap: var(--gns3-density-space-3);
   width: 100%;
   font-family: var(--mat-stepper-header-label-text-font, var(--mat-sys-title-small-font));
 }
@@ -445,7 +445,7 @@
   display: flex;
   min-width: 0;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--gns3-density-space-1);
 }
 
 .template-wizard__step-label-title {
@@ -465,17 +465,17 @@
 .template-wizard__field-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  gap: var(--gns3-density-space-4);
 }
 
 .template-wizard.template-wizard .template-wizard__actions {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--gns3-density-space-3);
   min-height: 82px;
   margin: 0;
-  padding: 16px 24px;
+  padding: var(--gns3-density-space-4) var(--gns3-density-space-5);
   border-top: 1px solid var(--mat-sys-outline-variant);
   background: var(--mat-sys-surface);
 }
@@ -544,7 +544,7 @@
 }
 
 .template-wizard__single-nav {
-  padding: 24px 16px 24px 24px;
+  padding: var(--gns3-density-space-5) var(--gns3-density-space-4) var(--gns3-density-space-5) var(--gns3-density-space-5);
   border-right: 1px solid var(--mat-sys-outline-variant);
   background: color-mix(in srgb, var(--mat-sys-surface-container-low) 65%, transparent);
 }
@@ -552,7 +552,7 @@
 .template-wizard__single-step {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--gns3-density-space-3);
   color: var(--mat-sys-primary);
   font-size: 15px;
   font-weight: 600;
@@ -562,7 +562,7 @@
   box-sizing: border-box;
   width: 100%;
   min-height: 88px;
-  padding: 14px 16px;
+  padding: 14px var(--gns3-density-space-4);
   border-radius: 14px;
   background: color-mix(in srgb, var(--mat-sys-primary-container) 52%, transparent);
 }
@@ -585,7 +585,7 @@
 }
 
 .template-wizard__single-content {
-  padding: 24px;
+  padding: var(--gns3-density-space-5);
 }
 
 html[data-density='compact'] {
