@@ -40,7 +40,6 @@ export class ReadmeEditorComponent implements OnInit, OnDestroy {
   markdown = signal('');
   isEditing = signal(false);
   saveStatus = signal<'idle' | 'saving' | 'saved' | 'error'>('idle');
-  private originalMarkdown = '';
   private destroy$ = new Subject<void>();
   private markdownChangeSubscription: Subscription | null = null;
 
@@ -118,7 +117,6 @@ export class ReadmeEditorComponent implements OnInit, OnDestroy {
   }
 
   enterEditMode() {
-    this.originalMarkdown = this.markdown();
     this.isEditing.set(true);
     this.isEditingChange.emit(true);
   }

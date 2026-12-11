@@ -1,7 +1,6 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { ProjectService } from './project.service';
 import { HttpController } from './http-controller.service';
-import { SettingsService } from './settings.service';
 import { RecentlyOpenedProjectService } from './recentlyOpenedProject.service';
 import { Observable, of, throwError, firstValueFrom } from 'rxjs';
 import { Controller } from '@models/controller';
@@ -20,7 +19,6 @@ vi.mock('environments/environment', () => ({
 describe('ProjectService', () => {
   let service: ProjectService;
   let mockHttpController: any;
-  let mockSettingsService: any;
   let mockRecentlyOpenedProjectService: any;
   let mockController: Controller;
   let mockProject: Project;
@@ -33,11 +31,6 @@ describe('ProjectService', () => {
       put: vi.fn(),
       delete: vi.fn(),
       getText: vi.fn(),
-    };
-
-    // Mock SettingsService
-    mockSettingsService = {
-      getSettings: vi.fn(),
     };
 
     // Mock RecentlyOpenedProjectService
@@ -84,7 +77,7 @@ describe('ProjectService', () => {
       readonly: false,
     } as unknown as Project;
 
-    service = new ProjectService(mockHttpController, mockSettingsService, mockRecentlyOpenedProjectService);
+    service = new ProjectService(mockHttpController, mockRecentlyOpenedProjectService);
   });
 
   describe('Service Creation', () => {

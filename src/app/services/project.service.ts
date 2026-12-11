@@ -9,7 +9,6 @@ import { Gns3ProjectFile } from '@models/gns3-file';
 import { Controller } from '@models/controller';
 import { HttpController } from './http-controller.service';
 import { RecentlyOpenedProjectService } from './recentlyOpenedProject.service';
-import { SettingsService } from './settings.service';
 import { UserPrivilegesResponse } from './permission.service';
 
 @Injectable()
@@ -38,7 +37,6 @@ export class ProjectService {
   public projectLockIconSubject = new Subject<boolean>();
   constructor(
     private httpController: HttpController,
-    private settingsService: SettingsService,
     private recentlyOpenedProjectService: RecentlyOpenedProjectService,
   ) {}
 

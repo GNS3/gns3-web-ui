@@ -87,7 +87,6 @@ export class D3MapComponent implements OnInit, OnChanges, OnDestroy {
   private svg: Selection<SVGSVGElement, any, null, undefined>;
   private onChangesDetected: Subscription;
   private subscriptions: Subscription[] = [];
-  private drawLinkTool: boolean;
   // Pending requestAnimationFrame id for the coalesced redraw. All redraw
   // triggers funnel through scheduleRedraw(), guaranteeing at most one full
   // redraw per frame regardless of how many WS notifications / zoom events /
@@ -271,12 +270,6 @@ export class D3MapComponent implements OnInit, OnChanges, OnDestroy {
       this.toolsService.isSelectionToolActivated.subscribe((value: boolean) => {
         this.selectionToolWidget.setEnabled(value);
         this.selectionToolWidget.draw(this.svg);
-      })
-    );
-
-    this.subscriptions.push(
-      this.toolsService.isDrawLinkToolActivated.subscribe((value: boolean) => {
-        this.drawLinkTool = value;
       })
     );
 

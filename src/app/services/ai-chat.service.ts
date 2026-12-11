@@ -1,9 +1,8 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpHeaders } from '@angular/common/http';
 import { Observable, throwError, BehaviorSubject } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 import { HttpController } from './http-controller.service';
-import { ControllerService } from './controller.service';
 import { Controller } from '@models/controller';
 import {
   ChatEvent,
@@ -21,15 +20,10 @@ import {
   providedIn: 'root',
 })
 export class AiChatService {
-  private currentProjectId: string | null = null;
   private currentSessionId: string | null = null;
   private isStreaming = new BehaviorSubject<boolean>(false);
 
-  constructor(
-    private http: HttpClient,
-    private httpController: HttpController,
-    private controllerService: ControllerService
-  ) {}
+  constructor(private httpController: HttpController) {}
 
   /**
    * Inject network fault (SSE stream)
@@ -167,7 +161,6 @@ export class AiChatService {
    * @returns SSE event stream
    */
   streamChat(controller: Controller, projectId: string, request: ChatRequest): Observable<ChatEvent> {
-    this.currentProjectId = projectId;
     this.isStreaming.next(true);
 
     const url = `${this.getControllerUrl(controller)}/v3/copilot/projects/${projectId}/chat/stream`;
@@ -466,7 +459,6 @@ export class AiChatService {
    */
   resetCurrentSession(): void {
     this.currentSessionId = null;
-    this.currentProjectId = null;
   }
 
   /**
