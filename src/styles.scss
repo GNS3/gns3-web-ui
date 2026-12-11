@@ -214,13 +214,6 @@ body
   ) {
   width: max-content;
   max-width: calc(100vw - 16px);
-  scrollbar-width: none;
-
-  &::-webkit-scrollbar {
-    display: none;
-    width: 0;
-    height: 0;
-  }
 
   .mat-mdc-menu-item,
   .mat-mdc-menu-item-text {
