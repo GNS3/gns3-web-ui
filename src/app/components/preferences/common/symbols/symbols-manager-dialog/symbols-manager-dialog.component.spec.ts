@@ -348,9 +348,9 @@ describe('SymbolsManagerDialogComponent', () => {
   });
 
   describe('template rendering', () => {
-    it('should display Symbols Manager title', () => {
+    it('should display Symbols manager title', () => {
       const compiled = fixture.nativeElement as HTMLElement;
-      expect(compiled.querySelector('h2')?.textContent).toContain('Symbols Manager');
+      expect(compiled.querySelector('h2')?.textContent).toContain('Symbols manager');
     });
 
     it('should have Add Symbol tab', () => {

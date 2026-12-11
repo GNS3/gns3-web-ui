@@ -446,12 +446,12 @@ export const SETTINGS_METADATA: SettingsSectionMeta[] = [
       ],
     },
   ]),
-  buildSection('Qemu', 'Qemu', 'developer_board', [
+  buildSection('Qemu', 'QEMU', 'developer_board', [
     {
       id: 'general',
       label: 'General',
       fields: [
-        { key: 'enable_monitor', label: 'Enable Qemu monitor', type: 'boolean', defaultValue: true },
+        { key: 'enable_monitor', label: 'Enable QEMU monitor', type: 'boolean', defaultValue: true },
         { key: 'monitor_host', label: 'Monitor host', type: 'string', defaultValue: '127.0.0.1' },
       ],
     },

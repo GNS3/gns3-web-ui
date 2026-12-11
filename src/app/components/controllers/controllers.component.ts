@@ -296,7 +296,7 @@ export class ControllersComponent implements OnInit, AfterViewInit, OnDestroy {
       autoFocus: '.cancel-button',
       data: {
         title: 'Delete controller?',
-        message: `Controller "${controller.name}" will be removed from this Web-UI.`,
+        message: `Controller "${controller.name}" will be removed from this Web UI.`,
         confirmButtonText: 'Delete controller',
         tone: 'danger',
       },

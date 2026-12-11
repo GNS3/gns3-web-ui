@@ -1,5 +1,5 @@
 <div mat-dialog-title class="node-config__header">
-  <h1 class="node-config__title">Configure Node <span aria-hidden="true">—</span> QEMU VM {{ name }}</h1>
+  <h1 class="node-config__title">Configure node <span aria-hidden="true">—</span> QEMU VM {{ name }}</h1>
   <button
     mat-icon-button
     type="button"
@@ -190,7 +190,7 @@
               <h2 class="node-config__section-heading">Hard disk drives</h2>
               <div class="hdd-create-section">
                 <button mat-raised-button color="primary" (click)="openQemuImageCreator()" class="create-button">
-                  Create Qemu image
+                  Create QEMU image
                 </button>
               </div>
               <div class="disk-cards-grid">
@@ -780,7 +780,7 @@
                   </div>
                   <div class="disk-card__content">
                     <mat-form-field appearance="outline" subscriptSizing="dynamic" class="form-field">
-                      <mat-label>Qemu binary path</mat-label>
+                      <mat-label>QEMU binary path</mat-label>
                       <input matInput type="text" [value]="qemuPath()" (input)="qemuPath.set($event.target.value)" />
                     </mat-form-field>
                     <mat-form-field appearance="outline" subscriptSizing="dynamic" class="form-field">
