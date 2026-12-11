@@ -32,8 +32,8 @@ import { MatDialog } from '@angular/material/dialog';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { CdkTextareaAutosize } from '@angular/cdk/text-field';
 import { SafeColorValueAccessor } from '../../../directives/safe-color-value-accessor.directive';
-import { Subject, forkJoin } from 'rxjs';
-import { takeUntil } from 'rxjs/operators';
+import { Subject, forkJoin, merge } from 'rxjs';
+import { distinctUntilChanged, map, skip, takeUntil } from 'rxjs/operators';
 import { ResizableDirective } from 'angular-resizable-element';
 import { FloatingWindowResizeHandlesComponent } from '../../floating-window/floating-window-resize-handles.component';
 
@@ -429,8 +429,24 @@ export class MarkerManagerComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit() {
-    this.buildNodeOptions();
-    this.buildLinkOptions();
+    merge(this.nodesDataSource.changes, this.linksDataSource.changes)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(() => {
+        this.buildNodeOptions();
+        this.buildLinkOptions();
+      });
+    // A link added or removed changes which links the definitions apply to.
+    this.linksDataSource.changes
+      .pipe(
+        map((links) => links.map((l) => l.link_id).join()),
+        distinctUntilChanged(),
+        skip(1),
+        takeUntil(this.destroy$)
+      )
+      .subscribe(() => {
+        this.loadDefinitions();
+        this.loadAggregate();
+      });
     this.loadDefinitions();
     this.loadAggregate();
   }

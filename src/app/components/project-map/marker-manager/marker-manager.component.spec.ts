@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ResizeEvent } from 'angular-resizable-element';
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { of, throwError, Subject } from 'rxjs';
+import { of, throwError, Subject, BehaviorSubject } from 'rxjs';
 import { MarkerManagerComponent } from './marker-manager.component';
 import { MarkerService } from '@services/marker.service';
 import { LinkService } from '@services/link.service';
@@ -49,7 +49,7 @@ describe('MarkerManagerComponent', () => {
     };
     linkService = { getLink: vi.fn() };
     registry = { reconcileLink: vi.fn(), rebuildFromAggregate: vi.fn(), removeLink: vi.fn() };
-    linksDataSource = { get: vi.fn(), update: vi.fn(), getItems: vi.fn(() => []) };
+    linksDataSource = { get: vi.fn(), update: vi.fn(), getItems: vi.fn(() => []), changes: new BehaviorSubject([]) };
     mapLinksDataSource = { get: vi.fn(), update: vi.fn(), getItems: vi.fn(() => []) };
 
     await TestBed.configureTestingModule({
@@ -59,7 +59,10 @@ describe('MarkerManagerComponent', () => {
         { provide: LinkService, useValue: linkService },
         { provide: LinksDataSource, useValue: linksDataSource },
         { provide: MapLinksDataSource, useValue: mapLinksDataSource },
-        { provide: NodesDataSource, useValue: { get: vi.fn(), getItems: vi.fn(() => []) } },
+        {
+          provide: NodesDataSource,
+          useValue: { get: vi.fn(), getItems: vi.fn(() => []), changes: new BehaviorSubject([]) },
+        },
         { provide: MarkerRegistryService, useValue: registry },
         { provide: ToasterService, useValue: { success: vi.fn(), error: vi.fn() } },
         {
@@ -87,6 +90,16 @@ describe('MarkerManagerComponent', () => {
     component = fixture.componentInstance;
     fixture.componentRef.setInput('controller', controller);
     fixture.componentRef.setInput('project', project);
+  });
+
+  it('reloads definitions and markers when a link is added', () => {
+    markerService.listDefinitions.mockReturnValue(of({}));
+    markerService.aggregateList.mockReturnValue(of({}));
+    fixture.detectChanges();
+    linksDataSource.getItems.mockReturnValue([{ link_id: 'l1', nodes: [] }]);
+    linksDataSource.changes.next([{ link_id: 'l1', nodes: [] }]);
+    expect(component.linkOptions().map((o) => o.id)).toEqual(['l1']);
+    expect(markerService.aggregateList).toHaveBeenCalledTimes(2);
   });
 
   it('fits empty definitions to content while preserving other tabs and explicit sizing', () => {
