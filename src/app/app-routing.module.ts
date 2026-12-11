@@ -104,6 +104,7 @@ const routes: Routes = [
         path: 'controller/:controller_id/server-settings',
         component: ServerSettingsComponent,
         canActivate: [LoginGuard, PrivilegeGuard],
+        canDeactivate: [(component: ServerSettingsComponent) => component.canDeactivate()],
         data: { privileges: ['Server.Audit'] },
       },
       {

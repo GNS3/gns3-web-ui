@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute } from '@angular/router';
+import { MatDialog } from '@angular/material/dialog';
 import { Subject, of } from 'rxjs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ServerSettingsComponent } from './server-settings.component';
@@ -329,5 +330,17 @@ describe('ServerSettingsComponent settings workspace', () => {
     expect(component.isDirty()).toBe(false);
     await fixture.whenStable();
     expect(input('compute_password').value).toBe('');
+  });
+
+  it('asks before leaving with unsaved changes', async () => {
+    const open = vi.spyOn(TestBed.inject(MatDialog), 'open').mockReturnValue({ afterClosed: () => of(false) } as any);
+    expect(component.canDeactivate()).toBe(true);
+
+    await type('port', '3081');
+    let leave: boolean | undefined;
+    (component.canDeactivate() as any).subscribe((value: boolean) => (leave = value));
+
+    expect(open).toHaveBeenCalled();
+    expect(leave).toBe(false);
   });
 });
