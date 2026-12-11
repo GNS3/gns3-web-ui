@@ -105,7 +105,7 @@ export class StartCaptureDialogComponent implements OnInit {
       .replace(/[/\\]/g, '-')
       .replace(/[^0-9A-Za-z_-]/g, '');
 
-    this.inputForm.controls['fileName'].setValue(fileName);
+    this.inputForm.controls['fileName'].setValue(`${fileName}.pcap`);
   }
 
   onYesClick() {
