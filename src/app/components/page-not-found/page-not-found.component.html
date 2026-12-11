@@ -1,7 +1,10 @@
-<div class="content">
-  <div class="default-header">
-    <br />
-    <h1>404 Page not found</h1>
-    <button mat-button routerLink="/controllers">Navigate to homepage</button>
-  </div>
-</div>
+<main class="gns3-not-found">
+  <mat-icon class="gns3-not-found__logo" [svgIcon]="logoIcon"></mat-icon>
+  <p class="gns3-not-found__code">404</p>
+  <h1 class="gns3-not-found__title">Page not found</h1>
+  <p class="gns3-not-found__text">The page you are looking for does not exist or has been moved.</p>
+  <button mat-flat-button routerLink="/controllers">
+    <mat-icon>home</mat-icon>
+    Go to controllers
+  </button>
+</main>
