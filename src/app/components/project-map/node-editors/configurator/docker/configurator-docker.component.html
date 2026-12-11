@@ -91,7 +91,7 @@
                 <mat-form-field appearance="outline" subscriptSizing="fixed" class="form-field">
                   <mat-label>Maximum memory</mat-label>
                   <input [value]="memory()" (input)="memory.set($any($event.target).value)" matInput type="text" min="0" />
-                  <span matSuffix>MB</span>
+                  <span matTextSuffix>MB</span>
                 </mat-form-field>
 
                 <mat-form-field appearance="outline" subscriptSizing="fixed" class="form-field">
