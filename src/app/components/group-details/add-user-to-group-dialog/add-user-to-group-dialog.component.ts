@@ -73,8 +73,9 @@ export class AddUserToGroupDialogComponent implements OnInit {
   selectedUserIds = signal<Set<string>>(new Set());
   selectedCount = computed(() => this.selectedUserIds().size);
   allSelected = computed(() => {
+    const selected = this.selectedUserIds();
     const displayed = this.displayedUsers.value;
-    return displayed.length > 0 && displayed.every((user) => this.selectedUserIds().has(user.user_id));
+    return displayed.length > 0 && displayed.every((user) => selected.has(user.user_id));
   });
 
   constructor(@Inject(MAT_DIALOG_DATA) public data: { controller: Controller; group: Group }) {}
@@ -179,7 +180,7 @@ export class AddUserToGroupDialogComponent implements OnInit {
       return;
     }
 
-    const usersToAdd = this.displayedUsers.value.filter((user) => selectedIds.has(user.user_id));
+    const usersToAdd = this.users.value.filter((user) => selectedIds.has(user.user_id));
     this.loading = true;
 
     // Batch add users
