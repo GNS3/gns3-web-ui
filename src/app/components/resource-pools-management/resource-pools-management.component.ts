@@ -188,6 +188,7 @@ export class ResourcePoolsManagementComponent implements OnInit, AfterViewInit {
             error: (err) => {
               const message = err.error?.message || err.message || 'Failed to delete resource pool';
               this.toasterService.error(message);
+              this.refresh();
               this.cd.markForCheck();
             },
           });

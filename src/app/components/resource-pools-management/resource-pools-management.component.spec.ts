@@ -226,6 +226,17 @@ describe('ResourcePoolsManagementComponent', () => {
     it('should be defined', () => {
       expect(typeof component.onDelete).toBe('function');
     });
+
+    it('should reload the list when a deletion fails', () => {
+      vi.spyOn(component.dialog, 'open').mockReturnValue({ afterClosed: () => of(true) } as any);
+      mockResourcePoolsService.delete.mockReturnValue(throwError(() => ({ error: { message: 'Pool in use' } })));
+      const refreshSpy = vi.spyOn(component, 'refresh');
+
+      component.onDelete(mockResourcePools);
+
+      expect(mockToasterService.error).toHaveBeenCalledWith('Pool in use');
+      expect(refreshSpy).toHaveBeenCalled();
+    });
   });
 
   describe('error handling', () => {
