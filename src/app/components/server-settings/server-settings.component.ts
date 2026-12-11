@@ -13,6 +13,7 @@ import { CommonModule } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatChipsModule, MatChipInputEvent } from '@angular/material/chips';
+import { MatDialog } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
@@ -22,7 +23,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { COMMA, ENTER } from '@angular/cdk/keycodes';
-import { Subscription } from 'rxjs';
+import { Observable, Subscription, map } from 'rxjs';
 
 import { Controller } from '@models/controller';
 import {
@@ -53,6 +54,7 @@ import { NotificationService } from '@services/notification.service';
 import { ServerSettingsService } from '@services/server-settings.service';
 import { ToasterService } from '@services/toaster.service';
 import { HasPrivilegeDirective } from '@directives/has-privilege.directive';
+import { ConfirmationDialogComponent } from '@components/dialogs/confirmation-dialog/confirmation-dialog.component';
 
 @Component({
   selector: 'app-server-settings',
@@ -90,6 +92,7 @@ export class ServerSettingsComponent implements OnInit, OnDestroy {
   private serverSettingsService = inject(ServerSettingsService);
   private notificationService = inject(NotificationService);
   private toaster = inject(ToasterService);
+  private dialog = inject(MatDialog);
 
   private controller: Controller | undefined;
   private initialValues: ServerSettings | null = null;
@@ -286,6 +289,25 @@ export class ServerSettingsComponent implements OnInit, OnDestroy {
   @HostListener('window:beforeunload')
   onBeforeUnload(): boolean {
     return !this.isDirty();
+  }
+
+  canDeactivate(): boolean | Observable<boolean> {
+    if (!this.isDirty()) {
+      return true;
+    }
+    return this.dialog
+      .open(ConfirmationDialogComponent, {
+        panelClass: ['base-confirmation-dialog-panel', 'dialog-small-panel', 'confirmation-warning-panel'],
+        autoFocus: '.cancel-button',
+        data: {
+          title: 'Discard unsaved changes?',
+          message: 'Your changes to the server settings have not been saved.',
+          confirmButtonText: 'Discard changes',
+          tone: 'warning',
+        },
+      })
+      .afterClosed()
+      .pipe(map((confirmed) => !!confirmed));
   }
 
   selectSection(name: ServerSettingsSectionName) {
