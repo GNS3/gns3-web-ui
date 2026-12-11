@@ -11,6 +11,7 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
+import { MatDialog } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
@@ -20,6 +21,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatOptionModule } from '@angular/material/core';
 import { ActivatedRoute } from '@angular/router';
+import { Observable, map } from 'rxjs';
 import { MapSettingsService, WorkspaceLinkStyle, WorkspaceTextStyle } from '@services/mapsettings.service';
 import { Settings, SettingsService } from '@services/settings.service';
 import { ConsoleService } from '@services/settings/console.service';
@@ -30,6 +32,7 @@ import { ControllerService } from '@services/controller.service';
 import { AiChatService } from '@services/ai-chat.service';
 import { InterfaceDensity, InterfaceDensityService } from '@services/interface-density.service';
 import { PermissionService } from '@services/permission.service';
+import { ConfirmationDialogComponent } from '@components/dialogs/confirmation-dialog/confirmation-dialog.component';
 
 type SettingsCategory = 'general' | 'appearance' | 'workspace' | 'console' | 'privacy' | 'updates' | 'ai';
 type SettingsField =
@@ -83,6 +86,7 @@ export class SettingsComponent implements OnInit {
   private aiChatService = inject(AiChatService);
   private interfaceDensityService = inject(InterfaceDensityService);
   private permissionService = inject(PermissionService);
+  private dialog = inject(MatDialog);
 
   settings: Settings;
   readonly integrateLinksLabelsToLinks = model(false);
@@ -93,6 +97,7 @@ export class SettingsComponent implements OnInit {
   readonly consoleCommand = model('');
   readonly isLoadingAiSkills = signal(false);
   readonly isDirty = signal(false);
+  readonly dirtyCount = signal(0);
   readonly activeCategory = signal<SettingsCategory>('general');
   readonly interfaceDensity = signal<InterfaceDensity>('normal');
 
@@ -161,6 +166,10 @@ export class SettingsComponent implements OnInit {
   }
 
   ngOnInit() {
+    this.loadSettings();
+  }
+
+  private loadSettings(): void {
     this.settings = this.settingsService.getAll();
     this.integrateLinksLabelsToLinks.set(this.mapSettingsService.integrateLinkLabelsToLinks);
     this.openReadme.set(this.mapSettingsService.openReadme);
@@ -180,7 +189,36 @@ export class SettingsComponent implements OnInit {
     this.defaultDrawingGridSize.set(this.mapSettingsService.getDefaultDrawingGridSize());
     this.defaultShowGrid.set(this.mapSettingsService.getDefaultShowGrid());
     this.defaultSnapToGrid.set(this.mapSettingsService.getDefaultSnapToGrid());
+    this.defaultLabelStyle.set(this.mapSettingsService.getDefaultLabelStyle());
+    this.defaultNoteStyle.set(this.mapSettingsService.getDefaultNoteStyle());
+    this.defaultLinkStyle.set(this.mapSettingsService.getDefaultLinkStyle());
     this.cdr.markForCheck();
+  }
+
+  discardChanges(): void {
+    this.loadSettings();
+    this.dirtyFields.clear();
+    this.dirtyCount.set(0);
+    this.isDirty.set(false);
+  }
+
+  canDeactivate(): boolean | Observable<boolean> {
+    if (!this.isDirty()) {
+      return true;
+    }
+    return this.dialog
+      .open(ConfirmationDialogComponent, {
+        panelClass: ['base-confirmation-dialog-panel', 'dialog-small-panel', 'confirmation-warning-panel'],
+        autoFocus: '.cancel-button',
+        data: {
+          title: 'Discard unsaved changes?',
+          message: 'Your changes to the web settings have not been saved.',
+          confirmButtonText: 'Discard changes',
+          tone: 'warning',
+        },
+      })
+      .afterClosed()
+      .pipe(map((confirmed) => !!confirmed));
   }
 
   selectCategory(category: SettingsCategory): void {
@@ -404,12 +442,14 @@ export class SettingsComponent implements OnInit {
     }
 
     this.dirtyFields.clear();
+    this.dirtyCount.set(0);
     this.isDirty.set(false);
     this.toaster.success('Settings saved');
   }
 
   private markDirty(field: SettingsField): void {
     this.dirtyFields.add(field);
+    this.dirtyCount.set(this.dirtyFields.size);
     this.isDirty.set(true);
   }
 
