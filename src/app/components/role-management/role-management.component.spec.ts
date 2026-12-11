@@ -176,7 +176,7 @@ describe('RoleManagementComponent', () => {
     });
 
     it('should display the role type column', () => {
-      expect(component.displayedColumns).toEqual(['select', 'name', 'description', 'is_builtin']);
+      expect(component.displayedColumns).toEqual(['select', 'name', 'description', 'is_builtin', 'actions']);
 
       const headers = Array.from(fixture.nativeElement.querySelectorAll('mat-header-cell')).map((cell: Element) =>
         cell.textContent?.trim()
@@ -186,7 +186,7 @@ describe('RoleManagementComponent', () => {
       );
 
       expect(headers).toContain('IS BUILT-IN');
-      expect(roleTypes).toEqual(['YES', 'NO']);
+      expect(roleTypes).toEqual(['Yes', 'No']);
     });
   });
 
