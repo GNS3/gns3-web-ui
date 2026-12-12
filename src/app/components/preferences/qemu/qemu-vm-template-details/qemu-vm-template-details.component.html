@@ -151,7 +151,7 @@
           <mat-form-field appearance="outline" subscriptSizing="fixed" class="qemu-template-details__field">
             <mat-label>RAM</mat-label>
             <input matInput [value]="ram()" (input)="ram.set(+$event.target.value)" type="text" placeholder="RAM" />
-            <span matSuffix>MB</span>
+            <span matTextSuffix>MB</span>
           </mat-form-field>
           <mat-form-field appearance="outline" subscriptSizing="fixed" class="qemu-template-details__field">
             <mat-label>vCPUs</mat-label>
