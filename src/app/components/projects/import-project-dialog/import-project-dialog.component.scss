@@ -15,7 +15,7 @@
 .input-row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--gns3-density-space-2);
 }
 
 .file-name-form-field {

@@ -65,7 +65,7 @@
 
 .settings__unsaved-status {
   color: var(--mat-sys-on-surface);
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   font-weight: 500;
 }
 
@@ -104,9 +104,9 @@
   }
 
   mat-icon {
-    width: 20px;
-    height: 20px;
-    font-size: 20px;
+    width: var(--gns3-icon-size-md);
+    height: var(--gns3-icon-size-md);
+    font-size: var(--gns3-icon-size-md);
   }
 
   &:hover {
@@ -180,14 +180,14 @@
 .settings__section-heading,
 .settings__action-card {
   h3 {
-    margin: 0 0 4px;
+    margin: 0 0 var(--gns3-density-space-1);
     @include workspace.setting-title;
   }
 
   p {
     margin: 0;
     color: var(--mat-sys-on-surface-variant);
-    font-size: 14px;
+    font-size: var(--gns3-font-size-md);
     line-height: 1.5;
   }
 }
@@ -237,17 +237,17 @@
     display: flex;
     flex: 1;
     flex-direction: column;
-    gap: 2px;
+    gap: var(--gns3-density-space-0);
   }
 
   strong {
-    font-size: 16px;
+    font-size: var(--gns3-font-size-lg);
     font-weight: 600;
   }
 
   small {
     color: var(--mat-sys-on-surface-variant);
-    font-size: 12px;
+    font-size: var(--gns3-font-size-xs);
   }
 
   &:hover {
@@ -319,7 +319,7 @@
   overflow: hidden;
   background: var(--mat-sys-surface-container-lowest);
   border: 1px solid color-mix(in srgb, var(--mat-sys-outline) 30%, transparent);
-  border-radius: 7px;
+  border-radius: var(--gns3-density-radius-sm);
 
   &--dark {
     background: var(--mat-sys-surface-container-highest);
@@ -344,7 +344,7 @@
   gap: var(--gns3-density-space-2);
 
   span {
-    border-radius: 3px;
+    border-radius: var(--gns3-density-radius-xs);
 
     &:first-child {
       grid-row: 1 / span 2;
@@ -363,7 +363,7 @@
   display: block;
   overflow: hidden;
   border: 1px solid var(--mat-sys-outline-variant);
-  border-radius: 7px;
+  border-radius: var(--gns3-density-radius-sm);
 
   &--auto {
     background: linear-gradient(135deg, var(--mat-sys-surface) 0 50%, var(--mat-sys-inverse-surface) 50% 100%);
@@ -413,7 +413,7 @@
 
   strong {
     overflow: hidden;
-    font-size: 14px;
+    font-size: var(--gns3-font-size-md);
     font-weight: 600;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -421,15 +421,15 @@
 
   small {
     color: var(--mat-sys-on-surface-variant);
-    font-size: 11px;
+    font-size: var(--gns3-font-size-xs);
   }
 
   mat-icon {
-    width: 18px;
-    height: 18px;
+    width: var(--gns3-icon-size-md);
+    height: var(--gns3-icon-size-md);
     color: var(--mat-sys-primary);
     flex: 0 0 18px;
-    font-size: 18px;
+    font-size: var(--gns3-icon-size-md);
   }
 }
 
@@ -453,10 +453,10 @@
   flex-wrap: wrap;
   gap: var(--gns3-density-space-2) var(--gns3-density-space-3);
   color: var(--mat-sys-on-surface-variant);
-  font-size: 11px;
+  font-size: var(--gns3-font-size-xs);
 
   code {
-    padding: 1px 4px;
+    padding: 1px var(--gns3-density-space-1);
     background: var(--mat-sys-surface-container-high);
     border-radius: var(--gns3-density-radius-sm);
     color: var(--mat-sys-primary);
@@ -490,7 +490,7 @@
 
   mat-spinner {
     display: inline-block;
-    margin-right: 6px;
+    margin-right: var(--gns3-density-space-1);
   }
 }
 

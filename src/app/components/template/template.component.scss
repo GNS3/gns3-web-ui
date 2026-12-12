@@ -24,13 +24,13 @@
   bottom: 100%;
   left: 50%;
   transform: translateX(-50%);
-  margin-bottom: 8px;
-  font-size: 12px;
+  margin-bottom: var(--gns3-density-space-2);
+  font-size: var(--gns3-font-size-xs);
   font-weight: 500;
   color: var(--mat-sys-on-surface);
   background: var(--mat-sys-surface);
-  padding: 4px 8px;
-  border-radius: 4px;
+  padding: var(--gns3-density-space-1) var(--gns3-density-space-2);
+  border-radius: var(--gns3-density-radius-xs);
   white-space: nowrap;
   box-shadow: 0 2px 4px var(--mat-sys-shadow);
   pointer-events: none;
@@ -54,17 +54,17 @@
   right: -8px;
   background: var(--mat-sys-surface);
   border-radius: 50%;
-  width: 28px;
-  height: 28px;
+  width: var(--gns3-icon-size-lg);
+  height: var(--gns3-icon-size-lg);
   display: flex;
   align-items: center;
   justify-content: center;
   box-shadow: 0 2px 8px var(--mat-sys-shadow);
 
   mat-icon {
-    width: 20px;
-    height: 20px;
-    font-size: 20px;
+    width: var(--gns3-icon-size-md);
+    height: var(--gns3-icon-size-md);
+    font-size: var(--gns3-icon-size-md);
   }
 
   .template__status-icon--success {

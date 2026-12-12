@@ -15,7 +15,7 @@
   justify-content: center;
   overflow: hidden;
   border: 1px solid var(--mat-sys-outline-variant);
-  border-radius: 10px;
+  border-radius: var(--gns3-density-radius-md);
   background: var(--mat-sys-surface-container-low);
 }
 
@@ -44,7 +44,7 @@
 }
 
 .discarded-project-details__preview-note {
-  font-size: 13px;
+  font-size: var(--gns3-font-size-sm);
   color: var(--mat-sys-on-surface-variant);
 }
 
@@ -53,20 +53,20 @@
   display: flex;
   align-items: flex-start;
   gap: var(--gns3-density-space-2);
-  margin-top: 12px;
-  padding: 10px 12px;
-  border-radius: 10px;
+  margin-top: var(--gns3-density-space-3);
+  padding: var(--gns3-density-space-2) var(--gns3-density-space-3);
+  border-radius: var(--gns3-density-radius-md);
   background: color-mix(in srgb, var(--mat-sys-surface-container) 72%, transparent);
   color: var(--mat-sys-on-surface-variant);
-  font-size: 12px;
+  font-size: var(--gns3-font-size-xs);
   line-height: 1.5;
 
   mat-icon {
-    font-size: 16px;
-    width: 16px;
-    height: 16px;
-    line-height: 16px;
+    font-size: var(--gns3-icon-size-sm);
+    width: var(--gns3-icon-size-sm);
+    height: var(--gns3-icon-size-sm);
+    line-height: var(--gns3-icon-size-sm);
     flex-shrink: 0;
-    margin-top: 2px;
+    margin-top: var(--gns3-density-space-0);
   }
 }

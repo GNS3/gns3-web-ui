@@ -44,10 +44,10 @@
   box-sizing: border-box;
   height: var(--layout-header-height);
   min-height: var(--layout-header-height);
-  gap: 10px;
-  padding: 0 20px;
+  gap: var(--gns3-density-space-2);
+  padding: 0 var(--gns3-density-space-4);
   border-bottom: 1px solid var(--mat-sys-outline-variant);
-  margin-bottom: 8px;
+  margin-bottom: var(--gns3-density-space-2);
 }
 
 .sidebar__brand-icon {
@@ -55,40 +55,42 @@
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  width: 32px;
-  height: 32px;
-  padding: 5px;
-  border-radius: 10px;
+  width: var(--gns3-icon-size-xl);
+  height: var(--gns3-icon-size-xl);
+  padding: var(--gns3-density-space-1);
+  border-radius: var(--gns3-density-radius-md);
   color: var(--mat-sys-on-primary);
   background: var(--mat-sys-primary);
 }
 
 .sidebar__brand-text {
-  font-size: 24px;
+  font-size: var(--gns3-font-size-subtitle);
   font-weight: 600;
   color: var(--mat-sys-on-surface);
   letter-spacing: -0.3px;
 }
 
 .sidebar__section-title {
-  font-size: 11px;
+  font-size: var(--gns3-font-size-xs);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.5px;
   color: var(--mat-sys-on-surface-variant);
   opacity: 0.6;
-  padding: 12px 20px 6px;
+  padding: var(--gns3-density-space-3) var(--gns3-density-space-4) var(--gns3-density-space-1);
 }
 
 .sidebar__nav {
-  padding: 0 8px;
+  padding: 0 var(--gns3-density-space-2);
 }
 
 .sidebar__nav-item {
+  --mat-list-list-item-one-line-container-height: var(--gns3-density-button-height);
+
   width: 100%;
   border: 0;
-  border-radius: 8px;
-  margin: 2px 0;
+  border-radius: var(--gns3-density-radius-sm);
+  margin: var(--gns3-density-space-0) 0;
   color: var(--mat-sys-on-surface-variant);
   background: transparent;
   font: inherit;
@@ -111,15 +113,18 @@
   }
 
   mat-icon {
+    width: var(--gns3-icon-size-lg);
+    height: var(--gns3-icon-size-lg);
+    font-size: var(--gns3-icon-size-lg);
     color: var(--mat-sys-on-surface-variant);
-    margin-right: 4px;
+    margin-right: var(--gns3-density-space-1);
   }
 }
 
 .sidebar__divider {
   height: 1px;
   background: var(--mat-sys-outline-variant);
-  margin: 12px 20px;
+  margin: var(--gns3-density-space-3) var(--gns3-density-space-4);
   opacity: 0.5;
 }
 
@@ -169,8 +174,8 @@
     align-items: center;
     height: 40px;
     width: 40px;
-    border-radius: 20px;
-    margin: 2px 0;
+    border-radius: var(--gns3-radius-pill);
+    margin: var(--gns3-density-space-0) 0;
     transition: transform var(--gns3-motion-duration-standard) ease;
 
     mat-icon {
@@ -187,10 +192,10 @@
 .toolbar__brand {
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 16px;
+  gap: var(--gns3-density-space-1);
+  font-size: var(--gns3-font-size-lg);
   font-weight: 600;
-  margin: 0 16px 0 4px;
+  margin: 0 var(--gns3-density-space-4) 0 var(--gns3-density-space-1);
   color: var(--mat-sys-on-primary);
   letter-spacing: -0.3px;
 }
@@ -200,15 +205,15 @@
   display: block;
   object-fit: contain;
   flex-shrink: 0;
-  width: 24px;
-  height: 24px;
+  width: var(--gns3-icon-size-lg);
+  height: var(--gns3-icon-size-lg);
 }
 
 .toolbar__account {
   min-width: 0;
   height: 52px;
-  padding: 4px 8px;
-  border-radius: 12px;
+  padding: var(--gns3-density-space-1) var(--gns3-density-space-2);
+  border-radius: var(--gns3-density-radius-lg);
   color: var(--mat-sys-on-primary);
   --mat-text-button-label-text-color: var(--mat-sys-on-primary);
   line-height: normal;
@@ -233,7 +238,7 @@
   right: 1px;
   min-width: 16px;
   height: 16px;
-  padding: 0 4px;
+  padding: 0 var(--gns3-density-space-1);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -241,8 +246,8 @@
   color: var(--mat-sys-on-error);
   background: var(--mat-sys-error);
   border: 2px solid var(--mat-sys-primary);
-  border-radius: 999px;
-  font-size: 9px;
+  border-radius: var(--gns3-radius-pill);
+  font-size: var(--gns3-font-size-xs);
   font-weight: 700;
   line-height: 1;
 }
@@ -259,9 +264,9 @@
   vertical-align: middle;
 
   mat-icon {
-    width: 20px;
-    height: 20px;
-    font-size: 20px;
+    width: var(--gns3-icon-size-md);
+    height: var(--gns3-icon-size-md);
+    font-size: var(--gns3-icon-size-md);
   }
 }
 
@@ -273,8 +278,8 @@
   display: inline-block;
   max-width: 160px;
   overflow: hidden;
-  margin-left: 9px;
-  font-size: 14px;
+  margin-left: var(--gns3-density-space-2);
+  font-size: var(--gns3-font-size-md);
   font-weight: 600;
   line-height: 36px;
   color: var(--mat-sys-on-primary);
@@ -284,7 +289,7 @@
 }
 
 .toolbar__account-arrow {
-  margin-left: 4px;
+  margin-left: var(--gns3-density-space-1);
   color: var(--mat-sys-on-primary);
   vertical-align: middle;
 }
@@ -359,8 +364,8 @@
   }
 
   .toolbar__brand {
-    font-size: 15px;
-    margin: 0 12px 0 4px;
+    font-size: var(--gns3-font-size-md);
+    margin: 0 var(--gns3-density-space-4) 0 4px;
     line-height: 1;
   }
 
@@ -371,7 +376,7 @@
 
   .toolbar__account {
     height: 42px;
-    padding-block: 2px;
+    padding-block: var(--gns3-density-space-1);
   }
 
   .toolbar__account-avatar {
@@ -386,13 +391,13 @@
   }
 
   .toolbar__account-name {
-    font-size: 13px;
+    font-size: var(--gns3-font-size-sm);
     line-height: 30px;
   }
 
   /* —— Denser sidebar navigation in compact mode —— */
   .sidebar__brand {
-    padding: 0 16px;
+    padding: 0 var(--gns3-density-space-5);
     margin-bottom: 4px;
   }
 
@@ -403,33 +408,23 @@
   }
 
   .sidebar__brand-text {
-    font-size: 24px;
+    font-size: var(--gns3-font-size-subtitle);
   }
 
   .sidebar__section-title {
-    padding: 8px 16px 4px;
+    padding: var(--gns3-density-space-3) var(--gns3-density-space-5) 4px;
   }
 
   .sidebar__nav {
-    padding: 0 6px;
+    padding: 0 var(--gns3-density-space-2);
   }
 
   .sidebar__nav-item {
-    /* mat-list-item default lineheight is 48px (Material spec); compact
-       density uses Material's -1 list density (40px). */
-    --mat-list-list-item-one-line-container-height: 40px;
-
     margin: 1px 0;
-
-    mat-icon {
-      width: 20px;
-      height: 20px;
-      font-size: 20px;
-    }
   }
 
   .sidebar__divider {
-    margin: 8px 16px;
+    margin: var(--gns3-density-space-3) var(--gns3-density-space-5);
   }
 }
 

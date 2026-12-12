@@ -10,9 +10,9 @@
   // Default Material tooltip z-index is 1000, this ensures visibility
   background-color: var(--mat-sys-inverse-surface);
   color: var(--mat-sys-inverse-on-surface);
-  font-size: 12px;
+  font-size: var(--gns3-font-size-xs);
   padding: 8px 12px;
-  border-radius: 4px;
+  border-radius: var(--gns3-density-radius-xs);
   max-width: 200px;
   word-wrap: break-word;
 }

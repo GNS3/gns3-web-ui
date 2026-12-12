@@ -7,12 +7,12 @@
 .qemu-add__radio-group {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  margin-bottom: 24px;
+  gap: var(--gns3-density-space-3);
+  margin-bottom: var(--gns3-density-space-5);
 }
 
 .qemu-add__radio {
-  font-size: 16px;
+  font-size: var(--gns3-font-size-lg);
 }
 
 .qemu-add__radio-group.qemu-add__controller-options {
@@ -26,7 +26,7 @@
 .qemu-add__file-row {
   display: flex;
   align-items: flex-start;
-  gap: 16px;
+  gap: var(--gns3-density-space-4);
 }
 
 .qemu-add__file-input {
@@ -47,18 +47,18 @@
 .qemu-add__symbol-options {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: var(--gns3-density-space-3);
 }
 
 button.qemu-add__symbol-option {
   min-width: 112px;
   height: 58px;
-  border-radius: 12px;
+  border-radius: var(--gns3-density-radius-lg);
   color: var(--mat-sys-on-surface-variant);
   text-transform: none;
 
   mat-icon {
-    margin-right: 8px;
+    margin-right: var(--gns3-density-space-2);
   }
 }
 
@@ -69,13 +69,13 @@ button.qemu-add__symbol-option--selected {
 }
 
 .qemu-add__summary {
-  margin: 20px 0 0;
+  margin: var(--gns3-density-space-4) 0 0;
 
   div {
     display: grid;
     grid-template-columns: minmax(140px, 0.35fr) 1fr;
-    gap: 20px;
-    padding: 13px 0;
+    gap: var(--gns3-density-space-4);
+    padding: var(--gns3-density-space-3) 0;
     border-bottom: 1px solid var(--mat-sys-outline-variant);
   }
 
@@ -98,7 +98,7 @@ button.qemu-add__symbol-option--selected {
 .qemu-add__step-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--gns3-density-space-2);
   margin-left: auto;
 }
 

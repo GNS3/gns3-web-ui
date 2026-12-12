@@ -22,40 +22,40 @@
 }
 
 .content {
-  max-width: 800px;
+  max-width: var(--gns3-form-max-width);
   margin: 40px auto;
   background: var(--mat-sys-surface);
-  border-radius: 16px;
+  border-radius: var(--gns3-density-radius-2xl);
   box-shadow: 0 12px 40px color-mix(in srgb, var(--mat-sys-shadow) 25%, transparent),
     0 4px 12px color-mix(in srgb, var(--mat-sys-shadow) 12%, transparent);
 }
 
 .default-header {
-  padding: 16px 24px;
+  padding: var(--gns3-density-space-4) var(--gns3-density-space-5);
   border-bottom: 1px solid color-mix(in srgb, var(--mat-sys-outline) 30%, transparent);
 
   .row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
+    gap: var(--gns3-density-space-4);
   }
 
   h1 {
     margin: 0;
-    font-size: 20px;
+    font-size: var(--gns3-font-size-section);
     font-weight: 500;
     color: var(--mat-sys-on-surface);
   }
 }
 
 .default-content {
-  padding: 24px;
+  padding: var(--gns3-density-space-5);
 }
 
 .top-button {
   text-transform: none;
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   font-weight: 500;
 }
 

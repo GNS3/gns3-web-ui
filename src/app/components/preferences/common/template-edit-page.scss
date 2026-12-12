@@ -21,30 +21,30 @@
   gap: var(--gns3-density-space-4);
   max-width: 1440px;
   margin: 0 auto;
-  padding: var(--gns3-density-space-5) var(--gns3-density-space-5) 14px;
+  padding: var(--gns3-density-space-5) var(--gns3-density-space-5) var(--gns3-density-space-3);
 }
 
 [class$='__breadcrumb'] {
   display: flex;
   align-items: center;
-  gap: 6px;
-  margin-bottom: 8px;
+  gap: var(--gns3-density-space-1);
+  margin-bottom: var(--gns3-density-space-2);
   color: var(--mat-sys-primary);
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   font-weight: 600;
 }
 
 [class$='__breadcrumb'] button {
   min-height: 28px;
-  padding: 0 4px;
+  padding: 0 var(--gns3-density-space-1);
   color: inherit;
   font: inherit;
 }
 
 [class$='__breadcrumb'] mat-icon {
-  width: 18px;
-  height: 18px;
-  font-size: 18px;
+  width: var(--gns3-icon-size-md);
+  height: var(--gns3-icon-size-md);
+  font-size: var(--gns3-icon-size-md);
   color: var(--mat-sys-on-surface-variant);
 }
 
@@ -89,7 +89,7 @@
   row-gap: var(--gns3-density-space-3);
   max-width: 1440px;
   margin: 0 auto;
-  padding: 0 var(--gns3-density-space-5) 32px;
+  padding: 0 var(--gns3-density-space-5) var(--gns3-density-space-6);
 }
 
 .template-edit-tabs {
@@ -146,10 +146,10 @@
 }
 
 [class*='__form-card'] {
-  margin: 0 0 18px;
+  margin: 0 0 var(--gns3-density-space-4);
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--mat-sys-outline-variant) 65%, transparent);
-  border-radius: 16px;
+  border-radius: var(--gns3-density-radius-2xl);
   background: var(--mat-sys-surface);
   @include page.surface;
 }
@@ -214,7 +214,7 @@
   justify-content: flex-end;
   gap: var(--gns3-density-space-3);
   margin-top: 0;
-  padding: 4px 0 8px;
+  padding: var(--gns3-density-space-1) 0 var(--gns3-density-space-2);
 }
 
 [class$='__content'] > [class$='__actions'] {
@@ -243,7 +243,7 @@ button.docker-details__extra-config-btn,
   width: fit-content;
   max-width: 100%;
   align-self: center;
-  border-radius: var(--mat-sys-corner-full, 999px);
+  border-radius: var(--gns3-radius-pill);
 }
 
 /* Usage is a free-form description, so it should use the complete editor
@@ -284,7 +284,7 @@ button.docker-details__extra-config-btn,
 [class*='__file-row'] > button[class*='__browse-btn'],
 .docker-details__image-row > button.docker-details__pull-btn {
   @include buttons.geometry;
-  border-radius: var(--mat-sys-corner-full, 999px);
+  border-radius: var(--gns3-radius-pill);
   width: fit-content;
   max-width: 100%;
   flex: 0 0 auto;

@@ -1,8 +1,8 @@
 .progress-dialog__body {
   display: flex;
   align-items: center;
-  gap: 20px;
-  padding: 8px 0 16px;
+  gap: var(--gns3-density-space-4);
+  padding: var(--gns3-density-space-2) 0 var(--gns3-density-space-4);
 }
 
 .progress-dialog__text {
@@ -15,8 +15,8 @@
 }
 
 .progress-dialog__hint {
-  margin: 6px 0 0;
-  font-size: 13px;
+  margin: var(--gns3-density-space-1) 0 0;
+  font-size: var(--gns3-font-size-sm);
   line-height: 1.4;
   color: var(--mat-sys-on-surface-variant);
 }

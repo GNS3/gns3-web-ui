@@ -20,7 +20,7 @@
   &__table-container {
     max-height: 400px;
     overflow: auto;
-    border-radius: 12px;
+    border-radius: var(--gns3-density-radius-lg);
     background: var(--mat-sys-surface-container-low);
   }
 
@@ -47,7 +47,7 @@
 
   &__description {
     color: var(--mat-sys-on-surface-variant);
-    font-size: 12px;
+    font-size: var(--gns3-font-size-xs);
   }
 
   &__actions {
@@ -61,7 +61,7 @@
   }
 
   &__empty {
-    padding: 32px;
+    padding: var(--gns3-density-space-6);
     text-align: center;
     color: var(--mat-sys-on-surface-variant);
   }

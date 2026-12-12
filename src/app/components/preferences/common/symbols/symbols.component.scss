@@ -13,16 +13,16 @@
 .zoom-controls {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 16px;
-  padding: 8px;
+  gap: var(--gns3-density-space-2);
+  margin-bottom: var(--gns3-density-space-4);
+  padding: var(--gns3-density-space-2);
   background-color: var(--mat-sys-surface-container);
-  border-radius: 8px;
+  border-radius: var(--gns3-density-radius-sm);
 
   .zoom-level {
     min-width: 50px;
     text-align: center;
-    font-size: 14px;
+    font-size: var(--gns3-font-size-md);
     font-weight: 500;
   }
 }
@@ -102,24 +102,24 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 8px;
+  margin-bottom: var(--gns3-density-space-2);
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--gns3-density-space-2);
 }
 
 .radio-selection {
   display: flex;
-  gap: 8px;
+  gap: var(--gns3-density-space-2);
 }
 
 .delete-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--gns3-density-space-2);
   width: 100%;
 
   .selected-count {
-    font-size: 14px;
+    font-size: var(--gns3-font-size-md);
     font-weight: 500;
     color: var(--mat-sys-on-surface);
   }
@@ -127,7 +127,7 @@
 
 .example-full-width {
   width: 100%;
-  margin-bottom: 8px;
+  margin-bottom: var(--gns3-density-space-2);
 }
 
 .non-visible {
@@ -137,8 +137,8 @@
 // Delete mode styles
 .symbol-item {
   &.delete-mode {
-    padding: 2px;
-    border-radius: 4px;
+    padding: var(--gns3-density-space-0);
+    border-radius: var(--gns3-density-radius-xs);
   }
 }
 

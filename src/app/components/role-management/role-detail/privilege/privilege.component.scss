@@ -9,9 +9,9 @@ app-privilege {
 }
 
 .privileges {
-  padding: 16px;
+  padding: var(--gns3-density-space-4);
   background: var(--mat-sys-surface);
-  border-radius: 12px;
+  border-radius: var(--gns3-density-radius-lg);
   border: 1px solid var(--mat-sys-outline-variant);
 
   &__header {
@@ -19,8 +19,8 @@ app-privilege {
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
-    padding-bottom: 16px;
-    margin-bottom: 16px;
+    padding-bottom: var(--gns3-density-space-4);
+    margin-bottom: var(--gns3-density-space-4);
     border-bottom: 1px solid var(--mat-sys-outline-variant);
 
     &--clickable {
@@ -29,15 +29,15 @@ app-privilege {
         background: var(--mat-sys-surface-container-low);
         margin: -16px;
         margin-bottom: 0;
-        padding: 16px;
-        padding-bottom: 16px;
+        padding: var(--gns3-density-space-4);
+        padding-bottom: var(--gns3-density-space-4);
         border-radius: 12px 12px 0 0;
       }
     }
   }
 
   &__title {
-    font-size: 18px;
+    font-size: var(--gns3-font-size-section);
     font-weight: 600;
     color: var(--mat-sys-on-surface);
     margin: 0;
@@ -45,21 +45,21 @@ app-privilege {
 
   &__actions {
     display: flex;
-    gap: 8px;
+    gap: var(--gns3-density-space-2);
   }
 
   &__list {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: var(--gns3-density-space-3);
   }
 
   &__group {
     display: flex;
     flex-direction: row;
-    padding: 12px;
+    padding: var(--gns3-density-space-3);
     background: var(--mat-sys-surface-container-low);
-    border-radius: 8px;
+    border-radius: var(--gns3-density-radius-sm);
     min-height: 40px;
     align-items: flex-start;
   }
@@ -79,8 +79,8 @@ app-privilege {
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
-    gap: 8px;
-    padding: 8px;
+    gap: var(--gns3-density-space-2);
+    padding: var(--gns3-density-space-2);
     min-height: 40px;
     align-items: center;
   }
@@ -88,12 +88,12 @@ app-privilege {
   &__verb {
     display: inline-flex;
     align-items: center;
-    padding: 4px 8px;
-    border-radius: 4px;
+    padding: var(--gns3-density-space-1) var(--gns3-density-space-2);
+    border-radius: var(--gns3-density-radius-xs);
     white-space: nowrap;
     background: var(--mat-sys-surface-container-high);
     color: var(--mat-sys-on-surface);
-    font-size: 13px;
+    font-size: var(--gns3-font-size-sm);
 
     &--added {
       background: var(--mat-sys-primary-container);
@@ -108,14 +108,14 @@ app-privilege {
   }
 
   &__checkbox {
-    margin-right: 8px;
+    margin-right: var(--gns3-density-space-2);
   }
 
   &__info-icon {
-    font-size: 16px;
-    width: 16px;
-    height: 16px;
-    margin-left: 4px;
+    font-size: var(--gns3-icon-size-sm);
+    width: var(--gns3-icon-size-sm);
+    height: var(--gns3-icon-size-sm);
+    margin-left: var(--gns3-density-space-1);
     color: var(--mat-sys-on-surface-variant);
     cursor: help;
     opacity: 0.6;

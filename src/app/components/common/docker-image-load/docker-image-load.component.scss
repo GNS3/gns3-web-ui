@@ -26,7 +26,7 @@ button.docker-image-load__button {
 .docker-image-load__progress {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--gns3-density-space-1);
   inline-size: clamp(220px, 26vw, 320px);
   flex: 0 1 auto;
 }
@@ -44,13 +44,13 @@ button.docker-image-load__button {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 13px;
+  font-size: var(--gns3-font-size-sm);
   color: var(--mat-sys-on-surface);
 }
 
 .docker-image-load__status {
   flex: 0 0 auto;
-  font-size: 12px;
+  font-size: var(--gns3-font-size-xs);
   color: var(--mat-sys-on-surface-variant);
   white-space: nowrap;
 }

@@ -10,7 +10,7 @@
 
 :host {
   @include page.page-host;
-  font-family: var(--mat-sys-body-medium-font, Roboto), sans-serif;
+  font-family: var(--mat-sys-body-medium-font), sans-serif;
   container: settings-page / inline-size;
 }
 
@@ -42,7 +42,7 @@
 .server-settings__state-message {
   margin: 0;
   color: var(--mat-sys-on-surface-variant);
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
 }
 
 .server-settings__banner {
@@ -85,13 +85,13 @@
   gap: var(--gns3-density-space-1);
 
   strong {
-    font-size: 14px;
+    font-size: var(--gns3-font-size-md);
     font-weight: 500;
   }
 
   span {
     color: var(--mat-sys-on-surface-variant);
-    font-size: 13px;
+    font-size: var(--gns3-font-size-sm);
     line-height: 1.4;
     overflow-wrap: anywhere;
   }
@@ -103,11 +103,11 @@
   gap: var(--gns3-density-space-2);
 
   code {
-    padding: 1px 6px;
+    padding: 1px var(--gns3-density-space-1);
     background: var(--mat-sys-surface-container-highest);
     border-radius: var(--gns3-density-radius-sm);
     color: var(--mat-sys-primary);
-    font-size: 12px;
+    font-size: var(--gns3-font-size-xs);
   }
 }
 
@@ -159,9 +159,9 @@
   }
 
   mat-icon {
-    width: 20px;
-    height: 20px;
-    font-size: 20px;
+    width: var(--gns3-icon-size-md);
+    height: var(--gns3-icon-size-md);
+    font-size: var(--gns3-icon-size-md);
   }
 
   &:hover {
@@ -246,10 +246,10 @@
   gap: var(--gns3-density-space-1);
 
   mat-icon {
-    width: 16px;
-    height: 16px;
-    font-size: 16px;
-    line-height: 16px;
+    width: var(--gns3-icon-size-sm);
+    height: var(--gns3-icon-size-sm);
+    font-size: var(--gns3-icon-size-sm);
+    line-height: var(--gns3-icon-size-sm);
   }
 }
 
@@ -300,9 +300,9 @@
 
   > mat-icon {
     flex: 0 0 20px;
-    width: 20px;
-    height: 20px;
-    font-size: 20px;
+    width: var(--gns3-icon-size-md);
+    height: var(--gns3-icon-size-md);
+    font-size: var(--gns3-icon-size-md);
     color: var(--mat-sys-on-surface-variant);
   }
 
@@ -324,7 +324,7 @@
 
 .server-settings__change-badge {
   flex-shrink: 0;
-  padding: 2px var(--gns3-density-space-2);
+  padding: var(--gns3-density-space-0) var(--gns3-density-space-2);
   border-radius: var(--gns3-density-radius-lg);
   background: var(--mat-sys-secondary-container);
   color: var(--mat-sys-on-secondary-container);
@@ -406,7 +406,7 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--gns3-density-space-0);
 }
 
 .server-settings__field-label {
@@ -419,7 +419,7 @@
 
 .server-settings__field-hint {
   color: var(--mat-sys-on-surface-variant);
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
@@ -444,7 +444,7 @@
   margin-top: var(--gns3-density-space-2);
 
   // Keep long-chip remove targets inside the field at either density.
-  padding-inline: 16px;
+  padding-inline: var(--gns3-density-space-4);
 
   &--empty {
     display: none;
@@ -465,7 +465,7 @@
   flex-shrink: 0;
   width: 16px;
   height: 16px;
-  font-size: 16px;
+  font-size: var(--gns3-font-size-lg);
   line-height: 16px;
   color: var(--mat-sys-on-surface-variant);
 }
@@ -515,13 +515,13 @@
 
 .server-settings__unsaved-status {
   color: var(--mat-sys-on-surface);
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   font-weight: 500;
 }
 
 .server-settings__footer mat-progress-spinner {
   display: inline-block;
-  margin-right: 6px;
+  margin-right: var(--gns3-density-space-1);
 }
 
 // Medium screens: three-across rows get cramped next to the category nav —
@@ -595,12 +595,12 @@
   align-items: center;
   justify-content: space-between;
   padding: var(--gns3-density-space-3) var(--gns3-density-space-4);
-  border-radius: var(--gns3-density-radius-medium);
+  border-radius: var(--gns3-density-radius-md);
   background: var(--mat-sys-surface-container-high);
 }
 
 .server-settings__actions-banner-desc {
-  font-size: 13px;
+  font-size: var(--gns3-font-size-sm);
   color: var(--mat-sys-on-surface-variant);
 }
 

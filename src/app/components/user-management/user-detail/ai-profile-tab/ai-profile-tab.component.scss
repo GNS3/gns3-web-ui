@@ -1,36 +1,36 @@
 .ai-profile-container {
-  padding: 20px;
+  padding: var(--gns3-density-space-4);
 
   .toolbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 16px;
+    margin-bottom: var(--gns3-density-space-4);
 
     .toolbar-info {
       h3 {
-        margin: 0 0 4px 0;
-        font-size: 18px;
+        margin: 0 0 var(--gns3-density-space-1) 0;
+        font-size: var(--gns3-font-size-section);
         font-weight: 500;
         display: flex;
         align-items: center;
-        gap: 12px;
+        gap: var(--gns3-density-space-3);
       }
 
       .subtitle {
         margin: 0;
-        font-size: 13px;
+        font-size: var(--gns3-font-size-sm);
       }
     }
 
     .toolbar-actions {
       display: flex;
-      gap: 8px;
+      gap: var(--gns3-density-space-2);
 
       button {
         display: flex;
         align-items: center;
-        gap: 4px;
+        gap: var(--gns3-density-space-1);
         white-space: nowrap;
         flex-shrink: 0;
       }
@@ -42,10 +42,10 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 60px 20px;
+    padding: 60px var(--gns3-density-space-4);
 
     mat-spinner {
-      margin-bottom: 16px;
+      margin-bottom: var(--gns3-density-space-4);
     }
 
     p {
@@ -56,12 +56,12 @@
   .content-area {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: var(--gns3-density-space-4);
 
     mat-card.list-card {
       mat-card-header {
         mat-card-title {
-          font-size: 16px;
+          font-size: var(--gns3-font-size-lg);
         }
       }
 
@@ -120,22 +120,22 @@
 
             // Group icon styling
             .group-icon {
-              font-size: 18px;
-              width: 18px;
-              height: 18px;
-              margin-right: 6px;
+              font-size: var(--gns3-icon-size-md);
+              width: var(--gns3-icon-size-md);
+              height: var(--gns3-icon-size-md);
+              margin-right: var(--gns3-density-space-1);
               color: var(--mat-sys-secondary);
               vertical-align: middle;
             }
 
             .group-badge {
               display: inline-block;
-              margin-left: 8px;
-              padding: 2px 6px;
+              margin-left: var(--gns3-density-space-2);
+              padding: var(--gns3-density-space-0) var(--gns3-density-space-1);
               background-color: var(--mat-sys-secondary-container);
               color: var(--mat-sys-on-secondary-container);
-              border-radius: 4px;
-              font-size: 11px;
+              border-radius: var(--gns3-density-radius-xs);
+              font-size: var(--gns3-font-size-xs);
               font-weight: 500;
               vertical-align: middle;
             }
@@ -147,31 +147,31 @@
             }
 
             .provider-badge {
-              padding: 4px 8px;
+              padding: var(--gns3-density-space-1) var(--gns3-density-space-2);
               background: var(--mat-sys-primary-container);
-              border-radius: 4px;
-              font-size: 12px;
+              border-radius: var(--gns3-density-radius-xs);
+              font-size: var(--gns3-font-size-xs);
               color: var(--mat-sys-on-primary-container);
             }
 
             .model-name {
               font-family: var(--gns3-font-code);
-              font-size: 13px;
+              font-size: var(--gns3-font-size-sm);
             }
 
             .temperature-value {
               font-family: var(--gns3-font-code);
-              font-size: 13px;
+              font-size: var(--gns3-font-size-sm);
             }
 
             .action-buttons {
               display: flex;
-              gap: 4px;
+              gap: var(--gns3-density-space-1);
 
               button {
                 width: 32px;
                 height: 32px;
-                padding: 6px;
+                padding: var(--gns3-density-space-1);
                 transition: all var(--gns3-motion-duration-standard) cubic-bezier(0.4, 0, 0.2, 1);
                 border-radius: 50%;
                 display: inline-flex;
@@ -192,9 +192,9 @@
                 }
 
                 mat-icon {
-                  font-size: 20px;
-                  width: 20px;
-                  height: 20px;
+                  font-size: var(--gns3-icon-size-md);
+                  width: var(--gns3-icon-size-md);
+                  height: var(--gns3-icon-size-md);
                   transition: transform var(--gns3-motion-duration-standard) cubic-bezier(0.4, 0, 0.2, 1);
                   position: relative;
                   z-index: 1;
@@ -247,19 +247,19 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        padding: 60px 20px;
+        padding: 60px var(--gns3-density-space-4);
 
         .empty-icon {
           font-size: 64px;
-          margin-bottom: 16px;
+          margin-bottom: var(--gns3-density-space-4);
           opacity: 0.3;
         }
 
         p {
-          margin: 4px 0;
+          margin: var(--gns3-density-space-1) 0;
 
           &.empty-hint {
-            font-size: 13px;
+            font-size: var(--gns3-font-size-sm);
           }
         }
       }

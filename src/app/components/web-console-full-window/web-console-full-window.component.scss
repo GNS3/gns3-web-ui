@@ -29,7 +29,7 @@
   width: 36px;
   height: 32px;
   border: 1px solid var(--mat-sys-outline-variant);
-  border-radius: 6px;
+  border-radius: var(--gns3-density-radius-sm);
   background: color-mix(in srgb, var(--mat-sys-surface-container-high) 92%, transparent);
   color: var(--mat-sys-on-surface-variant);
   cursor: pointer;
@@ -50,9 +50,9 @@
   }
 
   mat-icon {
-    font-size: 20px;
-    width: 20px;
-    height: 20px;
+    font-size: var(--gns3-icon-size-md);
+    width: var(--gns3-icon-size-md);
+    height: var(--gns3-icon-size-md);
   }
 }
 

@@ -7,13 +7,13 @@
   &__spinner {
     display: flex;
     justify-content: center;
-    padding: 24px 0;
+    padding: var(--gns3-density-space-5) 0;
   }
 
   &__banner {
-    padding: 10px 14px;
-    border-radius: 8px;
-    margin-bottom: 12px;
+    padding: var(--gns3-density-space-2) var(--gns3-density-space-3);
+    border-radius: var(--gns3-density-radius-sm);
+    margin-bottom: var(--gns3-density-space-3);
     background-color: var(--mat-sys-surface-container);
     color: var(--mat-sys-on-surface);
 
@@ -30,30 +30,30 @@
   &__notice {
     display: flex;
     align-items: flex-start;
-    gap: 8px;
-    padding: 8px 14px;
-    border-radius: 8px;
-    margin-bottom: 12px;
+    gap: var(--gns3-density-space-2);
+    padding: var(--gns3-density-space-2) var(--gns3-density-space-3);
+    border-radius: var(--gns3-density-radius-sm);
+    margin-bottom: var(--gns3-density-space-3);
     background-color: var(--mat-sys-surface-container-high);
     color: var(--mat-sys-on-surface-variant);
 
     &-icon {
-      font-size: 20px;
-      width: 20px;
-      height: 20px;
+      font-size: var(--gns3-icon-size-md);
+      width: var(--gns3-icon-size-md);
+      height: var(--gns3-icon-size-md);
       flex-shrink: 0;
     }
   }
 
   &__filter {
     width: 100%;
-    margin-bottom: 8px;
+    margin-bottom: var(--gns3-density-space-2);
   }
 
   &__list {
     max-height: 460px;
     overflow-y: auto;
-    padding: 4px 0;
+    padding: var(--gns3-density-space-1) 0;
   }
 
   &__accordion {
@@ -66,9 +66,9 @@
   &__group {
     &-header {
       background-color: var(--mat-sys-surface-container);
-      border-radius: 8px;
-      margin-bottom: 4px;
-      font-size: 14px;
+      border-radius: var(--gns3-density-radius-sm);
+      margin-bottom: var(--gns3-density-space-1);
+      font-size: var(--gns3-font-size-md);
 
       &:hover {
         background-color: var(--mat-sys-surface-container-high);
@@ -86,25 +86,25 @@
     }
 
     &-icon {
-      margin-right: 8px;
-      font-size: 20px;
-      width: 20px;
-      height: 20px;
+      margin-right: var(--gns3-density-space-2);
+      font-size: var(--gns3-icon-size-md);
+      width: var(--gns3-icon-size-md);
+      height: var(--gns3-icon-size-md);
       color: var(--mat-sys-primary);
     }
 
     &-title {
       align-self: center;
-      margin-right: 10px;
+      margin-right: var(--gns3-density-space-2);
       font-weight: 600;
       color: var(--mat-sys-on-surface);
     }
 
     &-badge {
       align-self: center;
-      padding: 1px 8px;
-      border-radius: 10px;
-      font-size: 11px;
+      padding: 1px var(--gns3-density-space-2);
+      border-radius: var(--gns3-density-radius-md);
+      font-size: var(--gns3-font-size-xs);
       font-weight: 500;
       color: var(--mat-sys-on-surface-variant);
       background-color: var(--mat-sys-surface-container-highest);
@@ -126,8 +126,8 @@
   &__row {
     display: grid;
     grid-template-columns: 40px 220px 1fr;
-    column-gap: 8px;
-    padding: 6px 8px;
+    column-gap: var(--gns3-density-space-2);
+    padding: var(--gns3-density-space-1) var(--gns3-density-space-2);
     border-bottom: 1px solid var(--mat-sys-outline-variant);
 
     &:last-child {
@@ -158,7 +158,7 @@
     }
 
     &--header {
-      font-size: 11px;
+      font-size: var(--gns3-font-size-xs);
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.5px;
@@ -179,21 +179,21 @@
     &--check {
       display: flex;
       align-items: flex-start;
-      padding-top: 9px;
+      padding-top: var(--gns3-density-space-2);
     }
 
     &--name {
       font-family: var(--gns3-font-code);
-      font-size: 13px;
+      font-size: var(--gns3-font-size-sm);
       color: var(--mat-sys-on-surface);
       overflow-wrap: anywhere;
-      padding-top: 10px;
+      padding-top: var(--gns3-density-space-2);
     }
 
     // Docstrings use significant indentation (aligned continuation lines);
     // pre-wrap keeps the author's layout while still wrapping long lines.
     &--desc {
-      font-size: 12px;
+      font-size: var(--gns3-font-size-xs);
       line-height: 1.5;
       color: var(--mat-sys-on-surface-variant);
       white-space: pre-wrap;
@@ -203,17 +203,17 @@
 
   &__empty {
     color: var(--mat-sys-on-surface-variant);
-    margin: 8px 0;
+    margin: var(--gns3-density-space-2) 0;
   }
 
   &__hint {
-    margin-top: 12px;
-    font-size: 12px;
+    margin-top: var(--gns3-density-space-3);
+    font-size: var(--gns3-font-size-xs);
     color: var(--mat-sys-on-surface-variant);
   }
 
   &__button-spinner {
-    margin-right: 8px;
+    margin-right: var(--gns3-density-space-2);
     display: inline-block;
     vertical-align: middle;
   }

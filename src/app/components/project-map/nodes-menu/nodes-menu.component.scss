@@ -20,7 +20,7 @@
 }
 
 .menu-button {
-  margin: 0 4px;
+  margin: 0 var(--gns3-density-space-1);
   transition: transform var(--gns3-motion-duration-standard) ease;
 
   mat-icon {

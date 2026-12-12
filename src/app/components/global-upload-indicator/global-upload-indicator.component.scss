@@ -9,18 +9,18 @@
   right: 16px;
   width: 320px;
   background: var(--mat-sys-surface);
-  border-radius: 4px;
+  border-radius: var(--gns3-density-radius-xs);
   box-shadow: 0 2px 8px color-mix(in srgb, var(--mat-sys-shadow) 20%, transparent);
   z-index: 2000;
   overflow: hidden;
-  font-size: 12px;
+  font-size: var(--gns3-font-size-xs);
 }
 
 .upload-indicator-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 8px 8px;
+  padding: var(--gns3-density-space-2) var(--gns3-density-space-2);
   cursor: pointer;
   background: var(--mat-sys-primary-container);
   color: var(--mat-sys-on-primary-container);
@@ -34,21 +34,21 @@
 .header-left {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--gns3-density-space-2);
   flex: 1;
   min-width: 0;
 }
 
 .upload-icon {
-  font-size: 14px;
-  height: 14px;
-  width: 14px;
+  font-size: var(--gns3-icon-size-sm);
+  height: var(--gns3-icon-size-sm);
+  width: var(--gns3-icon-size-sm);
   flex-shrink: 0;
 }
 
 .header-title {
   font-weight: 500;
-  font-size: 12px;
+  font-size: var(--gns3-font-size-xs);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -57,7 +57,7 @@
 .header-right {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--gns3-density-space-2);
   flex-shrink: 0;
 }
 
@@ -66,9 +66,9 @@
 }
 
 .toggle-icon {
-  font-size: 14px;
-  height: 14px;
-  width: 14px;
+  font-size: var(--gns3-icon-size-sm);
+  height: var(--gns3-icon-size-sm);
+  width: var(--gns3-icon-size-sm);
 }
 
 .upload-list {
@@ -78,11 +78,11 @@
   // stray sub-pixel overflow shows a horizontal scrollbar. The rows are
   // fit-by-design (names and messages ellipsize), so never scroll sideways.
   overflow-x: hidden;
-  padding: 8px 0;
+  padding: var(--gns3-density-space-2) 0;
 }
 
 .upload-item {
-  padding: 8px 8px 8px;
+  padding: var(--gns3-density-space-2) var(--gns3-density-space-2) var(--gns3-density-space-2);
   transition: opacity var(--gns3-motion-duration-standard) ease, max-height var(--gns3-motion-duration-standard) ease;
   opacity: 1;
 
@@ -94,13 +94,13 @@
 .upload-item-info {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--gns3-density-space-2);
 }
 
 .file-icon {
-  font-size: 14px;
-  height: 14px;
-  width: 14px;
+  font-size: var(--gns3-icon-size-sm);
+  height: var(--gns3-icon-size-sm);
+  width: var(--gns3-icon-size-sm);
   flex-shrink: 0;
 
   &.status-uploading {
@@ -133,12 +133,12 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  font-size: 12px;
+  font-size: var(--gns3-font-size-xs);
   font-weight: 500;
 }
 
 .status-text {
-  font-size: 12px;
+  font-size: var(--gns3-font-size-xs);
   color: var(--mat-sys-on-surface-variant);
 
   &.status-done {
@@ -169,7 +169,7 @@
 }
 
 .item-progress {
-  margin-top: 8px;
+  margin-top: var(--gns3-density-space-2);
   height: 2px;
-  border-radius: 2px;
+  border-radius: var(--gns3-density-radius-xs);
 }

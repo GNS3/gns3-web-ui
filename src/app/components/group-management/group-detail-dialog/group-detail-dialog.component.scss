@@ -21,15 +21,15 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 12px;
+    margin-bottom: var(--gns3-density-space-3);
   }
 
   &__section-title {
-    font-size: 16px;
+    font-size: var(--gns3-font-size-lg);
     font-weight: 600;
     color: var(--mat-sys-on-surface);
-    margin: 0 0 12px 0;
-    padding-bottom: 8px;
+    margin: 0 0 var(--gns3-density-space-3) 0;
+    padding-bottom: var(--gns3-density-space-2);
     border-bottom: 2px solid var(--mat-sys-primary);
     display: inline-block;
 
@@ -42,14 +42,14 @@
 
   &__card {
     margin-bottom: var(--gns3-density-card-gap);
-    border-radius: 12px;
+    border-radius: var(--gns3-density-radius-lg);
 
     mat-card-content {
-      padding-top: 16px;
+      padding-top: var(--gns3-density-space-4);
     }
 
     mat-card-actions {
-      padding: 16px;
+      padding: var(--gns3-density-space-4);
       border-top: 1px solid var(--mat-sys-outline-variant);
     }
 
@@ -97,7 +97,7 @@
   &__info-item {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: var(--gns3-density-space-1);
 
     &--full {
       grid-column: 1 / -1;
@@ -105,7 +105,7 @@
   }
 
   &__info-label {
-    font-size: 12px;
+    font-size: var(--gns3-font-size-xs);
     font-weight: 500;
     color: var(--mat-sys-on-surface-variant);
     text-transform: uppercase;
@@ -113,12 +113,12 @@
   }
 
   &__info-value {
-    font-size: 14px;
+    font-size: var(--gns3-font-size-md);
     color: var(--mat-sys-on-surface);
 
     &--mono {
       font-family: var(--gns3-font-code);
-      font-size: 12px;
+      font-size: var(--gns3-font-size-xs);
     }
   }
 
@@ -132,8 +132,8 @@
 
   &__members-list {
     background: var(--mat-sys-surface-container-low);
-    border-radius: 8px;
-    padding: 8px 0;
+    border-radius: var(--gns3-density-radius-sm);
+    padding: var(--gns3-density-space-2) 0;
 
     ul {
       list-style: none;
@@ -145,7 +145,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 8px 16px;
+      padding: var(--gns3-density-space-2) var(--gns3-density-space-4);
       border-bottom: 1px solid var(--mat-sys-outline-variant);
 
       &:last-child {
@@ -174,7 +174,7 @@
   &__ace-table {
     width: 100%;
     background: var(--mat-sys-surface-container-low);
-    border-radius: 8px;
+    border-radius: var(--gns3-density-radius-sm);
     overflow: hidden;
 
     .mat-header-row {
@@ -182,14 +182,14 @@
     }
 
     mat-header-cell {
-      font-size: 13px;
+      font-size: var(--gns3-font-size-sm);
       font-weight: 600;
       color: var(--mat-sys-on-surface-variant);
       text-transform: uppercase;
     }
 
     mat-cell {
-      font-size: 14px;
+      font-size: var(--gns3-font-size-md);
       color: var(--mat-sys-on-surface);
     }
 

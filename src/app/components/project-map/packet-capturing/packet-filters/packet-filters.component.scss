@@ -9,12 +9,12 @@
 .packet-filters__grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 4px 20px;
+  gap: var(--gns3-density-space-1) var(--gns3-density-space-4);
 }
 
 .packet-filters__group {
   min-width: 0;
-  padding-bottom: 8px;
+  padding-bottom: var(--gns3-density-space-2);
   border-bottom: 1px solid var(--mat-sys-outline-variant);
 
   &:last-child {
@@ -29,7 +29,7 @@
 }
 
 .packet-filters__group-name {
-  margin: 0 0 8px;
+  margin: 0 0 var(--gns3-density-space-2);
   font: var(--mat-sys-title-small);
   color: var(--mat-sys-on-surface);
 }
@@ -37,7 +37,7 @@
 .packet-filters__fields {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-  column-gap: 12px;
+  column-gap: var(--gns3-density-space-3);
 }
 
 .packet-filters__field {
@@ -45,7 +45,7 @@
 }
 
 .packet-filters__hint {
-  margin: 0 0 12px;
+  margin: 0 0 var(--gns3-density-space-3);
   font: var(--mat-sys-body-small);
   color: var(--mat-sys-on-surface-variant);
 }
@@ -56,15 +56,15 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
-  padding: 4px 0;
+  gap: var(--gns3-density-space-1);
+  padding: var(--gns3-density-space-1) 0;
 }
 
 // Marks the advanced filters as experimental
 .packet-filters__experimental-badge {
-  padding: 2px 8px;
-  border-radius: 8px;
-  font: var(--mat-sys-label-small);
+  padding: var(--gns3-density-space-0) var(--gns3-density-space-2);
+  border-radius: var(--gns3-density-radius-sm);
+  font: var(--gns3-font-label-small);
   color: var(--mat-sys-on-tertiary-container);
   background-color: var(--mat-sys-tertiary-container);
 }
@@ -78,7 +78,7 @@
 .packet-filters__loading {
   display: flex;
   justify-content: center;
-  padding: 24px 0;
+  padding: var(--gns3-density-space-5) 0;
 }
 
 @media (max-width: 700px) {

@@ -20,7 +20,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 20px 0;
+  padding: var(--gns3-density-space-4) 0;
   @include page.page-motion;
 }
 
@@ -63,7 +63,7 @@
   width: 100%;
   background: var(--mat-sys-surface);
   @include page.surface;
-  border-radius: 16px;
+  border-radius: var(--gns3-density-radius-2xl);
   @include page.page-motion;
   overflow-x: auto;
 }
@@ -115,7 +115,7 @@
 
   .mat-mdc-header-cell {
     color: var(--mat-sys-on-surface);
-    font-size: 13px;
+    font-size: var(--gns3-font-size-sm);
     font-weight: 650;
     letter-spacing: 0.5px;
     text-transform: uppercase;
@@ -131,7 +131,7 @@
 }
 
 .mat-mdc-cell {
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   color: var(--mat-sys-on-surface);
 }
 
@@ -146,7 +146,7 @@
   text-overflow: ellipsis;
   overflow: hidden;
   white-space: nowrap;
-  padding-right: 5px;
+  padding-right: var(--gns3-density-space-1);
 }
 
 // Actions column - centered without changing native table-cell layout
@@ -174,7 +174,7 @@
 }
 
 .group-management__empty {
-  padding: 32px 16px;
+  padding: var(--gns3-density-space-6) var(--gns3-density-space-4);
   text-align: center;
   color: var(--mat-sys-on-surface-variant);
 }
@@ -218,7 +218,7 @@ button.group-management__action--delete {
 // Paginator
 // ============================================= */
 mat-paginator {
-  padding: 0 12px;
+  padding: 0 var(--gns3-density-space-3);
   border-top: 1px solid var(--mat-sys-outline-variant);
   background: color-mix(in srgb, var(--mat-sys-primary-container) 20%, var(--mat-sys-surface-container));
   color: var(--mat-sys-on-surface);
@@ -248,7 +248,7 @@ mat-paginator {
   .mat-mdc-header-cell,
   .mat-mdc-cell {
     padding: 0 var(--gns3-density-space-3);
-    font-size: 13px;
+    font-size: var(--gns3-font-size-sm);
   }
 }
 

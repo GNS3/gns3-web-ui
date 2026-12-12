@@ -5,8 +5,7 @@
     @if (downloading()) {
     <div class="node-file-manager__progress-btn">
       <div
-        class="node-file-manager__progress-fill"
-        style="background: var(--mat-sys-tertiary-container)"
+        class="node-file-manager__progress-fill node-file-manager__progress-fill--download"
         [style.width.%]="downloadProgress()"
       ></div>
       <span class="node-file-manager__progress-label">
@@ -17,15 +16,14 @@
     }
     <div class="node-file-manager__progress-btn" *appHasProjectPrivilege="'Node.Modify'">
       <div
-        class="node-file-manager__progress-fill"
-        style="background: var(--mat-sys-primary-container)"
+        class="node-file-manager__progress-fill node-file-manager__progress-fill--upload"
         [style.width.%]="uploadProgress()"
       ></div>
       <button
         mat-stroked-button
         (click)="onUploadClick()"
         [disabled]="uploading()"
-        style="font-size: 14px; border: none; position: relative; z-index: 1; background: transparent"
+        class="node-file-manager__upload-button"
       >
         <mat-icon class="node-file-manager__icon-lg">{{ uploading() ? 'cloud_upload' : 'upload' }}</mat-icon>
         {{ uploading() ? uploadProgress() + '%' : 'Upload file' }}
@@ -67,35 +65,20 @@
       <mat-progress-spinner mode="indeterminate"></mat-progress-spinner>
     </div>
     } @else {
-    <div class="editor-container" style="flex: 1">
+    <div class="editor-container">
       <div
         #editorGutter
         class="editor-gutter"
-        style="
-          padding: 12px 0;
-          background: var(--mat-sys-surface-container);
-          border-radius: 8px 0 0 8px;
-          border: 1px solid var(--mat-sys-outline-variant);
-          border-right: none;
-          font-family: var(--gns3-font-code);
-          font-size: 13px;
-          line-height: 1.5;
-          user-select: none;
-          overflow: hidden;
-          min-width: 52px;
-        "
       >
         @for (num of lineNumbers(); track num) {
-        <div style="display: flex; align-items: center">
+        <div class="editor-gutter__row">
           <span
             class="editor-line-marker"
             [class.editor-line-marker--modified]="getLineState(num) === 'modified'"
             [class.editor-line-marker--added]="getLineState(num) === 'added'"
-            style="width: 4px; height: 1.5em; flex-shrink: 0"
           ></span>
           <span
-            class="node-file-manager__text-sm"
-            style="padding: 0 8px; color: var(--mat-sys-on-surface-variant); text-align: right; flex: 1"
+            class="node-file-manager__text-sm editor-gutter__number"
             >{{ num }}</span
           >
         </div>
@@ -126,7 +109,7 @@
           isExpanded(node.path) ? 'expand_more' : 'chevron_right'
         }}</mat-icon>
       </span>
-      <mat-icon class="node-file-manager__tree-icon" style="color: var(--mat-sys-primary); margin: 0 4px"
+      <mat-icon class="node-file-manager__tree-icon node-file-manager__folder-icon"
         >folder</mat-icon
       >
       <span class="node-file-manager__tree-name">{{ node.name }}</span>
@@ -138,10 +121,10 @@
   <div class="node-file-manager__main">
     <div class="node-file-manager__breadcrumbs">
       @for (crumb of breadcrumbs(); track crumb.path) { @if (!$first) {
-      <span style="color: var(--mat-sys-on-surface-variant)">/</span> }
+      <span class="node-file-manager__crumb-separator">/</span> }
       <button
         mat-button
-        style="min-width: 0; padding: 0 4px; font-size: 13px; line-height: 24px"
+        class="node-file-manager__crumb"
         (click)="currentPath.set(crumb.path)"
       >
         {{ crumb.label }}
@@ -149,12 +132,12 @@
       }
     </div>
 
-    <div class="node-file-browser__table-container" style="flex: 1; overflow-y: auto">
+    <div class="node-file-browser__table-container">
       <mat-table [dataSource]="viewItems()" class="node-file-browser__table">
         <ng-container matColumnDef="icon">
           <mat-header-cell *matHeaderCellDef></mat-header-cell>
           <mat-cell *matCellDef="let row">
-            <mat-icon style="font-size: 20px" [style.color]="row.isDir ? 'var(--mat-sys-primary)' : ''">{{
+            <mat-icon class="node-file-manager__row-icon" [style.color]="row.isDir ? 'var(--mat-sys-primary)' : ''">{{
               row.isDir ? 'folder' : 'description'
             }}</mat-icon>
           </mat-cell>
@@ -218,7 +201,7 @@
 <span
   #menuTrigger="matMenuTrigger"
   [matMenuTriggerFor]="rowMenu"
-  style="position: fixed; width: 1px; height: 1px; opacity: 0; pointer-events: none"
+  class="node-file-manager__menu-trigger"
   [style.left.px]="menuPosition().left"
   [style.top.px]="menuPosition().top"
 ></span>

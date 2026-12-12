@@ -22,9 +22,9 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  max-width: 1600px;
+  max-width: var(--gns3-page-max-width);
   margin: 0 auto;
-  padding: 24px 20px 16px;
+  padding: var(--gns3-density-space-5) var(--gns3-density-space-4) var(--gns3-density-space-4);
   @include page.page-motion;
 }
 
@@ -50,7 +50,7 @@
 
 .projects__button {
   @include buttons.geometry;
-  margin: 12px 0;
+  margin: var(--gns3-density-space-3) 0;
 }
 
 /* =============================================
@@ -63,9 +63,9 @@
     '.projects__filter, .projects__sort-by',
     '.projects__view-toggle'
   );
-  max-width: 1600px;
+  max-width: var(--gns3-page-max-width);
   margin: 0 auto;
-  padding: 0 20px 8px;
+  padding: 0 var(--gns3-density-space-4) var(--gns3-density-space-2);
   @include page.page-motion;
 }
 
@@ -77,10 +77,10 @@
 .projects__view-toggle {
   display: flex;
   align-items: center;
-  gap: 2px;
-  padding: 4px 2px;
+  gap: var(--gns3-density-space-0);
+  padding: var(--gns3-density-space-1) var(--gns3-density-space-0);
   background: var(--mat-sys-surface-container-high);
-  border-radius: 8px;
+  border-radius: var(--gns3-density-radius-sm);
 }
 
 button.projects__view-toggle-btn {
@@ -88,7 +88,7 @@ button.projects__view-toggle-btn {
   color: var(--mat-sys-on-surface-variant);
   /* Keep the state layer in sync with the button size (48px normal /
      40px compact) so the icon stays perfectly centered in both modes. */
-  --mat-icon-button-icon-size: 22px;
+  --mat-icon-button-icon-size: var(--gns3-icon-size-md);
 
   &:hover {
     color: var(--mat-sys-on-surface);
@@ -114,10 +114,10 @@ button.projects__view-toggle-btn--active {
   // tallest sibling — otherwise a short table shows blank space below its
   // paginator when the details panel is open.
   align-items: flex-start;
-  gap: 20px;
-  max-width: 1600px;
+  gap: var(--gns3-density-space-4);
+  max-width: var(--gns3-page-max-width);
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 var(--gns3-density-space-4);
   @include page.page-motion;
 }
 
@@ -125,7 +125,7 @@ button.projects__view-toggle-btn--active {
 // Table Styles
 // ============================================= */
 .projects__table-container {
-  border-radius: 16px;
+  border-radius: var(--gns3-density-radius-2xl);
   flex: 1;
   min-width: 0;
   background: var(--mat-sys-surface);
@@ -190,7 +190,7 @@ mat-row:nth-child(even):hover {
   --mat-sort-arrow-color: var(--mat-sys-on-primary-container);
 
   mat-header-cell {
-    font-size: 13px;
+    font-size: var(--gns3-font-size-sm);
     font-weight: 600;
     color: var(--mat-sys-on-primary-container);
     letter-spacing: 0.5px;
@@ -209,7 +209,7 @@ mat-cell {
 }
 
 mat-cell {
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   color: var(--mat-sys-on-surface);
 }
 
@@ -217,7 +217,7 @@ mat-cell {
 .mat-column-select {
   @include buttons.action-column(1);
   justify-content: center;
-  padding-left: 8px;
+  padding-left: var(--gns3-density-space-2);
 }
 
 // Name column - left align, wider
@@ -285,9 +285,9 @@ mat-cell {
   display: inline-flex;
   align-items: center;
   gap: var(--gns3-density-space-2);
-  padding: 4px 10px;
-  border-radius: 20px;
-  font-size: 12px;
+  padding: var(--gns3-density-space-1) var(--gns3-density-space-2);
+  border-radius: var(--gns3-radius-pill);
+  font-size: var(--gns3-font-size-xs);
   font-weight: 600;
   letter-spacing: 0.3px;
 }
@@ -359,7 +359,7 @@ mat-cell {
   min-height: var(--mat-table-footer-container-height);
   display: flex;
   align-items: center;
-  padding: 0 12px;
+  padding: 0 var(--gns3-density-space-3);
   border-top: 1px solid var(--mat-sys-outline-variant);
   background: color-mix(in srgb, var(--mat-sys-primary-container) 20%, var(--mat-sys-surface-container));
 }
@@ -373,7 +373,7 @@ mat-cell {
 
 .projects__grid-paginator {
   grid-column: 1 / -1;
-  border-radius: 12px;
+  border-radius: var(--gns3-density-radius-lg);
   background: color-mix(in srgb, var(--mat-sys-primary-container) 20%, var(--mat-sys-surface-container));
 }
 
@@ -430,17 +430,17 @@ mat-cell {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 8px;
+  gap: var(--gns3-density-space-2);
+  margin-top: var(--gns3-density-space-2);
 }
 
 .projects__card-status {
   display: inline-flex;
   align-items: center;
   gap: var(--gns3-density-space-2);
-  padding: 4px 10px;
-  border-radius: 20px;
-  font-size: 12px;
+  padding: var(--gns3-density-space-1) var(--gns3-density-space-2);
+  border-radius: var(--gns3-radius-pill);
+  font-size: var(--gns3-font-size-xs);
   font-weight: 600;
   letter-spacing: 0.3px;
 }
@@ -485,7 +485,7 @@ mat-cell {
 
 .projects__card-name {
   margin: 0;
-  font-size: 16px;
+  font-size: var(--gns3-font-size-lg);
   font-weight: 600;
   color: var(--mat-sys-on-surface);
   line-height: 1.3;
@@ -497,8 +497,8 @@ mat-cell {
 }
 
 .projects__card-owner {
-  margin: 4px 0 0;
-  font-size: 13px;
+  margin: var(--gns3-density-space-1) 0 0;
+  font-size: var(--gns3-font-size-sm);
   color: var(--mat-sys-on-surface-variant);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -510,7 +510,7 @@ mat-cell {
   display: flex;
   align-items: center;
   gap: var(--gns3-action-gap);
-  padding-top: 8px;
+  padding-top: var(--gns3-density-space-2);
   border-top: 1px solid color-mix(in srgb, var(--mat-sys-outline-variant) 40%, transparent);
 }
 
@@ -521,13 +521,13 @@ mat-cell {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 48px 24px;
+  padding: 48px var(--gns3-density-space-5);
   color: var(--mat-sys-on-surface-variant);
   text-align: center;
 
   p {
-    margin: 8px 0 0;
-    font-size: 15px;
+    margin: var(--gns3-density-space-2) 0 0;
+    font-size: var(--gns3-font-size-md);
   }
 }
 
@@ -592,7 +592,7 @@ mat-cell {
   display: flex;
   flex-direction: column;
   background: var(--mat-sys-surface);
-  border-radius: 16px;
+  border-radius: var(--gns3-density-radius-2xl);
   border: 1px solid color-mix(in srgb, var(--mat-sys-outline-variant) 60%, transparent);
   box-shadow: 0 8px 32px color-mix(in srgb, var(--mat-sys-shadow) 15%, transparent);
   overflow: hidden;
@@ -605,7 +605,7 @@ mat-cell {
   align-items: center;
   justify-content: space-between;
   gap: var(--gns3-density-space-3);
-  padding: 8px 12px 8px 20px;
+  padding: var(--gns3-density-space-2) var(--gns3-density-space-3) var(--gns3-density-space-2) var(--gns3-density-space-4);
   background: color-mix(in srgb, var(--mat-sys-primary-container) 72%, var(--mat-sys-surface));
   border-bottom: 1px solid var(--mat-sys-outline-variant);
 }
@@ -614,7 +614,7 @@ mat-cell {
   flex: 1;
   min-width: 0;
   margin: 0;
-  font-size: 19px;
+  font-size: var(--gns3-font-size-section);
   font-weight: 650;
   color: var(--mat-sys-on-primary-container);
   line-height: 24px;
@@ -635,7 +635,7 @@ mat-cell {
 }
 
 .projects__details-body {
-  padding: 12px 20px;
+  padding: var(--gns3-density-space-3) var(--gns3-density-space-4);
   overflow-y: auto;
   flex: 1;
   display: flex;
@@ -660,7 +660,7 @@ mat-cell {
   justify-content: center;
   overflow: hidden;
   border: 1px solid var(--mat-sys-outline-variant);
-  border-radius: 10px;
+  border-radius: var(--gns3-density-radius-md);
   background: var(--mat-sys-surface-container-low);
 }
 
@@ -671,7 +671,7 @@ mat-cell {
 }
 
 .projects__preview-note {
-  font-size: 13px;
+  font-size: var(--gns3-font-size-sm);
   color: var(--mat-sys-on-surface-variant);
 }
 
@@ -699,7 +699,7 @@ mat-cell {
 /* Details action buttons — single centered icon row; tooltips carry the
    labels (five text buttons overflow the panel width) */
 .projects__details-actions {
-  padding: 12px 20px 16px;
+  padding: var(--gns3-density-space-3) var(--gns3-density-space-4) var(--gns3-density-space-4);
   border-top: 1px solid var(--mat-sys-outline-variant);
   background: color-mix(in srgb, var(--mat-sys-surface-container) 72%, transparent);
   display: flex;
@@ -719,18 +719,18 @@ mat-cell {
   }
 
   .projects__details-title {
-    font-size: 18px;
+    font-size: var(--gns3-font-size-section);
     line-height: 22px;
   }
 
   .projects__details-body {
-    padding-top: 8px;
-    padding-bottom: 8px;
+    padding-top: var(--gns3-density-space-3);
+    padding-bottom: var(--gns3-density-space-3);
   }
 
   .projects__details-actions {
     padding-top: 10px;
-    padding-bottom: 12px;
+    padding-bottom: var(--gns3-density-space-4);
   }
 }
 
@@ -762,11 +762,11 @@ mat-cell {
    toolbar, main): same 1600px cap, auto centering and 20px horizontal
    padding, so the footer text/icons stay aligned with the table width. */
 .projects__footer {
-  max-width: 1600px;
+  max-width: var(--gns3-page-max-width);
   margin: 0 auto;
-  padding: 24px 20px;
+  padding: var(--gns3-density-space-5) var(--gns3-density-space-4);
   color: var(--mat-sys-on-surface-variant);
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   opacity: 0.7;
   flex-shrink: 0;
 }
@@ -808,9 +808,9 @@ mat-cell {
 }
 
 .projects__footer-icon {
-  font-size: 20px;
-  width: 20px;
-  height: 20px;
+  font-size: var(--gns3-icon-size-md);
+  width: var(--gns3-icon-size-md);
+  height: var(--gns3-icon-size-md);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -877,12 +877,12 @@ mat-cell {
 
   mat-cell {
     padding: 0 12px;
-    font-size: 13px;
+    font-size: var(--gns3-font-size-sm);
   }
 
   .projects__footer {
     padding: 16px;
-    font-size: 12px;
+    font-size: var(--gns3-font-size-xs);
   }
 
   .projects__footer-content {

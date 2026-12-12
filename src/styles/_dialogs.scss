@@ -23,7 +23,7 @@
   mat-dialog-container,
   .mat-mdc-dialog-container {
     .mat-mdc-dialog-surface {
-      border-radius: 16px;
+      border-radius: var(--gns3-density-radius-2xl);
       box-shadow: 0 12px 40px color-mix(in srgb, var(--mat-sys-shadow) 25%, transparent),
         0 4px 12px color-mix(in srgb, var(--mat-sys-shadow) 12%, transparent);
     }
@@ -31,90 +31,90 @@
 
   /* Dialog content - common spacing */
   .mat-mdc-dialog-content {
-    padding: 16px 24px 0 24px;
+    padding: var(--gns3-density-space-4) var(--gns3-density-space-5) 0 var(--gns3-density-space-5);
     overflow-y: auto;
   }
 
   /* Dialog actions - common button layout */
   .mat-mdc-dialog-actions {
-    padding: 16px 24px;
+    padding: var(--gns3-density-space-4) var(--gns3-density-space-5);
     justify-content: flex-end;
-    gap: 8px;
+    gap: var(--gns3-density-space-2);
   }
 
   /* Form fields - common width */
   .form-field {
     width: 100%;
-    margin-bottom: 4px;
+    margin-bottom: var(--gns3-density-space-1);
   }
 
   /* Three-column row for short fields (netmiko device type / username / password) */
   .three-column-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
+    gap: var(--gns3-density-space-4);
     align-items: start;
   }
 
   /* Modal form container padding */
   .modal-form-container {
-    padding: 16px 24px;
+    padding: var(--gns3-density-space-4) var(--gns3-density-space-5);
   }
 
   /* Checkboxes - common spacing */
   mat-checkbox {
     display: block;
-    margin-bottom: 8px;
+    margin-bottom: var(--gns3-density-space-2);
   }
 
   /* Cards - common spacing */
   mat-card {
-    margin-bottom: 16px;
+    margin-bottom: var(--gns3-density-space-4);
   }
 
   /* Info note text */
   .info-note {
-    font-size: 13px;
+    font-size: var(--gns3-font-size-sm);
     color: var(--mat-sys-on-surface-variant);
     background: var(--mat-sys-surface-container-high);
-    padding: 12px;
-    border-radius: 8px;
-    margin: 0 0 16px 0;
+    padding: var(--gns3-density-space-3);
+    border-radius: var(--gns3-density-radius-sm);
+    margin: 0 0 var(--gns3-density-space-4) 0;
   }
 
   /* Add adapter row with note */
   .add-adapter-row {
     display: grid;
     grid-template-columns: auto 1fr;
-    gap: 16px;
+    gap: var(--gns3-density-space-4);
     align-items: start;
-    margin-top: 16px;
+    margin-top: var(--gns3-density-space-4);
   }
 
   /* Info note text for compact inline display */
   .info-note-text {
     flex: 1;
-    font-size: 12px;
+    font-size: var(--gns3-font-size-xs);
     color: var(--mat-sys-on-surface-variant);
     line-height: 1.4;
-    padding-top: 6px;
+    padding-top: var(--gns3-density-space-1);
   }
 
   mat-card-title {
-    font-size: 16px;
+    font-size: var(--gns3-font-size-lg);
     font-weight: 500;
     color: var(--mat-sys-on-surface);
   }
 
   mat-card-subtitle {
-    font-size: 14px;
+    font-size: var(--gns3-font-size-md);
     font-weight: 400;
     color: var(--mat-sys-on-surface-variant);
   }
 
   /* Radio button spacing */
   mat-radio-button {
-    margin-right: 8px;
+    margin-right: var(--gns3-density-space-2);
   }
 }
 
@@ -135,7 +135,7 @@
     .mat-mdc-tab-body-wrapper {
       .mat-mdc-tab-body {
         .mat-mdc-tab-body-content {
-          padding-top: 16px;
+          padding-top: var(--gns3-density-space-4);
         }
       }
     }
@@ -143,14 +143,14 @@
 
   .qemu-configurator-tabs .mat-mdc-tab-body-content {
     box-sizing: border-box;
-    padding-inline: 24px;
+    padding-inline: var(--gns3-density-space-5);
   }
 
   /* Two-column form layout */
   .form-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 12px 24px;
+    gap: var(--gns3-density-space-3) var(--gns3-density-space-5);
   }
 
   .form-grid__full {
@@ -184,22 +184,22 @@
 
   /* HDD create button section */
   .hdd-create-section {
-    margin-bottom: 16px;
+    margin-bottom: var(--gns3-density-space-4);
   }
 
   /* Custom adapters button section - centered */
   .custom-adapters-section {
     display: flex;
     justify-content: center;
-    margin: 16px 0;
+    margin: var(--gns3-density-space-4) 0;
   }
 
   /* File upload section */
   .file-upload-section {
     .file-upload-hint {
-      font-size: 12px;
+      font-size: var(--gns3-font-size-xs);
       color: var(--mat-sys-on-surface-variant);
-      margin: 4px 0 0 0;
+      margin: var(--gns3-density-space-1) 0 0 0;
     }
   }
 
@@ -207,20 +207,20 @@
   .disk-cards-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
+    gap: var(--gns3-density-space-2);
   }
 
   /* Card stack - single column layout */
   .card-stack {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: var(--gns3-density-space-2);
   }
 
   .disk-card {
     border: 1px solid var(--mat-sys-outline-variant);
-    border-radius: 12px;
-    padding: 16px;
+    border-radius: var(--gns3-density-radius-lg);
+    padding: var(--gns3-density-space-4);
     background: var(--mat-sys-surface-container-low);
     transition: background-color var(--gns3-motion-duration-standard) ease;
 
@@ -233,20 +233,20 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 16px;
+    margin-bottom: var(--gns3-density-space-4);
   }
 
   .disk-card__title {
-    font-size: 16px;
+    font-size: var(--gns3-font-size-lg);
     font-weight: 500;
     color: var(--mat-sys-on-surface);
     margin: 0;
   }
 
   .disk-card__badge {
-    font-size: 12px;
-    padding: 4px 8px;
-    border-radius: 4px;
+    font-size: var(--gns3-font-size-xs);
+    padding: var(--gns3-density-space-1) var(--gns3-density-space-2);
+    border-radius: var(--gns3-density-radius-xs);
     background: var(--mat-sys-primary-container);
     color: var(--mat-sys-on-primary-container);
     font-weight: 500;
@@ -255,7 +255,7 @@
   .disk-card__content {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: var(--gns3-density-space-2);
   }
 }
 
@@ -265,25 +265,25 @@
 .simple-dialog-panel {
   /* Format options styling */
   .format-options {
-    margin: 16px 0;
+    margin: var(--gns3-density-space-4) 0;
   }
 
   .option-group {
-    margin-bottom: 16px;
+    margin-bottom: var(--gns3-density-space-4);
   }
 
   .option-label {
-    font-size: 14px;
+    font-size: var(--gns3-font-size-md);
     font-weight: 500;
     color: var(--mat-sys-on-surface-variant);
-    margin-bottom: 8px;
+    margin-bottom: var(--gns3-density-space-2);
     display: block;
   }
 
   .radio-selection {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: var(--gns3-density-space-2);
   }
 }
 
@@ -311,7 +311,7 @@
   app-add-compute-dialog .add-compute-dialog__auto-connect {
     display: flex;
     align-items: center;
-    margin: 4px 0 12px;
+    margin: var(--gns3-density-space-1) 0 var(--gns3-density-space-3);
   }
 }
 
@@ -333,23 +333,23 @@
 .edit-controller-dialog-panel {
   .mat-mdc-dialog-container {
     .mat-mdc-dialog-surface {
-      border-radius: 16px;
+      border-radius: var(--gns3-density-radius-2xl);
       box-shadow: 0 12px 40px color-mix(in srgb, var(--mat-sys-shadow) 25%, transparent),
         0 4px 12px color-mix(in srgb, var(--mat-sys-shadow) 12%, transparent);
     }
   }
 
   .mat-mdc-dialog-title {
-    font-size: 18px;
+    font-size: var(--gns3-font-size-section);
     font-weight: 500;
     color: var(--mat-sys-on-surface);
-    margin-bottom: 24px;
-    padding: 24px 24px 0 24px;
+    margin-bottom: var(--gns3-density-space-5);
+    padding: var(--gns3-density-space-5) var(--gns3-density-space-5) 0 var(--gns3-density-space-5);
   }
 
   .mat-mdc-dialog-content {
-    padding: 0 24px;
-    margin-bottom: 16px;
+    padding: 0 var(--gns3-density-space-5);
+    margin-bottom: var(--gns3-density-space-4);
   }
 }
 
@@ -359,23 +359,23 @@
 .add-controller-dialog-panel {
   .mat-mdc-dialog-container {
     .mat-mdc-dialog-surface {
-      border-radius: 16px;
+      border-radius: var(--gns3-density-radius-2xl);
       box-shadow: 0 12px 40px color-mix(in srgb, var(--mat-sys-shadow) 25%, transparent),
         0 4px 12px color-mix(in srgb, var(--mat-sys-shadow) 12%, transparent);
     }
   }
 
   .mat-mdc-dialog-title {
-    font-size: 18px;
+    font-size: var(--gns3-font-size-section);
     font-weight: 500;
     color: var(--mat-sys-on-surface);
-    margin-bottom: 24px;
-    padding: 24px 24px 0 24px;
+    margin-bottom: var(--gns3-density-space-5);
+    padding: var(--gns3-density-space-5) var(--gns3-density-space-5) 0 var(--gns3-density-space-5);
   }
 
   .mat-mdc-dialog-content {
-    padding: 0 24px;
-    margin-bottom: 16px;
+    padding: 0 var(--gns3-density-space-5);
+    margin-bottom: var(--gns3-density-space-4);
   }
 }
 
@@ -619,12 +619,12 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
     &__header {
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 20px 24px 8px;
+      gap: var(--gns3-density-space-3);
+      padding: var(--gns3-density-space-4) var(--gns3-density-space-5) var(--gns3-density-space-2);
 
       h2 {
         margin: 0;
-        font-size: 20px;
+        font-size: var(--gns3-font-size-section);
         font-weight: 500;
         color: var(--mat-sys-on-surface);
       }
@@ -641,16 +641,16 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
       color: var(--mat-sys-on-error-container);
 
       mat-icon {
-        font-size: 22px;
-        height: 22px;
-        width: 22px;
+        font-size: var(--gns3-icon-size-lg);
+        height: var(--gns3-icon-size-lg);
+        width: var(--gns3-icon-size-lg);
       }
     }
 
     &__content {
       flex: 1 1 auto;
       min-height: 0;
-      padding-top: 8px;
+      padding-top: var(--gns3-density-space-2);
       overflow-y: auto;
     }
 
@@ -662,48 +662,48 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
     }
 
     &__intro {
-      margin: 0 0 16px 0;
-      font-size: 14px;
+      margin: 0 0 var(--gns3-density-space-4) 0;
+      font-size: var(--gns3-font-size-md);
       line-height: 1.5;
       color: var(--mat-sys-on-surface-variant);
     }
 
     &__node {
       border: 1px solid var(--mat-sys-outline-variant);
-      border-radius: 12px;
-      padding: 12px 16px;
-      margin-bottom: 12px;
+      border-radius: var(--gns3-density-radius-lg);
+      padding: var(--gns3-density-space-3) var(--gns3-density-space-4);
+      margin-bottom: var(--gns3-density-space-3);
       background: var(--mat-sys-surface-container-low);
     }
 
     &__node-header {
       display: flex;
       align-items: center;
-      gap: 8px;
-      margin-bottom: 8px;
+      gap: var(--gns3-density-space-2);
+      margin-bottom: var(--gns3-density-space-2);
     }
 
     &__node-icon {
       color: var(--mat-sys-primary);
-      font-size: 20px;
-      height: 20px;
-      width: 20px;
+      font-size: var(--gns3-icon-size-md);
+      height: var(--gns3-icon-size-md);
+      width: var(--gns3-icon-size-md);
     }
 
     &__node-name {
       margin: 0;
-      font-size: 15px;
+      font-size: var(--gns3-font-size-md);
       font-weight: 500;
       color: var(--mat-sys-on-surface);
     }
 
     &__node-type {
       margin-left: auto;
-      padding: 2px 8px;
-      border-radius: 999px;
+      padding: var(--gns3-density-space-0) var(--gns3-density-space-2);
+      border-radius: var(--gns3-radius-pill);
       background: var(--mat-sys-surface-container-highest);
       color: var(--mat-sys-on-surface-variant);
-      font-size: 11px;
+      font-size: var(--gns3-font-size-xs);
       letter-spacing: 0.04em;
       text-transform: uppercase;
     }
@@ -711,8 +711,8 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
     &__row {
       display: flex;
       align-items: center;
-      gap: 16px;
-      padding: 6px 0;
+      gap: var(--gns3-density-space-4);
+      padding: var(--gns3-density-space-1) 0;
     }
 
     &__row-info {
@@ -723,7 +723,7 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
     }
 
     &__property {
-      font-size: 13px;
+      font-size: var(--gns3-font-size-sm);
       font-weight: 500;
       color: var(--mat-sys-on-surface);
     }
@@ -732,7 +732,7 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
-      font-size: 12px;
+      font-size: var(--gns3-font-size-xs);
       color: var(--mat-sys-error);
     }
 
@@ -746,18 +746,18 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
     &__no-option {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: var(--gns3-density-space-1);
       flex: 0 1 420px;
       width: 420px;
       min-width: 300px;
       max-width: 420px;
-      font-size: 13px;
+      font-size: var(--gns3-font-size-sm);
       color: var(--mat-sys-error);
 
       mat-icon {
-        font-size: 18px;
-        height: 18px;
-        width: 18px;
+        font-size: var(--gns3-icon-size-md);
+        height: var(--gns3-icon-size-md);
+        width: var(--gns3-icon-size-md);
       }
     }
 
@@ -814,16 +814,20 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
   .add-image-dialog-hint {
     display: flex;
     align-items: center;
-    gap: 8px;
-    margin-bottom: 16px;
-    font-size: 14px;
+    gap: var(--gns3-density-space-2);
+    margin-bottom: var(--gns3-density-space-4);
+    font-size: var(--gns3-font-size-md);
     color: var(--mat-sys-on-surface-variant);
   }
 
+  .add-image-dialog-field {
+    width: 100%;
+  }
+
   .add-image-dialog-hint-icon {
-    font-size: 18px;
-    height: 18px;
-    width: 18px;
+    font-size: var(--gns3-icon-size-md);
+    height: var(--gns3-icon-size-md);
+    width: var(--gns3-icon-size-md);
   }
 
   /* File input */
@@ -833,7 +837,7 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
 
   /* Radio button spacing */
   mat-radio-button {
-    margin-bottom: 8px;
+    margin-bottom: var(--gns3-density-space-2);
   }
 
   .add-image-dialog-install-option {
@@ -847,7 +851,7 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
   }
 
   .add-image-dialog-compatibility-results {
-    padding-top: 16px;
+    padding-top: var(--gns3-density-space-4);
   }
 
   .add-image-dialog-compatibility-warning {
@@ -984,7 +988,7 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
     mat-icon {
       display: block;
       margin: 0;
-      line-height: 24px;
+      line-height: var(--gns3-icon-size-lg);
     }
 
     &:hover {
@@ -996,11 +1000,11 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
   .modal-form-container {
     flex: 1 1 auto;
     min-height: 0;
-    margin: 16px;
+    margin: var(--gns3-density-space-4);
     padding: 0;
     overflow: hidden;
     border: 1px solid var(--mat-sys-outline-variant);
-    border-radius: 12px;
+    border-radius: var(--gns3-density-radius-lg);
     background: var(--mat-sys-surface);
   }
 
@@ -1063,8 +1067,8 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
 
     .mat-mdc-tab-labels {
       flex-direction: column;
-      gap: 4px;
-      padding: 16px 10px;
+      gap: var(--gns3-density-space-1);
+      padding: var(--gns3-density-space-4) var(--gns3-density-space-2);
     }
 
     .mat-mdc-tab {
@@ -1072,7 +1076,7 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
       min-width: 0;
       height: 58px;
       justify-content: flex-start;
-      padding-inline: 20px;
+      padding-inline: var(--gns3-density-space-4);
       border-left: 3px solid transparent;
       border-radius: 0 10px 10px 0;
     }
@@ -1106,7 +1110,7 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
     .mat-mdc-tab-body-content {
       box-sizing: border-box;
       height: 100%;
-      padding: 24px 28px;
+      padding: var(--gns3-density-space-5) 28px;
       overflow: auto;
     }
   }
@@ -1115,14 +1119,14 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
     display: inline-flex;
     width: 100%;
     align-items: center;
-    gap: 10px;
-    font-size: 15px;
+    gap: var(--gns3-density-space-2);
+    font-size: var(--gns3-font-size-md);
     font-weight: 500;
 
     mat-icon {
-      width: 21px;
-      height: 21px;
-      font-size: 21px;
+      width: var(--gns3-icon-size-lg);
+      height: var(--gns3-icon-size-lg);
+      font-size: var(--gns3-icon-size-lg);
     }
   }
 
@@ -1131,7 +1135,7 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
     min-width: 0;
     min-height: 0;
     align-items: stretch;
-    padding: 16px 10px;
+    padding: var(--gns3-density-space-4) var(--gns3-density-space-2);
     border-right: 1px solid var(--mat-sys-outline-variant);
     background: var(--mat-sys-surface-container);
 
@@ -1141,7 +1145,7 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
       height: 58px;
       align-items: center;
       justify-content: flex-start;
-      padding: 0 20px;
+      padding: 0 var(--gns3-density-space-4);
       border-left: 3px solid var(--mat-sys-primary);
       border-radius: 0 10px 10px 0;
       color: var(--mat-sys-primary);
@@ -1150,10 +1154,10 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
   }
 
   .node-config__section-heading {
-    margin: 0 0 20px;
+    margin: 0 0 var(--gns3-density-space-4);
     color: var(--mat-sys-on-surface);
     font-family: var(--mat-sys-title-medium-font);
-    font-size: 18px;
+    font-size: var(--gns3-font-size-section);
     font-weight: 650;
     line-height: 1.3;
   }
@@ -1210,7 +1214,7 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
     width: 100%;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
-    gap: 14px 18px;
+    gap: var(--gns3-density-space-3) var(--gns3-density-space-4);
   }
 
   .form-grid__full,
@@ -1222,7 +1226,7 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
   .node-config__two-grid {
     display: grid;
     align-items: start;
-    gap: 14px 18px;
+    gap: var(--gns3-density-space-3) var(--gns3-density-space-4);
   }
 
   .node-config__quad-grid {
@@ -1237,7 +1241,7 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
     display: grid;
     grid-template-columns: max-content max-content minmax(220px, 1fr);
     align-items: start;
-    gap: 8px;
+    gap: var(--gns3-density-space-2);
 
     button {
       white-space: nowrap;
@@ -1264,7 +1268,7 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
   mat-radio-group {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px 16px;
+    gap: var(--gns3-density-space-2) var(--gns3-density-space-4);
   }
 
   @include forms.outlined;
@@ -1280,22 +1284,22 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
   }
 
   h6 {
-    margin: 8px 0 0;
+    margin: var(--gns3-density-space-2) 0 0;
     color: var(--mat-sys-on-surface);
-    font-size: 15px;
+    font-size: var(--gns3-font-size-md);
     font-weight: 600;
   }
 
   .node-config__meta {
-    margin: 0 0 14px;
+    margin: 0 0 var(--gns3-density-space-3);
     color: var(--mat-sys-on-surface-variant);
   }
 
   .node-config__inline-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 8px;
+    gap: var(--gns3-density-space-2);
+    margin-bottom: var(--gns3-density-space-2);
   }
 
   .node-config__add-button {
@@ -1311,8 +1315,8 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
     display: grid;
     width: 100%;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-    margin-top: 2px;
+    gap: var(--gns3-density-space-3);
+    margin-top: var(--gns3-density-space-0);
   }
 
   .node-config__secondary-actions--single {
@@ -1332,14 +1336,14 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
     flex: 0 0 auto;
     min-height: 72px;
     margin: 0;
-    padding: 12px 24px;
+    padding: var(--gns3-density-space-3) var(--gns3-density-space-5);
     border-top: 1px solid var(--mat-sys-outline-variant);
     background: var(--mat-sys-surface-container);
 
     button {
       min-width: 108px;
-      height: 44px;
-      border-radius: 8px;
+      height: var(--gns3-density-control-height);
+      border-radius: var(--gns3-density-radius-sm);
       font-weight: 600;
     }
 
@@ -1370,11 +1374,11 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
       grid-template-columns: minmax(0, 1fr) 40px;
       gap: 10px;
       min-height: 70px;
-      padding: 10px 12px 10px 16px;
+      padding: 10px var(--gns3-density-space-3) 10px var(--gns3-density-space-4);
     }
 
     .node-config__title {
-      font-size: 18px;
+      font-size: var(--gns3-font-size-section);
     }
 
     mat-tab-group {
@@ -1404,7 +1408,7 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
         min-width: 112px;
         height: 54px;
         justify-content: center;
-        padding-inline: 12px;
+        padding-inline: var(--gns3-density-space-3);
         border-bottom: 3px solid transparent;
         border-left: 0;
         border-radius: 0;
@@ -1425,7 +1429,7 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
 
       .mat-mdc-tab-body-content {
         height: auto;
-        padding: 16px;
+        padding: var(--gns3-density-space-4);
         overflow: visible;
       }
     }
@@ -1455,7 +1459,7 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
         min-width: 112px;
         height: 54px;
         justify-content: center;
-        padding-inline: 12px;
+        padding-inline: var(--gns3-density-space-3);
         border-bottom: 3px solid var(--mat-sys-primary);
         border-left: 0;
         border-radius: 0;
@@ -1523,7 +1527,7 @@ html[data-density='compact'] .node-configurator-dialog-panel {
 
   mat-tab-group {
     .mat-mdc-tab-body-content {
-      padding: 16px 20px;
+      padding: var(--gns3-density-space-5) 20px;
     }
   }
 
@@ -1557,8 +1561,8 @@ html[data-density='compact'] .node-configurator-dialog-panel {
   }
 
   .node-config__tab-label {
-    gap: 8px;
-    font-size: 14px;
+    gap: var(--gns3-density-space-3);
+    font-size: var(--gns3-font-size-md);
 
     mat-icon {
       width: 18px;
@@ -1568,8 +1572,8 @@ html[data-density='compact'] .node-configurator-dialog-panel {
   }
 
   .node-config__section-heading {
-    margin-bottom: 12px;
-    font-size: 16px;
+    margin-bottom: var(--gns3-density-space-4);
+    font-size: var(--gns3-font-size-lg);
   }
 
   .form-container {
@@ -1578,7 +1582,7 @@ html[data-density='compact'] .node-configurator-dialog-panel {
 
   .interfaces-list,
   .card-stack {
-    gap: 8px;
+    gap: var(--gns3-density-space-3);
   }
 
   .disk-card__content {
@@ -1586,19 +1590,19 @@ html[data-density='compact'] .node-configurator-dialog-panel {
   }
 
   .add-interface-row {
-    gap: 8px;
-    padding: 8px;
+    gap: var(--gns3-density-space-3);
+    padding: var(--gns3-density-space-3);
   }
 
   .form-grid,
   .two-column-grid,
   .node-config__quad-grid,
   .node-config__two-grid {
-    gap: 9px 12px;
+    gap: var(--gns3-density-space-3) var(--gns3-density-space-4);
   }
 
   .node-config__file-row {
-    gap: 6px;
+    gap: var(--gns3-density-space-2);
 
     button {
       height: 32px;
@@ -1609,7 +1613,7 @@ html[data-density='compact'] .node-configurator-dialog-panel {
   mat-radio-button {
     min-height: 32px;
     margin: 0;
-    font-size: 14px;
+    font-size: var(--gns3-font-size-md);
   }
 
   .form-container > mat-checkbox + mat-checkbox {
@@ -1623,30 +1627,30 @@ html[data-density='compact'] .node-configurator-dialog-panel {
   .fr-switch__input-grid,
   .atm-switch__input-grid,
   .udp-tunnels__input-grid {
-    gap: 0 12px;
+    gap: 0 var(--gns3-density-space-4);
   }
 
   .fr-switch__add-btn,
   .atm-switch__add-btn {
-    margin-bottom: 8px;
+    margin-bottom: var(--gns3-density-space-3);
   }
 
   .node-config__meta {
-    margin-bottom: 8px;
+    margin-bottom: var(--gns3-density-space-3);
   }
 
   .node-config__inline-actions {
-    gap: 6px;
-    margin-bottom: 2px;
+    gap: var(--gns3-density-space-2);
+    margin-bottom: var(--gns3-density-space-1);
   }
 
   .node-config__secondary-actions {
-    gap: 8px;
+    gap: var(--gns3-density-space-3);
     margin-top: 4px;
   }
 
   app-udp-tunnels .udp-tunnels__add-btn {
-    margin-bottom: 8px;
+    margin-bottom: var(--gns3-density-space-3);
   }
 
   mat-card.mat-mdc-card:not(:has(mat-tab-group)) {
@@ -1654,7 +1658,7 @@ html[data-density='compact'] .node-configurator-dialog-panel {
   }
 
   .disk-card {
-    padding: 12px;
+    padding: var(--gns3-density-space-4);
   }
 
   .disk-card__header {
@@ -1662,17 +1666,17 @@ html[data-density='compact'] .node-configurator-dialog-panel {
   }
 
   :is(mat-header-cell, mat-cell, .mat-mdc-header-cell, .mat-mdc-cell) {
-    padding: 8px 10px;
+    padding: var(--gns3-density-space-3) 10px;
   }
 
   h6 {
     margin-top: 4px;
-    font-size: 14px;
+    font-size: var(--gns3-font-size-md);
   }
 
   .mat-mdc-dialog-actions {
     min-height: 52px;
-    padding: 8px 16px;
+    padding: var(--gns3-density-space-3) var(--gns3-density-space-5);
 
     button {
       min-width: 96px;
@@ -1687,7 +1691,7 @@ html[data-density='compact'] .node-configurator-dialog-panel {
   .two-column-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 16px;
+    gap: var(--gns3-density-space-4);
     align-items: start;
 
     .grid-span-2 {
@@ -1706,8 +1710,8 @@ html[data-density='compact'] .node-configurator-dialog-panel {
   .text-editor-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 16px 24px;
-    margin-bottom: 16px;
+    gap: var(--gns3-density-space-4) var(--gns3-density-space-5);
+    margin-bottom: var(--gns3-density-space-4);
 
     @media (max-width: 640px) {
       grid-template-columns: 1fr;
@@ -1738,7 +1742,7 @@ html[data-density='compact'] .node-configurator-dialog-panel {
 // room around the flattened field groups.
 .add-nodes-dialog-panel {
   .mat-mdc-dialog-content {
-    padding: 12px 16px 0;
+    padding: var(--gns3-density-space-3) var(--gns3-density-space-4) 0;
   }
 
   .mat-expansion-panel-body {
@@ -1763,7 +1767,7 @@ html[data-density='compact'] .node-configurator-dialog-panel {
     height: 500px;
 
     .mat-mdc-dialog-surface {
-      border-radius: 16px;
+      border-radius: var(--gns3-density-radius-2xl);
       display: flex;
       flex-direction: column;
     }
@@ -1815,14 +1819,14 @@ html[data-density='compact'] .node-configurator-dialog-panel {
   .interfaces-list {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: var(--gns3-density-space-4);
   }
 
   /* Interfaces table styling */
   .interfaces-table {
     width: 100%;
     border: 1px solid var(--mat-sys-outline-variant);
-    border-radius: 8px;
+    border-radius: var(--gns3-density-radius-sm);
     overflow: hidden;
 
     mat-header-row {
@@ -1838,14 +1842,14 @@ html[data-density='compact'] .node-configurator-dialog-panel {
     mat-header-cell {
       font-weight: 500;
       color: var(--mat-sys-on-surface-variant);
-      font-size: 13px;
-      padding: 12px 16px;
+      font-size: var(--gns3-font-size-sm);
+      padding: var(--gns3-density-space-3) var(--gns3-density-space-4);
     }
 
     mat-cell {
       color: var(--mat-sys-on-surface);
-      font-size: 14px;
-      padding: 12px 16px;
+      font-size: var(--gns3-font-size-md);
+      padding: var(--gns3-density-space-3) var(--gns3-density-space-4);
     }
 
     /* IP addresses column: one address per line, allow long IPv6 to wrap */
@@ -1868,7 +1872,7 @@ html[data-density='compact'] .node-configurator-dialog-panel {
 
     .cloud-iface-cell .cloud-iface-status {
       vertical-align: middle;
-      margin-right: 8px;
+      margin-right: var(--gns3-density-space-2);
     }
 
     .cloud-iface-meta {
@@ -1881,11 +1885,11 @@ html[data-density='compact'] .node-configurator-dialog-panel {
   /* Add interface row styling */
   .add-interface-row {
     display: flex;
-    gap: 12px;
+    gap: var(--gns3-density-space-3);
     align-items: flex-start;
-    padding: 12px;
+    padding: var(--gns3-density-space-3);
     background: var(--mat-sys-surface-container-low);
-    border-radius: 8px;
+    border-radius: var(--gns3-density-radius-sm);
 
     mat-form-field {
       flex: 1;
@@ -1921,13 +1925,13 @@ html[data-density='compact'] .node-configurator-dialog-panel {
   .cloud-iface-option {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: var(--gns3-density-space-0);
     width: 100%;
 
     &__head {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: var(--gns3-density-space-2);
     }
 
     &__name {
@@ -1937,7 +1941,7 @@ html[data-density='compact'] .node-configurator-dialog-panel {
     &__ip {
       color: var(--mat-sys-on-surface-variant);
       font-size: 0.85em;
-      padding-left: 16px;
+      padding-left: var(--gns3-density-space-4);
     }
   }
 }
@@ -1953,10 +1957,10 @@ html[data-density='compact'] .node-configurator-dialog-panel {
 
   /* Table styling */
   table {
-    margin-bottom: 24px;
+    margin-bottom: var(--gns3-density-space-5);
     width: 100%;
     border: 1px solid var(--mat-sys-outline-variant);
-    border-radius: 8px;
+    border-radius: var(--gns3-density-radius-sm);
     overflow: hidden;
   }
 
@@ -1971,14 +1975,14 @@ html[data-density='compact'] .node-configurator-dialog-panel {
   mat-header-cell {
     font-weight: 500;
     color: var(--mat-sys-on-surface-variant);
-    font-size: 13px;
-    padding: 12px 16px;
+    font-size: var(--gns3-font-size-sm);
+    padding: var(--gns3-density-space-3) var(--gns3-density-space-4);
   }
 
   mat-cell {
     color: var(--mat-sys-on-surface);
-    font-size: 14px;
-    padding: 12px 16px;
+    font-size: var(--gns3-font-size-md);
+    padding: var(--gns3-density-space-3) var(--gns3-density-space-4);
   }
 }
 
@@ -2063,7 +2067,7 @@ html[data-density='compact'] .node-configurator-dialog-panel {
     flex-direction: column;
     overflow: hidden;
     border: 1px solid var(--mat-sys-outline-variant);
-    border-radius: 16px;
+    border-radius: var(--gns3-density-radius-2xl);
     background: var(--mat-sys-surface-container-low);
     box-shadow: 0 16px 48px color-mix(in srgb, var(--mat-sys-shadow) 22%, transparent),
       0 3px 12px color-mix(in srgb, var(--mat-sys-shadow) 12%, transparent);
@@ -2072,14 +2076,14 @@ html[data-density='compact'] .node-configurator-dialog-panel {
   .mat-mdc-dialog-content {
     min-height: 0;
     max-height: calc(var(--gns3-dialog-max-height) - 128px);
-    padding: 20px 22px;
+    padding: var(--gns3-density-space-4) 22px;
     color: var(--mat-sys-on-surface);
     overflow: auto;
   }
 
   .modal-form-container {
     min-height: 0;
-    padding: 20px 22px;
+    padding: var(--gns3-density-space-4) 22px;
     overflow: auto;
   }
 
@@ -2088,15 +2092,15 @@ html[data-density='compact'] .node-configurator-dialog-panel {
     box-sizing: border-box;
     flex: 0 0 auto;
     justify-content: flex-end;
-    gap: 8px;
+    gap: var(--gns3-density-space-2);
     margin: 0;
-    padding: 10px 18px;
+    padding: var(--gns3-density-space-2) var(--gns3-density-space-4);
     border-top: 1px solid var(--mat-sys-outline-variant);
     background: var(--mat-sys-surface-container);
 
     button {
       min-width: 92px;
-      border-radius: 8px;
+      border-radius: var(--gns3-density-radius-sm);
       font-weight: 600;
     }
 
@@ -2206,7 +2210,7 @@ html[data-density='compact'] .node-configurator-dialog-panel {
   .startup-selection {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: var(--gns3-density-space-3);
   }
 
   .startup-selection__modes {
@@ -2266,12 +2270,12 @@ button.destructive-icon-button {
 .dialog-small-panel {
   .mat-mdc-dialog-content,
   .modal-form-container {
-    padding-block: 24px;
+    padding-block: var(--gns3-density-space-5);
   }
 
   .mat-mdc-dialog-title
     + :not(.mat-mdc-dialog-content):not(.mat-mdc-dialog-actions):not(:has(> .mat-mdc-dialog-content)) {
-    padding-block: 20px;
+    padding-block: var(--gns3-density-space-4);
   }
 }
 
@@ -2287,7 +2291,7 @@ html[data-density='compact']
 
   .mat-mdc-dialog-content,
   .modal-form-container {
-    padding: 12px 16px;
+    padding: var(--gns3-density-space-3) var(--gns3-density-space-4);
   }
 
   .mat-mdc-dialog-content {
@@ -2297,7 +2301,7 @@ html[data-density='compact']
   mat-checkbox,
   mat-radio-button {
     min-height: 32px;
-    font-size: 14px;
+    font-size: var(--gns3-font-size-md);
   }
 }
 
@@ -2307,7 +2311,7 @@ html[data-density='compact'] .mat-mdc-dialog-actions {
   box-sizing: border-box;
   gap: var(--gns3-density-space-2);
   margin: 0;
-  padding: 8px var(--gns3-density-space-4);
+  padding: var(--gns3-density-space-3) var(--gns3-density-space-4);
   border-top: 1px solid var(--mat-sys-outline-variant);
   background: var(--mat-sys-surface-container);
 
@@ -2335,12 +2339,12 @@ html[data-density='compact'] .mat-mdc-dialog-actions {
 html[data-density='compact'] .dialog-small-panel {
   .mat-mdc-dialog-content,
   .modal-form-container {
-    padding-block: 16px;
+    padding-block: var(--gns3-density-space-5);
   }
 
   .mat-mdc-dialog-title
     + :not(.mat-mdc-dialog-content):not(.mat-mdc-dialog-actions):not(:has(> .mat-mdc-dialog-content)) {
-    padding-block: 16px;
+    padding-block: var(--gns3-density-space-5);
   }
 }
 

@@ -6,7 +6,7 @@
 // Preview container
 // ============================================= */
 .readme-preview-container {
-  margin-bottom: 16px;
+  margin-bottom: var(--gns3-density-space-4);
 }
 
 .textWrapper {
@@ -16,9 +16,9 @@
   min-height: 400px;
   max-height: calc(70vh - 80px);
   overflow-y: auto;
-  padding: 16px;
+  padding: var(--gns3-density-space-4);
   background: var(--mat-sys-surface-container-low);
-  border-radius: 8px;
+  border-radius: var(--gns3-density-radius-sm);
 }
 
 /* =============================================
@@ -30,9 +30,9 @@
   align-items: center;
   justify-content: center;
   min-height: 300px;
-  padding: 48px 24px;
+  padding: 48px var(--gns3-density-space-5);
   background: var(--mat-sys-surface-container-low);
-  border-radius: 8px;
+  border-radius: var(--gns3-density-radius-sm);
   border: 1px dashed var(--mat-sys-outline-variant);
 }
 
@@ -41,12 +41,12 @@
   width: 48px;
   height: 48px;
   color: var(--mat-sys-on-surface-variant);
-  margin-bottom: 16px;
+  margin-bottom: var(--gns3-density-space-4);
   opacity: 0.5;
 }
 
 .readme-empty-text {
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   color: var(--mat-sys-on-surface-variant);
   margin: 0;
   text-align: center;
@@ -56,19 +56,19 @@
 // Edit container
 // ============================================= */
 .readme-edit-container {
-  margin-bottom: 16px;
+  margin-bottom: var(--gns3-density-space-4);
 }
 
 .editor-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 8px;
+  margin-bottom: var(--gns3-density-space-2);
 }
 
 .editor-label {
   display: block;
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   font-weight: 500;
   color: var(--mat-sys-on-surface-variant);
   margin-bottom: 0;
@@ -78,12 +78,12 @@
   width: 100%;
   min-height: 400px;
   max-height: calc(70vh - 80px);
-  padding: 12px;
+  padding: var(--gns3-density-space-3);
   font-family: var(--gns3-font-code);
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   line-height: 1.6;
   border: 1px solid var(--mat-sys-outline);
-  border-radius: 8px;
+  border-radius: var(--gns3-density-radius-sm);
   background: var(--mat-sys-surface);
   color: var(--mat-sys-on-surface);
   resize: vertical;
@@ -101,9 +101,9 @@
 }
 
 .editor-hint {
-  font-size: 12px;
+  font-size: var(--gns3-font-size-xs);
   color: var(--mat-sys-on-surface-variant);
-  margin: 8px 0 0 0;
+  margin: var(--gns3-density-space-2) 0 0 0;
   opacity: 0.7;
 }
 
@@ -113,16 +113,16 @@
 .save-status {
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 13px;
-  padding: 4px 12px;
-  border-radius: 16px;
+  gap: var(--gns3-density-space-1);
+  font-size: var(--gns3-font-size-sm);
+  padding: var(--gns3-density-space-1) var(--gns3-density-space-3);
+  border-radius: var(--gns3-density-radius-2xl);
   transition: all var(--gns3-motion-duration-standard) ease;
 
   .save-status-icon {
-    font-size: 16px;
-    width: 16px;
-    height: 16px;
+    font-size: var(--gns3-icon-size-sm);
+    width: var(--gns3-icon-size-sm);
+    height: var(--gns3-icon-size-sm);
   }
 
   &--saving {

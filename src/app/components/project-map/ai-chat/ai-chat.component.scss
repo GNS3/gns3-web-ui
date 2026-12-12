@@ -11,7 +11,7 @@
 .gns3-ai-chat {
   position: fixed;
   background-color: var(--mat-sys-surface-container-low);
-  border-radius: 16px;
+  border-radius: var(--gns3-density-radius-2xl);
   // NO overflow:hidden here (floating-window standard): the resize handles sit
   // entirely OUTSIDE the border box and would be clipped. The corner rounding
   // is carried by the sidebar/main children instead.
@@ -30,7 +30,7 @@
     left: 0;
     right: 0;
     bottom: 0;
-    border-radius: 16px;
+    border-radius: var(--gns3-density-radius-2xl);
     padding: 1px;
     background: linear-gradient(
       135deg,
@@ -148,9 +148,9 @@
   margin: var(--gns3-density-space-2) 0;
 
   mat-icon {
-    font-size: 24px;
-    width: 24px;
-    height: 24px;
+    font-size: var(--gns3-icon-size-lg);
+    width: var(--gns3-icon-size-lg);
+    height: var(--gns3-icon-size-lg);
     color: var(--mat-sys-primary);
     transition: all var(--gns3-motion-duration-standard) ease;
   }
@@ -184,7 +184,7 @@
 // =============================================
 .gns3-ai-chat__sidebar-title {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   font-weight: 500;
   color: var(--mat-sys-on-surface);
   display: flex;
@@ -216,12 +216,12 @@
   justify-content: center;
   font-size: 12px;
   font-weight: 700;
-  font-family: var(--mat-sys-body-medium-font, Roboto), sans-serif;
+  font-family: var(--mat-sys-body-medium-font), sans-serif;
   letter-spacing: -0.5px;
   background: linear-gradient(135deg, var(--mat-sys-primary), var(--mat-sys-primary));
   color: var(--mat-sys-on-primary);
-  padding: 6px 10px;
-  border-radius: 4px;
+  padding: var(--gns3-density-space-1) var(--gns3-density-space-2);
+  border-radius: var(--gns3-density-radius-xs);
   transition: all var(--gns3-motion-duration-standard) ease;
   flex-shrink: 0;
   box-shadow: 0 2px 8px color-mix(in srgb, var(--mat-sys-primary) 30%, transparent);
@@ -301,7 +301,7 @@
   gap: var(--gns3-density-space-2);
   flex: 1;
   min-width: 0;
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   font-weight: 500;
   color: var(--mat-sys-on-surface);
 
@@ -342,15 +342,15 @@
 .gns3-ai-chat__executing-status {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 16px 0;
-  font-size: 13px;
+  gap: var(--gns3-density-space-2);
+  padding: var(--gns3-density-space-1) var(--gns3-density-space-4) 0;
+  font-size: var(--gns3-font-size-sm);
   color: var(--mat-sys-on-surface-variant);
 }
 
 .gns3-ai-chat__executing-spinner {
   animation: gns3-ai-chat-spin 1s linear infinite;
-  font-size: 16px;
+  font-size: var(--gns3-font-size-lg);
   width: 16px;
   height: 16px;
 }
@@ -372,9 +372,9 @@
 .gns3-ai-chat__header-actions {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--gns3-density-space-1);
   flex-shrink: 0;
-  padding-left: 6px;
+  padding-left: var(--gns3-density-space-1);
   border-left: 1px solid var(--mat-sys-outline-variant);
 
   .mat-icon-button {
@@ -424,8 +424,8 @@
   .gns3-ai-chat__header-icon {
     fill: var(--mat-sys-on-surface);
     transition: all var(--gns3-motion-duration-standard) ease;
-    width: 24px;
-    height: 24px;
+    width: var(--gns3-icon-size-lg);
+    height: var(--gns3-icon-size-lg);
     position: relative;
     z-index: 1;
   }
@@ -493,9 +493,9 @@
 }
 
 .gns3-ai-chat__minimized-icon {
-  font-size: 28px;
-  width: 28px;
-  height: 28px;
+  font-size: var(--gns3-icon-size-lg);
+  width: var(--gns3-icon-size-lg);
+  height: var(--gns3-icon-size-lg);
   color: var(--mat-sys-outline);
   position: relative;
   z-index: 1;

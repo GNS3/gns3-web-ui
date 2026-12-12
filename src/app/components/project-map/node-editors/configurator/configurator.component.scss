@@ -29,7 +29,7 @@ table {
 }
 
 .modal-form-container {
-  padding: 16px;
+  padding: var(--gns3-density-space-4);
 }
 
 .file-button {
@@ -50,7 +50,7 @@ table {
 }
 
 mat-radio-button {
-  margin-right: 8px;
+  margin-right: var(--gns3-density-space-2);
 }
 
 .tags-field {

@@ -9,7 +9,7 @@
   box-sizing: border-box;
   display: flex;
   align-items: center;
-  padding: 8px 0;
+  padding: var(--gns3-density-space-2) 0;
   border-bottom: 1px solid color-mix(in srgb, var(--mat-sys-outline-variant) 45%, transparent);
 
   &:last-child {
@@ -23,18 +23,18 @@
 
 /* Icon column — fixed width */
 .project-details-info__icon {
-  width: 22px;
+  width: var(--gns3-icon-size-lg);
   flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-right: 12px;
+  margin-right: var(--gns3-density-space-3);
 
   mat-icon {
-    font-size: 19px;
-    width: 19px;
-    height: 19px;
-    line-height: 19px;
+    font-size: var(--gns3-icon-size-md);
+    width: var(--gns3-icon-size-md);
+    height: var(--gns3-icon-size-md);
+    line-height: var(--gns3-icon-size-md);
     color: var(--mat-sys-primary);
   }
 }
@@ -42,7 +42,7 @@
 /* Label — fixed width, uppercase, left-aligned */
 .project-details-info__label {
   flex: 0 0 84px;
-  font-size: 12px;
+  font-size: var(--gns3-font-size-xs);
   font-weight: 650;
   color: var(--mat-sys-on-surface-variant);
   text-transform: uppercase;
@@ -54,7 +54,7 @@
   flex: 1;
   min-width: 0;
   text-align: right;
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   font-weight: 500;
   color: var(--mat-sys-on-surface);
   line-height: 1.45;
@@ -63,12 +63,12 @@
 
 .project-details-info__value--mono {
   font-family: var(--gns3-font-code);
-  font-size: 12px;
+  font-size: var(--gns3-font-size-xs);
   color: var(--mat-sys-on-surface-variant);
 }
 
 .project-details-info__value--path {
-  font-size: 12px;
+  font-size: var(--gns3-font-size-xs);
   color: var(--mat-sys-on-surface-variant);
   word-break: break-all;
 }
@@ -82,10 +82,10 @@
   --markdown-viewer-font-size: 13px;
   --markdown-viewer-heading-scale: 0.85;
   flex: 0 0 100%;
-  margin-top: 8px;
-  padding: 10px 12px;
+  margin-top: var(--gns3-density-space-2);
+  padding: var(--gns3-density-space-2) var(--gns3-density-space-3);
   box-sizing: border-box;
-  border-radius: 10px;
+  border-radius: var(--gns3-density-radius-md);
   background: var(--mat-sys-surface-container-low);
   overflow-wrap: anywhere;
   // No max-height/overflow here: the description grows with its content and
@@ -116,7 +116,7 @@
 :host-context([data-density='compact']) {
   .project-details-info__item {
     min-height: 36px;
-    padding-top: 6px;
-    padding-bottom: 6px;
+    padding-top: var(--gns3-density-space-2);
+    padding-bottom: var(--gns3-density-space-2);
   }
 }
