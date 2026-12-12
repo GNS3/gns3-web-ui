@@ -1,3 +1,9 @@
+@use '../../../styles/page-layout' as page;
+
+.installed-software__title {
+  @include page.page-title;
+}
+
 
 .installed-software__actions-cell {
   text-align: right;

@@ -30,7 +30,7 @@
 }
 
 .management__title {
-  font-size: 32px;
+  font-size: var(--gns3-density-page-title-size);
   font-weight: 500;
   color: var(--mat-sys-on-surface);
   margin: 0;
