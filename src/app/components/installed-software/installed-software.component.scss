@@ -2,3 +2,8 @@
 .installed-software__actions-cell {
   text-align: right;
 }
+
+:host {
+  display: block;
+  padding: 0 var(--gns3-density-space-4);
+}
