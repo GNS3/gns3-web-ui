@@ -106,7 +106,7 @@
 .template-wizard__stepper .mat-horizontal-stepper-header {
   box-sizing: border-box;
   width: 100%;
-  min-height: 88px;
+  min-height: var(--gns3-density-stepper-step-height);
   height: auto;
   padding: var(--gns3-density-space-3) var(--gns3-density-space-4);
   border-radius: var(--gns3-density-radius-xl);
@@ -124,11 +124,11 @@
 }
 
 .template-wizard__stepper .mat-stepper-horizontal-line {
-  flex: 0 0 34px;
+  flex: 0 0 var(--gns3-density-stepper-line-height);
   width: 2px;
   min-width: 2px;
-  height: 34px;
-  margin: -10px 0 -10px 31px;
+  height: var(--gns3-density-stepper-line-height);
+  margin: calc(var(--gns3-density-stepper-line-overlap) * -1) 0 calc(var(--gns3-density-stepper-line-overlap) * -1) 31px;
   border-top: 0;
   border-left: 2px solid var(--mat-sys-outline-variant);
   opacity: 0.65;
@@ -152,8 +152,8 @@
 
 .template-wizard__stepper .mat-step-icon {
   flex: 0 0 auto;
-  width: 30px;
-  height: 30px;
+  width: var(--gns3-density-stepper-icon-size);
+  height: var(--gns3-density-stepper-icon-size);
   border: 1px solid var(--mat-sys-outline);
   color: var(--mat-sys-on-surface-variant);
   background: var(--mat-sys-surface);
@@ -422,7 +422,7 @@
 
 .template-wizard__step-label {
   display: grid;
-  grid-template-columns: 30px minmax(0, 1fr);
+  grid-template-columns: var(--gns3-density-stepper-icon-size) minmax(0, 1fr);
   align-items: start;
   gap: var(--gns3-density-space-3);
   width: 100%;
@@ -612,30 +612,15 @@ html[data-density='compact'] {
   }
 
   .template-wizard__stepper .mat-horizontal-stepper-header {
-    min-height: 68px;
     padding: var(--gns3-density-space-3) var(--gns3-density-space-4);
   }
 
   .template-wizard__stepper .mat-stepper-horizontal-line {
-    flex-basis: 24px;
-    height: 24px;
-    margin: -6px 0 -6px 27px;
-  }
-
-  .template-wizard__stepper .mat-step-icon {
-    width: 26px;
-    height: 26px;
+    margin-left: 27px;
   }
 
   .template-wizard__step-label {
-    grid-template-columns: 26px minmax(0, 1fr);
     gap: var(--gns3-density-space-3);
-  }
-
-  .template-wizard__step-label > mat-icon {
-    width: 20px;
-    height: 20px;
-    font-size: 20px;
   }
 
   .template-wizard__step-label-text {

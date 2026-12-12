@@ -73,6 +73,10 @@
   --gns3-form-row-gap: var(--gns3-density-space-4);
 
   /* ---- Structural spacing ---- */
+  --gns3-density-stepper-step-height: 64px; // template wizard step row
+  --gns3-density-stepper-line-height: 20px;
+  --gns3-density-stepper-line-overlap: 6px;
+  --gns3-density-stepper-icon-size: 30px;
   --gns3-density-page-padding: 24px;
   --gns3-density-card-padding: 24px;
   --gns3-density-card-gap: 16px; // gap between cards / grid columns
@@ -138,6 +142,10 @@ html[data-density='compact'] {
   --gns3-density-space-6: 24px;
 
   /* ---- Structural spacing ---- */
+  --gns3-density-stepper-step-height: 56px;
+  --gns3-density-stepper-line-height: 16px;
+  --gns3-density-stepper-line-overlap: 4px;
+  --gns3-density-stepper-icon-size: 26px;
   --gns3-density-page-padding: 16px;
   --gns3-density-card-padding: 16px;
   --gns3-density-card-gap: 12px;
