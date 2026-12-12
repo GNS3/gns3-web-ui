@@ -337,7 +337,7 @@
   margin-top: var(--gns3-density-space-3);
   margin-bottom: var(--gns3-density-space-3);
   border: var(--gns3-surface-border);
-  border-radius: 12px;
+  border-radius: var(--gns3-density-radius-lg);
   background: var(--mat-sys-surface);
 }
 

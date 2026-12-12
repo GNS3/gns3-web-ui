@@ -56,7 +56,7 @@
   /* Material Design 3 Surface */
   background: var(--mat-sys-surface);
   border: 1px solid var(--mat-sys-outline-variant);
-  border-radius: 8px;
+  border-radius: var(--gns3-density-radius-sm);
   box-shadow: 0 4px 12px color-mix(in srgb, var(--mat-sys-shadow) 25%, transparent);
 
   /* Spacing */

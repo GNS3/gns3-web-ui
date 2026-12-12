@@ -59,7 +59,7 @@
   align-items: center;
   gap: var(--gns3-density-space-2);
   padding: var(--gns3-density-space-2) var(--gns3-density-space-3);
-  border-radius: 8px;
+  border-radius: var(--gns3-density-radius-sm);
   cursor: pointer;
   transition: background-color var(--gns3-motion-duration-standard);
 

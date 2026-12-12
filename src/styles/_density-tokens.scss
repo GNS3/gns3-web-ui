@@ -77,10 +77,13 @@
   --gns3-density-section-header-padding: 12px 24px;
 
   /* ---- Corner radii ---- */
+  --gns3-density-radius-xs: 4px;
   --gns3-density-radius-sm: 8px;
   --gns3-density-radius-md: 10px;
   --gns3-density-radius-lg: 12px;
   --gns3-density-radius-xl: 14px;
+  --gns3-density-radius-2xl: 16px;
+  --gns3-radius-pill: 999px;
 
   /* ---- Typography (density-responsive) ---- */
   --gns3-density-page-title-size: var(--gns3-font-size-page);
@@ -132,10 +135,12 @@ html[data-density='compact'] {
   --gns3-density-section-header-padding: 8px 16px;
 
   /* ---- Corner radius ---- */
+  --gns3-density-radius-xs: 4px;
   --gns3-density-radius-sm: 6px;
   --gns3-density-radius-md: 8px;
   --gns3-density-radius-lg: 10px;
   --gns3-density-radius-xl: 12px;
+  --gns3-density-radius-2xl: 14px;
 
   /* ---- Typography ---- */
   --gns3-density-page-title-size: var(--gns3-font-size-page);

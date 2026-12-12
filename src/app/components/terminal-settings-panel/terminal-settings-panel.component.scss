@@ -67,7 +67,7 @@
   width: 28px;
   height: 22px;
   flex-shrink: 0;
-  border-radius: 4px;
+  border-radius: var(--gns3-density-radius-xs);
   background-color: var(--swatch-color);
   // inset shadow renders on top of fill so the visible colored area is always the full 28×22px,
   // regardless of whether the fill is light or dark (unlike border which reduces layout area)
@@ -110,7 +110,7 @@
   font-weight: 500;
   color: var(--mat-sys-on-surface-variant);
   background: color-mix(in srgb, var(--mat-sys-on-surface-variant) 12%, transparent);
-  border-radius: 3px;
+  border-radius: var(--gns3-density-radius-xs);
   flex-shrink: 0;
 }
 
@@ -123,7 +123,7 @@
   height: 26px;
   border: none;
   background: transparent;
-  border-radius: 4px;
+  border-radius: var(--gns3-density-radius-xs);
   cursor: pointer;
   color: var(--mat-sys-on-surface-variant);
   padding: 0;
@@ -169,7 +169,7 @@
   color: var(--mat-sys-on-surface);
   background: var(--mat-sys-surface-container);
   border: 1px solid var(--mat-sys-outline-variant);
-  border-radius: 4px;
+  border-radius: var(--gns3-density-radius-xs);
   cursor: pointer;
   appearance: auto;
   transition: border-color var(--gns3-motion-duration-standard) ease;
@@ -204,7 +204,7 @@
   width: 22px;
   height: 22px;
   border: 1px solid var(--mat-sys-outline-variant);
-  border-radius: 4px;
+  border-radius: var(--gns3-density-radius-xs);
   background: transparent;
   color: var(--mat-sys-on-surface);
   cursor: pointer;

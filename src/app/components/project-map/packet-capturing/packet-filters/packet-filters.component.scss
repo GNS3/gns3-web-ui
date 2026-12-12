@@ -63,7 +63,7 @@
 // Marks the advanced filters as experimental
 .packet-filters__experimental-badge {
   padding: 2px var(--gns3-density-space-2);
-  border-radius: 8px;
+  border-radius: var(--gns3-density-radius-sm);
   font: var(--mat-sys-label-small);
   color: var(--mat-sys-on-tertiary-container);
   background-color: var(--mat-sys-tertiary-container);

@@ -6,7 +6,7 @@
   color: var(--mat-sys-on-surface-variant);
   background: var(--mat-sys-surface-container-high);
   padding: var(--gns3-density-space-3);
-  border-radius: 8px;
+  border-radius: var(--gns3-density-radius-sm);
   margin: 0 0 20px 0;
 
   mat-icon {
@@ -40,7 +40,7 @@
         flex: 1;
         padding: var(--gns3-density-space-2) var(--gns3-density-space-3);
         background: var(--mat-sys-surface-container-highest);
-        border-radius: 4px;
+        border-radius: var(--gns3-density-radius-xs);
         font-family: var(--gns3-font-code);
         font-size: var(--gns3-font-size-sm);
         word-break: break-all;

@@ -27,7 +27,7 @@
   // entirely OUTSIDE the border box and would be clipped. `.console-content`
   // carries the corner rounding instead.
   font-size: var(--gns3-font-size-xs);
-  border-radius: 4px;
+  border-radius: var(--gns3-density-radius-xs);
   outline: none;
   transition: box-shadow var(--gns3-motion-duration-standard) cubic-bezier(0.4, 0, 0.2, 1);
   z-index: 900;
@@ -69,7 +69,7 @@
   user-select: none;
   transition: background-color var(--gns3-motion-duration-standard) linear;
   background: var(--mat-sys-surface);
-  border-radius: 8px;
+  border-radius: var(--gns3-density-radius-sm);
   box-shadow: 0 2px 8px color-mix(in srgb, var(--mat-sys-shadow) 25%, transparent),
     0 0 0 1px var(--mat-sys-outline-variant);
 
@@ -179,7 +179,7 @@
   height: 20px;
   border: none;
   background: transparent;
-  border-radius: 3px;
+  border-radius: var(--gns3-density-radius-xs);
   cursor: pointer;
   color: var(--mat-sys-on-surface-variant);
   padding: 0;
@@ -219,7 +219,7 @@
   &.active {
     color: var(--mat-sys-primary);
     background: color-mix(in srgb, var(--mat-sys-primary) 12%, transparent);
-    border-radius: 4px;
+    border-radius: var(--gns3-density-radius-xs);
   }
 
   &--close {
@@ -240,7 +240,7 @@
   height: 100%;
   overflow: hidden;
   // Corner rounding moved down from the (now unclipped) window root.
-  border-radius: 4px;
+  border-radius: var(--gns3-density-radius-xs);
 }
 
 .console-area {

@@ -35,12 +35,12 @@
 .network-editor__nav-button {
   display: flex;
   width: 100%;
-  min-height: 48px;
+  min-height: var(--gns3-density-button-height);
   align-items: center;
   gap: var(--gns3-density-space-3);
   padding: 10px 14px;
   border: 0;
-  border-radius: 10px;
+  border-radius: var(--gns3-density-radius-md);
   color: var(--mat-sys-on-surface-variant);
   background: transparent;
   font: inherit;
@@ -110,7 +110,7 @@
 .network-editor__adapter-count {
   flex: 0 0 auto;
   padding: 6px 10px;
-  border-radius: 999px;
+  border-radius: var(--gns3-radius-pill);
   color: var(--mat-sys-on-secondary-container);
   background: var(--mat-sys-secondary-container);
   font-size: var(--gns3-font-size-sm);
@@ -126,7 +126,7 @@
 .network-editor__interface-card {
   overflow: hidden;
   border: 1px solid var(--mat-sys-outline-variant);
-  border-radius: 12px;
+  border-radius: var(--gns3-density-radius-lg);
   background: var(--mat-sys-surface);
 
   &--disabled {
@@ -196,7 +196,7 @@
   align-items: center;
   gap: var(--gns3-density-space-3);
   padding: 10px var(--gns3-density-space-3);
-  border-radius: 8px;
+  border-radius: var(--gns3-density-radius-sm);
   color: var(--mat-sys-on-primary-container);
   background: var(--mat-sys-primary-container);
   font-size: var(--gns3-font-size-sm);
@@ -223,7 +223,7 @@
     padding: var(--gns3-density-space-4);
     resize: none;
     border: 1px solid var(--mat-sys-outline-variant);
-    border-radius: 10px;
+    border-radius: var(--gns3-density-radius-md);
     color: var(--mat-sys-on-surface);
     background: var(--mat-sys-surface-container-low);
     font-family: var(--mat-sys-body-medium-font);
@@ -246,7 +246,7 @@
 
 .network-editor__empty-state {
   border: 1px dashed var(--mat-sys-outline-variant);
-  border-radius: 12px;
+  border-radius: var(--gns3-density-radius-lg);
 
   h3,
   p {

@@ -108,7 +108,7 @@
   .upload-status {
     margin-top: var(--gns3-density-space-4);
     padding: var(--gns3-density-space-3) var(--gns3-density-space-4);
-    border-radius: 8px;
+    border-radius: var(--gns3-density-radius-sm);
     font-size: var(--gns3-font-size-md);
     text-align: center;
 
@@ -131,7 +131,7 @@
   gap: var(--gns3-density-space-2);
   padding: var(--gns3-density-space-3);
   border: 2px solid transparent;
-  border-radius: 8px;
+  border-radius: var(--gns3-density-radius-sm);
   cursor: pointer;
   transition: all var(--gns3-motion-duration-standard) ease;
   background-color: var(--mat-sys-surface-container);

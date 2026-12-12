@@ -66,7 +66,7 @@
   gap: var(--gns3-density-space-3);
   padding: var(--gns3-density-space-3) var(--gns3-density-space-4);
   margin-bottom: var(--gns3-density-space-1);
-  border-radius: 12px;
+  border-radius: var(--gns3-density-radius-lg);
   background: var(--mat-sys-surface-container-low);
   transition: all var(--gns3-motion-duration-standard) ease;
 

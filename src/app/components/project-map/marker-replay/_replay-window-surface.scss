@@ -12,7 +12,7 @@
   flex-direction: column;
   background: var(--mat-sys-surface);
   border: 2px solid var(--mat-sys-tertiary);
-  border-radius: 8px;
+  border-radius: var(--gns3-density-radius-sm);
   box-shadow: 0 8px 24px color-mix(in srgb, var(--mat-sys-shadow) 15%, transparent),
     0 4px 8px color-mix(in srgb, var(--mat-sys-shadow) 10%, transparent);
 
@@ -85,7 +85,7 @@
   font-variant-numeric: tabular-nums;
   color: var(--mat-sys-on-surface-variant);
   background: var(--mat-sys-surface-container-high);
-  border-radius: 8px;
+  border-radius: var(--gns3-density-radius-sm);
   padding: 1px 6px;
   white-space: nowrap;
 }
@@ -94,7 +94,7 @@
   font-size: var(--gns3-font-size-xs);
   color: var(--mat-sys-on-error-container);
   background: var(--mat-sys-error-container);
-  border-radius: 8px;
+  border-radius: var(--gns3-density-radius-sm);
   padding: 1px 6px;
   white-space: nowrap;
 }
@@ -109,7 +109,7 @@
   padding: 0;
   flex-shrink: 0;
   border: none;
-  border-radius: 4px;
+  border-radius: var(--gns3-density-radius-xs);
   background: transparent;
   color: var(--mat-sys-tertiary);
   cursor: pointer;

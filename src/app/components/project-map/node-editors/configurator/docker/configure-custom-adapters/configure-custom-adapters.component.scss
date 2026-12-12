@@ -14,7 +14,7 @@
 .adapter-item {
   padding-block: var(--gns3-density-space-3);
   background: var(--mat-sys-surface-container-lowest);
-  border-radius: 12px;
+  border-radius: var(--gns3-density-radius-lg);
   border: 1px solid color-mix(in srgb, var(--mat-sys-outline) 15%, transparent);
 
   &:hover {

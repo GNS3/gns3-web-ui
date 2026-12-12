@@ -28,7 +28,7 @@
   overflow-y: auto;
   padding: var(--gns3-density-space-3) var(--gns3-density-space-4);
   border: 1px solid var(--mat-sys-outline-variant);
-  border-radius: 4px;
+  border-radius: var(--gns3-density-radius-xs);
   background-color: var(--mat-sys-surface);
   color: var(--mat-sys-on-surface);
 }
@@ -37,6 +37,6 @@
   margin: 0;
   padding: var(--gns3-density-space-3) var(--gns3-density-space-4);
   border: 1px dashed var(--mat-sys-outline-variant);
-  border-radius: 4px;
+  border-radius: var(--gns3-density-radius-xs);
   color: var(--mat-sys-on-surface-variant);
 }

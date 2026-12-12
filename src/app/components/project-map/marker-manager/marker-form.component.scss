@@ -7,7 +7,7 @@
   margin: var(--gns3-density-space-2) 0 var(--gns3-density-space-1);
   padding: var(--gns3-density-space-2);
   background: var(--mat-sys-surface-container);
-  border-radius: 6px;
+  border-radius: var(--gns3-density-radius-sm);
 }
 
 .marker-form__row {

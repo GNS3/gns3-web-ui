@@ -23,7 +23,7 @@
   mat-dialog-container,
   .mat-mdc-dialog-container {
     .mat-mdc-dialog-surface {
-      border-radius: 16px;
+      border-radius: var(--gns3-density-radius-2xl);
       box-shadow: 0 12px 40px color-mix(in srgb, var(--mat-sys-shadow) 25%, transparent),
         0 4px 12px color-mix(in srgb, var(--mat-sys-shadow) 12%, transparent);
     }
@@ -78,7 +78,7 @@
     color: var(--mat-sys-on-surface-variant);
     background: var(--mat-sys-surface-container-high);
     padding: var(--gns3-density-space-3);
-    border-radius: 8px;
+    border-radius: var(--gns3-density-radius-sm);
     margin: 0 0 var(--gns3-density-space-4) 0;
   }
 
@@ -219,7 +219,7 @@
 
   .disk-card {
     border: 1px solid var(--mat-sys-outline-variant);
-    border-radius: 12px;
+    border-radius: var(--gns3-density-radius-lg);
     padding: var(--gns3-density-space-4);
     background: var(--mat-sys-surface-container-low);
     transition: background-color var(--gns3-motion-duration-standard) ease;
@@ -246,7 +246,7 @@
   .disk-card__badge {
     font-size: var(--gns3-font-size-xs);
     padding: var(--gns3-density-space-1) var(--gns3-density-space-2);
-    border-radius: 4px;
+    border-radius: var(--gns3-density-radius-xs);
     background: var(--mat-sys-primary-container);
     color: var(--mat-sys-on-primary-container);
     font-weight: 500;
@@ -333,7 +333,7 @@
 .edit-controller-dialog-panel {
   .mat-mdc-dialog-container {
     .mat-mdc-dialog-surface {
-      border-radius: 16px;
+      border-radius: var(--gns3-density-radius-2xl);
       box-shadow: 0 12px 40px color-mix(in srgb, var(--mat-sys-shadow) 25%, transparent),
         0 4px 12px color-mix(in srgb, var(--mat-sys-shadow) 12%, transparent);
     }
@@ -359,7 +359,7 @@
 .add-controller-dialog-panel {
   .mat-mdc-dialog-container {
     .mat-mdc-dialog-surface {
-      border-radius: 16px;
+      border-radius: var(--gns3-density-radius-2xl);
       box-shadow: 0 12px 40px color-mix(in srgb, var(--mat-sys-shadow) 25%, transparent),
         0 4px 12px color-mix(in srgb, var(--mat-sys-shadow) 12%, transparent);
     }
@@ -670,7 +670,7 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
 
     &__node {
       border: 1px solid var(--mat-sys-outline-variant);
-      border-radius: 12px;
+      border-radius: var(--gns3-density-radius-lg);
       padding: var(--gns3-density-space-3) var(--gns3-density-space-4);
       margin-bottom: var(--gns3-density-space-3);
       background: var(--mat-sys-surface-container-low);
@@ -700,7 +700,7 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
     &__node-type {
       margin-left: auto;
       padding: 2px var(--gns3-density-space-2);
-      border-radius: 999px;
+      border-radius: var(--gns3-radius-pill);
       background: var(--mat-sys-surface-container-highest);
       color: var(--mat-sys-on-surface-variant);
       font-size: var(--gns3-font-size-xs);
@@ -1004,7 +1004,7 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
     padding: 0;
     overflow: hidden;
     border: 1px solid var(--mat-sys-outline-variant);
-    border-radius: 12px;
+    border-radius: var(--gns3-density-radius-lg);
     background: var(--mat-sys-surface);
   }
 
@@ -1342,8 +1342,8 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
 
     button {
       min-width: 108px;
-      height: 44px;
-      border-radius: 8px;
+      height: var(--gns3-density-control-height);
+      border-radius: var(--gns3-density-radius-sm);
       font-weight: 600;
     }
 
@@ -1767,7 +1767,7 @@ html[data-density='compact'] .node-configurator-dialog-panel {
     height: 500px;
 
     .mat-mdc-dialog-surface {
-      border-radius: 16px;
+      border-radius: var(--gns3-density-radius-2xl);
       display: flex;
       flex-direction: column;
     }
@@ -1826,7 +1826,7 @@ html[data-density='compact'] .node-configurator-dialog-panel {
   .interfaces-table {
     width: 100%;
     border: 1px solid var(--mat-sys-outline-variant);
-    border-radius: 8px;
+    border-radius: var(--gns3-density-radius-sm);
     overflow: hidden;
 
     mat-header-row {
@@ -1889,7 +1889,7 @@ html[data-density='compact'] .node-configurator-dialog-panel {
     align-items: flex-start;
     padding: var(--gns3-density-space-3);
     background: var(--mat-sys-surface-container-low);
-    border-radius: 8px;
+    border-radius: var(--gns3-density-radius-sm);
 
     mat-form-field {
       flex: 1;
@@ -1960,7 +1960,7 @@ html[data-density='compact'] .node-configurator-dialog-panel {
     margin-bottom: var(--gns3-density-space-5);
     width: 100%;
     border: 1px solid var(--mat-sys-outline-variant);
-    border-radius: 8px;
+    border-radius: var(--gns3-density-radius-sm);
     overflow: hidden;
   }
 
@@ -2067,7 +2067,7 @@ html[data-density='compact'] .node-configurator-dialog-panel {
     flex-direction: column;
     overflow: hidden;
     border: 1px solid var(--mat-sys-outline-variant);
-    border-radius: 16px;
+    border-radius: var(--gns3-density-radius-2xl);
     background: var(--mat-sys-surface-container-low);
     box-shadow: 0 16px 48px color-mix(in srgb, var(--mat-sys-shadow) 22%, transparent),
       0 3px 12px color-mix(in srgb, var(--mat-sys-shadow) 12%, transparent);
@@ -2100,7 +2100,7 @@ html[data-density='compact'] .node-configurator-dialog-panel {
 
     button {
       min-width: 92px;
-      border-radius: 8px;
+      border-radius: var(--gns3-density-radius-sm);
       font-weight: 600;
     }
 

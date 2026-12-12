@@ -20,7 +20,7 @@
     width: 100%;
     height: 100%;
     overflow: hidden;
-    border-radius: 6px;
+    border-radius: var(--gns3-density-radius-sm);
   }
 }
 

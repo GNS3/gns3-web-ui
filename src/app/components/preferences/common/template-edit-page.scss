@@ -149,7 +149,7 @@
   margin: 0 0 18px;
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--mat-sys-outline-variant) 65%, transparent);
-  border-radius: 16px;
+  border-radius: var(--gns3-density-radius-2xl);
   background: var(--mat-sys-surface);
   @include page.surface;
 }
@@ -243,7 +243,7 @@ button.docker-details__extra-config-btn,
   width: fit-content;
   max-width: 100%;
   align-self: center;
-  border-radius: 999px;
+  border-radius: var(--gns3-radius-pill);
 }
 
 /* Usage is a free-form description, so it should use the complete editor
@@ -284,7 +284,7 @@ button.docker-details__extra-config-btn,
 [class*='__file-row'] > button[class*='__browse-btn'],
 .docker-details__image-row > button.docker-details__pull-btn {
   @include buttons.geometry;
-  border-radius: 999px;
+  border-radius: var(--gns3-radius-pill);
   width: fit-content;
   max-width: 100%;
   flex: 0 0 auto;

@@ -28,8 +28,8 @@
 
 .ios-add__back-btn {
   width: 48px;
-  height: 48px;
-  border-radius: 12px;
+  height: var(--gns3-density-button-height);
+  border-radius: var(--gns3-density-radius-lg);
   color: var(--mat-sys-on-surface);
   transition: all var(--gns3-motion-duration-standard) cubic-bezier(0.4, 0, 0.2, 1);
 
@@ -61,7 +61,7 @@
 // ============================================= */
 .ios-add__stepper-card {
   background: var(--mat-sys-surface);
-  border-radius: 16px;
+  border-radius: var(--gns3-density-radius-2xl);
   overflow: hidden;
   box-shadow: 0 8px 32px color-mix(in srgb, var(--mat-sys-shadow) 20%, transparent),
     0 2px 8px color-mix(in srgb, var(--mat-sys-shadow) 10%, transparent);
@@ -150,7 +150,7 @@
 
 .ios-add__action-btn {
   @include buttons.geometry;
-  border-radius: 999px;
+  border-radius: var(--gns3-radius-pill);
   align-self: flex-start;
 }
 
@@ -165,16 +165,16 @@
 }
 
 .ios-add__cancel-btn {
-  height: 48px;
-  border-radius: 12px;
+  height: var(--gns3-density-button-height);
+  border-radius: var(--gns3-density-radius-lg);
   font-size: var(--gns3-font-size-lg);
   font-weight: 500;
   text-transform: none;
 }
 
 .ios-add__submit-btn {
-  height: 48px;
-  border-radius: 12px;
+  height: var(--gns3-density-button-height);
+  border-radius: var(--gns3-density-radius-lg);
   font-size: var(--gns3-font-size-lg);
   font-weight: 500;
   text-transform: none;
@@ -196,7 +196,7 @@
 
   .ios-add__back-btn {
     width: 44px;
-    height: 44px;
+    height: var(--gns3-density-control-height);
   }
 
   .ios-add__title {
@@ -228,6 +228,6 @@
   .ios-add__cancel-btn,
   .ios-add__submit-btn {
     width: 100%;
-    height: 44px;
+    height: var(--gns3-density-control-height);
   }
 }

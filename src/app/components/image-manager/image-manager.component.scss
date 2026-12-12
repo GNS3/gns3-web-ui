@@ -172,7 +172,7 @@ button.image-manager__button--danger {
   align-items: center;
   gap: 2px;
   padding: var(--gns3-density-space-1) 2px;
-  border-radius: 8px;
+  border-radius: var(--gns3-density-radius-sm);
   background: var(--mat-sys-surface-container-high);
 }
 
@@ -201,7 +201,7 @@ button.image-manager__view-toggle-btn--active {
 .image-manager__table-container {
   flex: 1;
   min-width: 0;
-  border-radius: 16px;
+  border-radius: var(--gns3-density-radius-2xl);
   background: var(--mat-sys-surface);
   @include page.surface;
   overflow-x: auto;
@@ -335,7 +335,7 @@ mat-header-cell {
   gap: var(--gns3-density-space-2);
   min-width: 0;
   padding: var(--gns3-density-space-1) var(--gns3-density-space-2);
-  border-radius: 16px;
+  border-radius: var(--gns3-density-radius-2xl);
   color: var(--mat-sys-secondary);
   background: color-mix(in srgb, var(--mat-sys-secondary) 10%, transparent);
   font-size: var(--gns3-font-size-xs);
@@ -434,7 +434,7 @@ button.image-manager__action-button--cancel {
   min-width: 0;
   padding: var(--gns3-density-card-padding);
   border: 1px solid color-mix(in srgb, var(--mat-sys-outline-variant) 65%, transparent);
-  border-radius: 16px;
+  border-radius: var(--gns3-density-radius-2xl);
   background: var(--mat-sys-surface);
   cursor: pointer;
   transition: background-color var(--gns3-motion-duration-standard), border-color var(--gns3-motion-duration-standard);
@@ -462,7 +462,7 @@ button.image-manager__action-button--cancel {
   width: 44px;
   height: 44px;
   place-items: center;
-  border-radius: 12px;
+  border-radius: var(--gns3-density-radius-lg);
   color: var(--mat-sys-on-primary-container);
   background: var(--mat-sys-primary-container);
 
@@ -498,7 +498,7 @@ button.image-manager__action-button--cancel {
   gap: var(--gns3-density-space-2);
   margin-top: var(--gns3-density-space-2);
   padding: var(--gns3-density-space-1) 10px;
-  border-radius: 20px;
+  border-radius: var(--gns3-radius-pill);
   color: var(--mat-sys-primary);
   background: color-mix(in srgb, var(--mat-sys-primary) 12%, transparent);
   font-size: var(--gns3-font-size-xs);
@@ -568,7 +568,7 @@ button.image-manager__action-button--cancel {
 .image-manager__grid-paginator {
   grid-column: 1 / -1;
   width: 100%;
-  border-radius: 12px;
+  border-radius: var(--gns3-density-radius-lg);
   background: color-mix(in srgb, var(--mat-sys-primary-container) 20%, var(--mat-sys-surface-container));
   --mat-paginator-container-background-color: transparent;
   --mat-paginator-container-size: var(--mat-table-footer-container-height);
@@ -610,7 +610,7 @@ button.image-manager__action-button--cancel {
   max-height: calc(100vh - 176px);
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--mat-sys-outline-variant) 60%, transparent);
-  border-radius: 16px;
+  border-radius: var(--gns3-density-radius-2xl);
   background: var(--mat-sys-surface);
   box-shadow: 0 8px 32px color-mix(in srgb, var(--mat-sys-shadow) 15%, transparent);
   animation: slideInRight var(--gns3-motion-duration-standard) var(--gns3-motion-easing-standard);
@@ -715,7 +715,7 @@ button.image-manager__action-button--cancel {
 .image-manager__detail-upload {
   box-sizing: border-box;
   padding: var(--gns3-density-space-3);
-  border-radius: 10px;
+  border-radius: var(--gns3-density-radius-md);
   background: var(--mat-sys-surface-container-low);
 }
 

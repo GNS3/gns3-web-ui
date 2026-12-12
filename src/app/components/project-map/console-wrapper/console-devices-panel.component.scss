@@ -77,7 +77,7 @@
   justify-content: space-between;
   padding: var(--gns3-density-space-2) var(--gns3-density-space-2);
   margin-bottom: var(--gns3-density-space-1);
-  border-radius: 4px;
+  border-radius: var(--gns3-density-radius-xs);
   cursor: pointer;
   transition: background-color var(--gns3-motion-duration-standard) ease;
   background: var(--mat-sys-surface-container-low);

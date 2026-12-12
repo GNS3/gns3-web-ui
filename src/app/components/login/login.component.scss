@@ -43,7 +43,7 @@
   gap: 22px;
   padding: var(--gns3-density-space-6);
   border-color: var(--mat-sys-outline-variant);
-  border-radius: 20px;
+  border-radius: var(--gns3-radius-pill);
   background: color-mix(in srgb, var(--mat-sys-surface-container-low) 94%, transparent);
   box-shadow: 0 18px 48px color-mix(in srgb, var(--mat-sys-shadow) 18%, transparent),
     0 3px 10px color-mix(in srgb, var(--mat-sys-shadow) 10%, transparent);
@@ -104,7 +104,7 @@
   gap: var(--gns3-density-space-3);
   padding: var(--gns3-density-space-3) 14px;
   border: 1px solid var(--mat-sys-outline-variant);
-  border-radius: 12px;
+  border-radius: var(--gns3-density-radius-lg);
   background: var(--mat-sys-surface-container);
 }
 
@@ -161,7 +161,7 @@
   align-items: center;
   gap: var(--gns3-density-space-2);
   padding: var(--gns3-density-space-2) 10px;
-  border-radius: 8px;
+  border-radius: var(--gns3-density-radius-sm);
   color: var(--custom-mat-sys-on-warning-container);
   background: var(--custom-mat-sys-warning-container);
   font-size: var(--gns3-font-size-sm);
@@ -179,7 +179,7 @@
 
 .login-card__submit-button {
   width: 100%;
-  border-radius: 8px;
+  border-radius: var(--gns3-density-radius-sm);
   font-weight: 600;
 
   .login-card__spinner {
@@ -239,7 +239,7 @@
     width: min(420px, 100%);
     gap: 14px;
     padding: 22px 24px;
-    border-radius: 16px;
+    border-radius: var(--gns3-density-radius-2xl);
   }
 
   .login-card__header {
@@ -278,7 +278,7 @@
   .login-card {
     gap: 18px;
     padding: 24px 20px;
-    border-radius: 16px;
+    border-radius: var(--gns3-density-radius-2xl);
   }
 
   .login-page__footer {

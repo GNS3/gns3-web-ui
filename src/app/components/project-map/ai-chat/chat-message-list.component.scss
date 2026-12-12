@@ -22,7 +22,7 @@
 
   &::-webkit-scrollbar-thumb {
     background-color: var(--mat-sys-primary);
-    border-radius: 6px;
+    border-radius: var(--gns3-density-radius-sm);
     border: 3px solid transparent;
     background-clip: content-box;
 
@@ -122,7 +122,7 @@
 // =============================================
 .gns3-chat-message-list__bubble {
   padding: 10px 14px;
-  border-radius: 16px;
+  border-radius: var(--gns3-density-radius-2xl);
   position: relative;
 
   &--user {
@@ -173,7 +173,7 @@
     text-align: center;
     font-size: var(--gns3-font-size-xs);
     padding: var(--gns3-density-space-2) var(--gns3-density-space-4);
-    border-radius: 20px;
+    border-radius: var(--gns3-radius-pill);
     margin: 0 auto;
     border: 1px solid color-mix(in srgb, var(--mat-sys-primary) 30%, transparent);
   }
@@ -185,7 +185,7 @@
     align-items: center;
     gap: var(--gns3-density-space-2);
     padding: 10px 14px;
-    border-radius: 8px;
+    border-radius: var(--gns3-density-radius-sm);
   }
 }
 
@@ -263,7 +263,7 @@ app-markdown-viewer.gns3-chat-message-list__text {
   padding: var(--gns3-density-space-2) 14px;
   background: var(--mat-sys-surface-container-low);
   border: 1px solid var(--mat-sys-outline-variant);
-  border-radius: 8px;
+  border-radius: var(--gns3-density-radius-sm);
   cursor: pointer;
   transition: all var(--gns3-motion-duration-standard) ease;
   user-select: none;
@@ -398,7 +398,7 @@ app-markdown-viewer.gns3-chat-message-list__text {
   padding: var(--gns3-density-space-2) var(--gns3-density-space-4);
   background: var(--mat-sys-surface-container-low);
   border: 1px solid var(--mat-sys-outline-variant);
-  border-radius: 16px;
+  border-radius: var(--gns3-density-radius-2xl);
   cursor: pointer;
   transition: all var(--gns3-motion-duration-standard) ease;
   max-width: 280px;

@@ -12,7 +12,7 @@
 
   &__banner {
     padding: 10px 14px;
-    border-radius: 8px;
+    border-radius: var(--gns3-density-radius-sm);
     margin-bottom: var(--gns3-density-space-3);
     background-color: var(--mat-sys-surface-container);
     color: var(--mat-sys-on-surface);
@@ -32,7 +32,7 @@
     align-items: flex-start;
     gap: var(--gns3-density-space-2);
     padding: var(--gns3-density-space-2) 14px;
-    border-radius: 8px;
+    border-radius: var(--gns3-density-radius-sm);
     margin-bottom: var(--gns3-density-space-3);
     background-color: var(--mat-sys-surface-container-high);
     color: var(--mat-sys-on-surface-variant);
@@ -66,7 +66,7 @@
   &__group {
     &-header {
       background-color: var(--mat-sys-surface-container);
-      border-radius: 8px;
+      border-radius: var(--gns3-density-radius-sm);
       margin-bottom: var(--gns3-density-space-1);
       font-size: var(--gns3-font-size-md);
 
@@ -103,7 +103,7 @@
     &-badge {
       align-self: center;
       padding: 1px var(--gns3-density-space-2);
-      border-radius: 10px;
+      border-radius: var(--gns3-density-radius-md);
       font-size: var(--gns3-font-size-xs);
       font-weight: 500;
       color: var(--mat-sys-on-surface-variant);

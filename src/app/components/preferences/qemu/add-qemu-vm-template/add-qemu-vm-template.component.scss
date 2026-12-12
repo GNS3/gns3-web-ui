@@ -53,7 +53,7 @@
 button.qemu-add__symbol-option {
   min-width: 112px;
   height: 58px;
-  border-radius: 12px;
+  border-radius: var(--gns3-density-radius-lg);
   color: var(--mat-sys-on-surface-variant);
   text-transform: none;
 

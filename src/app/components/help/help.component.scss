@@ -45,7 +45,7 @@ button.help-page__button {
   margin-bottom: var(--gns3-density-card-gap);
   padding: var(--gns3-density-space-4) 18px;
   border: 1px solid var(--mat-sys-outline-variant);
-  border-radius: 14px;
+  border-radius: var(--gns3-density-radius-xl);
   background: var(--mat-sys-surface-container);
 
   h2 {
@@ -75,7 +75,7 @@ button.help-page__button {
 
 .help-page__panel {
   overflow: hidden;
-  border-radius: 16px;
+  border-radius: var(--gns3-density-radius-2xl);
   background: var(--mat-sys-surface);
   border: var(--gns3-surface-border);
   box-shadow: none;
@@ -126,7 +126,7 @@ button.help-page__button {
   overflow: hidden;
   margin: var(--gns3-density-space-1) 0 var(--gns3-density-space-2);
   border: 1px solid var(--mat-sys-outline-variant);
-  border-radius: 12px;
+  border-radius: var(--gns3-density-radius-lg);
   background: var(--mat-sys-outline-variant);
 }
 
@@ -154,7 +154,7 @@ kbd {
   padding: var(--gns3-density-space-1) var(--gns3-density-space-2);
   border: 1px solid var(--mat-sys-outline-variant);
   border-bottom-width: 2px;
-  border-radius: 6px;
+  border-radius: var(--gns3-density-radius-sm);
   color: var(--mat-sys-on-surface);
   background: var(--mat-sys-surface-container-highest);
   font: inherit;

@@ -77,11 +77,11 @@
 .fault-type-btn {
   flex: 1;
   min-width: 0;
-  height: 36px;
+  height: var(--gns3-density-control-height-sm);
   font-size: var(--gns3-font-size-sm);
   font-weight: 500;
   border: 1px solid var(--mat-sys-outline-variant);
-  border-radius: 8px;
+  border-radius: var(--gns3-density-radius-sm);
   color: var(--mat-sys-on-surface);
   display: flex;
   align-items: center;
@@ -103,7 +103,7 @@
   justify-content: center;
   padding: var(--gns3-density-space-6);
   background: var(--mat-sys-surface-container-low);
-  border-radius: 12px;
+  border-radius: var(--gns3-density-radius-lg);
   min-height: 200px;
 
   &.injecting {
@@ -139,7 +139,7 @@
   gap: var(--gns3-density-card-gap);
   padding: var(--gns3-density-card-padding);
   background: var(--mat-sys-surface-container-low);
-  border-radius: 12px;
+  border-radius: var(--gns3-density-radius-lg);
   border-left: 4px solid var(--mat-sys-primary);
 
   &.success {
@@ -217,7 +217,7 @@
   gap: var(--gns3-density-space-3);
   padding: var(--gns3-density-space-3) var(--gns3-density-space-4);
   background: var(--mat-sys-surface-container-low);
-  border-radius: 8px;
+  border-radius: var(--gns3-density-radius-sm);
   border-left: 3px solid var(--mat-sys-outline);
 
   &.success {

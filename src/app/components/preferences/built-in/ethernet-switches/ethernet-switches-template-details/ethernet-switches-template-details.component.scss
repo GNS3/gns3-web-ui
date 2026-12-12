@@ -47,7 +47,7 @@
 // ============================================= */
 .ethernet-switch-details__form-card {
   background: var(--mat-sys-surface);
-  border-radius: 16px;
+  border-radius: var(--gns3-density-radius-2xl);
   overflow: hidden;
   box-shadow: 0 8px 32px color-mix(in srgb, var(--mat-sys-shadow) 20%, transparent),
     0 2px 8px color-mix(in srgb, var(--mat-sys-shadow) 10%, transparent);
@@ -118,16 +118,16 @@
 }
 
 .ethernet-switch-details__cancel-btn {
-  height: 48px;
-  border-radius: 12px;
+  height: var(--gns3-density-button-height);
+  border-radius: var(--gns3-density-radius-lg);
   font-size: var(--gns3-font-size-lg);
   font-weight: 500;
   text-transform: none;
 }
 
 .ethernet-switch-details__save-btn {
-  height: 48px;
-  border-radius: 12px;
+  height: var(--gns3-density-button-height);
+  border-radius: var(--gns3-density-radius-lg);
   font-size: var(--gns3-font-size-lg);
   font-weight: 500;
   text-transform: none;
@@ -174,6 +174,6 @@
   .ethernet-switch-details__cancel-btn,
   .ethernet-switch-details__save-btn {
     width: 100%;
-    height: 44px;
+    height: var(--gns3-density-control-height);
   }
 }

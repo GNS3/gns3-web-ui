@@ -58,7 +58,7 @@
   width: 32px;
   height: 32px;
   padding: var(--gns3-density-space-1);
-  border-radius: 10px;
+  border-radius: var(--gns3-density-radius-md);
   color: var(--mat-sys-on-primary);
   background: var(--mat-sys-primary);
 }
@@ -87,7 +87,7 @@
 .sidebar__nav-item {
   width: 100%;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--gns3-density-radius-sm);
   margin: 2px 0;
   color: var(--mat-sys-on-surface-variant);
   background: transparent;
@@ -169,7 +169,7 @@
     align-items: center;
     height: 40px;
     width: 40px;
-    border-radius: 20px;
+    border-radius: var(--gns3-radius-pill);
     margin: 2px 0;
     transition: transform var(--gns3-motion-duration-standard) ease;
 
@@ -208,7 +208,7 @@
   min-width: 0;
   height: 52px;
   padding: var(--gns3-density-space-1) var(--gns3-density-space-2);
-  border-radius: 12px;
+  border-radius: var(--gns3-density-radius-lg);
   color: var(--mat-sys-on-primary);
   --mat-text-button-label-text-color: var(--mat-sys-on-primary);
   line-height: normal;
@@ -241,7 +241,7 @@
   color: var(--mat-sys-on-error);
   background: var(--mat-sys-error);
   border: 2px solid var(--mat-sys-primary);
-  border-radius: 999px;
+  border-radius: var(--gns3-radius-pill);
   font-size: var(--gns3-font-size-xs);
   font-weight: 700;
   line-height: 1;

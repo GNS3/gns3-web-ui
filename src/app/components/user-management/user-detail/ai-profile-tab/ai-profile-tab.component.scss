@@ -134,7 +134,7 @@
               padding: 2px 6px;
               background-color: var(--mat-sys-secondary-container);
               color: var(--mat-sys-on-secondary-container);
-              border-radius: 4px;
+              border-radius: var(--gns3-density-radius-xs);
               font-size: var(--gns3-font-size-xs);
               font-weight: 500;
               vertical-align: middle;
@@ -149,7 +149,7 @@
             .provider-badge {
               padding: var(--gns3-density-space-1) var(--gns3-density-space-2);
               background: var(--mat-sys-primary-container);
-              border-radius: 4px;
+              border-radius: var(--gns3-density-radius-xs);
               font-size: var(--gns3-font-size-xs);
               color: var(--mat-sys-on-primary-container);
             }

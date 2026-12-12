@@ -92,7 +92,7 @@ button.controllers-page__button {
 .controllers-page__table-container {
   position: relative;
   min-width: 0;
-  border-radius: 16px;
+  border-radius: var(--gns3-density-radius-2xl);
   background: var(--mat-sys-surface);
   border: var(--gns3-surface-border);
   box-shadow: none;
@@ -221,7 +221,7 @@ mat-header-cell .mat-sort-header-container {
   width: 38px;
   height: 38px;
   place-items: center;
-  border-radius: 10px;
+  border-radius: var(--gns3-density-radius-md);
   color: var(--mat-sys-on-primary-container);
   background: color-mix(in srgb, var(--mat-sys-primary-container) 82%, var(--mat-sys-surface));
 
@@ -276,7 +276,7 @@ mat-header-cell .mat-sort-header-container {
   gap: var(--gns3-density-space-2);
   padding: var(--gns3-density-space-1) 10px;
   border: 1px solid var(--mat-sys-outline-variant);
-  border-radius: 18px;
+  border-radius: var(--gns3-radius-pill);
   background: var(--mat-sys-surface-container-highest);
   color: var(--mat-sys-on-surface-variant);
 
@@ -303,7 +303,7 @@ mat-header-cell .mat-sort-header-container {
 .controllers-page__location {
   gap: var(--gns3-density-space-2);
   padding: var(--gns3-density-space-1) var(--gns3-density-space-2);
-  border-radius: 16px;
+  border-radius: var(--gns3-density-radius-2xl);
   color: var(--mat-sys-secondary);
   background: color-mix(in srgb, var(--mat-sys-secondary) 10%, transparent);
 

@@ -14,7 +14,7 @@
   margin: var(--gns3-density-space-5) auto 20px;
   overflow: hidden;
   border: 1px solid var(--mat-sys-outline-variant);
-  border-radius: 20px;
+  border-radius: var(--gns3-radius-pill);
   color: var(--mat-sys-on-surface);
   background: var(--mat-sys-surface);
   box-shadow: 0 16px 48px color-mix(in srgb, var(--mat-sys-shadow) 12%, transparent),
@@ -38,9 +38,9 @@
 .template-wizard.template-wizard .template-wizard__back {
   flex: 0 0 auto;
   width: 48px;
-  height: 48px;
+  height: var(--gns3-density-button-height);
   margin: 0;
-  border-radius: 12px;
+  border-radius: var(--gns3-density-radius-lg);
   color: var(--mat-sys-on-primary-container);
 }
 
@@ -109,7 +109,7 @@
   min-height: 88px;
   height: auto;
   padding: 14px var(--gns3-density-space-4);
-  border-radius: 14px;
+  border-radius: var(--gns3-density-radius-xl);
   transition: color var(--gns3-motion-duration-standard) ease,
     background-color var(--gns3-motion-duration-standard) ease;
 }
@@ -328,7 +328,7 @@
 .template-wizard__stepper .mat-horizontal-stepper-content-current:not(:has(.template-wizard__panel)) {
   padding: var(--gns3-density-space-5);
   border: 1px solid var(--mat-sys-outline-variant);
-  border-radius: 16px;
+  border-radius: var(--gns3-density-radius-2xl);
   background: var(--mat-sys-surface-container-lowest);
 }
 
@@ -336,7 +336,7 @@
   box-sizing: border-box;
   padding: var(--gns3-density-space-5);
   border: 1px solid var(--mat-sys-outline-variant);
-  border-radius: 16px;
+  border-radius: var(--gns3-density-radius-2xl);
   background: var(--mat-sys-surface-container-lowest);
 }
 
@@ -364,7 +364,7 @@
 .template-wizard__section {
   padding: 22px;
   border: 1px solid var(--mat-sys-outline-variant);
-  border-radius: 14px;
+  border-radius: var(--gns3-density-radius-xl);
   background: var(--mat-sys-surface);
 }
 
@@ -482,8 +482,8 @@
 
 .template-wizard__actions button {
   min-width: 150px;
-  height: 48px;
-  border-radius: 12px;
+  height: var(--gns3-density-button-height);
+  border-radius: var(--gns3-density-radius-lg);
   font-size: var(--gns3-font-size-md);
   font-weight: 550;
   text-transform: none;
@@ -563,7 +563,7 @@
   width: 100%;
   min-height: 88px;
   padding: 14px var(--gns3-density-space-4);
-  border-radius: 14px;
+  border-radius: var(--gns3-density-radius-xl);
   background: color-mix(in srgb, var(--mat-sys-primary-container) 52%, transparent);
 }
 
@@ -918,7 +918,7 @@ html[data-density='compact'] {
   .template-wizard {
     width: calc(100% - 32px);
     margin: 20px auto 16px;
-    border-radius: 16px;
+    border-radius: var(--gns3-density-radius-2xl);
   }
 
   .template-wizard__header {

@@ -74,7 +74,7 @@
   margin-bottom: 18px;
   padding: 10px 14px;
   border: 1px solid var(--mat-sys-error);
-  border-radius: 12px;
+  border-radius: var(--gns3-density-radius-lg);
   color: var(--mat-sys-on-error-container);
   background: var(--mat-sys-error-container);
 }
@@ -109,7 +109,7 @@
   min-width: 0;
   gap: var(--gns3-density-card-gap);
   padding: var(--gns3-density-space-4);
-  border-radius: 14px;
+  border-radius: var(--gns3-density-radius-xl);
 }
 
 .metric-card__icon {
@@ -118,7 +118,7 @@
   width: 48px;
   height: 48px;
   place-items: center;
-  border-radius: 14px;
+  border-radius: var(--gns3-density-radius-xl);
   color: var(--mat-sys-on-primary-container);
   background: var(--mat-sys-primary-container);
 }
@@ -167,7 +167,7 @@
 .status-panel {
   min-width: 0;
   overflow: hidden;
-  border-radius: 16px;
+  border-radius: var(--gns3-density-radius-2xl);
 }
 
 .status-panel__header {
@@ -276,7 +276,7 @@
   align-items: center;
   gap: var(--gns3-density-space-2);
   padding: var(--gns3-density-space-1) 10px;
-  border-radius: 20px;
+  border-radius: var(--gns3-radius-pill);
   font-size: var(--gns3-font-size-xs);
   font-weight: 700;
   letter-spacing: 0.3px;
@@ -322,7 +322,7 @@
 
 .compute-card {
   padding: var(--gns3-density-card-padding);
-  border-radius: 14px;
+  border-radius: var(--gns3-density-radius-xl);
   background: var(--mat-sys-surface-container);
   box-shadow: none;
 }
@@ -339,7 +339,7 @@
   width: 42px;
   height: 42px;
   place-items: center;
-  border-radius: 12px;
+  border-radius: var(--gns3-density-radius-lg);
   color: var(--mat-sys-on-primary-container);
   background: var(--mat-sys-primary-container);
 }
@@ -381,7 +381,7 @@
 .resource-meter__track {
   height: 16px;
   overflow: hidden;
-  border-radius: 999px;
+  border-radius: var(--gns3-radius-pill);
   background: var(--mat-sys-surface-container-highest);
 }
 
@@ -427,7 +427,7 @@
   align-items: center;
   gap: var(--gns3-density-space-2);
   padding: var(--gns3-density-space-3) var(--gns3-density-space-3);
-  border-radius: 10px;
+  border-radius: var(--gns3-density-radius-md);
   background: var(--mat-sys-surface-container);
   text-transform: capitalize;
 }

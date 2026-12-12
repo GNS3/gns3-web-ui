@@ -11,7 +11,7 @@
 .gns3-ai-chat {
   position: fixed;
   background-color: var(--mat-sys-surface-container-low);
-  border-radius: 16px;
+  border-radius: var(--gns3-density-radius-2xl);
   // NO overflow:hidden here (floating-window standard): the resize handles sit
   // entirely OUTSIDE the border box and would be clipped. The corner rounding
   // is carried by the sidebar/main children instead.
@@ -30,7 +30,7 @@
     left: 0;
     right: 0;
     bottom: 0;
-    border-radius: 16px;
+    border-radius: var(--gns3-density-radius-2xl);
     padding: 1px;
     background: linear-gradient(
       135deg,
@@ -221,7 +221,7 @@
   background: linear-gradient(135deg, var(--mat-sys-primary), var(--mat-sys-primary));
   color: var(--mat-sys-on-primary);
   padding: 6px 10px;
-  border-radius: 4px;
+  border-radius: var(--gns3-density-radius-xs);
   transition: all var(--gns3-motion-duration-standard) ease;
   flex-shrink: 0;
   box-shadow: 0 2px 8px color-mix(in srgb, var(--mat-sys-primary) 30%, transparent);

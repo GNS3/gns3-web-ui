@@ -27,7 +27,7 @@
 
 ::-webkit-scrollbar-thumb {
   background-color: var(--mat-sys-outline);
-  border-radius: 4px;
+  border-radius: var(--gns3-density-radius-xs);
 }
 
 ::-webkit-scrollbar-thumb:hover {
@@ -328,7 +328,7 @@ body .cdk-overlay-container .cdk-overlay-pane .mat-mdc-menu-panel.template-menu 
 /* Active tab — M3 primary-container token: purpose-built for active-state backgrounds */
 .console-wrapper__tabs .mat-mdc-tab.mdc-tab--active {
   background: var(--mat-sys-primary-container);
-  border-radius: 4px;
+  border-radius: var(--gns3-density-radius-xs);
 }
 
 .console-wrapper__tabs .mat-mdc-tab.mdc-tab--active .tab-label-text {

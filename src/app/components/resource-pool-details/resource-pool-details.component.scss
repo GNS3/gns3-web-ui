@@ -67,7 +67,7 @@
     gap: var(--gns3-density-space-4);
     padding: var(--gns3-density-space-5);
     background: var(--mat-sys-surface);
-    border-radius: 12px;
+    border-radius: var(--gns3-density-radius-lg);
     border: 1px solid var(--mat-sys-outline-variant);
   }
 
@@ -129,7 +129,7 @@
     min-width: 0;
     padding: var(--gns3-density-space-5);
     background: var(--mat-sys-surface);
-    border-radius: 12px;
+    border-radius: var(--gns3-density-radius-lg);
     border: 1px solid var(--mat-sys-outline-variant);
   }
 
@@ -172,7 +172,7 @@
     justify-content: space-between;
     padding: var(--gns3-density-space-3) var(--gns3-density-space-4);
     background: var(--mat-sys-surface-container-low);
-    border-radius: 8px;
+    border-radius: var(--gns3-density-radius-sm);
     transition: background-color var(--gns3-motion-duration-standard) ease;
 
     &:hover {

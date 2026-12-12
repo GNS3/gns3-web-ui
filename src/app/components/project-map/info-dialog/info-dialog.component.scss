@@ -42,7 +42,7 @@
       padding: var(--gns3-density-space-1) var(--gns3-density-space-2);
       background: var(--mat-sys-surface-container-highest);
       color: var(--mat-sys-on-surface);
-      border-radius: 4px;
+      border-radius: var(--gns3-density-radius-xs);
       font-family: var(--gns3-font-code);
       font-size: var(--gns3-font-size-sm);
       overflow-wrap: anywhere;
@@ -120,7 +120,7 @@
   padding: var(--gns3-density-space-4);
   background: var(--mat-sys-surface-container-highest);
   color: var(--mat-sys-on-surface);
-  border-radius: 8px;
+  border-radius: var(--gns3-density-radius-sm);
   font-family: var(--gns3-font-code);
   font-size: var(--gns3-font-size-sm);
   line-height: 1.5;

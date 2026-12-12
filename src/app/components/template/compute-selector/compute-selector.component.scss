@@ -5,7 +5,7 @@
   max-width: min(400px, calc(100vw - 32px));
   background: var(--mat-sys-surface);
   border: 1px solid var(--mat-sys-outline-variant);
-  border-radius: 8px;
+  border-radius: var(--gns3-density-radius-sm);
   box-shadow: 0 4px 16px color-mix(in srgb, var(--mat-sys-shadow) 20%, transparent);
   z-index: 1100;
   overflow: hidden;
@@ -31,7 +31,7 @@
   gap: var(--gns3-density-space-1);
   width: 100%;
   padding: var(--gns3-density-space-2) var(--gns3-density-space-3);
-  border-radius: 6px;
+  border-radius: var(--gns3-density-radius-sm);
   text-align: left;
   transition: background-color var(--gns3-motion-duration-standard) ease;
 }

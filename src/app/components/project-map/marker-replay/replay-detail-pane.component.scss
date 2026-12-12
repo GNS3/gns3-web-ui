@@ -53,7 +53,7 @@
   font-size: var(--gns3-font-size-xs);
   color: var(--mat-sys-on-surface);
   background: var(--mat-sys-surface-container);
-  border-radius: 8px;
+  border-radius: var(--gns3-density-radius-sm);
   padding: 2px var(--gns3-density-space-2);
   white-space: nowrap;
   overflow: hidden;

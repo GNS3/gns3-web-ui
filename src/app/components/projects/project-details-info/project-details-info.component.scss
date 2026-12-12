@@ -85,7 +85,7 @@
   margin-top: var(--gns3-density-space-2);
   padding: 10px var(--gns3-density-space-3);
   box-sizing: border-box;
-  border-radius: 10px;
+  border-radius: var(--gns3-density-radius-md);
   background: var(--mat-sys-surface-container-low);
   overflow-wrap: anywhere;
   // No max-height/overflow here: the description grows with its content and

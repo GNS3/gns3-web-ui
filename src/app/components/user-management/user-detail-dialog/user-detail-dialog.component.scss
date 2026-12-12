@@ -26,7 +26,7 @@
 
   &__card {
     margin-bottom: var(--gns3-density-card-gap);
-    border-radius: 12px;
+    border-radius: var(--gns3-density-radius-lg);
 
     mat-card-content {
       padding-top: var(--gns3-density-space-4);
@@ -104,7 +104,7 @@
 
   &__groups-list {
     background: var(--mat-sys-surface-container-low);
-    border-radius: 8px;
+    border-radius: var(--gns3-density-radius-sm);
     padding: var(--gns3-density-space-3) var(--gns3-density-space-4);
 
     ul {
@@ -131,7 +131,7 @@
   &__ace-table {
     width: 100%;
     background: var(--mat-sys-surface-container-low);
-    border-radius: 8px;
+    border-radius: var(--gns3-density-radius-sm);
     overflow: hidden;
 
     .mat-header-row {

@@ -25,7 +25,7 @@
   max-width: 800px;
   margin: 40px auto;
   background: var(--mat-sys-surface);
-  border-radius: 16px;
+  border-radius: var(--gns3-density-radius-2xl);
   box-shadow: 0 12px 40px color-mix(in srgb, var(--mat-sys-shadow) 25%, transparent),
     0 4px 12px color-mix(in srgb, var(--mat-sys-shadow) 12%, transparent);
 }

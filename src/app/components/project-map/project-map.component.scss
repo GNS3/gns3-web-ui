@@ -160,7 +160,7 @@ g.node:hover {
     color: var(--mat-sys-on-error);
     background: var(--mat-sys-error);
     border: 2px solid var(--mat-sys-primary);
-    border-radius: 999px;
+    border-radius: var(--gns3-radius-pill);
     font-size: var(--gns3-font-size-xs);
     font-weight: 700;
     line-height: 1;
@@ -189,7 +189,7 @@ g.node:hover {
     height: 40px;
     width: 40px;
     margin: 0 var(--gns3-density-space-2);
-    border-radius: 20px;
+    border-radius: var(--gns3-radius-pill);
     background: none;
     font-size: var(--gns3-font-size-md);
     transition: transform var(--gns3-motion-duration-standard) ease;
@@ -290,7 +290,7 @@ g.node:hover {
   .snapshot-button {
     width: 40px;
     height: 40px;
-    border-radius: 20px;
+    border-radius: var(--gns3-radius-pill);
     margin: 2px 0;
     transition: transform var(--gns3-motion-duration-standard) ease;
   }
@@ -345,7 +345,7 @@ g.node:hover {
       width: 36px;
       height: 36px;
       margin: 0 6px;
-      border-radius: 18px;
+      border-radius: var(--gns3-radius-pill);
     }
 
     .primary-controls {
@@ -548,7 +548,7 @@ g.drawing_body.drawing_selected .rotation-handle-knob {
     user-select: none;
     transition: background-color var(--gns3-motion-duration-standard) linear;
     background: var(--mat-sys-surface);
-    border-radius: 8px;
+    border-radius: var(--gns3-density-radius-sm);
     box-shadow: 0 2px 8px color-mix(in srgb, var(--mat-sys-shadow) 25%, transparent),
       0 0 0 1px var(--mat-sys-outline-variant);
 
@@ -603,7 +603,7 @@ g.drawing_body.drawing_selected .rotation-handle-knob {
   align-items: center;
   gap: var(--gns3-density-space-3);
   padding: var(--gns3-density-space-2) var(--gns3-density-space-4);
-  border-radius: 8px;
+  border-radius: var(--gns3-density-radius-sm);
   border: 1px solid color-mix(in srgb, var(--mat-sys-tertiary) 40%, transparent);
   background-color: color-mix(in srgb, var(--mat-sys-tertiary) 14%, var(--mat-sys-surface));
   color: var(--mat-sys-on-surface);

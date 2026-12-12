@@ -75,7 +75,7 @@
   max-width: 200px;
   padding: 0 var(--gns3-density-space-3);
   border: none;
-  border-radius: 18px;
+  border-radius: var(--gns3-radius-pill);
   background: linear-gradient(135deg, var(--mat-sys-primary), var(--mat-sys-primary-container));
   color: var(--mat-sys-on-primary);
   display: flex;
@@ -100,7 +100,7 @@
     background: linear-gradient(135deg, color-mix(in srgb, var(--mat-sys-on-primary) 20%, transparent), transparent);
     opacity: 0;
     transition: opacity var(--gns3-motion-duration-standard) ease;
-    border-radius: 18px;
+    border-radius: var(--gns3-radius-pill);
   }
 
   &:hover:not(:disabled) {
@@ -298,7 +298,7 @@
   color: var(--mat-sys-primary);
   background: color-mix(in srgb, var(--mat-sys-primary) 10%, transparent);
   padding: 2px var(--gns3-density-space-2);
-  border-radius: 12px;
+  border-radius: var(--gns3-density-radius-lg);
   margin-left: var(--gns3-density-space-2);
 }
 

@@ -138,7 +138,7 @@
   box-sizing: border-box;
   place-items: center;
   padding-inline: var(--gns3-density-space-1);
-  border-radius: 8px;
+  border-radius: var(--gns3-density-radius-sm);
   color: var(--mat-sys-on-primary);
   background: var(--mat-sys-primary);
   font: var(--mat-sys-label-small);

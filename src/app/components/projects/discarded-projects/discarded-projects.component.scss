@@ -56,7 +56,7 @@
   width: calc(100% - 40px);
   max-width: 1560px;
   margin: 0 auto;
-  border-radius: 16px;
+  border-radius: var(--gns3-density-radius-2xl);
 }
 
 .discarded-projects__table {

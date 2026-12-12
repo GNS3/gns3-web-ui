@@ -30,7 +30,7 @@
   color: var(--mat-sys-on-surface);
   background: var(--mat-sys-surface);
   padding: var(--gns3-density-space-1) var(--gns3-density-space-2);
-  border-radius: 4px;
+  border-radius: var(--gns3-density-radius-xs);
   white-space: nowrap;
   box-shadow: 0 2px 4px var(--mat-sys-shadow);
   pointer-events: none;

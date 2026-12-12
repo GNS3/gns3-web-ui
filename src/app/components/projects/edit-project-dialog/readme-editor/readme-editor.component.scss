@@ -18,7 +18,7 @@
   overflow-y: auto;
   padding: var(--gns3-density-space-4);
   background: var(--mat-sys-surface-container-low);
-  border-radius: 8px;
+  border-radius: var(--gns3-density-radius-sm);
 }
 
 /* =============================================
@@ -32,7 +32,7 @@
   min-height: 300px;
   padding: 48px var(--gns3-density-space-5);
   background: var(--mat-sys-surface-container-low);
-  border-radius: 8px;
+  border-radius: var(--gns3-density-radius-sm);
   border: 1px dashed var(--mat-sys-outline-variant);
 }
 
@@ -83,7 +83,7 @@
   font-size: var(--gns3-font-size-md);
   line-height: 1.6;
   border: 1px solid var(--mat-sys-outline);
-  border-radius: 8px;
+  border-radius: var(--gns3-density-radius-sm);
   background: var(--mat-sys-surface);
   color: var(--mat-sys-on-surface);
   resize: vertical;
@@ -116,7 +116,7 @@
   gap: 6px;
   font-size: var(--gns3-font-size-sm);
   padding: var(--gns3-density-space-1) var(--gns3-density-space-3);
-  border-radius: 16px;
+  border-radius: var(--gns3-density-radius-2xl);
   transition: all var(--gns3-motion-duration-standard) ease;
 
   .save-status-icon {

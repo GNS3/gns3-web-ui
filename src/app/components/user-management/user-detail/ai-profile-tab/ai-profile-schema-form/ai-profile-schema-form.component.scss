@@ -147,7 +147,7 @@
     margin-bottom: var(--gns3-density-space-3);
     background: var(--mat-sys-surface-container);
     border: 1px solid var(--mat-sys-outline-variant);
-    border-radius: 8px;
+    border-radius: var(--gns3-density-radius-sm);
 
     .info-icon {
       flex-shrink: 0;
