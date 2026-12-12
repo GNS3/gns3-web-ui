@@ -1,5 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute } from '@angular/router';
+import { MatDialog } from '@angular/material/dialog';
+import { of } from 'rxjs';
 import { SettingsComponent } from './settings.component';
 import { SettingsService, Settings } from '@services/settings.service';
 import { ThemeService, PrebuiltTheme } from '@services/theme.service';
@@ -253,6 +255,32 @@ describe('SettingsComponent', () => {
     it('should return the auto map background preset', () => {
       const autoBackground = component.autoMapBackground;
       expect(autoBackground?.key).toBe('auto');
+    });
+  });
+
+  describe('unsaved changes', () => {
+    it('should revert the edited values when discarded', () => {
+      component.setCrashReports(false);
+      expect(component.isDirty()).toBe(true);
+      expect(component.dirtyCount()).toBe(1);
+
+      component.discardChanges();
+
+      expect(component.crashReports()).toBe(true);
+      expect(component.isDirty()).toBe(false);
+      expect(component.dirtyCount()).toBe(0);
+    });
+
+    it('should ask before leaving with unsaved changes', () => {
+      const open = vi.spyOn(TestBed.inject(MatDialog), 'open').mockReturnValue({ afterClosed: () => of(false) } as any);
+      expect(component.canDeactivate()).toBe(true);
+
+      component.setCrashReports(false);
+      let leave: boolean | undefined;
+      (component.canDeactivate() as any).subscribe((value: boolean) => (leave = value));
+
+      expect(open).toHaveBeenCalled();
+      expect(leave).toBe(false);
     });
   });
 

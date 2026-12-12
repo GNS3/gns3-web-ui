@@ -98,7 +98,11 @@ const routes: Routes = [
         resolve: { controller: ControllerResolve },
       },
       { path: 'controller/:controller_id/help', component: HelpComponent },
-      { path: 'controller/:controller_id/settings', component: SettingsComponent },
+      {
+        path: 'controller/:controller_id/settings',
+        component: SettingsComponent,
+        canDeactivate: [(component: SettingsComponent) => component.canDeactivate()],
+      },
       { path: 'controller/:controller_id/settings/console', component: ConsoleComponent },
       {
         path: 'controller/:controller_id/server-settings',
