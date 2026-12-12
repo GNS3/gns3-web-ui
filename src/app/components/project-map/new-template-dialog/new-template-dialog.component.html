@@ -124,11 +124,10 @@
                 >
                   @if (isUpdatingAppliances()) {
                   <mat-spinner diameter="18"></mat-spinner>
-                  <span>Updating...</span>
                   } @else {
                   <mat-icon>refresh</mat-icon>
-                  <span>Update registry</span>
                   }
+                  <span>{{ isUpdatingAppliances() ? 'Updating...' : 'Update registry' }}</span>
                 </button>
               </div>
 
@@ -724,11 +723,10 @@
         >
           @if (isCreating()) {
           <mat-spinner diameter="18"></mat-spinner>
-          <span>Creating...</span>
           } @else {
-          <span>Create template</span>
           <mat-icon iconPositionEnd>arrow_forward</mat-icon>
           }
+          <span>{{ isCreating() ? 'Creating...' : 'Create template' }}</span>
         </button>
         }
       </div>

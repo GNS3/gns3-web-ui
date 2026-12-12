@@ -21,7 +21,7 @@
 
   @if (isExpanded()) {
   <div class="upload-list">
-    @for (row of uploadList; track trackByTempId) {
+    @for (row of uploadList; track trackByTempId($index, row)) {
     <div class="upload-item" [class.dismissing]="row.dismissing">
       <div class="upload-item-info">
         <mat-icon
