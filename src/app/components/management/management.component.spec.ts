@@ -49,7 +49,7 @@ describe('ManagementComponent', () => {
           { path: 'groups', data: { privileges: ['Group.Audit'] } },
           { path: 'roles', data: { privileges: ['Role.Audit'] } },
           { path: 'pools', data: { privileges: ['Pool.Audit'] } },
-          { path: 'ACL', data: { privileges: ['ACE.Audit'] } },
+          { path: 'acl', data: { privileges: ['ACE.Audit'] } },
         ],
       },
     } as any as ActivatedRoute;
@@ -97,7 +97,7 @@ describe('ManagementComponent', () => {
       { label: 'Groups', icon: 'group', route: 'groups' },
       { label: 'Roles', icon: 'badge', route: 'roles' },
       { label: 'Pools', icon: 'folder_special', route: 'pools' },
-      { label: 'ACL', icon: 'security', route: 'ACL' },
+      { label: 'ACL', icon: 'security', route: 'acl' },
       { label: 'Directory', icon: 'lan', route: 'directory' },
     ]);
   });
