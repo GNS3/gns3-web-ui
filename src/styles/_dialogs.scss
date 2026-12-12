@@ -319,8 +319,7 @@
 // Confirmation Dialog
 // ============================================= */
 .confirmation-dialog-panel {
-  mat-dialog-container,
-  .mat-dialog-container {
+  mat-dialog-container {
     background: transparent;
     padding: 0;
     box-shadow: none;
@@ -1778,11 +1777,6 @@ html[data-density='compact'] .node-configurator-dialog-panel {
     overflow: hidden;
     padding: 0; // Remove default padding, component handles spacing
   }
-
-  // Hide default dialog actions since we have custom ones
-  .mat-dialog-actions {
-    display: none;
-  }
 }
 
 /* =============================================
@@ -2087,7 +2081,7 @@ html[data-density='compact'] .node-configurator-dialog-panel {
     overflow: auto;
   }
 
-  :is(.mat-mdc-dialog-actions, .mat-dialog-actions) {
+  .mat-mdc-dialog-actions {
     min-height: 64px;
     box-sizing: border-box;
     flex: 0 0 auto;
@@ -2349,7 +2343,7 @@ html[data-density='compact'] .dialog-small-panel {
 }
 
 // One disabled treatment for primary actions in standard and legacy dialogs.
-html body :is(.mat-mdc-dialog-actions, .mat-dialog-actions) button[color='primary'] {
+html body .mat-mdc-dialog-actions button[color='primary'] {
   @include buttons.disabled;
 }
 
