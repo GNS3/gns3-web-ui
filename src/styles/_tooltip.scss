@@ -1,22 +1,3 @@
-/* =============================================
-// Custom Tooltip Styles
-// =============================================
-// Custom tooltip class for Angular Material tooltips
-// Used throughout the application with matTooltipClass="custom-tooltip"
-// ============================================= */
-
-.mat-tooltip.custom-tooltip {
-  // Ensure tooltip has proper z-index to appear above all content
-  // Default Material tooltip z-index is 1000, this ensures visibility
-  background-color: var(--mat-sys-inverse-surface);
-  color: var(--mat-sys-inverse-on-surface);
-  font-size: 12px;
-  padding: 8px 12px;
-  border-radius: 4px;
-  max-width: 200px;
-  word-wrap: break-word;
-}
-
 // Multiline variant: preserves \n in the tooltip message (list of names etc.)
 .mat-mdc-tooltip.custom-tooltip--multiline .mdc-tooltip__surface {
   white-space: pre-line;
