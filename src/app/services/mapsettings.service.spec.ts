@@ -43,7 +43,7 @@ describe('MapSettingsService', () => {
     });
 
     it('should initialize with default values', () => {
-      expect(service.isTopologySummaryVisible).toBe(true);
+      expect(service.isTopologySummaryVisible).toBe(false);
       expect(service.isLogConsoleVisible).toBe(false);
       expect(service.showInterfaceLabels).toBe(true);
       expect(service.integrateLinkLabelsToLinks).toBe(true);
