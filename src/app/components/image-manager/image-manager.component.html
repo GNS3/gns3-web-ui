@@ -263,7 +263,7 @@
           <ng-container matColumnDef="image_type">
             <mat-header-cell *matHeaderCellDef mat-sort-header>Image Type</mat-header-cell>
             <mat-cell *matCellDef="let row">
-              <span class="image-manager__type-badge">
+              <span class="image-manager__type-badge" [ngClass]="imageTypeBadgeClass(row)">
                 <mat-icon>{{ imageTypeIcon(row) }}</mat-icon>
                 {{ row.image_type || 'Unknown' }}
               </span>
