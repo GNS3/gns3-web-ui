@@ -182,7 +182,7 @@ export class SymbolsManagerDialogComponent {
     const fileExtension = fileName.split('.').pop()?.toLowerCase();
 
     // Reset status
-    this.uploadStatus.set(`Uploading ${fileName}...`);
+    this.uploadStatus.set(`Uploading ${fileName}…`);
     this.uploadSuccess.set(false);
     this.cd.markForCheck();
 

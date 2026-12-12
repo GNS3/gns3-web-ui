@@ -58,7 +58,7 @@ export class ImportProjectDialogComponent implements OnInit {
   readonly isImportEnabled = signal(false);
   readonly isFinishEnabled = signal(false);
   readonly isDeleteVisible = signal(false);
-  readonly resultMessage = signal('The project is being imported... Please wait');
+  readonly resultMessage = signal('The project is being imported… Please wait');
   readonly projectName = model('');
   readonly submitted = signal(false);
   readonly isFirstStepCompleted = signal(false);

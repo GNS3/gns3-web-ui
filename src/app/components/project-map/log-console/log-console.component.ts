@@ -212,22 +212,22 @@ export class LogConsoleComponent implements OnInit, AfterViewInit, OnDestroy {
     } else if (this.command() === 'version') {
       this.showCommand('Current version: ' + this.version);
     } else if (this.command() === 'start all') {
-      this.showCommand('Starting all nodes...');
+      this.showCommand('Starting all nodes…');
       this.nodeService.startAll(this.controller, this.project()).subscribe(() => {
         this.showCommand('All nodes started.');
       });
     } else if (this.command() === 'stop all') {
-      this.showCommand('Stopping all nodes...');
+      this.showCommand('Stopping all nodes…');
       this.nodeService.stopAll(this.controller, this.project()).subscribe(() => {
         this.showCommand('All nodes stopped.');
       });
     } else if (this.command() === 'suspend all') {
-      this.showCommand('Suspending all nodes...');
+      this.showCommand('Suspending all nodes…');
       this.nodeService.suspendAll(this.controller, this.project()).subscribe(() => {
         this.showCommand('All nodes suspended.');
       });
     } else if (this.command() === 'reload all') {
-      this.showCommand('Reloading all nodes...');
+      this.showCommand('Reloading all nodes…');
       this.nodeService.reloadAll(this.controller, this.project()).subscribe(() => {
         this.showCommand('All nodes reloaded.');
       });
@@ -251,27 +251,27 @@ export class LogConsoleComponent implements OnInit, AfterViewInit, OnDestroy {
               } - a compatible image is required.`
             );
           } else {
-            this.showCommand(`Starting node ${splittedCommand[1]}...`);
+            this.showCommand(`Starting node ${splittedCommand[1]}…`);
             this.nodeService
               .start(this.controller, node)
               .subscribe(() => this.showCommand(`Node ${node.name} started.`));
           }
         } else if (this.regexStop.test(this.command())) {
-          this.showCommand(`Stopping node ${splittedCommand[1]}...`);
+          this.showCommand(`Stopping node ${splittedCommand[1]}…`);
           this.nodeService.stop(this.controller, node).subscribe(() => this.showCommand(`Node ${node.name} stopped.`));
         } else if (this.regexSuspend.test(this.command())) {
-          this.showCommand(`Suspending node ${splittedCommand[1]}...`);
+          this.showCommand(`Suspending node ${splittedCommand[1]}…`);
           this.nodeService
             .suspend(this.controller, node)
             .subscribe(() => this.showCommand(`Node ${node.name} suspended.`));
         } else if (this.regexReload.test(this.command())) {
-          this.showCommand(`Reloading node ${splittedCommand[1]}...`);
+          this.showCommand(`Reloading node ${splittedCommand[1]}…`);
           this.nodeService
             .reload(this.controller, node)
             .subscribe(() => this.showCommand(`Node ${node.name} reloaded.`));
         } else if (this.regexConsole.test(this.command())) {
           if (node.status === 'started') {
-            this.showCommand(`Launching console for node ${splittedCommand[1]}...`);
+            this.showCommand(`Launching console for node ${splittedCommand[1]}…`);
             var host = node.console_host;
             if (host === '0.0.0.0' || host === '::' || host === '0:0:0:0:0:0:0:0') {
               host = this.controller.host;

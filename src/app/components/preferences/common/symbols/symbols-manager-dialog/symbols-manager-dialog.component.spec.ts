@@ -297,7 +297,7 @@ describe('SymbolsManagerDialogComponent', () => {
 
       component.uploadSymbolFile(mockEvent);
 
-      expect(component.uploadStatus()).toContain('Uploading router.svg...');
+      expect(component.uploadStatus()).toContain('Uploading router.svg…');
       expect(component.uploadSuccess()).toBe(false);
     });
 
@@ -353,14 +353,14 @@ describe('SymbolsManagerDialogComponent', () => {
       expect(compiled.querySelector('h2')?.textContent).toContain('Symbols manager');
     });
 
-    it('should have Add Symbol tab', () => {
+    it('should have Add symbol tab', () => {
       const compiled = fixture.nativeElement as HTMLElement;
-      expect(compiled.textContent).toContain('Add Symbol');
+      expect(compiled.textContent).toContain('Add symbol');
     });
 
-    it('should have Manage Symbols tab', () => {
+    it('should have Manage symbols tab', () => {
       const compiled = fixture.nativeElement as HTMLElement;
-      expect(compiled.textContent).toContain('Manage Symbols');
+      expect(compiled.textContent).toContain('Manage symbols');
     });
 
     it('should have Close button in mat-dialog-actions', () => {

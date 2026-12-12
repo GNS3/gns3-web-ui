@@ -331,6 +331,17 @@ export class PreferencesComponent implements OnInit, OnDestroy {
     return metadata?.product_name || metadata?.appliance_id || '';
   }
 
+  templateCategoryLabel(category: string): string {
+    const labels: Record<string, string> = {
+      guest: 'End devices',
+      router: 'Routers',
+      switch: 'Switches',
+      multilayer_switch: 'Switches',
+      firewall: 'Security devices',
+    };
+    return labels[category] || category || 'Uncategorized';
+  }
+
   templateTypeLabel(type: string): string {
     const labels: Record<string, string> = {
       atm_switch: 'ATM switch',

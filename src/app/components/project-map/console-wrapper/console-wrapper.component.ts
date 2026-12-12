@@ -523,7 +523,7 @@ export class ConsoleWrapperComponent implements OnInit, AfterViewInit, OnDestroy
       // Device console tab
       const nodeName = this.nodes[selectedIndex].name;
       // Truncate if too long for taskbar display
-      return nodeName.length > 12 ? nodeName.substring(0, 10) + '...' : nodeName;
+      return nodeName.length > 12 ? nodeName.substring(0, 10) + '…' : nodeName;
     } else {
       // GNS3 console tab
       return 'Console';

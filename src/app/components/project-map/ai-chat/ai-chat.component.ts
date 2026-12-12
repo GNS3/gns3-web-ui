@@ -989,7 +989,7 @@ export class AiChatComponent implements OnInit, OnDestroy, OnChanges {
     const maxLength = 300;
     let displayMessage = errorMessage;
     if (displayMessage.length > maxLength) {
-      displayMessage = displayMessage.substring(0, maxLength) + '...';
+      displayMessage = displayMessage.substring(0, maxLength) + '…';
     }
 
     this.aiChatStore.setError(errorMessage);

@@ -94,7 +94,7 @@
         <span>Map settings</span>
       </button>
       <button
-        matTooltip="Toggle topology map"
+        matTooltip="Toggle topology panel"
         matTooltipClass="custom-tooltip"
         matTooltipPosition="left"
         mat-icon-button
@@ -160,7 +160,7 @@
           Show console
         </mat-checkbox>
         <mat-checkbox [checked]="isTopologySummaryVisible" (change)="toggleShowTopologySummary($event.checked)">
-          Show topology/controllers summary
+          Show topology panel
         </mat-checkbox>
         <mat-checkbox [checked]="notificationsVisibility" (change)="toggleNotifications($event.checked)">
           Show notification toasts

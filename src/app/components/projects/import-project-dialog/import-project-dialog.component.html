@@ -18,7 +18,7 @@
         [value]="projectName()"
         (input)="projectName.set($event.target.value)"
         [ngClass]="{ 'is-invalid': hasInvalidCharacters() || (isNameEmpty() && submitted()) }"
-        placeholder="Enter project name"
+        placeholder="Project name"
       />
       @if (isNameEmpty() && submitted()) {
       <mat-error>Project name is required</mat-error>

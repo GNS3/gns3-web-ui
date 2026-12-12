@@ -185,7 +185,7 @@ describe('RoleManagementComponent', () => {
         (cell: Element) => cell.textContent?.trim()
       );
 
-      expect(headers).toContain('IS BUILT-IN');
+      expect(headers).toContain('BUILT-IN');
       expect(roleTypes).toEqual(['Yes', 'No']);
     });
   });

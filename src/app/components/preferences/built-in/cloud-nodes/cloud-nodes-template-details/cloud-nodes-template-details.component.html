@@ -183,7 +183,7 @@
             <mat-label>Ethernet interface</mat-label>
             <mat-select [value]="ethernetInterface()" (selectionChange)="ethernetInterface.set($event.value)">
               @if (networkInterfacesLoading()) {
-              <mat-option disabled>Loading interfaces...</mat-option>
+              <mat-option disabled>Loading interfaces…</mat-option>
               } @else { @for (networkInterface of availableEthernetInterfaces(); track networkInterface.name) {
               <mat-option [value]="networkInterface.name">{{ networkInterface.name }}</mat-option>
               } @empty {
@@ -239,7 +239,7 @@
             <mat-label>TAP interface</mat-label>
             <mat-select [value]="tapInterface()" (selectionChange)="tapInterface.set($event.value)">
               @if (networkInterfacesLoading()) {
-              <mat-option disabled>Loading interfaces...</mat-option>
+              <mat-option disabled>Loading interfaces…</mat-option>
               } @else { @for (networkInterface of availableTapInterfaces(); track networkInterface.name) {
               <mat-option [value]="networkInterface.name">{{ networkInterface.name }}</mat-option>
               } @empty {
