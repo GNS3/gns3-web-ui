@@ -1,6 +1,6 @@
 <h2 mat-dialog-title class="fault-injection-title">
   <mat-icon class="fault-injection-icon">bug_report</mat-icon>
-  <span>Fault Injection</span>
+  <span>Fault injection</span>
 </h2>
 
 <div mat-dialog-content class="fault-injection-content">
@@ -87,7 +87,7 @@
     <button mat-button (click)="onCancelConfirm()">Cancel</button>
     <button mat-raised-button color="warn" (click)="onConfirmInject()">
       <mat-icon>bug_report</mat-icon>
-      <span>Confirm & Inject</span>
+      <span>Confirm & inject</span>
     </button>
   } @if (isInjecting()) {
     <button mat-button (click)="onAbort()">Abort</button>
@@ -95,7 +95,7 @@
     <button mat-button (click)="onCancel()">Cancel</button>
     <button mat-raised-button color="warn" (click)="onInject()">
       <mat-icon>bug_report</mat-icon>
-      <span>Inject Fault</span>
+      <span>Inject fault</span>
     </button>
   } @if (completed() && !isInjecting()) {
     <button mat-button (click)="onViewDetails()">

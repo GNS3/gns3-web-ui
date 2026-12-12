@@ -17,6 +17,10 @@
     </mat-form-field>
   </form>
   <div class="role-management__actions">
+    <button mat-raised-button color="primary" class="role-management__refresh" (click)="refresh()">
+      <mat-icon>refresh</mat-icon>
+      Refresh
+    </button>
     <!-- POST/DELETE /access/roles = Role.Allocate -->
     <button
       mat-flat-button
@@ -63,12 +67,7 @@
     <ng-container matColumnDef="name">
       <mat-header-cell *matHeaderCellDef mat-sort-header>NAME</mat-header-cell>
       <mat-cell *matCellDef="let row">
-        <a
-          class="role-management__link"
-          [routerLink]="['/controller', controller.id, 'management', 'roles', row.role_id]"
-        >
-          {{ row.name }}
-        </a>
+        <strong>{{ row.name }}</strong>
       </mat-cell>
     </ng-container>
 
@@ -81,16 +80,44 @@
 
     <ng-container matColumnDef="is_builtin">
       <mat-header-cell *matHeaderCellDef mat-sort-header>IS BUILT-IN</mat-header-cell>
-      <mat-cell *matCellDef="let row">{{ row.is_builtin ? 'YES' : 'NO' }}</mat-cell>
+      <mat-cell *matCellDef="let row">{{ row.is_builtin ? 'Yes' : 'No' }}</mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="actions">
+      <mat-header-cell *matHeaderCellDef>ACTIONS</mat-header-cell>
+      <mat-cell *matCellDef="let row" class="role-management__actions-cell">
+        <a
+          mat-icon-button
+          class="role-management__action role-management__action--edit"
+          [routerLink]="['/controller', controller.id, 'management', 'roles', row.role_id]"
+          matTooltip="Edit role"
+        >
+          <mat-icon>edit</mat-icon>
+        </a>
+        <button
+          mat-icon-button
+          class="role-management__action role-management__action--delete"
+          (click)="onDelete([row])"
+          matTooltip="Delete role"
+            [disabled]="row.is_builtin"
+          *appHasPrivilege="'Role.Allocate'"
+        >
+          <mat-icon>delete</mat-icon>
+        </button>
+      </mat-cell>
     </ng-container>
 
     <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
     <mat-row *matRowDef="let row; columns: displayedColumns"></mat-row>
+    <div class="mat-mdc-row" *matNoDataRow>
+      <div class="mat-mdc-cell role-management__empty">No roles found</div>
+    </div>
   </mat-table>
 
   <mat-paginator
     #rolesPaginator="matPaginator"
-    [pageSizeOptions]="[5, 10, 20]"
+    [pageSize]="25"
+    [pageSizeOptions]="[5, 10, 25, 50, 100]"
     showFirstLastButtons
     aria-label="Select page"
   >

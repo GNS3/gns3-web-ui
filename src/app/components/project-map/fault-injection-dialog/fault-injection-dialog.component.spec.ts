@@ -94,7 +94,7 @@ describe('FaultInjectionDialogComponent', () => {
       fixture.detectChanges();
       const buttons = fixture.nativeElement.querySelectorAll('button');
       const buttonTexts = Array.from(buttons).map((b: any) => b.textContent?.trim());
-      expect(buttonTexts.some((t) => t.includes('Inject Fault'))).toBe(true);
+      expect(buttonTexts.some((t) => t.includes('Inject fault'))).toBe(true);
       expect(buttonTexts.some((t) => t.includes('Cancel'))).toBe(true);
     });
   });
@@ -133,7 +133,7 @@ describe('FaultInjectionDialogComponent', () => {
 
       const buttons = fixture.nativeElement.querySelectorAll('button');
       const buttonTexts = Array.from(buttons).map((b: any) => b.textContent?.trim());
-      expect(buttonTexts.some((t) => t.includes('Inject Fault'))).toBe(true);
+      expect(buttonTexts.some((t) => t.includes('Inject fault'))).toBe(true);
     });
   });
 

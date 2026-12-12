@@ -10,9 +10,8 @@
         </button>
         @if (ownedEntries().length > 0) {
         <button
-          mat-raised-button
-          class="discarded-projects__button"
-          color="warn"
+          mat-flat-button
+          class="discarded-projects__button discarded-projects__button--destructive"
           matTooltip="Permanently delete every discarded project you own"
           (click)="deleteOwnedEntries()"
         >
@@ -40,7 +39,7 @@
         <ng-container matColumnDef="name">
           <mat-header-cell *matHeaderCellDef>Name</mat-header-cell>
           <mat-cell *matCellDef="let row">
-            <span class="discarded-projects__name">{{ row.name }}</span>
+            <strong>{{ row.name }}</strong>
           </mat-cell>
         </ng-container>
 
@@ -76,34 +75,26 @@
           </mat-cell>
         </ng-container>
 
-        <!-- Details: opens the read-only side panel — reads stay available
-             while discarded, so unlike the actions column this is not
-             owner-gated -->
-        <ng-container matColumnDef="details">
-          <mat-header-cell *matHeaderCellDef></mat-header-cell>
-          <mat-cell *matCellDef="let row">
-            <button
-              mat-icon-button
-              color="primary"
-              *appHasPrivilege="'Project.Audit'"
-              matTooltip="View project details"
-              aria-label="View project details"
-              (click)="viewDetails(row)"
-            >
-              <mat-icon>info</mat-icon>
-            </button>
-          </mat-cell>
-        </ng-container>
-
-        <!-- Actions: owner or superadmin only (server enforces the same rule) -->
+        <!-- Actions: details is open to readers; restore and delete are owner or
+             superadmin only (server enforces the same rule) -->
         <ng-container matColumnDef="actions">
-          <mat-header-cell *matHeaderCellDef></mat-header-cell>
+          <mat-header-cell *matHeaderCellDef>Actions</mat-header-cell>
           <mat-cell *matCellDef="let row">
-            @if (isOwner(row)) {
             <div class="discarded-projects__actions">
               <button
                 mat-icon-button
-                color="primary"
+                class="discarded-projects__action discarded-projects__action--details"
+                *appHasPrivilege="'Project.Audit'"
+                matTooltip="View project details"
+                aria-label="View project details"
+                (click)="viewDetails(row)"
+              >
+                <mat-icon>info</mat-icon>
+              </button>
+              @if (isOwner(row)) {
+              <button
+                mat-icon-button
+                class="discarded-projects__action discarded-projects__action--restore"
                 matTooltip="Restore project"
                 aria-label="Restore project"
                 (click)="restore(row)"
@@ -112,15 +103,15 @@
               </button>
               <button
                 mat-icon-button
-                color="warn"
+                class="discarded-projects__action discarded-projects__action--delete"
                 matTooltip="Delete permanently"
                 aria-label="Delete permanently"
                 (click)="deleteProject(row)"
               >
                 <mat-icon>delete_forever</mat-icon>
               </button>
+              }
             </div>
-            }
           </mat-cell>
         </ng-container>
 

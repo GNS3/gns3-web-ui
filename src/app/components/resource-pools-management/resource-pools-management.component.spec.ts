@@ -1,3 +1,4 @@
+import { formatDate } from '@angular/common';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { of, Subject, throwError } from 'rxjs';
 import { MatPaginator } from '@angular/material/paginator';
@@ -126,6 +127,29 @@ describe('ResourcePoolsManagementComponent', () => {
       expect(mockResourcePoolsService.getAll).toHaveBeenCalledWith(mockController);
       expect(component.resourcePools()).toEqual(mockResourcePools);
       expect(component.isReady()).toBe(true);
+    });
+  });
+
+  describe('table', () => {
+    it('should show server timestamps in local time', async () => {
+      mockResourcePoolsService.getAll.mockReturnValue(
+        of([{ ...mockResourcePools[0], created_at: '2026-12-11T16:54:06', updated_at: '2026-12-11T16:54:06' }]),
+      );
+      fixture.detectChanges();
+      await fixture.whenStable();
+      fixture.detectChanges();
+
+      const cell: HTMLElement = fixture.nativeElement.querySelector('td.mat-column-created_at');
+      expect(cell.textContent.trim()).toBe(formatDate(Date.UTC(2026, 11, 11, 16, 54, 6), 'medium', 'en-US'));
+    });
+
+    it('should show an empty state when there are no resource pools', async () => {
+      mockResourcePoolsService.getAll.mockReturnValue(of([]));
+      fixture.detectChanges();
+      await fixture.whenStable();
+      fixture.detectChanges();
+
+      expect(fixture.nativeElement.textContent).toContain('No resource pools found');
     });
   });
 

@@ -1,5 +1,5 @@
 <div mat-dialog-title class="node-config__header">
-  <h1 class="node-config__title">Configure Node <span aria-hidden="true">—</span> IOS on UNIX {{ name }}</h1>
+  <h1 class="node-config__title">Configure node <span aria-hidden="true">—</span> IOS on UNIX {{ name }}</h1>
   <button
     mat-icon-button
     type="button"
@@ -121,13 +121,13 @@
               <mat-form-field appearance="outline" subscriptSizing="dynamic" class="form-field">
                 <mat-label>RAM size</mat-label>
                 <input matInput type="text" [value]="ram()" (input)="ram.set($event.target.value)" />
-                <span matSuffix>MB</span>
+                <span matTextSuffix>MB</span>
               </mat-form-field>
               } @if (!useDefaultIouValues()) {
               <mat-form-field appearance="outline" subscriptSizing="dynamic" class="form-field">
                 <mat-label>NVRAM size</mat-label>
                 <input matInput type="text" [value]="nvram()" (input)="nvram.set($event.target.value)" />
-                <span matSuffix>KB</span>
+                <span matTextSuffix>KB</span>
               </mat-form-field>
               }
             </div>

@@ -44,9 +44,9 @@ describe('UserManagementComponent', () => {
     email: 'alice@example.com',
     is_active: true,
     is_superadmin: false,
-    created_at: '2026-01-01T10:00:00Z',
-    updated_at: '2026-01-02T10:00:00Z',
-    last_login: '2026-01-03T10:00:00Z',
+    created_at: '2026-01-01T10:00:00',
+    updated_at: '2026-01-02T10:00:00',
+    last_login: '2026-01-03T10:00:00',
     ...overrides,
   });
 

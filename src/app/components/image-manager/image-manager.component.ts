@@ -712,7 +712,7 @@ export class ImageManagerComponent implements OnInit, OnDestroy {
         title: 'Install all images?',
         message:
           'GNS3 will attempt to create templates automatically from the available image checksums. ' +
-          'Docker images are not included in this automatic installation; use Pull Docker Image or Load from tar file instead.',
+          'Docker images are not included in this automatic installation; use Pull Docker image or Load from tar file instead.',
         confirmButtonText: 'Install images',
         tone: 'neutral',
         icon: 'install_desktop',

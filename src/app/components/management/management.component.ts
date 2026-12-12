@@ -48,7 +48,7 @@ readonly links = computed(() =>
     { label: 'Groups', icon: 'group', route: 'groups' },
     { label: 'Roles', icon: 'badge', route: 'roles' },
     { label: 'Pools', icon: 'folder_special', route: 'pools' },
-    { label: 'ACL', icon: 'security', route: 'ACL' },
+    { label: 'ACL', icon: 'security', route: 'acl' },
     { label: 'Directory', icon: 'lan', route: 'directory' },
   ].filter((link) => {
     const child = this.tabRoutes.find((route) => route.path === link.route);

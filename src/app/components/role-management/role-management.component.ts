@@ -32,6 +32,7 @@ import { MatSort, MatSortModule } from '@angular/material/sort';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatDialogModule, MatDialog } from '@angular/material/dialog';
@@ -62,6 +63,7 @@ import { forkJoin } from 'rxjs';
     MatCheckboxModule,
     MatButtonModule,
     MatIconModule,
+    MatTooltipModule,
     MatFormFieldModule,
     MatInputModule,
     MatDialogModule,
@@ -82,7 +84,7 @@ export class RoleManagementComponent implements OnInit, AfterViewInit {
 
   controller: Controller;
   dataSource = new MatTableDataSource<Role>();
-  displayedColumns = ['select', 'name', 'description', 'is_builtin'];
+  displayedColumns = ['select', 'name', 'description', 'is_builtin', 'actions'];
   selection = new SelectionModel<Role>(true, []);
   readonly searchText = model('');
 

@@ -201,7 +201,7 @@
                   [value]="defaultSceneWidth()"
                   (input)="setDefaultSceneWidth(+$any($event.target).value)"
                 />
-                <span matSuffix>px</span>
+                <span matTextSuffix>px</span>
               </mat-form-field>
               <mat-form-field appearance="outline" class="settings__inline-field" subscriptSizing="dynamic">
                 <mat-label>Height</mat-label>
@@ -214,7 +214,7 @@
                   [value]="defaultSceneHeight()"
                   (input)="setDefaultSceneHeight(+$any($event.target).value)"
                 />
-                <span matSuffix>px</span>
+                <span matTextSuffix>px</span>
               </mat-form-field>
             </div>
           </div>
@@ -241,7 +241,7 @@
                   [value]="defaultGridSize()"
                   (input)="setDefaultGridSize(+$any($event.target).value)"
                 />
-                <span matSuffix>px</span>
+                <span matTextSuffix>px</span>
               </mat-form-field>
               <mat-form-field appearance="outline" class="settings__inline-field" subscriptSizing="dynamic">
                 <mat-label>Drawing grid size</mat-label>
@@ -255,7 +255,7 @@
                   [value]="defaultDrawingGridSize()"
                   (input)="setDefaultDrawingGridSize(+$any($event.target).value)"
                 />
-                <span matSuffix>px</span>
+                <span matTextSuffix>px</span>
               </mat-form-field>
             </div>
           </div>
@@ -288,7 +288,7 @@
                   [value]="defaultLabelStyle().fontSize"
                   (input)="setDefaultLabelStyle({ fontSize: +$any($event.target).value })"
                 />
-                <span matSuffix>pt</span>
+                <span matTextSuffix>pt</span>
               </mat-form-field>
               <mat-form-field appearance="outline">
                 <mat-label>Font weight</mat-label>
@@ -342,7 +342,7 @@
                   [value]="defaultNoteStyle().fontSize"
                   (input)="setDefaultNoteStyle({ fontSize: +$any($event.target).value })"
                 />
-                <span matSuffix>pt</span>
+                <span matTextSuffix>pt</span>
               </mat-form-field>
               <mat-form-field appearance="outline">
                 <mat-label>Font weight</mat-label>
@@ -395,7 +395,7 @@
                   [value]="defaultLinkStyle().width"
                   (input)="setDefaultLinkStyle({ width: +$any($event.target).value })"
                 />
-                <span matSuffix>px</span>
+                <span matTextSuffix>px</span>
               </mat-form-field>
               <mat-form-field appearance="outline">
                 <mat-label>Line style</mat-label>
@@ -489,7 +489,7 @@
       } @case ('privacy') {
       <section class="settings__panel" aria-labelledby="privacy-settings-title">
         <div class="settings__panel-header">
-          <h2 id="privacy-settings-title">Privacy and diagnostics</h2>
+          <h2 id="privacy-settings-title">Miscellaneous</h2>
         </div>
         <div class="settings__setting-list">
           <div class="settings__setting-row">
@@ -564,16 +564,19 @@
         }
       </section>
       } }
+      <footer class="settings__footer">
+        <div class="settings__change-status" role="status">
+          <span class="settings__unsaved-status"
+            >{{ dirtyCount() }} unsaved {{ dirtyCount() === 1 ? 'change' : 'changes' }}</span
+          >
+        </div>
+        <div class="settings__footer-actions">
+          <button mat-stroked-button type="button" (click)="discardChanges()" [disabled]="!isDirty()">Discard</button>
+          <button mat-flat-button color="primary" type="button" (click)="saveSettings()" [disabled]="!isDirty()">
+            Save changes
+          </button>
+        </div>
+      </footer>
     </main>
   </div>
-
-  <footer class="settings__footer">
-    @if (isDirty()) {
-    <span class="settings__unsaved-status" role="status">Unsaved changes</span>
-    }
-    <button mat-flat-button color="primary" type="button" (click)="saveSettings()" [disabled]="!isDirty()">
-      <mat-icon>save</mat-icon>
-      Save Settings
-    </button>
-  </footer>
 </div>

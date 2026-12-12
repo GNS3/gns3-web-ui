@@ -274,7 +274,7 @@ describe('ImageManagerComponent', () => {
       const buttons = Array.from(
         fixture.nativeElement.querySelectorAll('.image-manager__buttons-bar button')
       ) as HTMLButtonElement[];
-      const pullButton = buttons.find((button) => button.textContent?.includes('Pull Docker Image'));
+      const pullButton = buttons.find((button) => button.textContent?.includes('Pull Docker image'));
       expect(pullButton).toBeTruthy();
       expect(pullButton!.querySelector(':scope > mat-icon')).toBeTruthy();
       expect(pullButton!.querySelector('.mdc-button__label mat-icon')).toBeNull();

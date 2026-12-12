@@ -152,7 +152,7 @@ button.computes-page__button {
 
 mat-table {
   width: 100%;
-  min-width: 1120px;
+  min-width: 990px;
 }
 
 .mat-mdc-row,
@@ -205,44 +205,49 @@ mat-header-cell {
   white-space: nowrap;
 }
 
+.computes-page mat-cell.mat-mdc-cell,
+.computes-page mat-header-cell.mat-mdc-header-cell {
+  padding-inline: 8px;
+}
+
 .mat-column-name {
-  flex: 24 1 0;
+  flex: 60 1 0;
   min-width: 235px;
 }
 
 .mat-column-status {
   flex: 14 1 0;
-  min-width: 135px;
+  min-width: 113px;
   justify-content: center;
 }
 
 .mat-column-host {
   flex: 17 1 0;
-  min-width: 150px;
+  min-width: 113px;
   justify-content: center;
 }
 
 .mat-column-platform {
   flex: 14 1 0;
-  min-width: 130px;
+  min-width: 87px;
   justify-content: center;
 }
 
 .mat-column-resources {
   flex: 20 1 0;
-  min-width: 225px;
+  min-width: 186px;
   justify-content: center;
 }
 
 .mat-column-autoConnect {
   flex: 10 1 0;
-  min-width: 104px;
+  min-width: 121px;
   justify-content: center;
 }
 
 .mat-column-actions {
   flex: 14 1 0;
-  min-width: 190px;
+  min-width: 134px;
   justify-content: center;
 }
 

@@ -36,6 +36,10 @@
   margin: 12px 0;
 }
 
+.discarded-projects__button--destructive {
+  @include buttons.destructive;
+}
+
 .discarded-projects__content {
   padding-bottom: 24px;
 }
@@ -49,17 +53,55 @@
 
 .discarded-projects__table-container {
   @include page.table-surface;
-  max-width: 1600px;
+  width: calc(100% - 40px);
+  max-width: 1560px;
   margin: 0 auto;
+  border-radius: 16px;
 }
 
 .discarded-projects__table {
   width: 100%;
 }
 
-.discarded-projects__name {
-  color: var(--mat-sys-on-surface);
-  font-weight: 500;
+mat-header-row {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--mat-sys-surface-container-highest);
+  box-shadow: inset 0 -2px var(--mat-sys-primary);
+
+  mat-header-cell {
+    color: var(--mat-sys-on-surface);
+    font-size: 13px;
+    font-weight: 650;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+}
+
+mat-row {
+  height: var(--mat-table-row-item-container-height);
+  min-height: var(--mat-table-row-item-container-height);
+  transition: background-color var(--gns3-motion-duration-standard) ease;
+
+  &:nth-child(even) {
+    background: color-mix(in srgb, var(--mat-sys-on-surface) 1%, transparent);
+  }
+
+  &:hover {
+    background: color-mix(in srgb, var(--mat-sys-primary) 5%, transparent);
+  }
+}
+
+mat-cell,
+mat-header-cell {
+  padding: 0 var(--gns3-density-space-4);
+}
+
+.mat-column-actions {
+  flex: 0 0 150px;
+  justify-content: center;
+  padding: 0;
 }
 
 .discarded-projects__reason {
@@ -73,17 +115,52 @@
 
 .discarded-projects__actions {
   display: flex;
-  gap: var(--gns3-density-space-1);
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+
+button.discarded-projects__action {
+  @include buttons.action-icon(var(--gns3-density-control-height-sm));
+  color: var(--discarded-action-color);
+  --mat-icon-button-state-layer-color: var(--discarded-action-color);
+
+  mat-icon {
+    color: var(--discarded-action-color);
+  }
+}
+
+button.discarded-projects__action--details {
+  --discarded-action-color: var(--mat-sys-secondary);
+}
+
+button.discarded-projects__action--restore {
+  --discarded-action-color: var(--mat-sys-primary);
+}
+
+button.discarded-projects__action--delete {
+  --discarded-action-color: var(--mat-sys-error);
 }
 
 .discarded-projects__table-footer {
   display: flex;
-  justify-content: flex-end;
+  align-items: center;
+  min-height: var(--mat-table-footer-container-height);
+  padding: 0 12px;
+  border-top: 1px solid var(--mat-sys-outline-variant);
+  background: color-mix(in srgb, var(--mat-sys-primary-container) 20%, var(--mat-sys-surface-container));
+
+  mat-paginator {
+    width: 100%;
+    --mat-paginator-container-background-color: transparent;
+    --mat-paginator-container-size: var(--mat-table-footer-container-height);
+  }
 }
 
 .discarded-projects__empty {
   @include page.empty-state;
-  max-width: 1600px;
+  width: calc(100% - 40px);
+  max-width: 1560px;
   margin: 0 auto;
   padding: 64px 20px;
   gap: var(--gns3-density-space-3);
