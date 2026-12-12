@@ -333,11 +333,13 @@ export class PreferencesComponent implements OnInit, OnDestroy {
 
   templateTypeLabel(type: string): string {
     const labels: Record<string, string> = {
+      atm_switch: 'ATM switch',
       cloud: 'Cloud',
       docker: 'Docker',
       dynamips: 'Dynamips',
-      ethernet_hub: 'Ethernet Hub',
-      ethernet_switch: 'Ethernet Switch',
+      ethernet_hub: 'Ethernet hub',
+      ethernet_switch: 'Ethernet switch',
+      frame_relay_switch: 'Frame Relay switch',
       iou: 'IOS on Unix',
       nat: 'NAT',
       qemu: 'QEMU',

@@ -46,7 +46,7 @@ describe('DefaultLayoutComponent (sidebar privilege links)', () => {
   /** The sidebar's Access Management anchor (null when the privilege gate hides it). */
   function accessManagementHref(): string | null {
     const anchors = Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('a'));
-    const link = anchors.find((anchor) => anchor.textContent?.includes('Access Management'));
+    const link = anchors.find((anchor) => anchor.textContent?.includes('Access management'));
     return link?.getAttribute('href') ?? null;
   }
 
