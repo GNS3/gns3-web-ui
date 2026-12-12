@@ -19,10 +19,8 @@
       }
     </mat-form-field>
 
-    <h5>Add users to group:</h5>
-
     <mat-form-field appearance="outline" class="full-width-field" subscriptSizing="dynamic">
-      <mat-label>Users</mat-label>
+      <mat-label>Add users to group</mat-label>
       <input type="text" matInput [matAutocomplete]="auto" [formControl]="autocompleteControl" />
       <mat-autocomplete
         #auto="matAutocomplete"
@@ -35,6 +33,7 @@
       </mat-autocomplete>
     </mat-form-field>
 
+    @if (usersToAdd.size > 0) {
     <div class="users">
       @for (user of usersToAdd; track user.username) {
       <div>
@@ -54,10 +53,20 @@
       </div>
       }
     </div>
+    }
   </div>
 
   <div mat-dialog-actions align="end">
     <button mat-button (click)="onNoClick()" color="accent">Cancel</button>
-    <button mat-button (click)="onAddClick()" tabindex="2" mat-raised-button color="primary">Add group</button>
+    <button
+      mat-button
+      (click)="onAddClick()"
+      tabindex="2"
+      mat-raised-button
+      color="primary"
+      [disabled]="!groupNameForm.valid"
+    >
+      Add group
+    </button>
   </div>
 </form>

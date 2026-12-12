@@ -76,6 +76,15 @@ describe('AddRoleDialogComponent', () => {
   });
 
   describe('onAddClick', () => {
+    it('should not close the dialog when the name is empty', () => {
+      component.roleNameForm.patchValue({ name: '', description: 'No name' });
+
+      component.onAddClick();
+
+      expect(component.roleNameForm.valid).toBe(false);
+      expect(mockDialogRef.close).not.toHaveBeenCalled();
+    });
+
     it('should close dialog with form data when form is valid', () => {
       component.roleNameForm.patchValue({ name: 'Admin', description: 'Administrator role' });
 

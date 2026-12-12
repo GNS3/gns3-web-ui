@@ -12,7 +12,13 @@
  */
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Inject, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ReactiveFormsModule, UntypedFormBuilder, UntypedFormControl, UntypedFormGroup } from '@angular/forms';
+import {
+  ReactiveFormsModule,
+  UntypedFormBuilder,
+  UntypedFormControl,
+  UntypedFormGroup,
+  Validators,
+} from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogRef, MatDialogModule } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -38,7 +44,7 @@ export class AddRoleDialogComponent implements OnInit {
 
   ngOnInit(): void {
     this.roleNameForm = this.formBuilder.group({
-      name: new UntypedFormControl(),
+      name: new UntypedFormControl(null, Validators.required),
       description: new UntypedFormControl(),
     });
     this.cd.markForCheck();
