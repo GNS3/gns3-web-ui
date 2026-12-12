@@ -125,6 +125,7 @@ g.node:hover {
 
   .back-to-projects,
   .titlebar-action {
+    --mat-button-text-container-height: var(--gns3-density-control-height-sm);
     color: var(--mat-sys-on-primary);
     --mat-text-button-label-text-color: var(--mat-sys-on-primary);
   }

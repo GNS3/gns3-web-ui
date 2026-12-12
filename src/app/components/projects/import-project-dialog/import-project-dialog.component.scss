@@ -8,6 +8,7 @@
 }
 
 .file-button {
+  --mat-button-protected-container-height: var(--gns3-density-control-height-sm);
   white-space: nowrap;
   flex-shrink: 0;
 }
