@@ -113,11 +113,10 @@
                   >
                     @if (isPulling()) {
                     <mat-spinner diameter="18"></mat-spinner>
-                    <span>Pulling…</span>
                     } @else {
                     <mat-icon>cloud_download</mat-icon>
-                    <span>Pull image</span>
                     }
+                    <span>{{ isPulling() ? 'Pulling…' : 'Pull image' }}</span>
                   </button>
                 </div>
                 }
