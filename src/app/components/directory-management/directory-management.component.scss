@@ -370,12 +370,16 @@
 }
 
 .directory-management__footer-actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
   display: flex;
   justify-content: flex-end;
   gap: var(--gns3-density-space-3);
   margin-top: var(--gns3-density-space-4);
-  padding-top: var(--gns3-density-space-4);
+  padding: var(--gns3-density-space-3) var(--gns3-density-space-4);
   border-top: 1px solid var(--mat-sys-outline-variant);
+  background: var(--mat-sys-surface-container);
 }
 
 .directory-management__loading {
@@ -592,7 +596,6 @@
 
   .directory-management__footer-actions {
     margin-top: var(--gns3-density-space-3);
-    padding-top: var(--gns3-density-space-3);
   }
 
   .directory-management__unsupported-card {
