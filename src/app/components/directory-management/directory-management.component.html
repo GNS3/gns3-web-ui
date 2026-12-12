@@ -18,36 +18,6 @@
           <mat-slide-toggle [(ngModel)]="ldapSettings.enabled">
             Enable directory authentication
           </mat-slide-toggle>
-          <button
-            mat-stroked-button
-            type="button"
-            class="directory-management__button directory-management__button--secondary"
-            [disabled]="isSaving() || isTesting()"
-            (mousedown)="$event.preventDefault()"
-            (click)="discardChanges()"
-          >
-            <span>Discard</span>
-          </button>
-          <button
-            mat-flat-button
-            color="primary"
-            type="button"
-            class="directory-management__button directory-management__button--primary"
-            [disabled]="isSaving() || isTesting() || (ldapSettings.enabled && !isFormValid())"
-            (mousedown)="$event.preventDefault()"
-            (click)="save()"
-          >
-            @if (isSaving()) {
-              <mat-progress-spinner
-                diameter="16"
-                mode="indeterminate"
-                class="directory-management__spinner"
-              ></mat-progress-spinner>
-            } @else {
-              <mat-icon>save</mat-icon>
-            }
-            <span>{{ isSaving() ? 'Saving...' : 'Save Changes' }}</span>
-          </button>
         </div>
       }
     </header>
