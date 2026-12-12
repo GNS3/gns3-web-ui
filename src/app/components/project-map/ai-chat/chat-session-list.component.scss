@@ -46,7 +46,7 @@
 .gns3-chat-session-list__session {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--gns3-density-space-1);
   padding: var(--gns3-density-space-2) var(--gns3-density-space-3);
   border-radius: 8px;
   cursor: pointer;
@@ -84,7 +84,7 @@
 .gns3-chat-session-list__type-icons {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--gns3-density-space-1);
   flex-shrink: 0;
 }
 
@@ -123,7 +123,7 @@
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--gns3-density-space-1);
   min-width: 0;
 }
 
@@ -198,14 +198,14 @@
 
 .gns3-chat-session-list__no-sessions-icon {
   fill: var(--mat-sys-outline-variant);
-  margin-bottom: 12px;
+  margin-bottom: var(--gns3-density-space-3);
 }
 
 .gns3-chat-session-list__no-sessions-text {
   font-size: 14px;
   font-weight: 500;
   color: var(--mat-sys-on-surface);
-  margin: 0 0 4px 0;
+  margin: 0 0 var(--gns3-density-space-1) 0;
 }
 
 .gns3-chat-session-list__no-sessions-hint {
@@ -226,7 +226,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin-right: 12px;
+  margin-right: var(--gns3-density-space-3);
   flex-shrink: 0;
   fill: var(--mat-sys-on-surface);
 }

@@ -32,7 +32,7 @@
 .gns3-replay__window-actions {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--gns3-density-space-1);
   flex-shrink: 0;
   // The visible boundary between "title bar" and "toolbar".
   padding-left: 6px;

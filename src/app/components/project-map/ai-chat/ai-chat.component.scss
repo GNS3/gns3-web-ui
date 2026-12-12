@@ -342,8 +342,8 @@
 .gns3-ai-chat__executing-status {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 16px 0;
+  gap: var(--gns3-density-space-2);
+  padding: 6px var(--gns3-density-space-4) 0;
   font-size: 13px;
   color: var(--mat-sys-on-surface-variant);
 }
@@ -372,7 +372,7 @@
 .gns3-ai-chat__header-actions {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--gns3-density-space-1);
   flex-shrink: 0;
   padding-left: 6px;
   border-left: 1px solid var(--mat-sys-outline-variant);

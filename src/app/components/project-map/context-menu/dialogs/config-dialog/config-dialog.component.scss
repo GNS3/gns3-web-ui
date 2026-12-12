@@ -7,6 +7,6 @@
 .config-options {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 8px 0;
+  gap: var(--gns3-density-space-3);
+  padding: var(--gns3-density-space-2) 0;
 }

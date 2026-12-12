@@ -2,7 +2,7 @@
 .fault-injection-title {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--gns3-density-space-3);
 }
 
 .fault-injection-icon {
@@ -60,7 +60,7 @@
   &__label {
     font-size: 12px;
     font-weight: 500;
-    margin: 0 0 8px 0;
+    margin: 0 0 var(--gns3-density-space-2) 0;
     text-align: left;
     color: var(--mat-sys-on-surface-variant);
   }
@@ -101,7 +101,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 32px;
+  padding: var(--gns3-density-space-6);
   background: var(--mat-sys-surface-container-low);
   border-radius: 12px;
   min-height: 200px;
@@ -181,7 +181,7 @@
 .completion-title {
   font-size: 18px;
   font-weight: 500;
-  margin: 0 0 8px 0;
+  margin: 0 0 var(--gns3-density-space-2) 0;
   color: var(--mat-sys-on-surface);
 }
 
@@ -215,7 +215,7 @@
 .event {
   display: flex;
   gap: var(--gns3-density-space-3);
-  padding: 12px 16px;
+  padding: var(--gns3-density-space-3) var(--gns3-density-space-4);
   background: var(--mat-sys-surface-container-low);
   border-radius: 8px;
   border-left: 3px solid var(--mat-sys-outline);
@@ -247,7 +247,7 @@
 .event-msg {
   font-size: 14px;
   font-weight: 500;
-  margin: 0 0 4px 0;
+  margin: 0 0 var(--gns3-density-space-1) 0;
   color: var(--mat-sys-on-surface);
   word-wrap: break-word;
 }

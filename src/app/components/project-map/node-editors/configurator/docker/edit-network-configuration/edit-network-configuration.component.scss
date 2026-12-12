@@ -67,7 +67,7 @@
   width: 10px;
   height: 10px;
   flex: 0 0 auto;
-  margin-top: 4px;
+  margin-top: var(--gns3-density-space-1);
   border: 2px solid var(--mat-sys-outline-variant);
   border-radius: 50%;
   background: var(--mat-sys-surface-container-highest);
@@ -141,7 +141,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--gns3-density-card-gap);
-  padding: 12px 18px;
+  padding: var(--gns3-density-space-3) 18px;
   border-bottom: 1px solid var(--mat-sys-outline-variant);
   background: var(--mat-sys-surface-container-low);
 }
@@ -180,7 +180,7 @@
 
 .network-editor__subsection {
   h4 {
-    margin: 0 0 12px;
+    margin: 0 0 var(--gns3-density-space-3);
     font-size: 14px;
     font-weight: 650;
   }
@@ -195,7 +195,7 @@
   display: flex;
   align-items: center;
   gap: var(--gns3-density-space-3);
-  padding: 10px 12px;
+  padding: 10px var(--gns3-density-space-3);
   border-radius: 8px;
   color: var(--mat-sys-on-primary-container);
   background: var(--mat-sys-primary-container);
@@ -220,7 +220,7 @@
     width: 100%;
     min-height: 320px;
     flex: 1 1 auto;
-    padding: 16px;
+    padding: var(--gns3-density-space-4);
     resize: none;
     border: 1px solid var(--mat-sys-outline-variant);
     border-radius: 10px;

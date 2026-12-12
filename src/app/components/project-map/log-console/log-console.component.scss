@@ -34,7 +34,7 @@
   font-size: 12px;
   overflow: hidden;
   display: flex;
-  padding: 4px 8px;
+  padding: var(--gns3-density-space-1) var(--gns3-density-space-2);
   justify-content: space-between;
   background: var(--mat-sys-surface);
   flex-shrink: 0;
@@ -43,7 +43,7 @@
 .console {
   flex: 1;
   overflow-y: auto;
-  padding: 8px;
+  padding: var(--gns3-density-space-2);
   color: var(--mat-sys-on-surface);
   font-family: var(--gns3-font-code);
   font-size: 12px;
@@ -56,7 +56,7 @@
 .consoleInput {
   width: 100%;
   height: 32px;
-  padding: 4px 8px;
+  padding: var(--gns3-density-space-1) var(--gns3-density-space-2);
   display: flex;
   background: var(--mat-sys-surface);
   flex-shrink: 0;

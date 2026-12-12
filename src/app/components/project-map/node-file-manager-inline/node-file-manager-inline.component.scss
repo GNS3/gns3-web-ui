@@ -31,7 +31,7 @@
   &__title {
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: var(--gns3-density-space-1);
     font-size: 12px;
     font-weight: 500;
     color: var(--mat-sys-on-surface);
@@ -47,8 +47,8 @@
       font-size: 10px;
       color: var(--mat-sys-on-surface-variant);
       font-weight: 400;
-      margin-left: 4px;
-      padding-left: 4px;
+      margin-left: var(--gns3-density-space-1);
+      padding-left: var(--gns3-density-space-1);
       border-left: 1px solid var(--mat-sys-outline-variant);
     }
   }

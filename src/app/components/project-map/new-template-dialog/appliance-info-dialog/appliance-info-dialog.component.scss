@@ -2,15 +2,15 @@
   &__vendor-logo {
     width: 32px;
     height: 32px;
-    margin-right: 8px;
+    margin-right: var(--gns3-density-space-2);
     vertical-align: middle;
     object-fit: contain;
     border-radius: 6px;
   }
 
   &__instructions {
-    margin-top: 12px;
-    padding: 8px 12px;
+    margin-top: var(--gns3-density-space-3);
+    padding: var(--gns3-density-space-2) var(--gns3-density-space-3);
     font-size: 13px;
     white-space: pre-line;
     color: var(--mat-sys-on-surface-variant);

@@ -132,7 +132,7 @@ button.new-template-wizard__method-option--selected {
   justify-content: center;
   align-self: stretch;
   gap: var(--gns3-density-space-2);
-  margin-top: 4px;
+  margin-top: var(--gns3-density-space-1);
   white-space: nowrap;
   line-height: 1;
 
@@ -473,7 +473,7 @@ button.new-template-wizard__method-option--selected {
   align-items: center;
   align-self: flex-start;
   gap: 6px;
-  padding: 4px 10px;
+  padding: var(--gns3-density-space-1) 10px;
   border-radius: 16px;
   font-size: 12px;
   font-weight: 500;
@@ -557,7 +557,7 @@ button.new-template-wizard__method-option--selected {
 }
 
 .new-template-wizard__usage-title {
-  margin: 0 0 4px;
+  margin: 0 0 var(--gns3-density-space-1);
   color: var(--mat-sys-on-surface-variant);
   font-size: 14px;
   font-weight: 500;
@@ -603,7 +603,7 @@ button.new-template-wizard__method-option--selected {
 .new-template-wizard__docker-pull {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--gns3-density-space-1);
   inline-size: min(100%, 320px);
 }
 
@@ -715,14 +715,14 @@ button.new-template-wizard__method-option--selected {
 
 .new-template-wizard__files-footer {
   margin-top: auto;
-  padding-top: 16px;
+  padding-top: var(--gns3-density-space-4);
 }
 
 .new-template-wizard__file-options {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: var(--gns3-density-space-4);
 
   button {
     flex: 0 0 auto;
@@ -737,7 +737,7 @@ button.new-template-wizard__method-option--selected {
 
 .new-template-wizard__version-actions {
   display: flex;
-  gap: 16px;
+  gap: var(--gns3-density-space-4);
 
   .new-template-wizard__save-version {
     background-color: var(--mat-sys-primary);

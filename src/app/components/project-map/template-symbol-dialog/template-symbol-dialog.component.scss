@@ -4,7 +4,7 @@
  */
 
 .modal-form-container {
-  padding: 16px;
+  padding: var(--gns3-density-space-4);
   overflow-y: auto;
   max-height: 500px;
 }
@@ -19,7 +19,7 @@
 }
 
 .mat-radio-button ~ .mat-radio-button {
-  margin-left: 16px;
+  margin-left: var(--gns3-density-space-4);
 }
 
 .non-visible {

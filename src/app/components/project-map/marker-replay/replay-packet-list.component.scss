@@ -21,7 +21,7 @@
 
 .gns3-replay__list-cols {
   display: grid;
-  padding: 4px 10px 4px;
+  padding: var(--gns3-density-space-1) 10px var(--gns3-density-space-1);
   font-size: 9px;
   font-weight: 600;
   letter-spacing: 0.4px;
@@ -58,7 +58,7 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  padding-right: 8px;
+  padding-right: var(--gns3-density-space-2);
 }
 
 .gns3-replay__col-grip {
@@ -142,7 +142,7 @@
   text-overflow: ellipsis;
   // Inter-column breathing room (the frames grid has no gap — see the
   // separator comment above).
-  padding-right: 8px;
+  padding-right: var(--gns3-density-space-2);
 
   &--len {
     text-align: right;

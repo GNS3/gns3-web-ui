@@ -22,7 +22,7 @@
   align-items: center;
   justify-content: center;
   height: 40px;
-  padding: 0 12px;
+  padding: 0 var(--gns3-density-space-3);
   border-bottom: 1px solid var(--mat-sys-outline-variant);
   background-color: var(--mat-sys-surface-container-low);
   flex-shrink: 0;
@@ -45,7 +45,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: var(--gns3-density-space-1);
   margin: 0;
   font-size: 12px;
   font-weight: 500;
@@ -68,15 +68,15 @@
 .device-list {
   flex: 1;
   overflow-y: auto;
-  padding: 4px;
+  padding: var(--gns3-density-space-1);
 }
 
 .device-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 8px 8px;
-  margin-bottom: 4px;
+  padding: var(--gns3-density-space-2) var(--gns3-density-space-2);
+  margin-bottom: var(--gns3-density-space-1);
   border-radius: 4px;
   cursor: pointer;
   transition: background-color var(--gns3-motion-duration-standard) ease;
@@ -94,7 +94,7 @@
 .device-info {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--gns3-density-space-1);
   flex: 1;
   min-width: 0;
 }
@@ -145,7 +145,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 24px 8px;
+  padding: var(--gns3-density-space-5) var(--gns3-density-space-2);
   text-align: center;
 }
 
@@ -155,7 +155,7 @@
   height: 24px;
   color: var(--mat-sys-on-surface-variant);
   opacity: 0.4;
-  margin-bottom: 8px;
+  margin-bottom: var(--gns3-density-space-2);
 }
 
 .empty-text {

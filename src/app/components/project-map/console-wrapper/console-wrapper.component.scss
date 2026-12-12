@@ -61,8 +61,8 @@
   z-index: 901;
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 12px;
+  gap: var(--gns3-density-space-2);
+  padding: var(--gns3-density-space-2) var(--gns3-density-space-3);
   height: 48px;
   width: 180px;
   cursor: pointer;
@@ -139,7 +139,7 @@
 .console-header-actions {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--gns3-density-space-1);
   flex-shrink: 0;
   padding-left: 6px;
   border-left: 1px solid var(--mat-sys-outline-variant);

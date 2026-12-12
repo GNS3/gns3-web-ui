@@ -17,7 +17,7 @@
 .ios-configurator__slots-section {
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: var(--gns3-density-space-6);
 }
 
 .ios-configurator__slots-group {

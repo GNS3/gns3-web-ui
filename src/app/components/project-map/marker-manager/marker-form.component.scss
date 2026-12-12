@@ -3,9 +3,9 @@
 .marker-form {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  margin: 8px 0 4px;
-  padding: 8px;
+  gap: var(--gns3-density-space-1);
+  margin: var(--gns3-density-space-2) 0 var(--gns3-density-space-1);
+  padding: var(--gns3-density-space-2);
   background: var(--mat-sys-surface-container);
   border-radius: 6px;
 }
@@ -13,7 +13,7 @@
 .marker-form__row {
   display: grid;
   align-items: start;
-  gap: 16px;
+  gap: var(--gns3-density-space-4);
 }
 
 .marker-form__row--full {
@@ -30,7 +30,7 @@
 
 .marker-form__field {
   width: 100%;
-  margin-bottom: 4px;
+  margin-bottom: var(--gns3-density-space-1);
 }
 
 .marker-form__color {
@@ -43,7 +43,7 @@
 .marker-form__actions {
   display: flex;
   justify-content: flex-end;
-  gap: 8px;
+  gap: var(--gns3-density-space-2);
   align-self: start;
   margin-top: 18px;
 }

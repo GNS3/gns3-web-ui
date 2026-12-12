@@ -82,7 +82,7 @@
 
   &__panel {
     container: marker-pane / inline-size;
-    padding: 12px 16px 16px;
+    padding: var(--gns3-density-space-3) var(--gns3-density-space-4) var(--gns3-density-space-4);
   }
 
   &__single-grid,
@@ -116,11 +116,11 @@
   &__form {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: var(--gns3-density-space-1);
 
     &--inline {
-      margin: 8px 0 4px;
-      padding: 8px;
+      margin: var(--gns3-density-space-2) 0 var(--gns3-density-space-1);
+      padding: var(--gns3-density-space-2);
       background: var(--mat-sys-surface-container);
       border-radius: 6px;
     }
@@ -130,7 +130,7 @@
     font-size: 12px;
     font-weight: 600;
     color: var(--mat-sys-on-surface-variant);
-    margin-bottom: 4px;
+    margin-bottom: var(--gns3-density-space-1);
   }
 
   &__form-row {
@@ -143,11 +143,11 @@
   &__form-actions {
     display: flex;
     gap: var(--gns3-density-space-2);
-    margin-top: 4px;
+    margin-top: var(--gns3-density-space-1);
   }
 
   &__error {
-    margin: 8px 0;
+    margin: var(--gns3-density-space-2) 0;
     padding: 6px 10px;
     background: var(--mat-sys-error-container);
     color: var(--mat-sys-on-error-container);
@@ -158,9 +158,9 @@
   &__hint {
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: var(--gns3-density-space-1);
     margin-bottom: 6px;
-    padding: 4px 8px;
+    padding: var(--gns3-density-space-1) var(--gns3-density-space-2);
     background: var(--mat-sys-tertiary-container);
     color: var(--mat-sys-on-tertiary-container);
     border-radius: 4px;
@@ -174,7 +174,7 @@
   }
 
   &__empty {
-    padding: 16px 4px;
+    padding: var(--gns3-density-space-4) var(--gns3-density-space-1);
     color: var(--mat-sys-on-surface-variant);
     font-size: 12px;
   }
@@ -182,18 +182,18 @@
   &__list {
     display: flex;
     flex-direction: column;
-    gap: 4px;
-    margin-top: 8px;
+    gap: var(--gns3-density-space-1);
+    margin-top: var(--gns3-density-space-2);
 
     .marker-manager__empty {
-      padding-block: 4px;
+      padding-block: var(--gns3-density-space-1);
     }
   }
 
   &__group {
     border: 1px solid var(--mat-sys-outline-variant);
     border-radius: 6px;
-    padding: 6px 8px;
+    padding: 6px var(--gns3-density-space-2);
     background: color-mix(in srgb, var(--mat-sys-surface-container) 50%, transparent);
   }
 
@@ -201,7 +201,7 @@
     display: flex;
     align-items: center;
     gap: var(--gns3-density-space-2);
-    margin-bottom: 4px;
+    margin-bottom: var(--gns3-density-space-1);
     cursor: pointer;
   }
 
@@ -227,14 +227,14 @@
     color: var(--mat-sys-on-surface-variant);
     background: var(--mat-sys-surface-container-highest);
     border-radius: 10px;
-    padding: 1px 8px;
+    padding: 1px var(--gns3-density-space-2);
   }
 
   &__row {
     display: flex;
     align-items: center;
     gap: var(--gns3-density-space-2);
-    padding: 4px 4px;
+    padding: var(--gns3-density-space-1) var(--gns3-density-space-1);
     border-radius: 4px;
 
     &:hover {
@@ -395,13 +395,13 @@
 .gns3-replay-tags {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--gns3-density-space-1);
 
   &__row {
     display: flex;
     align-items: center;
-    gap: 8px;
-    padding: 6px 8px;
+    gap: var(--gns3-density-space-2);
+    padding: 6px var(--gns3-density-space-2);
     border-radius: 6px;
     background: var(--mat-sys-surface-container);
 
@@ -416,7 +416,7 @@
     color: var(--mat-sys-primary);
     background: var(--mat-sys-primary-container);
     border-radius: 8px;
-    padding: 2px 8px;
+    padding: 2px var(--gns3-density-space-2);
     white-space: nowrap;
   }
 
@@ -445,8 +445,8 @@
   }
 
   &__pause-panel {
-    margin: 0 8px 6px;
-    padding: 10px 12px;
+    margin: 0 var(--gns3-density-space-2) 6px;
+    padding: 10px var(--gns3-density-space-3);
     border: 1px solid var(--mat-sys-outline-variant);
     border-radius: 6px;
     background: var(--mat-sys-surface-container-low);
@@ -460,7 +460,7 @@
   }
 
   &__pause-list {
-    margin: 0 0 8px;
+    margin: 0 0 var(--gns3-density-space-2);
     padding-left: 18px;
     font-size: 11px;
     color: var(--mat-sys-on-surface-variant);
@@ -474,7 +474,7 @@
   &__pause-actions {
     display: flex;
     justify-content: flex-end;
-    gap: 8px;
+    gap: var(--gns3-density-space-2);
   }
 }
 

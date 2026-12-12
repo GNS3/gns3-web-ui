@@ -46,7 +46,7 @@
 .gns3-replay__zoom-level {
   min-width: 34px;
   height: 20px;
-  padding: 0 4px;
+  padding: 0 var(--gns3-density-space-1);
   flex-shrink: 0;
   border: none;
   border-radius: 4px;

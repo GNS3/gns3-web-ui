@@ -108,7 +108,7 @@ g.node:hover {
   right: 0;
   height: var(--gns3-project-titlebar-height);
   box-sizing: border-box;
-  padding: 0 16px;
+  padding: 0 var(--gns3-density-space-4);
   background-color: var(--mat-sys-primary);
   color: var(--mat-sys-on-primary);
   display: flex;
@@ -136,7 +136,7 @@ g.node:hover {
   .project-titlebar-actions {
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: var(--gns3-density-space-1);
     flex-shrink: 0;
   }
 
@@ -152,7 +152,7 @@ g.node:hover {
     right: 1px;
     min-width: 16px;
     height: 16px;
-    padding: 0 4px;
+    padding: 0 var(--gns3-density-space-1);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -172,8 +172,8 @@ g.node:hover {
 
   .primary-controls {
     border-right: 1px solid color-mix(in srgb, var(--mat-sys-on-primary) var(--gns3-border-opacity-medium), transparent);
-    padding-right: 16px;
-    margin-right: 16px;
+    padding-right: var(--gns3-density-space-4);
+    margin-right: var(--gns3-density-space-4);
   }
 
   .menu-button-group {
@@ -188,7 +188,7 @@ g.node:hover {
     align-items: center;
     height: 40px;
     width: 40px;
-    margin: 0 8px;
+    margin: 0 var(--gns3-density-space-2);
     border-radius: 20px;
     background: none;
     font-size: 14px;
@@ -323,7 +323,7 @@ g.node:hover {
     justify-content: center;
     align-items: center;
     border-top: 1px solid var(--mat-sys-outline-variant);
-    padding: 4px 0;
+    padding: var(--gns3-density-space-1) 0;
 
     &:first-child {
       border: none;
@@ -367,7 +367,7 @@ img {
   left: 92px;
   background: var(--mat-sys-surface);
   height: 48px;
-  padding-top: 16px;
+  padding-top: var(--gns3-density-space-4);
   transition: background-color var(--gns3-motion-duration-standard) ease;
 
   .arrow-button {
@@ -391,8 +391,8 @@ img {
   right: 0;
   background: var(--mat-sys-surface);
   height: 48px;
-  padding-top: 16px;
-  padding-bottom: 16px;
+  padding-top: var(--gns3-density-space-4);
+  padding-bottom: var(--gns3-density-space-4);
   width: 0;
   overflow: hidden;
   transition: var(--gns3-motion-duration-standard) ease;
@@ -402,10 +402,10 @@ img {
   .menu-button {
     outline: 0;
     transition: var(--gns3-motion-duration-standard) ease;
-    margin-bottom: 16px;
+    margin-bottom: var(--gns3-density-space-4);
     width: 40px;
-    margin-right: 16px;
-    margin-left: 16px;
+    margin-right: var(--gns3-density-space-4);
+    margin-left: var(--gns3-density-space-4);
     background: transparent;
     padding: 0;
     border: none;
@@ -415,7 +415,7 @@ img {
   .arrow-button {
     outline: 0;
     transition: var(--gns3-motion-duration-standard) ease;
-    margin-bottom: 16px;
+    margin-bottom: var(--gns3-density-space-4);
   }
 }
 
@@ -428,7 +428,7 @@ img {
 mat-divider.divider {
   height: 40px;
   margin-left: 1px;
-  margin-right: 8px;
+  margin-right: var(--gns3-density-space-2);
   width: 10px;
   color: var(--mat-sys-outline-variant);
 }
@@ -533,15 +533,15 @@ g.drawing_body.drawing_selected .rotation-handle-knob {
   left: 0;
   z-index: 999; // Below floating windows but above map
   display: flex;
-  gap: 8px;
+  gap: var(--gns3-density-space-2);
 
   &__icon {
     position: absolute;
     bottom: 0;
     display: flex;
     align-items: center;
-    gap: 8px;
-    padding: 8px 12px;
+    gap: var(--gns3-density-space-2);
+    padding: var(--gns3-density-space-2) var(--gns3-density-space-3);
     height: 48px;
     width: 180px;
     cursor: pointer;
@@ -601,8 +601,8 @@ g.drawing_body.drawing_selected .rotation-handle-knob {
   z-index: 3;
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 8px 16px;
+  gap: var(--gns3-density-space-3);
+  padding: var(--gns3-density-space-2) var(--gns3-density-space-4);
   border-radius: 8px;
   border: 1px solid color-mix(in srgb, var(--mat-sys-tertiary) 40%, transparent);
   background-color: color-mix(in srgb, var(--mat-sys-tertiary) 14%, var(--mat-sys-surface));
