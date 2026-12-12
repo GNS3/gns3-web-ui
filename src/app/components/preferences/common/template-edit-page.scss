@@ -292,24 +292,6 @@ button.docker-details__extra-config-btn,
   margin-top: var(--template-field-action-offset, calc((var(--gns3-density-form-field-height) - var(--gns3-density-control-height)) / 2));
 }
 
-:host-context([data-density='compact']) {
-  /* Only structural/layout changes remain here; all sizes and spacing now
-     respond automatically via the global --gns3-density-* tokens. */
-  [class$='__heading-row'] {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: var(--gns3-density-space-3);
-  }
-
-  [class$='__header-actions'] {
-    width: 100%;
-  }
-
-  [class$='__header-actions'] button {
-    flex: 1;
-  }
-}
-
 @media (max-width: 768px) {
   [class$='__symbol-row'],
   [class*='__file-row'],
