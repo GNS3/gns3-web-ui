@@ -146,11 +146,9 @@
 
 .metric-card__label,
 .metric-card__detail {
-  overflow: hidden;
   color: var(--mat-sys-on-surface-variant);
   font-size: 12px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .metric-card strong {

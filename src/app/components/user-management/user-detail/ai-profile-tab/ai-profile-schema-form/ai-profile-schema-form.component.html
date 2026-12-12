@@ -2,7 +2,7 @@
   <form [formGroup]="form" class="schema-config-form">
     <!-- Configuration Name -->
     <mat-form-field appearance="outline" subscriptSizing="dynamic" class="full-width">
-      <mat-label>Configuration Name</mat-label>
+      <mat-label>Configuration name</mat-label>
       <input matInput formControlName="name" placeholder="e.g.: my-config" />
       @if (hasError('name')) {
       <mat-error>{{ getErrorMessage('name') }}</mat-error>
@@ -12,7 +12,7 @@
 
     <!-- Provider (only schema-declared providers, plus the legacy value when editing) -->
     <mat-form-field appearance="outline" subscriptSizing="dynamic" class="full-width">
-      <mat-label>LLM Provider</mat-label>
+      <mat-label>LLM provider</mat-label>
       <mat-select [value]="selectedProvider()" (selectionChange)="onProviderChange($event.value)">
         @for (option of providerOptions(); track option.value) {
         <mat-option [value]="option.value">
@@ -188,7 +188,7 @@
     @if (hasAdvancedFields()) {
     <div class="advanced-section">
       <div class="section-header advanced-toggle">
-        <h4>Advanced Settings</h4>
+        <h4>Advanced settings</h4>
         <button mat-button type="button" (click)="toggleAdvanced()">
           <mat-icon>{{ showAdvanced() ? 'expand_less' : 'expand_more' }}</mat-icon>
           <span>{{ showAdvanced() ? 'Hide' : 'Show' }}</span>

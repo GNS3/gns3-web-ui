@@ -141,7 +141,7 @@
         <div>
           <h2>Compute resources</h2>
         </div>
-        <span class="status-panel__meta">{{ statistics()?.computes?.length ?? 0 }} computes</span>
+        <span class="status-panel__meta">{{ statistics()?.computes?.length ?? 0 }} {{ statistics()?.computes?.length === 1 ? 'compute' : 'computes' }}</span>
       </div>
 
       <div class="compute-grid">

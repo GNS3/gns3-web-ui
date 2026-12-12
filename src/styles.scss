@@ -172,6 +172,7 @@ body {
 // locally through angular.json so this baseline also works offline.
 body {
   font-family: var(--mat-sys-body-medium-font, 'Roboto'), sans-serif;
+  color: var(--mat-sys-on-surface);
   @include forms.outlined;
 }
 
@@ -676,7 +677,7 @@ html[data-density='compact'] mat-form-field:has(mat-chip-grid) .mat-mdc-form-fie
   padding-block: var(--gns3-density-space-1);
 }
 
-.mat-mdc-menu-panel:is(.context-menu-items, .interface-menu-panel, .map-settings-menu) {
+.mat-mdc-menu-panel:is(.context-menu-items, .interface-menu-panel, .map-settings-menu, .project-settings-menu) {
   --gns3-menu-item-min-height: var(--gns3-density-control-height-sm);
 
   .mat-mdc-menu-content {

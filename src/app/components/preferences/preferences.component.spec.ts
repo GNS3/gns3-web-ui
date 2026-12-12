@@ -484,7 +484,7 @@ describe('PreferencesComponent', () => {
   });
 
   it('provides readable type labels and resource summaries', () => {
-    expect(component.templateTypeLabel('ethernet_switch')).toBe('Ethernet Switch');
+    expect(component.templateTypeLabel('ethernet_switch')).toBe('Ethernet switch');
     expect(component.templateTypeLabel('custom_emulator')).toBe('Custom Emulator');
     expect(component.getResourceSummary({ ...templates[0], ram: 1024, cpus: 2, adapters: 4 } as any)).toBe(
       '1024 MB RAM · 2 CPUs · 4 adapters'

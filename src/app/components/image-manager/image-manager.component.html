@@ -2,7 +2,7 @@
   <div class="image-manager__content" [class.image-manager__content--with-details]="selectedImage()">
     <header class="image-manager__header">
       <div class="image-manager__heading">
-        <h1 class="image-manager__title">Image Manager</h1>
+        <h1 class="image-manager__title">Image manager</h1>
       </div>
 
       <div class="image-manager__buttons-bar">
@@ -17,7 +17,7 @@
           *appHasPrivilege="'Image.Allocate'"
         >
           <mat-icon>sync</mat-icon>
-          {{ syncing() ? 'Synchronizing…' : 'Sync Images' }}
+          {{ syncing() ? 'Synchronizing…' : 'Sync images' }}
         </button>
         <button
           mat-raised-button
@@ -27,7 +27,7 @@
           *appHasPrivilege="'Image.Allocate'"
         >
           <mat-icon>add</mat-icon>
-          Add Image
+          Add image
         </button>
         <button
           mat-raised-button
@@ -41,7 +41,7 @@
                icon slot. Inside @if it falls into the label and the text drops
                to the button's bottom edge. -->
           <mat-icon [class.image-manager__button-icon--spinning]="dockerPull.isPulling()">cloud_download</mat-icon>
-          {{ dockerPull.isPulling() ? 'Pulling…' : 'Pull Docker Image' }}
+          {{ dockerPull.isPulling() ? 'Pulling…' : 'Pull Docker image' }}
         </button>
         <input
           #dockerLoadInput
@@ -69,7 +69,7 @@
           *appHasPrivilege="'Image.Allocate'"
         >
           <mat-icon>done_all</mat-icon>
-          Install Images
+          Install images
         </button>
         <button
           mat-flat-button
@@ -78,7 +78,7 @@
           *appHasPrivilege="'Image.Allocate'"
         >
           <mat-icon>delete_sweep</mat-icon>
-          Prune Images
+          Prune images
         </button>
       </div>
     </header>
@@ -598,7 +598,7 @@
             *appHasPrivilege="'Image.Allocate'"
           >
             <mat-icon>delete</mat-icon>
-            Delete Image
+            Delete image
           </button>
           } @else if (isDockerRow(image)) {
           <button
@@ -608,7 +608,7 @@
             *appHasPrivilege="'Compute.Modify'"
           >
             <mat-icon>delete</mat-icon>
-            Delete Docker Image
+            Delete Docker image
           </button>
           } @else if (image.uploadStatus === 'uploading' || image.uploadStatus === 'queued') {
           <button
@@ -617,7 +617,7 @@
             (click)="cancelUpload(image)"
           >
             <mat-icon>cancel</mat-icon>
-            Cancel Upload
+            Cancel upload
           </button>
           }
         </div>

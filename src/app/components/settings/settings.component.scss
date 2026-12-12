@@ -4,6 +4,7 @@
  */
 
 @use '../../../styles/page-layout' as page;
+@use '../../../styles/buttons' as buttons;
 @use '../../../styles/settings-workspace' as workspace;
 
 :host {
@@ -32,20 +33,40 @@
 }
 
 .settings__footer {
-  @include page.page-frame(1600px, 0 var(--gns3-density-page-padding) var(--gns3-density-space-6));
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gns3-density-space-3);
+  margin-top: var(--gns3-density-space-3);
+  padding: var(--gns3-density-space-3) var(--gns3-density-space-4);
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: var(--gns3-density-radius-md);
+  background: var(--mat-sys-surface-container);
+}
+
+.settings__change-status {
+  flex: 1;
+  min-width: 0;
+}
+
+.settings__footer-actions {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
   gap: var(--gns3-density-space-3);
+  margin-inline-start: auto;
 
   button {
-    min-height: var(--gns3-density-control-height);
+    @include buttons.geometry;
   }
 }
 
 .settings__unsaved-status {
-  color: var(--mat-sys-on-surface-variant);
-  font-size: 13px;
+  color: var(--mat-sys-on-surface);
+  font-size: 14px;
+  font-weight: 500;
 }
 
 .settings__categories {
@@ -491,10 +512,6 @@
     gap: var(--gns3-density-space-3);
   }
 
-  .settings__footer {
-    padding: 0 var(--gns3-density-page-padding) var(--gns3-density-space-5);
-  }
-
   .settings__categories {
     position: static;
     padding: var(--gns3-density-space-1);
@@ -541,7 +558,12 @@
     }
   }
 
-  .settings__footer button {
-    width: 100%;
+  .settings__change-status,
+  .settings__footer-actions {
+    flex-basis: 100%;
+  }
+
+  .settings__footer-actions button {
+    flex: 1;
   }
 }

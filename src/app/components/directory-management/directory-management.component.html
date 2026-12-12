@@ -8,7 +8,7 @@
     <!-- Header -->
     <header class="directory-management__header">
       <div>
-        <h1 class="directory-management__title">Directory Authentication</h1>
+        <h1 class="directory-management__title">Directory authentication</h1>
         <p class="directory-management__subtitle">
           Configure Active Directory / LDAP identity federation and security group mapping
         </p>
@@ -16,7 +16,7 @@
       @if (isServerSupported()) {
         <div class="directory-management__header-actions">
           <mat-slide-toggle [(ngModel)]="ldapSettings.enabled">
-            Enable Directory Authentication
+            Enable directory authentication
           </mat-slide-toggle>
           <button
             mat-stroked-button
@@ -177,7 +177,7 @@
           </mat-form-field>
 
           <mat-form-field appearance="outline" class="directory-management__full-width" subscriptSizing="dynamic">
-            <mat-label>Service Account (Email, UPN, Username, or DN)</mat-label>
+            <mat-label>Service account (Email, UPN, Username, or DN)</mat-label>
             <input
               matInput
               [(ngModel)]="ldapSettings.bind_dn"
@@ -189,7 +189,7 @@
           </mat-form-field>
 
           <mat-form-field appearance="outline" class="directory-management__full-width" subscriptSizing="dynamic">
-            <mat-label>Bind Password</mat-label>
+            <mat-label>Bind password</mat-label>
             <input
               matInput
               [type]="hidePassword ? 'password' : 'text'"
@@ -214,7 +214,7 @@
           <label class="directory-management__section-label">Security &amp; Fallback</label>
           <div class="directory-management__checkbox-item">
             <mat-checkbox [(ngModel)]="ldapSettings.verify_cert">
-              Verify Certificate
+              Verify certificate
             </mat-checkbox>
             <mat-icon
               class="directory-management__info-icon"
@@ -227,7 +227,7 @@
           </div>
           <div class="directory-management__checkbox-item">
             <mat-checkbox [(ngModel)]="ldapSettings.fallback_to_local">
-              Fallback to Local Database
+              Fallback to local database
             </mat-checkbox>
             <mat-icon
               class="directory-management__info-icon"
@@ -363,7 +363,7 @@
             <mat-expansion-panel-header>
               <mat-panel-title class="directory-management__panel-title">
                 <mat-icon>settings</mat-icon>
-                <span>Advanced Settings &amp; Filters</span>
+                <span>Advanced settings &amp; filters</span>
               </mat-panel-title>
               <mat-panel-description class="directory-management__panel-desc">
                 Network timeout, CA certificate file, and query filters
@@ -586,7 +586,7 @@
         (mousedown)="$event.preventDefault()"
         (click)="discardChanges()"
       >
-        <span>Discard Changes</span>
+        <span>Discard changes</span>
       </button>
       <button
         mat-flat-button

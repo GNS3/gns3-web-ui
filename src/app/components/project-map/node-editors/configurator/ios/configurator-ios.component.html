@@ -1,5 +1,5 @@
 <div mat-dialog-title class="node-config__header">
-  <h1 class="node-config__title">Configure Node <span aria-hidden="true">—</span> IOS router {{ name }}</h1>
+  <h1 class="node-config__title">Configure node <span aria-hidden="true">—</span> IOS router {{ name }}</h1>
   <button
     mat-icon-button
     type="button"
@@ -174,18 +174,18 @@
                     <mat-form-field appearance="outline" subscriptSizing="dynamic" class="form-field">
                       <mat-label>RAM</mat-label>
                       <input matInput type="text" [value]="ram()" (input)="ram.set($event.target.value)" />
-                      <span matSuffix>MiB</span>
+                      <span matTextSuffix>MiB</span>
                     </mat-form-field>
                     <mat-form-field appearance="outline" subscriptSizing="dynamic" class="form-field">
                       <mat-label>NVRAM</mat-label>
                       <input matInput type="text" [value]="nvram()" (input)="nvram.set($event.target.value)" />
-                      <span matSuffix>MiB</span>
+                      <span matTextSuffix>MiB</span>
                     </mat-form-field>
                     @if (['c1700', 'c2600', 'c2691', 'c3600', 'c3725', 'c3745'].includes(node.properties.platform)) {
                     <mat-form-field appearance="outline" subscriptSizing="dynamic" class="form-field">
                       <mat-label>I/O memory</mat-label>
                       <input matInput type="text" [value]="iomem()" (input)="iomem.set($event.target.value)" />
-                      <span matSuffix>%</span>
+                      <span matTextSuffix>%</span>
                     </mat-form-field>
                     }
                   </div>
@@ -202,12 +202,12 @@
                     <mat-form-field appearance="outline" subscriptSizing="dynamic" class="form-field">
                       <mat-label>PCMCIA disk0</mat-label>
                       <input matInput type="text" [value]="disk0()" (input)="disk0.set($event.target.value)" />
-                      <span matSuffix>MiB</span>
+                      <span matTextSuffix>MiB</span>
                     </mat-form-field>
                     <mat-form-field appearance="outline" subscriptSizing="dynamic" class="form-field">
                       <mat-label>PCMCIA disk1</mat-label>
                       <input matInput type="text" [value]="disk1()" (input)="disk1.set($event.target.value)" />
-                      <span matSuffix>MiB</span>
+                      <span matTextSuffix>MiB</span>
                     </mat-form-field>
                     <mat-checkbox [checked]="autoDeleteDisks()" (change)="autoDeleteDisks.set($event.checked)">
                       Automatically delete NVRAM and disk files
@@ -308,12 +308,12 @@
                     <mat-form-field appearance="outline" subscriptSizing="dynamic" class="form-field">
                       <mat-label>Idlesleep</mat-label>
                       <input matInput type="text" [value]="idlesleep()" (input)="idlesleep.set($event.target.value)" />
-                      <span matSuffix>ms</span>
+                      <span matTextSuffix>ms</span>
                     </mat-form-field>
                     <mat-form-field appearance="outline" subscriptSizing="dynamic" class="form-field">
                       <mat-label>Exec area</mat-label>
                       <input matInput type="text" [value]="execArea()" (input)="execArea.set($event.target.value)" />
-                      <span matSuffix>MiB</span>
+                      <span matTextSuffix>MiB</span>
                     </mat-form-field>
                     <mat-checkbox [checked]="mmap()" (change)="mmap.set($event.checked)">
                       Enable mmap support

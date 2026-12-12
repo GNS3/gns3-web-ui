@@ -98,7 +98,11 @@ const routes: Routes = [
         resolve: { controller: ControllerResolve },
       },
       { path: 'controller/:controller_id/help', component: HelpComponent },
-      { path: 'controller/:controller_id/settings', component: SettingsComponent },
+      {
+        path: 'controller/:controller_id/settings',
+        component: SettingsComponent,
+        canDeactivate: [(component: SettingsComponent) => component.canDeactivate()],
+      },
       { path: 'controller/:controller_id/settings/console', component: ConsoleComponent },
       {
         path: 'controller/:controller_id/server-settings',
@@ -298,7 +302,7 @@ const routes: Routes = [
             data: { privileges: ['Pool.Audit'] },
           },
           {
-            path: 'ACL',
+            path: 'acl',
             component: AclManagementComponent,
             canActivate: [PrivilegeGuard],
             data: { privileges: ['ACE.Audit'] },
@@ -310,6 +314,11 @@ const routes: Routes = [
             data: { privileges: ['Server.Audit'] },
           },
         ],
+      },
+      {
+        path: 'controller/:controller_id/management/ACL',
+        redirectTo: 'controller/:controller_id/management/acl',
+        pathMatch: 'full',
       },
       {
         path: 'controller/:controller_id/management/roles/:role_id',

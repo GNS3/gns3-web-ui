@@ -151,7 +151,7 @@
           <mat-form-field appearance="outline" subscriptSizing="fixed" class="qemu-template-details__field">
             <mat-label>RAM</mat-label>
             <input matInput [value]="ram()" (input)="ram.set(+$event.target.value)" type="text" placeholder="RAM" />
-            <span matSuffix>MB</span>
+            <span matTextSuffix>MB</span>
           </mat-form-field>
           <mat-form-field appearance="outline" subscriptSizing="fixed" class="qemu-template-details__field">
             <mat-label>vCPUs</mat-label>
@@ -730,13 +730,13 @@
         <div class="qemu-template-details__subsection">
           <h4 class="qemu-template-details__subsection-title">Additional settings</h4>
           <mat-form-field appearance="outline" subscriptSizing="dynamic" class="qemu-template-details__field">
-            <mat-label>Custom Qemu binary path</mat-label>
+            <mat-label>Custom QEMU binary path</mat-label>
             <input
               matInput
               [value]="qemuPath()"
               (input)="qemuPath.set($event.target.value)"
               type="text"
-              placeholder="Custom Qemu binary path"
+              placeholder="Custom QEMU binary path"
             />
           </mat-form-field>
 

@@ -56,7 +56,7 @@
             }
           }
           @if (param.unit && param.kind !== 'select') {
-            <span matSuffix>{{ param.unit }}</span>
+            <span matTextSuffix>{{ param.unit }}</span>
           }
           <mat-error>{{ paramError(group, param) }}</mat-error>
         </mat-form-field>

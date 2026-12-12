@@ -7,3 +7,7 @@
 .docker-image-pull-dialog__field {
   width: 100%;
 }
+
+.docker-image-pull-dialog__field code {
+  color: var(--mat-sys-on-surface);
+}
