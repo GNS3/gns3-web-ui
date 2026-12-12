@@ -26,6 +26,7 @@
 
 .users-page__title {
   @include page.page-title;
+  font-size: var(--gns3-font-size-section);
 }
 
 .users-page__header-actions,

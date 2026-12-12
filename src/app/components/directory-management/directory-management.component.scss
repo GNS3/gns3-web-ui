@@ -25,6 +25,7 @@
 
 .directory-management__title {
   @include page.page-title;
+  font-size: var(--gns3-font-size-section);
 }
 
 .directory-management__subtitle {
