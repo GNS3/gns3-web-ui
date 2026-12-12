@@ -5,7 +5,7 @@
     The copy will inherit all settings from "{{ data.templateName }}".
   </p>
   <form [formGroup]="form" (ngSubmit)="submit()">
-    <mat-form-field class="form-field">
+    <mat-form-field appearance="outline" class="form-field">
       <mat-label>Template name</mat-label>
       <input matInput type="text" formControlName="templateName" cdkFocusInitial />
     </mat-form-field>

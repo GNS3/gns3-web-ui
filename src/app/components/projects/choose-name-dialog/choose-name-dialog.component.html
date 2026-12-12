@@ -2,7 +2,7 @@
 
 <div mat-dialog-content>
   <div class="gns3-form-stack">
-    <mat-form-field class="form-field" subscriptSizing="dynamic">
+    <mat-form-field appearance="outline" class="form-field" subscriptSizing="dynamic">
       <input
         matInput
         placeholder="Project name"
@@ -14,7 +14,7 @@
     </mat-form-field>
 
     @if (resourcePools().length > 0) {
-      <mat-form-field class="form-field" subscriptSizing="dynamic">
+      <mat-form-field appearance="outline" class="form-field" subscriptSizing="dynamic">
         <mat-label>Resource pool</mat-label>
         <mat-select
           [value]="selectedPoolId()"
