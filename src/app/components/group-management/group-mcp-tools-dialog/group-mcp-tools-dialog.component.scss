@@ -11,7 +11,7 @@
   }
 
   &__banner {
-    padding: 10px 14px;
+    padding: var(--gns3-density-space-2) var(--gns3-density-space-3);
     border-radius: var(--gns3-density-radius-sm);
     margin-bottom: var(--gns3-density-space-3);
     background-color: var(--mat-sys-surface-container);
@@ -31,7 +31,7 @@
     display: flex;
     align-items: flex-start;
     gap: var(--gns3-density-space-2);
-    padding: var(--gns3-density-space-2) 14px;
+    padding: var(--gns3-density-space-2) var(--gns3-density-space-3);
     border-radius: var(--gns3-density-radius-sm);
     margin-bottom: var(--gns3-density-space-3);
     background-color: var(--mat-sys-surface-container-high);
@@ -95,7 +95,7 @@
 
     &-title {
       align-self: center;
-      margin-right: 10px;
+      margin-right: var(--gns3-density-space-2);
       font-weight: 600;
       color: var(--mat-sys-on-surface);
     }
@@ -127,7 +127,7 @@
     display: grid;
     grid-template-columns: 40px 220px 1fr;
     column-gap: var(--gns3-density-space-2);
-    padding: 6px var(--gns3-density-space-2);
+    padding: var(--gns3-density-space-1) var(--gns3-density-space-2);
     border-bottom: 1px solid var(--mat-sys-outline-variant);
 
     &:last-child {
@@ -187,7 +187,7 @@
       font-size: var(--gns3-font-size-sm);
       color: var(--mat-sys-on-surface);
       overflow-wrap: anywhere;
-      padding-top: 10px;
+      padding-top: var(--gns3-density-space-2);
     }
 
     // Docstrings use significant indentation (aligned continuation lines);

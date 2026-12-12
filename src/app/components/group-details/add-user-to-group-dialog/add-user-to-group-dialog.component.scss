@@ -92,7 +92,7 @@
   font-size: var(--gns3-font-size-md);
   font-weight: 500;
   color: var(--mat-sys-on-surface);
-  margin-bottom: 2px;
+  margin-bottom: var(--gns3-density-space-0);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -141,7 +141,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--gns3-density-space-2);
-  padding: 10px 18px;
+  padding: var(--gns3-density-space-2) var(--gns3-density-space-4);
   border-top: 1px solid var(--mat-sys-outline-variant);
   background: var(--mat-sys-surface-container);
 }

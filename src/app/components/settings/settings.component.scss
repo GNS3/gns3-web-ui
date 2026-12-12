@@ -237,7 +237,7 @@
     display: flex;
     flex: 1;
     flex-direction: column;
-    gap: 2px;
+    gap: var(--gns3-density-space-0);
   }
 
   strong {
@@ -490,7 +490,7 @@
 
   mat-spinner {
     display: inline-block;
-    margin-right: 6px;
+    margin-right: var(--gns3-density-space-1);
   }
 }
 

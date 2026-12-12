@@ -14,7 +14,7 @@
 .gns3-window__header {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--gns3-density-space-1);
   padding: var(--gns3-density-space-1) var(--gns3-density-space-2);
   background: var(--mat-sys-surface-container);
   // Inner radius (outer 8px − 2px border) — the header paints the top
@@ -28,7 +28,7 @@
 .gns3-window__header-drag {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--gns3-density-space-1);
   flex: 1;
   min-width: 0; // the title ellipsizes instead of pushing the actions off
   cursor: grab;
@@ -46,6 +46,6 @@
   gap: var(--gns3-density-space-1);
   flex-shrink: 0;
   // The visible boundary between "title bar" and "toolbar".
-  padding-left: 6px;
+  padding-left: var(--gns3-density-space-1);
   border-left: 1px solid var(--mat-sys-outline-variant);
 }

@@ -70,7 +70,7 @@
 .rule-library__list {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--gns3-density-space-0);
 }
 
 .rule-library__empty {
@@ -92,7 +92,7 @@
 }
 
 .rule-library__count {
-  padding: 0 6px;
+  padding: 0 var(--gns3-density-space-1);
   border-radius: var(--gns3-density-radius-sm);
   background: var(--mat-sys-surface-container-highest);
   letter-spacing: 0;
@@ -103,7 +103,7 @@
   display: flex;
   align-items: center;
   gap: var(--gns3-density-space-2);
-  padding: var(--gns3-density-space-1) 6px;
+  padding: var(--gns3-density-space-1) var(--gns3-density-space-1);
   border: 1px solid transparent;
   border-radius: var(--gns3-density-radius-lg);
   cursor: pointer;

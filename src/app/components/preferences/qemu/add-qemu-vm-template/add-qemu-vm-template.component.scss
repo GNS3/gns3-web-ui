@@ -69,12 +69,12 @@ button.qemu-add__symbol-option--selected {
 }
 
 .qemu-add__summary {
-  margin: 20px 0 0;
+  margin: var(--gns3-density-space-4) 0 0;
 
   div {
     display: grid;
     grid-template-columns: minmax(140px, 0.35fr) 1fr;
-    gap: 20px;
+    gap: var(--gns3-density-space-4);
     padding: var(--gns3-density-space-3) 0;
     border-bottom: 1px solid var(--mat-sys-outline-variant);
   }
@@ -98,7 +98,7 @@ button.qemu-add__symbol-option--selected {
 .qemu-add__step-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--gns3-density-space-2);
   margin-left: auto;
 }
 

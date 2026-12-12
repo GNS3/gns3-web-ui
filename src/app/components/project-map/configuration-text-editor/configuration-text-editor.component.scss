@@ -15,7 +15,7 @@
   flex: 0 0 auto;
   align-items: center;
   flex-wrap: wrap;
-  gap: 2px;
+  gap: var(--gns3-density-space-0);
   padding: var(--gns3-density-space-1) var(--gns3-density-space-2);
   border-bottom: 1px solid var(--mat-sys-outline-variant);
   background: var(--mat-sys-surface-container-low);
@@ -45,13 +45,13 @@
   display: flex;
   align-items: center;
   flex: 1 1 140px;
-  gap: 6px;
+  gap: var(--gns3-density-space-1);
   min-width: 100px;
   color: var(--mat-sys-on-surface-variant);
   border: 1px solid color-mix(in srgb, var(--mat-sys-primary) 25%, var(--mat-sys-outline-variant));
   border-radius: var(--gns3-density-radius-sm);
   background: color-mix(in srgb, var(--mat-sys-primary) 6%, var(--mat-sys-surface));
-  padding-inline: 6px;
+  padding-inline: var(--gns3-density-space-1);
   &:focus-within {
     border-color: var(--mat-sys-primary);
     background: color-mix(in srgb, var(--mat-sys-primary) 10%, var(--mat-sys-surface));
@@ -59,7 +59,7 @@
   input {
     min-width: 0;
     width: 100%;
-    padding: 6px var(--gns3-density-space-1);
+    padding: var(--gns3-density-space-1) var(--gns3-density-space-1);
     border: 0;
     border-radius: var(--gns3-density-radius-xs);
     color: var(--mat-sys-on-surface);
@@ -74,7 +74,7 @@
   display: flex;
   align-items: center;
   margin-inline-start: auto;
-  padding-inline-start: 6px;
+  padding-inline-start: var(--gns3-density-space-1);
   border-inline-start: 1px solid var(--mat-sys-outline-variant);
   gap: var(--gns3-density-space-1);
   button {
@@ -116,7 +116,7 @@ textarea {
   box-sizing: border-box;
   margin: 0;
   border: 0;
-  padding: 10px var(--gns3-density-space-3);
+  padding: var(--gns3-density-space-2) var(--gns3-density-space-3);
   font: inherit;
   letter-spacing: normal;
   white-space: pre;
@@ -125,7 +125,7 @@ textarea {
 .line-gutter {
   flex: 0 0 auto;
   box-sizing: content-box;
-  padding-inline: 6px;
+  padding-inline: var(--gns3-density-space-1);
   overflow: hidden;
   border-inline-end: 1px solid var(--mat-sys-outline-variant);
   background: var(--mat-sys-surface-container-low);

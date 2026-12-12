@@ -17,7 +17,7 @@
 .management__header {
   max-width: 1600px;
   margin: 0 auto;
-  padding: var(--gns3-density-space-6) 20px var(--gns3-density-space-4);
+  padding: var(--gns3-density-space-6) var(--gns3-density-space-4) var(--gns3-density-space-4);
   animation: none;
 }
 
@@ -43,7 +43,7 @@
 .management__tab-nav {
   max-width: 1600px;
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 var(--gns3-density-space-4);
   animation: none;
 }
 
@@ -76,7 +76,7 @@
 .management__content {
   max-width: 1600px;
   margin: 0 auto;
-  padding: 0 20px 20px;
+  padding: 0 var(--gns3-density-space-4) var(--gns3-density-space-4);
   animation: none;
 }
 

@@ -51,7 +51,7 @@
     align-items: center;
     justify-content: center;
     gap: var(--gns3-density-card-gap);
-    padding: 60px 20px;
+    padding: 60px var(--gns3-density-space-4);
     color: var(--mat-sys-on-surface-variant);
     text-align: center;
 
@@ -84,7 +84,7 @@
   align-items: center;
   justify-content: center;
   gap: var(--gns3-density-card-gap);
-  padding: 40px 20px;
+  padding: 40px var(--gns3-density-space-4);
 
   .instructions {
     font-size: var(--gns3-font-size-lg);

@@ -167,7 +167,7 @@ g.node:hover {
   }
 
   .titlebar-action {
-    padding: 0 10px;
+    padding: 0 var(--gns3-density-space-2);
   }
 
   .primary-controls {
@@ -291,7 +291,7 @@ g.node:hover {
     width: 40px;
     height: 40px;
     border-radius: var(--gns3-radius-pill);
-    margin: 2px 0;
+    margin: var(--gns3-density-space-0) 0;
     transition: transform var(--gns3-motion-duration-standard) ease;
   }
 
@@ -626,7 +626,7 @@ g.drawing_body.drawing_selected .rotation-handle-knob {
   &__body {
     display: flex;
     align-items: baseline;
-    gap: 6px;
+    gap: var(--gns3-density-space-1);
     flex-wrap: wrap;
     min-width: 0;
   }

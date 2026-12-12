@@ -12,8 +12,8 @@
   z-index: 1; // above the rows scrolling underneath
   display: flex;
   align-items: center;
-  gap: 2px;
-  padding: 2px 6px 2px 10px;
+  gap: var(--gns3-density-space-0);
+  padding: var(--gns3-density-space-0) var(--gns3-density-space-1) var(--gns3-density-space-0) var(--gns3-density-space-2);
   border-bottom: 1px solid var(--mat-sys-outline-variant);
   background: var(--mat-sys-surface); // opaque — rows pass under, not through
   flex-shrink: 0;
@@ -95,7 +95,7 @@
 }
 
 .gns3-replay__tree {
-  padding: 2px 6px var(--gns3-density-space-2) 0;
+  padding: var(--gns3-density-space-0) var(--gns3-density-space-1) var(--gns3-density-space-2) 0;
 }
 
 .gns3-replay__tree-row {

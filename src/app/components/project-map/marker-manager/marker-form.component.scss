@@ -45,7 +45,7 @@
   justify-content: flex-end;
   gap: var(--gns3-density-space-2);
   align-self: start;
-  margin-top: 18px;
+  margin-top: var(--gns3-density-space-4);
 }
 
 .marker-form__submit-spinner {

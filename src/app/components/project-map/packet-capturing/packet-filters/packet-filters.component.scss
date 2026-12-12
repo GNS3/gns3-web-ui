@@ -9,7 +9,7 @@
 .packet-filters__grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--gns3-density-space-1) 20px;
+  gap: var(--gns3-density-space-1) var(--gns3-density-space-4);
 }
 
 .packet-filters__group {
@@ -62,7 +62,7 @@
 
 // Marks the advanced filters as experimental
 .packet-filters__experimental-badge {
-  padding: 2px var(--gns3-density-space-2);
+  padding: var(--gns3-density-space-0) var(--gns3-density-space-2);
   border-radius: var(--gns3-density-radius-sm);
   font: var(--mat-sys-label-small);
   color: var(--mat-sys-on-tertiary-container);

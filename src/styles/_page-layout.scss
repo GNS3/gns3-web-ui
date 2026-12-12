@@ -76,7 +76,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--gns3-density-space-2);
-  padding: 6px 14px;
+  padding: var(--gns3-density-space-1) var(--gns3-density-space-3);
   border-radius: var(--gns3-radius-pill);
   font-size: var(--gns3-font-size-sm);
   font-weight: 500;

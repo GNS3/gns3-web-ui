@@ -26,7 +26,7 @@ button.docker-image-load__button {
 .docker-image-load__progress {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--gns3-density-space-1);
   inline-size: clamp(220px, 26vw, 320px);
   flex: 0 1 auto;
 }

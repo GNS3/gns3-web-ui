@@ -4,8 +4,8 @@
   right: 0;
   bottom: 0;
   background-color: var(--mat-sys-primary-container);
-  padding-top: 10px;
-  padding-bottom: 10px;
+  padding-top: var(--gns3-density-space-2);
+  padding-bottom: var(--gns3-density-space-2);
   font-size: var(--gns3-font-size-xs);
   font-weight: bold;
   opacity: 0.8;
@@ -37,7 +37,7 @@
 
 button {
   background-color: var(--mat-sys-primary);
-  margin-top: 2px;
+  margin-top: var(--gns3-density-space-0);
   border: none;
   outline: none;
   padding: var(--gns3-density-space-1);

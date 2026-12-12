@@ -21,8 +21,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
-  padding: var(--gns3-density-space-5) 20px var(--gns3-density-space-4);
+  gap: var(--gns3-density-space-4);
+  padding: var(--gns3-density-space-5) var(--gns3-density-space-4) var(--gns3-density-space-4);
 }
 
 .help-page__title {
@@ -35,7 +35,7 @@ button.help-page__button {
 }
 
 .help-page__main {
-  padding: 0 20px var(--gns3-density-space-5);
+  padding: 0 var(--gns3-density-space-4) var(--gns3-density-space-5);
 }
 
 .help-page__overview {
@@ -43,7 +43,7 @@ button.help-page__button {
   align-items: center;
   gap: var(--gns3-density-card-gap);
   margin-bottom: var(--gns3-density-card-gap);
-  padding: var(--gns3-density-space-4) 18px;
+  padding: var(--gns3-density-space-4) var(--gns3-density-space-4);
   border: 1px solid var(--mat-sys-outline-variant);
   border-radius: var(--gns3-density-radius-xl);
   background: var(--mat-sys-surface-container);
@@ -94,7 +94,7 @@ button.help-page__button {
 
 .mat-expansion-panel-header {
   min-height: var(--gns3-density-section-header-height);
-  padding-inline: 20px;
+  padding-inline: var(--gns3-density-space-4);
   color: var(--mat-sys-on-surface);
   background: color-mix(in srgb, var(--mat-sys-primary-container) 28%, var(--mat-sys-surface));
 }
@@ -136,7 +136,7 @@ button.help-page__button {
   justify-content: space-between;
   min-height: 54px;
   gap: var(--gns3-density-card-gap);
-  padding: 10px 14px;
+  padding: var(--gns3-density-space-2) var(--gns3-density-space-3);
   color: var(--mat-sys-on-surface);
   background: var(--mat-sys-surface-container-low);
   font-size: var(--gns3-font-size-md);

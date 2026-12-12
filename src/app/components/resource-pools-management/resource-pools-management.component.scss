@@ -20,7 +20,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 20px 0;
+  padding: var(--gns3-density-space-4) 0;
   @include page.page-motion;
 }
 

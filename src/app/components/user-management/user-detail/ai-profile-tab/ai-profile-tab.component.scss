@@ -1,5 +1,5 @@
 .ai-profile-container {
-  padding: 20px;
+  padding: var(--gns3-density-space-4);
 
   .toolbar {
     display: flex;
@@ -42,7 +42,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 60px 20px;
+    padding: 60px var(--gns3-density-space-4);
 
     mat-spinner {
       margin-bottom: var(--gns3-density-space-4);
@@ -123,7 +123,7 @@
               font-size: 18px;
               width: 18px;
               height: 18px;
-              margin-right: 6px;
+              margin-right: var(--gns3-density-space-1);
               color: var(--mat-sys-secondary);
               vertical-align: middle;
             }
@@ -131,7 +131,7 @@
             .group-badge {
               display: inline-block;
               margin-left: var(--gns3-density-space-2);
-              padding: 2px 6px;
+              padding: var(--gns3-density-space-0) var(--gns3-density-space-1);
               background-color: var(--mat-sys-secondary-container);
               color: var(--mat-sys-on-secondary-container);
               border-radius: var(--gns3-density-radius-xs);
@@ -171,7 +171,7 @@
               button {
                 width: 32px;
                 height: 32px;
-                padding: 6px;
+                padding: var(--gns3-density-space-1);
                 transition: all var(--gns3-motion-duration-standard) cubic-bezier(0.4, 0, 0.2, 1);
                 border-radius: 50%;
                 display: inline-flex;
@@ -247,7 +247,7 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        padding: 60px 20px;
+        padding: 60px var(--gns3-density-space-4);
 
         .empty-icon {
           font-size: 64px;

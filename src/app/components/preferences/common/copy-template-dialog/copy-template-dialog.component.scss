@@ -5,7 +5,7 @@
  */
 
 .copy-template-dialog__hint {
-  margin: 0 0 14px;
+  margin: 0 0 var(--gns3-density-space-3);
   color: var(--mat-sys-on-surface-variant);
   font-size: var(--gns3-font-size-md);
   line-height: 1.5;

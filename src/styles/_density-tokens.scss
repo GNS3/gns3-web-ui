@@ -56,6 +56,7 @@
   --gns3-density-dialog-action-size: var(--gns3-font-size-md);
 
   /* ---- Spacing scale (gaps & padding) ---- */
+  --gns3-density-space-0: 2px;
   --gns3-density-space-1: 4px;
   --gns3-density-space-2: 8px;
   --gns3-density-space-3: 12px;
@@ -117,6 +118,7 @@ html[data-density='compact'] {
   --gns3-density-dialog-action-size: var(--gns3-font-size-md);
 
   /* ---- Spacing scale ---- */
+  --gns3-density-space-0: 2px;
   --gns3-density-space-1: 2px;
   --gns3-density-space-2: 6px;
   --gns3-density-space-3: 8px;

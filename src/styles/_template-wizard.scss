@@ -11,10 +11,10 @@
   box-sizing: border-box;
   width: calc(100% - 40px);
   max-width: 1600px;
-  margin: var(--gns3-density-space-5) auto 20px;
+  margin: var(--gns3-density-space-5) auto var(--gns3-density-space-4);
   overflow: hidden;
   border: 1px solid var(--mat-sys-outline-variant);
-  border-radius: var(--gns3-radius-pill);
+  border-radius: var(--gns3-density-radius-2xl);
   color: var(--mat-sys-on-surface);
   background: var(--mat-sys-surface);
   box-shadow: 0 16px 48px color-mix(in srgb, var(--mat-sys-shadow) 12%, transparent),
@@ -108,7 +108,7 @@
   width: 100%;
   min-height: 88px;
   height: auto;
-  padding: 14px var(--gns3-density-space-4);
+  padding: var(--gns3-density-space-3) var(--gns3-density-space-4);
   border-radius: var(--gns3-density-radius-xl);
   transition: color var(--gns3-motion-duration-standard) ease,
     background-color var(--gns3-motion-duration-standard) ease;
@@ -343,8 +343,8 @@
 .template-wizard__notice {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: var(--gns3-density-space-4) 18px;
+  gap: var(--gns3-density-space-3);
+  padding: var(--gns3-density-space-4) var(--gns3-density-space-4);
   border: 1px solid color-mix(in srgb, var(--mat-sys-primary) 28%, var(--mat-sys-outline-variant));
   border-radius: 13px;
   color: var(--mat-sys-on-surface-variant);
@@ -353,7 +353,7 @@
 }
 
 .template-wizard__notice {
-  margin-bottom: 20px;
+  margin-bottom: var(--gns3-density-space-4);
 }
 
 .template-wizard__notice mat-icon {
@@ -369,7 +369,7 @@
 }
 
 .template-wizard__section + .template-wizard__section {
-  margin-top: 18px;
+  margin-top: var(--gns3-density-space-4);
 }
 
 .template-wizard__section-title {
@@ -381,7 +381,7 @@
 }
 
 .template-wizard__section-copy {
-  margin: 6px 0 20px;
+  margin: var(--gns3-density-space-1) 0 var(--gns3-density-space-4);
   color: var(--mat-sys-on-surface-variant);
   font-family: var(--mat-sys-body-medium-font);
   font-size: var(--gns3-font-size-md);
@@ -498,7 +498,7 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 10px;
+  gap: var(--gns3-density-space-2);
   margin-left: auto;
 }
 
@@ -562,7 +562,7 @@
   box-sizing: border-box;
   width: 100%;
   min-height: 88px;
-  padding: 14px var(--gns3-density-space-4);
+  padding: var(--gns3-density-space-3) var(--gns3-density-space-4);
   border-radius: var(--gns3-density-radius-xl);
   background: color-mix(in srgb, var(--mat-sys-primary-container) 52%, transparent);
 }

@@ -6,7 +6,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 10px 0;
+  padding: var(--gns3-density-space-2) 0;
 
   &:not(:last-child) {
     border-bottom: 1px solid var(--mat-sys-outline-variant);
@@ -49,7 +49,7 @@
 .logged-user__quota {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--gns3-density-space-1);
 }
 
 .logged-user__quota-figures {

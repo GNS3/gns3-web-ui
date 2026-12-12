@@ -16,10 +16,10 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: var(--gns3-density-space-4);
   max-width: 1600px;
   margin: 0 auto;
-  padding: var(--gns3-density-space-5) 20px var(--gns3-density-space-4);
+  padding: var(--gns3-density-space-5) var(--gns3-density-space-4) var(--gns3-density-space-4);
 }
 
 .templates-page__heading,
@@ -46,7 +46,7 @@ button.templates-page__new,
 button.templates-page__manual {
   height: var(--gns3-density-control-height);
   border-radius: var(--gns3-density-radius-lg);
-  padding-inline: 18px;
+  padding-inline: var(--gns3-density-space-4);
   font-size: var(--gns3-font-size-md);
   font-weight: 500;
   letter-spacing: 0.3px;
@@ -102,7 +102,7 @@ button.templates-page__manual {
   gap: var(--gns3-density-space-1);
   max-width: 1560px;
   margin: 0 auto var(--gns3-density-space-4);
-  padding: 0 20px;
+  padding: 0 var(--gns3-density-space-4);
   border-bottom: 1px solid var(--mat-sys-outline-variant);
 }
 
@@ -139,7 +139,7 @@ button.templates-page__manual {
 
   span {
     min-width: 22px;
-    padding: 2px 6px;
+    padding: var(--gns3-density-space-0) var(--gns3-density-space-1);
     border-radius: var(--gns3-density-radius-lg);
     color: var(--mat-sys-on-surface-variant);
     background: var(--mat-sys-surface-container-high);
@@ -168,7 +168,7 @@ button.templates-page__manual {
   gap: var(--gns3-density-card-gap);
   max-width: 1600px;
   margin: 0 auto;
-  padding: 0 20px var(--gns3-density-space-2);
+  padding: 0 var(--gns3-density-space-4) var(--gns3-density-space-2);
 }
 
 .templates-page__search {
@@ -191,8 +191,8 @@ button.templates-page__manual {
 .templates-page__view-toggle {
   display: flex;
   align-items: center;
-  gap: 2px;
-  padding: var(--gns3-density-space-1) 2px;
+  gap: var(--gns3-density-space-0);
+  padding: var(--gns3-density-space-1) var(--gns3-density-space-0);
   border-radius: var(--gns3-density-radius-sm);
   background: var(--mat-sys-surface-container-high);
 }
@@ -217,10 +217,10 @@ button.templates-page__view-button--active {
 .templates-page__main {
   display: flex;
   align-items: flex-start;
-  gap: 20px;
+  gap: var(--gns3-density-space-4);
   max-width: 1600px;
   margin: 0 auto;
-  padding: 0 20px 20px;
+  padding: 0 var(--gns3-density-space-4) var(--gns3-density-space-4);
 }
 
 .templates-page__loading {
@@ -577,7 +577,7 @@ button.templates-page__action--delete {
 .templates-page__card-body {
   flex: 1;
   min-width: 0;
-  padding: 14px 0 var(--gns3-density-space-3);
+  padding: var(--gns3-density-space-3) 0 var(--gns3-density-space-3);
 
   h3 {
     display: -webkit-box;
@@ -634,7 +634,7 @@ button.templates-page__action--delete {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 6px;
+  gap: var(--gns3-density-space-1);
   overflow: visible;
   white-space: normal;
 }
@@ -710,7 +710,7 @@ button.templates-page__action--delete {
   gap: var(--gns3-density-space-3);
   min-height: 56px;
   box-sizing: border-box;
-  padding: var(--gns3-density-space-2) 10px var(--gns3-density-space-2) var(--gns3-density-space-4);
+  padding: var(--gns3-density-space-2) var(--gns3-density-space-2) var(--gns3-density-space-2) var(--gns3-density-space-4);
   border-bottom: 1px solid var(--mat-sys-outline-variant);
   background: color-mix(in srgb, var(--mat-sys-primary-container) 72%, var(--mat-sys-surface));
 
@@ -755,11 +755,11 @@ button.templates-page__action--delete {
 .templates-page__details-body {
   flex: 1;
   overflow-y: auto;
-  padding: var(--gns3-density-space-3) 20px;
+  padding: var(--gns3-density-space-3) var(--gns3-density-space-4);
 }
 
 .templates-page__description {
-  padding: 10px 0 14px;
+  padding: var(--gns3-density-space-2) 0 var(--gns3-density-space-3);
   border-bottom: 1px solid color-mix(in srgb, var(--mat-sys-outline-variant) 45%, transparent);
 
   > span {
@@ -778,7 +778,7 @@ button.templates-page__action--delete {
   // margin (8px) completes the visual inset inside the card.
   display: block;
   margin-top: var(--gns3-density-space-2);
-  padding: 2px var(--gns3-density-space-3);
+  padding: var(--gns3-density-space-0) var(--gns3-density-space-3);
   border-radius: var(--gns3-density-radius-md);
   background: var(--mat-sys-surface-container-low);
   overflow-wrap: anywhere;
@@ -860,7 +860,7 @@ button.templates-page__action--delete {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
   gap: var(--gns3-density-space-2);
-  padding: 14px var(--gns3-density-space-4) 18px;
+  padding: var(--gns3-density-space-3) var(--gns3-density-space-4) var(--gns3-density-space-4);
   border-top: 1px solid var(--mat-sys-outline-variant);
   background: color-mix(in srgb, var(--mat-sys-surface-container) 72%, transparent);
 }

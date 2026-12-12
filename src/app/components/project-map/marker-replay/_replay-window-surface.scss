@@ -51,7 +51,7 @@
 .gns3-replay__window-header {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--gns3-density-space-1);
   padding: var(--gns3-density-space-1) var(--gns3-density-space-2);
   background: var(--mat-sys-surface-container);
   // Inner radius (outer 8px − 2px border) — the header paints the top
@@ -86,7 +86,7 @@
   color: var(--mat-sys-on-surface-variant);
   background: var(--mat-sys-surface-container-high);
   border-radius: var(--gns3-density-radius-sm);
-  padding: 1px 6px;
+  padding: 1px var(--gns3-density-space-1);
   white-space: nowrap;
 }
 
@@ -95,7 +95,7 @@
   color: var(--mat-sys-on-error-container);
   background: var(--mat-sys-error-container);
   border-radius: var(--gns3-density-radius-sm);
-  padding: 1px 6px;
+  padding: 1px var(--gns3-density-space-1);
   white-space: nowrap;
 }
 

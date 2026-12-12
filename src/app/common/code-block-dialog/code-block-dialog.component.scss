@@ -28,7 +28,7 @@
   font-size: var(--gns3-font-size-xs);
   color: var(--mat-sys-primary);
   background: var(--mat-sys-primary-container);
-  padding: var(--gns3-density-space-1) 10px;
+  padding: var(--gns3-density-space-1) var(--gns3-density-space-2);
   border-radius: var(--gns3-density-radius-lg);
   font-weight: 500;
   text-transform: uppercase;
@@ -45,7 +45,7 @@
   display: block;
   background-color: var(--mat-sys-surface-container-highest);
   color: var(--mat-sys-on-surface);
-  padding: 20px;
+  padding: var(--gns3-density-space-4);
   margin: 0;
   font-size: var(--gns3-font-size-md);
   line-height: 1.6;

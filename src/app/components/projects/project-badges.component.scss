@@ -8,7 +8,7 @@
   align-items: center;
   gap: var(--gns3-density-space-1);
   margin-left: var(--gns3-density-space-2);
-  padding: 2px var(--gns3-density-space-2);
+  padding: var(--gns3-density-space-0) var(--gns3-density-space-2);
   border: none;
   border-radius: var(--gns3-radius-pill);
   font-family: inherit;
@@ -81,5 +81,5 @@
 // rendered by the projects page, so match it through :host-context).
 :host-context(.projects__card-meta) .projects__share-badge {
   margin-left: 0;
-  padding: var(--gns3-density-space-1) 10px;
+  padding: var(--gns3-density-space-1) var(--gns3-density-space-2);
 }

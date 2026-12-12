@@ -23,8 +23,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
-  padding: var(--gns3-density-space-5) 20px var(--gns3-density-space-4);
+  gap: var(--gns3-density-space-4);
+  padding: var(--gns3-density-space-5) var(--gns3-density-space-4) var(--gns3-density-space-4);
 }
 
 .controllers-page__heading,
@@ -53,7 +53,7 @@ button.controllers-page__button {
 
 .controllers-page__toolbar {
   gap: var(--gns3-density-card-gap);
-  padding: 0 20px var(--gns3-density-space-2);
+  padding: 0 var(--gns3-density-space-4) var(--gns3-density-space-2);
 }
 
 .controllers-page__search {
@@ -72,7 +72,7 @@ button.controllers-page__button {
 }
 
 .controllers-page__main {
-  padding: 0 20px 20px;
+  padding: 0 var(--gns3-density-space-4) var(--gns3-density-space-4);
 }
 
 .controllers-page__loading {
@@ -274,7 +274,7 @@ mat-header-cell .mat-sort-header-container {
 
 .controllers-page__status {
   gap: var(--gns3-density-space-2);
-  padding: var(--gns3-density-space-1) 10px;
+  padding: var(--gns3-density-space-1) var(--gns3-density-space-2);
   border: 1px solid var(--mat-sys-outline-variant);
   border-radius: var(--gns3-radius-pill);
   background: var(--mat-sys-surface-container-highest);
@@ -396,7 +396,7 @@ button.controllers-page__action--delete {
 
 .controllers-page__footer {
   justify-content: space-between;
-  padding: var(--gns3-density-space-1) 20px 20px;
+  padding: var(--gns3-density-space-1) var(--gns3-density-space-4) var(--gns3-density-space-4);
   color: var(--mat-sys-on-surface-variant);
   font-size: var(--gns3-font-size-xs);
 

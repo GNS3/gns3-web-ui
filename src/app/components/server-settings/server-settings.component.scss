@@ -103,7 +103,7 @@
   gap: var(--gns3-density-space-2);
 
   code {
-    padding: 1px 6px;
+    padding: 1px var(--gns3-density-space-1);
     background: var(--mat-sys-surface-container-highest);
     border-radius: var(--gns3-density-radius-sm);
     color: var(--mat-sys-primary);
@@ -324,7 +324,7 @@
 
 .server-settings__change-badge {
   flex-shrink: 0;
-  padding: 2px var(--gns3-density-space-2);
+  padding: var(--gns3-density-space-0) var(--gns3-density-space-2);
   border-radius: var(--gns3-density-radius-lg);
   background: var(--mat-sys-secondary-container);
   color: var(--mat-sys-on-secondary-container);
@@ -406,7 +406,7 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--gns3-density-space-0);
 }
 
 .server-settings__field-label {
@@ -521,7 +521,7 @@
 
 .server-settings__footer mat-progress-spinner {
   display: inline-block;
-  margin-right: 6px;
+  margin-right: var(--gns3-density-space-1);
 }
 
 // Medium screens: three-across rows get cramped next to the category nav —

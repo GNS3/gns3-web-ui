@@ -113,7 +113,7 @@
   overflow: hidden;
   overflow: clip;
   display: flex;
-  padding: 0 2px;
+  padding: 0 var(--gns3-density-space-0);
   justify-content: space-between;
   align-items: center;
   background: var(--mat-sys-surface);
@@ -141,7 +141,7 @@
   align-items: center;
   gap: var(--gns3-density-space-1);
   flex-shrink: 0;
-  padding-left: 6px;
+  padding-left: var(--gns3-density-space-1);
   border-left: 1px solid var(--mat-sys-outline-variant);
   cursor: default;
 }

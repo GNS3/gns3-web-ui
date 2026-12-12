@@ -21,7 +21,7 @@
 
 .gns3-replay__list-cols {
   display: grid;
-  padding: var(--gns3-density-space-1) 10px var(--gns3-density-space-1);
+  padding: var(--gns3-density-space-1) var(--gns3-density-space-2) var(--gns3-density-space-1);
   font-size: var(--gns3-font-size-xs);
   font-weight: 600;
   letter-spacing: 0.4px;
@@ -91,7 +91,7 @@
   grid-template-columns: var(--gns3-replay-cols);
   align-items: center;
   height: 22px;
-  padding: 0 10px;
+  padding: 0 var(--gns3-density-space-2);
   font-family: var(--gns3-font-code);
   font-size: var(--gns3-font-size-xs);
   // Wireshark coloring-rule DATA colors arrive as row CSS custom properties

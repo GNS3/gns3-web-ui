@@ -35,8 +35,8 @@
 .gns3-replay__header {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: var(--gns3-density-space-1) 6px var(--gns3-density-space-1) 10px;
+  gap: var(--gns3-density-space-1);
+  padding: var(--gns3-density-space-1) var(--gns3-density-space-1) var(--gns3-density-space-1) var(--gns3-density-space-2);
   background: var(--mat-sys-surface-container);
   border-bottom: 1px solid var(--mat-sys-outline-variant);
   border-radius: 6px 6px 0 0; // inner radius (outer 8px − 2px border)
@@ -63,7 +63,7 @@
   color: var(--mat-sys-on-surface-variant);
   background: var(--mat-sys-surface-container-high);
   border-radius: var(--gns3-density-radius-sm);
-  padding: 1px 6px;
+  padding: 1px var(--gns3-density-space-1);
   white-space: nowrap;
 }
 
@@ -109,8 +109,8 @@
 .gns3-replay__filterbar {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: var(--gns3-density-space-1) 10px;
+  gap: var(--gns3-density-space-1);
+  padding: var(--gns3-density-space-1) var(--gns3-density-space-2);
   border-bottom: 1px solid var(--mat-sys-outline-variant);
   flex-shrink: 0;
 }
@@ -180,10 +180,10 @@
 .gns3-replay__link-pick {
   display: flex;
   align-items: center;
-  gap: 2px;
+  gap: var(--gns3-density-space-0);
   height: 24px;
   max-width: 45%;
-  padding: 0 2px;
+  padding: 0 var(--gns3-density-space-0);
   flex-shrink: 0;
   border: none;
   border-radius: var(--gns3-density-radius-xs);
@@ -244,7 +244,7 @@
 .gns3-replay__state {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--gns3-density-space-2);
   padding: var(--gns3-density-space-4) var(--gns3-density-space-3);
   font-size: var(--gns3-font-size-xs);
   color: var(--mat-sys-on-surface-variant);
@@ -349,7 +349,7 @@
   align-items: center;
   gap: var(--gns3-density-space-2);
   width: 100%;
-  padding: 6px 10px;
+  padding: var(--gns3-density-space-1) var(--gns3-density-space-2);
   border: none;
   border-radius: var(--gns3-density-radius-xs);
   background: transparent;

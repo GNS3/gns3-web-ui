@@ -113,7 +113,7 @@
 .save-status {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--gns3-density-space-1);
   font-size: var(--gns3-font-size-sm);
   padding: var(--gns3-density-space-1) var(--gns3-density-space-3);
   border-radius: var(--gns3-density-radius-2xl);

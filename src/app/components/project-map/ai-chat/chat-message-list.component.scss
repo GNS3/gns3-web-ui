@@ -121,7 +121,7 @@
 // Message Bubble
 // =============================================
 .gns3-chat-message-list__bubble {
-  padding: 10px 14px;
+  padding: var(--gns3-density-space-2) var(--gns3-density-space-3);
   border-radius: var(--gns3-density-radius-2xl);
   position: relative;
 
@@ -184,7 +184,7 @@
     display: flex;
     align-items: center;
     gap: var(--gns3-density-space-2);
-    padding: 10px 14px;
+    padding: var(--gns3-density-space-2) var(--gns3-density-space-3);
     border-radius: var(--gns3-density-radius-sm);
   }
 }
@@ -260,7 +260,7 @@ app-markdown-viewer.gns3-chat-message-list__text {
   display: inline-flex;
   align-items: center;
   gap: var(--gns3-density-space-2);
-  padding: var(--gns3-density-space-2) 14px;
+  padding: var(--gns3-density-space-2) var(--gns3-density-space-3);
   background: var(--mat-sys-surface-container-low);
   border: 1px solid var(--mat-sys-outline-variant);
   border-radius: var(--gns3-density-radius-sm);

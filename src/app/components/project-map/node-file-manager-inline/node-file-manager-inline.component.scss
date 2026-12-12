@@ -56,7 +56,7 @@
   &__actions {
     display: flex;
     align-items: center;
-    gap: 2px;
+    gap: var(--gns3-density-space-0);
 
     .open-in-new-tab-button {
       width: 24px;

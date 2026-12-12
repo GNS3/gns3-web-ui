@@ -137,7 +137,7 @@
 // Delete mode styles
 .symbol-item {
   &.delete-mode {
-    padding: 2px;
+    padding: var(--gns3-density-space-0);
     border-radius: var(--gns3-density-radius-xs);
   }
 }

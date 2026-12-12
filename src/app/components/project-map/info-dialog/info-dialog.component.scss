@@ -89,7 +89,7 @@
   }
 
   th {
-    padding: 6px var(--gns3-density-space-4) 6px 0;
+    padding: var(--gns3-density-space-1) var(--gns3-density-space-4) var(--gns3-density-space-1) 0;
     border-bottom: 1px solid var(--mat-sys-outline-variant);
     text-align: left;
     font-size: var(--gns3-font-size-xs);
@@ -98,7 +98,7 @@
   }
 
   td {
-    padding: 6px var(--gns3-density-space-4) 6px 0;
+    padding: var(--gns3-density-space-1) var(--gns3-density-space-4) var(--gns3-density-space-1) 0;
     border-bottom: 1px solid var(--mat-sys-outline-variant);
     font-size: var(--gns3-font-size-sm);
     color: var(--mat-sys-on-surface);

@@ -22,7 +22,7 @@
   border: 1px solid var(--mat-sys-outline-variant);
   border-top: none;
   border-radius: 0 0 8px 8px;
-  padding: var(--gns3-density-space-3) 10px var(--gns3-density-space-3) 14px;
+  padding: var(--gns3-density-space-3) var(--gns3-density-space-2) var(--gns3-density-space-3) var(--gns3-density-space-3);
   min-width: 280px;
   box-shadow: 0 4px 16px color-mix(in srgb, var(--mat-sys-shadow) 28%, transparent);
 }
@@ -33,7 +33,7 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--mat-sys-on-surface-variant);
-  margin-bottom: 10px;
+  margin-bottom: var(--gns3-density-space-2);
 }
 
 .terminal-settings-panel__row {
@@ -164,7 +164,7 @@
   flex: 1;
   min-width: 0;
   height: 26px;
-  padding: 0 6px;
+  padding: 0 var(--gns3-density-space-1);
   font-size: var(--gns3-font-size-xs);
   color: var(--mat-sys-on-surface);
   background: var(--mat-sys-surface-container);
