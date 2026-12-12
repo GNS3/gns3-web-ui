@@ -444,7 +444,7 @@
   margin-top: var(--gns3-density-space-2);
 
   // Keep long-chip remove targets inside the field at either density.
-  padding-inline: 16px;
+  padding-inline: var(--gns3-density-space-4);
 
   &--empty {
     display: none;

@@ -61,7 +61,7 @@
   }
 
   &__empty {
-    padding: 32px;
+    padding: var(--gns3-density-space-6);
     text-align: center;
     color: var(--mat-sys-on-surface-variant);
   }

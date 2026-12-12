@@ -19,7 +19,7 @@
 .distribution-tasks {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--gns3-density-space-2);
   align-items: flex-end;
   max-height: 70vh;
   overflow-y: auto;
@@ -30,21 +30,21 @@
   box-sizing: border-box;
   width: 320px;
   max-width: calc(100vw - 32px);
-  padding: 8px 12px;
+  padding: var(--gns3-density-space-2) var(--gns3-density-space-3);
   border: 1px solid var(--mat-sys-outline-variant);
   border-radius: var(--gns3-density-radius-sm);
   background-color: var(--mat-sys-surface-container-high);
   color: var(--mat-sys-on-surface);
 
   mat-progress-bar {
-    margin-top: 8px;
+    margin-top: var(--gns3-density-space-2);
   }
 }
 
 .distribution-tasks__header {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--gns3-density-space-2);
   cursor: pointer;
 }
 
@@ -65,7 +65,7 @@
 .distribution-tasks__cancel {
   flex: 0 0 auto;
   height: 24px;
-  padding: 0 8px;
+  padding: 0 var(--gns3-density-space-2);
   border: 1px solid var(--mat-sys-outline-variant);
   border-radius: var(--gns3-density-radius-sm);
   background-color: transparent;
@@ -114,31 +114,31 @@
 }
 
 .distribution-tasks__job-error {
-  margin-top: 8px;
+  margin-top: var(--gns3-density-space-2);
   color: var(--mat-sys-error);
 }
 
 .distribution-tasks__expired {
-  margin-top: 8px;
+  margin-top: var(--gns3-density-space-2);
   color: var(--mat-sys-on-surface-variant);
 }
 
 .distribution-tasks__cancelling {
-  margin-top: 8px;
+  margin-top: var(--gns3-density-space-2);
   color: var(--mat-sys-on-surface-variant);
 }
 
 .distribution-tasks__results {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  margin-top: 8px;
+  gap: var(--gns3-density-space-1);
+  margin-top: var(--gns3-density-space-2);
 }
 
 .distribution-tasks__result {
   display: flex;
   align-items: baseline;
-  gap: 8px;
+  gap: var(--gns3-density-space-2);
   min-width: 0;
 
   mat-icon {

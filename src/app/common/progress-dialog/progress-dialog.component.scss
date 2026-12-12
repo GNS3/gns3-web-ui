@@ -2,7 +2,7 @@
   display: flex;
   align-items: center;
   gap: 20px;
-  padding: 8px 0 16px;
+  padding: var(--gns3-density-space-2) 0 var(--gns3-density-space-4);
 }
 
 .progress-dialog__text {

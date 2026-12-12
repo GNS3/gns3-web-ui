@@ -17,14 +17,14 @@
   &__settings {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    gap: var(--gns3-density-space-3);
   }
 
   &__options {
     display: flex;
-    margin-top: 16px;
+    margin-top: var(--gns3-density-space-4);
     flex-direction: column;
-    gap: 8px;
+    gap: var(--gns3-density-space-2);
   }
 }
 

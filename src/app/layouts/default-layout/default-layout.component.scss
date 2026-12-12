@@ -47,7 +47,7 @@
   gap: 10px;
   padding: 0 20px;
   border-bottom: 1px solid var(--mat-sys-outline-variant);
-  margin-bottom: 8px;
+  margin-bottom: var(--gns3-density-space-2);
 }
 
 .sidebar__brand-icon {
@@ -57,7 +57,7 @@
   box-sizing: border-box;
   width: 32px;
   height: 32px;
-  padding: 4px;
+  padding: var(--gns3-density-space-1);
   border-radius: 10px;
   color: var(--mat-sys-on-primary);
   background: var(--mat-sys-primary);
@@ -77,11 +77,11 @@
   letter-spacing: 0.5px;
   color: var(--mat-sys-on-surface-variant);
   opacity: 0.6;
-  padding: 12px 20px 6px;
+  padding: var(--gns3-density-space-3) 20px 6px;
 }
 
 .sidebar__nav {
-  padding: 0 8px;
+  padding: 0 var(--gns3-density-space-2);
 }
 
 .sidebar__nav-item {
@@ -112,14 +112,14 @@
 
   mat-icon {
     color: var(--mat-sys-on-surface-variant);
-    margin-right: 4px;
+    margin-right: var(--gns3-density-space-1);
   }
 }
 
 .sidebar__divider {
   height: 1px;
   background: var(--mat-sys-outline-variant);
-  margin: 12px 20px;
+  margin: var(--gns3-density-space-3) 20px;
   opacity: 0.5;
 }
 
@@ -190,7 +190,7 @@
   gap: 6px;
   font-size: 16px;
   font-weight: 600;
-  margin: 0 16px 0 4px;
+  margin: 0 var(--gns3-density-space-4) 0 var(--gns3-density-space-1);
   color: var(--mat-sys-on-primary);
   letter-spacing: -0.3px;
 }
@@ -207,7 +207,7 @@
 .toolbar__account {
   min-width: 0;
   height: 52px;
-  padding: 4px 8px;
+  padding: var(--gns3-density-space-1) var(--gns3-density-space-2);
   border-radius: 12px;
   color: var(--mat-sys-on-primary);
   --mat-text-button-label-text-color: var(--mat-sys-on-primary);
@@ -233,7 +233,7 @@
   right: 1px;
   min-width: 16px;
   height: 16px;
-  padding: 0 4px;
+  padding: 0 var(--gns3-density-space-1);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -273,7 +273,7 @@
   display: inline-block;
   max-width: 160px;
   overflow: hidden;
-  margin-left: 8px;
+  margin-left: var(--gns3-density-space-2);
   font-size: 14px;
   font-weight: 600;
   line-height: 36px;
@@ -284,7 +284,7 @@
 }
 
 .toolbar__account-arrow {
-  margin-left: 4px;
+  margin-left: var(--gns3-density-space-1);
   color: var(--mat-sys-on-primary);
   vertical-align: middle;
 }

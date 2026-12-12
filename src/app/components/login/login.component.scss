@@ -31,8 +31,8 @@
   align-items: center;
   justify-content: center;
   flex-direction: column;
-  gap: 24px;
-  padding: 32px 24px;
+  gap: var(--gns3-density-space-5);
+  padding: var(--gns3-density-space-6) var(--gns3-density-space-5);
 }
 
 .login-card {
@@ -41,7 +41,7 @@
   box-sizing: border-box;
   flex-direction: column;
   gap: 22px;
-  padding: 32px;
+  padding: var(--gns3-density-space-6);
   border-color: var(--mat-sys-outline-variant);
   border-radius: 20px;
   background: color-mix(in srgb, var(--mat-sys-surface-container-low) 94%, transparent);
@@ -89,7 +89,7 @@
   span {
     display: block;
     overflow: hidden;
-    margin-top: 4px;
+    margin-top: var(--gns3-density-space-1);
     color: var(--mat-sys-on-surface-variant);
     font-size: 13px;
     text-overflow: ellipsis;
@@ -101,8 +101,8 @@
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  gap: 12px;
-  padding: 12px 14px;
+  gap: var(--gns3-density-space-3);
+  padding: var(--gns3-density-space-3) 14px;
   border: 1px solid var(--mat-sys-outline-variant);
   border-radius: 12px;
   background: var(--mat-sys-surface-container);
@@ -148,7 +148,7 @@
 }
 
 .login-card__field-icon {
-  margin-right: 8px;
+  margin-right: var(--gns3-density-space-2);
   color: var(--mat-sys-on-surface-variant);
 }
 
@@ -159,8 +159,8 @@
 .login-card__caps-lock-warning {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 10px;
+  gap: var(--gns3-density-space-2);
+  padding: var(--gns3-density-space-2) 10px;
   border-radius: 8px;
   color: var(--custom-mat-sys-on-warning-container);
   background: var(--custom-mat-sys-warning-container);
@@ -183,7 +183,7 @@
   font-weight: 600;
 
   .login-card__spinner {
-    margin-right: 8px;
+    margin-right: var(--gns3-density-space-2);
   }
 }
 
@@ -194,7 +194,7 @@
   align-items: center;
   justify-content: center;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--gns3-density-space-4);
   margin: 0;
   padding: 0;
   color: var(--mat-sys-on-surface-variant);
@@ -204,7 +204,7 @@
 .login-page__social {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--gns3-density-space-3);
 
   a {
     color: var(--mat-sys-on-surface-variant);

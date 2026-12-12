@@ -23,7 +23,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  padding: 24px 20px 16px;
+  padding: var(--gns3-density-space-5) 20px var(--gns3-density-space-4);
 }
 
 .computes-page__heading {
@@ -53,7 +53,7 @@ button.computes-page__button {
 
 .computes-page__toolbar {
   gap: var(--gns3-density-card-gap);
-  padding: 0 20px 8px;
+  padding: 0 20px var(--gns3-density-space-2);
 }
 
 .computes-page__search {
@@ -66,7 +66,7 @@ button.computes-page__button {
 }
 
 .computes-page__main {
-  padding: 0 20px 24px;
+  padding: 0 20px var(--gns3-density-space-5);
 }
 
 .computes-page__summary {
@@ -81,7 +81,7 @@ button.computes-page__button {
   align-items: center;
   min-width: 0;
   gap: var(--gns3-density-space-3);
-  padding: 14px 16px;
+  padding: 14px var(--gns3-density-space-4);
   border: 1px solid var(--mat-sys-outline-variant);
   border-radius: 14px;
   color: var(--mat-sys-on-surface-variant);
@@ -207,7 +207,7 @@ mat-header-cell {
 
 .computes-page mat-cell.mat-mdc-cell,
 .computes-page mat-header-cell.mat-mdc-header-cell {
-  padding-inline: 8px;
+  padding-inline: var(--gns3-density-space-2);
 }
 
 .mat-column-name {
@@ -307,7 +307,7 @@ mat-header-cell {
   align-items: center;
   width: fit-content;
   gap: var(--gns3-density-space-2);
-  padding: 4px 10px;
+  padding: var(--gns3-density-space-1) 10px;
   border: 1px solid var(--mat-sys-error);
   border-radius: 18px;
   color: var(--mat-sys-on-error-container);
@@ -352,7 +352,7 @@ mat-header-cell {
   span {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    gap: var(--gns3-density-space-1);
     font-size: 12px;
   }
 
@@ -372,7 +372,7 @@ mat-header-cell {
 }
 
 .computes-page__actions-cell {
-  gap: 4px;
+  gap: var(--gns3-density-space-1);
 }
 
 button.computes-page__action {
@@ -409,7 +409,7 @@ button.computes-page__action--disconnect {
   align-items: center;
   justify-content: center;
   min-height: 260px;
-  padding: 32px;
+  padding: var(--gns3-density-space-6);
   color: var(--mat-sys-on-surface-variant);
   text-align: center;
 
@@ -421,13 +421,13 @@ button.computes-page__action--disconnect {
   }
 
   h3 {
-    margin: 12px 0 0;
+    margin: var(--gns3-density-space-3) 0 0;
     color: var(--mat-sys-on-surface);
     font-size: 17px;
   }
 
   p {
-    margin: 4px 0 16px;
+    margin: var(--gns3-density-space-1) 0 var(--gns3-density-space-4);
     font-size: 14px;
   }
 }

@@ -6,7 +6,7 @@
 .code-block-dialog__title {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--gns3-density-space-3);
 }
 
 .code-block-dialog__icon {
@@ -28,7 +28,7 @@
   font-size: 11px;
   color: var(--mat-sys-primary);
   background: var(--mat-sys-primary-container);
-  padding: 4px 10px;
+  padding: var(--gns3-density-space-1) 10px;
   border-radius: 12px;
   font-weight: 500;
   text-transform: uppercase;
@@ -62,7 +62,7 @@
 .code-block-dialog__close-btn {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--gns3-density-space-2);
   color: var(--mat-sys-on-surface-variant);
   font-weight: 500;
 

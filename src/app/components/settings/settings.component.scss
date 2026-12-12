@@ -180,7 +180,7 @@
 .settings__section-heading,
 .settings__action-card {
   h3 {
-    margin: 0 0 4px;
+    margin: 0 0 var(--gns3-density-space-1);
     @include workspace.setting-title;
   }
 
@@ -456,7 +456,7 @@
   font-size: 11px;
 
   code {
-    padding: 1px 4px;
+    padding: 1px var(--gns3-density-space-1);
     background: var(--mat-sys-surface-container-high);
     border-radius: var(--gns3-density-radius-sm);
     color: var(--mat-sys-primary);

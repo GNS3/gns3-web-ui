@@ -24,7 +24,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  padding: 24px 20px 16px;
+  padding: var(--gns3-density-space-5) 20px var(--gns3-density-space-4);
 }
 
 .controllers-page__heading,
@@ -53,7 +53,7 @@ button.controllers-page__button {
 
 .controllers-page__toolbar {
   gap: var(--gns3-density-card-gap);
-  padding: 0 20px 8px;
+  padding: 0 20px var(--gns3-density-space-2);
 }
 
 .controllers-page__search {
@@ -274,7 +274,7 @@ mat-header-cell .mat-sort-header-container {
 
 .controllers-page__status {
   gap: var(--gns3-density-space-2);
-  padding: 4px 10px;
+  padding: var(--gns3-density-space-1) 10px;
   border: 1px solid var(--mat-sys-outline-variant);
   border-radius: 18px;
   background: var(--mat-sys-surface-container-highest);
@@ -302,7 +302,7 @@ mat-header-cell .mat-sort-header-container {
 
 .controllers-page__location {
   gap: var(--gns3-density-space-2);
-  padding: 4px 8px;
+  padding: var(--gns3-density-space-1) var(--gns3-density-space-2);
   border-radius: 16px;
   color: var(--mat-sys-secondary);
   background: color-mix(in srgb, var(--mat-sys-secondary) 10%, transparent);
@@ -320,7 +320,7 @@ mat-header-cell .mat-sort-header-container {
 }
 
 .controllers-page__actions-cell {
-  gap: 4px;
+  gap: var(--gns3-density-space-1);
 }
 
 button.controllers-page__action {
@@ -354,7 +354,7 @@ button.controllers-page__action--delete {
   display: flex;
   align-items: center;
   min-height: var(--mat-table-footer-container-height);
-  padding: 0 12px;
+  padding: 0 var(--gns3-density-space-3);
   border-top: 1px solid var(--mat-sys-outline-variant);
   background: color-mix(in srgb, var(--mat-sys-primary-container) 20%, var(--mat-sys-surface-container));
 
@@ -371,7 +371,7 @@ button.controllers-page__action--delete {
   align-items: center;
   justify-content: center;
   min-height: 240px;
-  padding: 32px;
+  padding: var(--gns3-density-space-6);
   color: var(--mat-sys-on-surface-variant);
   text-align: center;
 
@@ -383,20 +383,20 @@ button.controllers-page__action--delete {
   }
 
   h3 {
-    margin: 12px 0 0;
+    margin: var(--gns3-density-space-3) 0 0;
     color: var(--mat-sys-on-surface);
     font-size: 17px;
   }
 
   p {
-    margin: 4px 0 16px;
+    margin: var(--gns3-density-space-1) 0 var(--gns3-density-space-4);
     font-size: 14px;
   }
 }
 
 .controllers-page__footer {
   justify-content: space-between;
-  padding: 4px 20px 20px;
+  padding: var(--gns3-density-space-1) 20px 20px;
   color: var(--mat-sys-on-surface-variant);
   font-size: 12px;
 

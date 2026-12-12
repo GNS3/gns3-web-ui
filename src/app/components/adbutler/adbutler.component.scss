@@ -17,7 +17,7 @@
 }
 
 .adBody {
-  padding-right: 16px;
+  padding-right: var(--gns3-density-space-4);
 }
 
 .close-button {
@@ -40,12 +40,12 @@ button {
   margin-top: 2px;
   border: none;
   outline: none;
-  padding: 4px;
+  padding: var(--gns3-density-space-1);
   color: var(--mat-sys-on-primary);
   font-weight: bold;
   font-size: 11px;
-  padding-right: 16px;
-  padding-left: 16px;
+  padding-right: var(--gns3-density-space-4);
+  padding-left: var(--gns3-density-space-4);
   border-radius: 6px;
 
   a {

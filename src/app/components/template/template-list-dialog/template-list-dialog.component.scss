@@ -75,7 +75,7 @@
   /* Align the header text with the 16px content inset instead of the
      Material default 24px. */
   mat-expansion-panel-header {
-    padding: 0 16px;
+    padding: 0 var(--gns3-density-space-4);
   }
 }
 
