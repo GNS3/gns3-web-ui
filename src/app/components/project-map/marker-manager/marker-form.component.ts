@@ -60,7 +60,7 @@ export const MARKER_CAPTURE_AUTO = 'auto';
       <app-bpf-presets [expression]="form().get('bpf')?.value || ''"
         (expressionChange)="form().get('bpf')?.setValue($event)" />
       <div class="marker-form__row marker-form__row--full">
-        <mat-form-field class="marker-form__field">
+        <mat-form-field appearance="outline" class="marker-form__field">
           <mat-label>BPF expression</mat-label>
           <textarea
             matInput
@@ -77,7 +77,7 @@ export const MARKER_CAPTURE_AUTO = 'auto';
         </mat-form-field>
       </div>
       <div class="marker-form__row marker-form__row--identity">
-        <mat-form-field class="marker-form__field">
+        <mat-form-field appearance="outline" class="marker-form__field">
           <mat-label>Name</mat-label>
           <input matInput formControlName="name" placeholder="my-filter" />
           @if (form().get('name')?.hasError('required')) {
@@ -86,7 +86,7 @@ export const MARKER_CAPTURE_AUTO = 'auto';
             <mat-error>Name cannot start with "global"</mat-error>
           }
         </mat-form-field>
-        <mat-form-field class="marker-form__field">
+        <mat-form-field appearance="outline" class="marker-form__field">
           <mat-label>Capture node</mat-label>
           <mat-select formControlName="capture_node_id">
             <mat-option [value]="captureAuto">Auto</mat-option>
@@ -95,7 +95,7 @@ export const MARKER_CAPTURE_AUTO = 'auto';
             }
           </mat-select>
         </mat-form-field>
-        <mat-form-field class="marker-form__field">
+        <mat-form-field appearance="outline" class="marker-form__field">
           <mat-label>Direction</mat-label>
           <mat-select formControlName="direction">
             <mat-option value="both">Both</mat-option>
@@ -104,7 +104,7 @@ export const MARKER_CAPTURE_AUTO = 'auto';
           </mat-select>
         </mat-form-field>
         @if (isSerial()) {
-          <mat-form-field class="marker-form__field">
+          <mat-form-field appearance="outline" class="marker-form__field">
             <mat-label>Serial encapsulation</mat-label>
             <mat-select formControlName="data_link_type" matTooltip="WAN encapsulation (matches the router's IOS setting)">
               @for (dlt of dataLinkOptions(); track dlt.value) {
@@ -115,7 +115,7 @@ export const MARKER_CAPTURE_AUTO = 'auto';
         }
       </div>
       <div class="marker-form__row marker-form__row--style">
-        <mat-form-field class="marker-form__field">
+        <mat-form-field appearance="outline" class="marker-form__field">
           <mat-label>Highlight ms</mat-label>
           <input matInput type="number" formControlName="highlight_duration" placeholder="500" />
           @if (form().get('highlight_duration')?.hasError('required')) {
@@ -125,11 +125,11 @@ export const MARKER_CAPTURE_AUTO = 'auto';
             <mat-error>Must be ≥ 1</mat-error>
           }
         </mat-form-field>
-        <mat-form-field class="marker-form__field">
+        <mat-form-field appearance="outline" class="marker-form__field">
           <mat-label>Color</mat-label>
           <input matInput type="color" formControlName="color" class="marker-form__color" />
         </mat-form-field>
-        <mat-form-field class="marker-form__field">
+        <mat-form-field appearance="outline" class="marker-form__field">
           <mat-label>Tag</mat-label>
           <input matInput type="number" formControlName="tag" placeholder="—" />
         </mat-form-field>

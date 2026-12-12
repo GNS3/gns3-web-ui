@@ -16,7 +16,7 @@
   <div class="resource-pool-details__content">
     <div class="resource-pool-details__details">
       <form [formGroup]="editPoolForm" (ngSubmit)="onUpdate()">
-        <mat-form-field class="resource-pool-details__form-field">
+        <mat-form-field appearance="outline" class="resource-pool-details__form-field">
           <mat-label>Resource pool name</mat-label>
           <input matInput type="text" formControlName="poolname" />
         </mat-form-field>

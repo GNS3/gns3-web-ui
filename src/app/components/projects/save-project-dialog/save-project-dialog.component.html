@@ -1,7 +1,7 @@
 <h1 mat-dialog-title>Save project as</h1>
 <div mat-dialog-content>
   <div class="gns3-form-stack">
-    <mat-form-field class="file-name-form-field" subscriptSizing="dynamic">
+    <mat-form-field appearance="outline" class="file-name-form-field" subscriptSizing="dynamic">
       <mat-label>Project name</mat-label>
       <input
         matInput
@@ -25,7 +25,7 @@
     </mat-form-field>
 
     @if (resourcePools().length > 0) {
-      <mat-form-field class="file-name-form-field" subscriptSizing="dynamic">
+      <mat-form-field appearance="outline" class="file-name-form-field" subscriptSizing="dynamic">
         <mat-label>Resource pool</mat-label>
         <mat-select
           [value]="selectedPoolId()"
