@@ -14,7 +14,7 @@
 .settings__header {
   @include page.page-frame(
     1600px,
-    var(--gns3-density-space-6) var(--gns3-density-page-padding) var(--gns3-density-space-4)
+    var(--gns3-density-space-6) var(--gns3-density-space-4) var(--gns3-density-space-4)
   );
   @include page.page-motion;
 }
@@ -24,7 +24,7 @@
 }
 
 .settings__layout {
-  @include page.page-frame(1600px, 0 var(--gns3-density-page-padding) var(--gns3-density-space-6));
+  @include page.page-frame(1600px, 0 var(--gns3-density-space-4) var(--gns3-density-space-6));
   @include page.page-motion(50ms);
   display: grid;
   grid-template-columns: 228px minmax(0, 1fr);
