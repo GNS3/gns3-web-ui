@@ -18,7 +18,7 @@
 }
 
 // Multiline variant: preserves \n in the tooltip message (list of names etc.)
-.mat-tooltip.custom-tooltip--multiline {
+.mat-mdc-tooltip.custom-tooltip--multiline .mdc-tooltip__surface {
   white-space: pre-line;
   max-width: 260px;
 }
