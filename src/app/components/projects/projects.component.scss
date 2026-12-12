@@ -24,7 +24,7 @@
   justify-content: space-between;
   max-width: 1600px;
   margin: 0 auto;
-  padding: 24px 20px 16px;
+  padding: var(--gns3-density-space-5) 20px var(--gns3-density-space-4);
   @include page.page-motion;
 }
 
@@ -50,7 +50,7 @@
 
 .projects__button {
   @include buttons.geometry;
-  margin: 12px 0;
+  margin: var(--gns3-density-space-3) 0;
 }
 
 /* =============================================
@@ -65,7 +65,7 @@
   );
   max-width: 1600px;
   margin: 0 auto;
-  padding: 0 20px 8px;
+  padding: 0 20px var(--gns3-density-space-2);
   @include page.page-motion;
 }
 
@@ -78,7 +78,7 @@
   display: flex;
   align-items: center;
   gap: 2px;
-  padding: 4px 2px;
+  padding: var(--gns3-density-space-1) 2px;
   background: var(--mat-sys-surface-container-high);
   border-radius: 8px;
 }
@@ -217,7 +217,7 @@ mat-cell {
 .mat-column-select {
   @include buttons.action-column(1);
   justify-content: center;
-  padding-left: 8px;
+  padding-left: var(--gns3-density-space-2);
 }
 
 // Name column - left align, wider
@@ -285,7 +285,7 @@ mat-cell {
   display: inline-flex;
   align-items: center;
   gap: var(--gns3-density-space-2);
-  padding: 4px 10px;
+  padding: var(--gns3-density-space-1) 10px;
   border-radius: 20px;
   font-size: 12px;
   font-weight: 600;
@@ -359,7 +359,7 @@ mat-cell {
   min-height: var(--mat-table-footer-container-height);
   display: flex;
   align-items: center;
-  padding: 0 12px;
+  padding: 0 var(--gns3-density-space-3);
   border-top: 1px solid var(--mat-sys-outline-variant);
   background: color-mix(in srgb, var(--mat-sys-primary-container) 20%, var(--mat-sys-surface-container));
 }
@@ -430,15 +430,15 @@ mat-cell {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 8px;
+  gap: var(--gns3-density-space-2);
+  margin-top: var(--gns3-density-space-2);
 }
 
 .projects__card-status {
   display: inline-flex;
   align-items: center;
   gap: var(--gns3-density-space-2);
-  padding: 4px 10px;
+  padding: var(--gns3-density-space-1) 10px;
   border-radius: 20px;
   font-size: 12px;
   font-weight: 600;
@@ -497,7 +497,7 @@ mat-cell {
 }
 
 .projects__card-owner {
-  margin: 4px 0 0;
+  margin: var(--gns3-density-space-1) 0 0;
   font-size: 13px;
   color: var(--mat-sys-on-surface-variant);
   overflow: hidden;
@@ -510,7 +510,7 @@ mat-cell {
   display: flex;
   align-items: center;
   gap: var(--gns3-action-gap);
-  padding-top: 8px;
+  padding-top: var(--gns3-density-space-2);
   border-top: 1px solid color-mix(in srgb, var(--mat-sys-outline-variant) 40%, transparent);
 }
 
@@ -521,12 +521,12 @@ mat-cell {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 48px 24px;
+  padding: 48px var(--gns3-density-space-5);
   color: var(--mat-sys-on-surface-variant);
   text-align: center;
 
   p {
-    margin: 8px 0 0;
+    margin: var(--gns3-density-space-2) 0 0;
     font-size: 15px;
   }
 }
@@ -605,7 +605,7 @@ mat-cell {
   align-items: center;
   justify-content: space-between;
   gap: var(--gns3-density-space-3);
-  padding: 8px 12px 8px 20px;
+  padding: var(--gns3-density-space-2) var(--gns3-density-space-3) var(--gns3-density-space-2) 20px;
   background: color-mix(in srgb, var(--mat-sys-primary-container) 72%, var(--mat-sys-surface));
   border-bottom: 1px solid var(--mat-sys-outline-variant);
 }
@@ -635,7 +635,7 @@ mat-cell {
 }
 
 .projects__details-body {
-  padding: 12px 20px;
+  padding: var(--gns3-density-space-3) 20px;
   overflow-y: auto;
   flex: 1;
   display: flex;
@@ -699,7 +699,7 @@ mat-cell {
 /* Details action buttons — single centered icon row; tooltips carry the
    labels (five text buttons overflow the panel width) */
 .projects__details-actions {
-  padding: 12px 20px 16px;
+  padding: var(--gns3-density-space-3) 20px var(--gns3-density-space-4);
   border-top: 1px solid var(--mat-sys-outline-variant);
   background: color-mix(in srgb, var(--mat-sys-surface-container) 72%, transparent);
   display: flex;
@@ -764,7 +764,7 @@ mat-cell {
 .projects__footer {
   max-width: 1600px;
   margin: 0 auto;
-  padding: 24px 20px;
+  padding: var(--gns3-density-space-5) 20px;
   color: var(--mat-sys-on-surface-variant);
   font-size: 14px;
   opacity: 0.7;

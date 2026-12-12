@@ -19,7 +19,7 @@
   justify-content: space-between;
   max-width: 1600px;
   margin: 0 auto;
-  padding: 24px 20px 16px;
+  padding: var(--gns3-density-space-5) 20px var(--gns3-density-space-4);
 }
 
 .discarded-projects__title {
@@ -33,7 +33,7 @@
 
 .discarded-projects__button {
   @include buttons.geometry;
-  margin: 12px 0;
+  margin: var(--gns3-density-space-3) 0;
 }
 
 .discarded-projects__button--destructive {
@@ -41,13 +41,13 @@
 }
 
 .discarded-projects__content {
-  padding-bottom: 24px;
+  padding-bottom: var(--gns3-density-space-5);
 }
 
 .discarded-projects__hint {
   max-width: 1600px;
   margin: 0 auto;
-  padding: 0 20px 12px;
+  padding: 0 20px var(--gns3-density-space-3);
   color: var(--mat-sys-on-surface-variant);
 }
 
@@ -146,7 +146,7 @@ button.discarded-projects__action--delete {
   display: flex;
   align-items: center;
   min-height: var(--mat-table-footer-container-height);
-  padding: 0 12px;
+  padding: 0 var(--gns3-density-space-3);
   border-top: 1px solid var(--mat-sys-outline-variant);
   background: color-mix(in srgb, var(--mat-sys-primary-container) 20%, var(--mat-sys-surface-container));
 

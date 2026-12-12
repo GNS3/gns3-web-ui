@@ -39,7 +39,7 @@
 }
 
 .delete-files__subtitle {
-  margin: 0 0 12px;
+  margin: 0 0 var(--gns3-density-space-3);
   font-size: 14px;
   color: var(--mat-sys-on-surface-variant);
 }
@@ -51,7 +51,7 @@
 }
 
 .delete-files__list-item {
-  padding: 4px 0;
+  padding: var(--gns3-density-space-1) 0;
   font-size: 14px;
   color: var(--mat-sys-on-surface);
 
@@ -64,14 +64,14 @@
 // Messages
 // ============================================= */
 .delete-files__error-title {
-  margin: 0 0 12px;
+  margin: 0 0 var(--gns3-density-space-3);
   font-size: 14px;
   font-weight: 500;
   color: var(--mat-sys-error);
 }
 
 .delete-files__success-title {
-  margin: 16px 0 0;
+  margin: var(--gns3-density-space-4) 0 0;
   font-size: 14px;
   font-weight: 500;
   color: var(--mat-sys-primary);

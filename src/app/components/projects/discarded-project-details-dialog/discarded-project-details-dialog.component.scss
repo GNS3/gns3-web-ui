@@ -53,8 +53,8 @@
   display: flex;
   align-items: flex-start;
   gap: var(--gns3-density-space-2);
-  margin-top: 12px;
-  padding: 10px 12px;
+  margin-top: var(--gns3-density-space-3);
+  padding: 10px var(--gns3-density-space-3);
   border-radius: 10px;
   background: color-mix(in srgb, var(--mat-sys-surface-container) 72%, transparent);
   color: var(--mat-sys-on-surface-variant);
