@@ -85,6 +85,8 @@
 }
 
 .sidebar__nav-item {
+  --mat-list-list-item-one-line-container-height: var(--gns3-density-button-height);
+
   width: 100%;
   border: 0;
   border-radius: var(--gns3-density-radius-sm);
@@ -111,6 +113,9 @@
   }
 
   mat-icon {
+    width: var(--gns3-icon-size-lg);
+    height: var(--gns3-icon-size-lg);
+    font-size: var(--gns3-icon-size-lg);
     color: var(--mat-sys-on-surface-variant);
     margin-right: var(--gns3-density-space-1);
   }
@@ -415,17 +420,7 @@
   }
 
   .sidebar__nav-item {
-    /* mat-list-item default lineheight is 48px (Material spec); compact
-       density uses Material's -1 list density (40px). */
-    --mat-list-list-item-one-line-container-height: 40px;
-
     margin: 1px 0;
-
-    mat-icon {
-      width: 20px;
-      height: 20px;
-      font-size: 20px;
-    }
   }
 
   .sidebar__divider {
