@@ -15,7 +15,7 @@
 // Header
 // ============================================= */
 .management__header {
-  max-width: 1600px;
+  max-width: var(--gns3-page-max-width);
   margin: 0 auto;
   padding: var(--gns3-density-space-6) var(--gns3-density-space-4) var(--gns3-density-space-4);
   animation: none;
@@ -41,7 +41,7 @@
 // Tab Navigation
 // ============================================= */
 .management__tab-nav {
-  max-width: 1600px;
+  max-width: var(--gns3-page-max-width);
   margin: 0 auto;
   padding: 0 var(--gns3-density-space-4);
   animation: none;
@@ -74,7 +74,7 @@
 // Content Area
 // ============================================= */
 .management__content {
-  max-width: 1600px;
+  max-width: var(--gns3-page-max-width);
   margin: 0 auto;
   padding: 0 var(--gns3-density-space-4) var(--gns3-density-space-4);
   animation: none;

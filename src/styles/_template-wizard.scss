@@ -10,7 +10,7 @@
   @include forms.outlined;
   box-sizing: border-box;
   width: calc(100% - 40px);
-  max-width: 1600px;
+  max-width: var(--gns3-page-max-width);
   margin: var(--gns3-density-space-5) auto var(--gns3-density-space-4);
   overflow: hidden;
   border: 1px solid var(--mat-sys-outline-variant);

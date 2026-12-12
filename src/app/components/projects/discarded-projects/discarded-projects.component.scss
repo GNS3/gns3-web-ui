@@ -17,7 +17,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  max-width: 1600px;
+  max-width: var(--gns3-page-max-width);
   margin: 0 auto;
   padding: var(--gns3-density-space-5) var(--gns3-density-space-4) var(--gns3-density-space-4);
 }
@@ -45,7 +45,7 @@
 }
 
 .discarded-projects__hint {
-  max-width: 1600px;
+  max-width: var(--gns3-page-max-width);
   margin: 0 auto;
   padding: 0 var(--gns3-density-space-4) var(--gns3-density-space-3);
   color: var(--mat-sys-on-surface-variant);

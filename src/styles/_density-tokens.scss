@@ -75,6 +75,9 @@
   --gns3-density-page-padding: 24px;
   --gns3-density-card-padding: 24px;
   --gns3-density-card-gap: 16px; // gap between cards / grid columns
+  --gns3-page-max-width: 1600px; // list and management pages
+  --gns3-detail-max-width: 1000px; // detail pages
+  --gns3-form-max-width: 800px; // template add and details forms
   --gns3-density-app-header-height: 64px;
   --gns3-density-section-header-height: calc(
     var(--gns3-density-space-4) * 2 + var(--gns3-density-section-header-title-size) * 1.2 + 1px

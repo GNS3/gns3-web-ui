@@ -25,7 +25,7 @@
   &__header {
     margin-bottom: var(--gns3-density-space-5);
     width: 100%;
-    max-width: 1000px;
+    max-width: var(--gns3-detail-max-width);
   }
 
   &__header-content {
@@ -47,7 +47,7 @@
   // ============================================= */
   &__content {
     width: 100%;
-    max-width: 1000px;
+    max-width: var(--gns3-detail-max-width);
   }
 
   &__main {
@@ -55,7 +55,7 @@
     flex-direction: column;
     gap: var(--gns3-density-space-5);
     width: 100%;
-    max-width: 1000px;
+    max-width: var(--gns3-detail-max-width);
   }
 
   /* =============================================

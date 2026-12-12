@@ -22,7 +22,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  max-width: 1600px;
+  max-width: var(--gns3-page-max-width);
   margin: 0 auto;
   padding: var(--gns3-density-space-5) var(--gns3-density-space-4) var(--gns3-density-space-4);
   @include page.page-motion;
@@ -63,7 +63,7 @@
     '.projects__filter, .projects__sort-by',
     '.projects__view-toggle'
   );
-  max-width: 1600px;
+  max-width: var(--gns3-page-max-width);
   margin: 0 auto;
   padding: 0 var(--gns3-density-space-4) var(--gns3-density-space-2);
   @include page.page-motion;
@@ -115,7 +115,7 @@ button.projects__view-toggle-btn--active {
   // paginator when the details panel is open.
   align-items: flex-start;
   gap: var(--gns3-density-space-4);
-  max-width: 1600px;
+  max-width: var(--gns3-page-max-width);
   margin: 0 auto;
   padding: 0 var(--gns3-density-space-4);
   @include page.page-motion;
@@ -762,7 +762,7 @@ mat-cell {
    toolbar, main): same 1600px cap, auto centering and 20px horizontal
    padding, so the footer text/icons stay aligned with the table width. */
 .projects__footer {
-  max-width: 1600px;
+  max-width: var(--gns3-page-max-width);
   margin: 0 auto;
   padding: var(--gns3-density-space-5) var(--gns3-density-space-4);
   color: var(--mat-sys-on-surface-variant);

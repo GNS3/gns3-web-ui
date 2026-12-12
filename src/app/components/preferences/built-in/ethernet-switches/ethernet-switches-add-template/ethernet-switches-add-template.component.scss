@@ -15,7 +15,7 @@
 // Header
 // ============================================= */
 .ethernet-switch-add__header {
-  max-width: 800px;
+  max-width: var(--gns3-form-max-width);
   margin: 0 auto;
   padding: var(--gns3-density-space-6) var(--gns3-density-space-4) var(--gns3-density-space-4);
   display: flex;
@@ -48,7 +48,7 @@
 // Content
 // ============================================= */
 .ethernet-switch-add__content {
-  max-width: 800px;
+  max-width: var(--gns3-form-max-width);
   margin: 0 auto;
   padding: 0 var(--gns3-density-space-4) var(--gns3-density-space-4);
   animation: none;

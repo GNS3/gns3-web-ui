@@ -15,7 +15,7 @@
 .controllers-page__toolbar,
 .controllers-page__main,
 .controllers-page__footer {
-  max-width: 1600px;
+  max-width: var(--gns3-page-max-width);
   margin-inline: auto;
 }
 

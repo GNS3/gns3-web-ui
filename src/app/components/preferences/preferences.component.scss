@@ -17,7 +17,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--gns3-density-space-4);
-  max-width: 1600px;
+  max-width: var(--gns3-page-max-width);
   margin: 0 auto;
   padding: var(--gns3-density-space-5) var(--gns3-density-space-4) var(--gns3-density-space-4);
 }
@@ -166,7 +166,7 @@ button.templates-page__manual {
   display: flex;
   align-items: center;
   gap: var(--gns3-density-card-gap);
-  max-width: 1600px;
+  max-width: var(--gns3-page-max-width);
   margin: 0 auto;
   padding: 0 var(--gns3-density-space-4) var(--gns3-density-space-2);
 }
@@ -218,7 +218,7 @@ button.templates-page__view-button--active {
   display: flex;
   align-items: flex-start;
   gap: var(--gns3-density-space-4);
-  max-width: 1600px;
+  max-width: var(--gns3-page-max-width);
   margin: 0 auto;
   padding: 0 var(--gns3-density-space-4) var(--gns3-density-space-4);
 }

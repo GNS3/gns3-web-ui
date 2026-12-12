@@ -13,7 +13,7 @@
 
 .help-page__header,
 .help-page__main {
-  max-width: 1600px;
+  max-width: var(--gns3-page-max-width);
   margin-inline: auto;
 }
 

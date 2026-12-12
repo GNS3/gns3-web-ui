@@ -22,7 +22,7 @@
 }
 
 .content {
-  max-width: 800px;
+  max-width: var(--gns3-form-max-width);
   margin: 40px auto;
   background: var(--mat-sys-surface);
   border-radius: var(--gns3-density-radius-2xl);
