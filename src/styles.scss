@@ -172,6 +172,7 @@ body {
 // locally through angular.json so this baseline also works offline.
 body {
   font-family: var(--mat-sys-body-medium-font, 'Roboto'), sans-serif;
+  color: var(--mat-sys-on-surface);
   @include forms.outlined;
 }
 
