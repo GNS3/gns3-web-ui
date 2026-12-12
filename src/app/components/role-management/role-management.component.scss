@@ -39,6 +39,10 @@
   @include buttons.destructive;
 }
 
+.role-management__refresh {
+  @include buttons.geometry;
+}
+
 /* =============================================
 // Search
 // ============================================= */
@@ -56,10 +60,10 @@
 // Table Container
 // ============================================= */
 .role-management__table-container {
-  border-radius: 16px;
   width: 100%;
   background: var(--mat-sys-surface);
   @include page.surface;
+  border-radius: 16px;
   @include page.page-motion;
   overflow-x: auto;
 }
@@ -115,8 +119,8 @@ mat-row:nth-child(even) {
 // Cell spacing and alignment
 mat-header-cell,
 mat-cell {
-  justify-content: center;
-  padding: 0 16px;
+  justify-content: flex-start;
+  padding: 0 var(--gns3-density-space-4);
 }
 
 mat-cell {
@@ -141,34 +145,15 @@ mat-cell.mat-column-name {
   flex: 0 0 140px;
 }
 
-.role-management__link {
-  transition: background-color var(--gns3-motion-duration-standard) var(--gns3-motion-easing-standard),
-    color var(--gns3-motion-duration-standard) var(--gns3-motion-easing-standard),
-    border-color var(--gns3-motion-duration-standard) var(--gns3-motion-easing-standard);
-  display: inline-block;
-  color: var(--mat-sys-primary);
-  text-decoration: none;
-  font-weight: 500;
-  position: relative;
+.mat-column-select {
+  flex: 0 0 60px;
+  justify-content: center;
+  padding: 0;
+}
 
-  &::after {
-    content: '';
-    position: absolute;
-    bottom: -2px;
-    left: 0;
-    width: 0;
-    height: 2px;
-    background-color: currentColor;
-    transition: width var(--gns3-motion-duration-standard) var(--gns3-motion-easing-standard);
-  }
-
-  &:hover {
-    color: color-mix(in srgb, var(--mat-sys-primary) 80%, black);
-
-    &::after {
-      width: 100%;
-    }
-  }
+.mat-column-actions {
+  flex: 0 0 120px;
+  justify-content: center;
 }
 
 // Text overflow
@@ -195,6 +180,44 @@ mat-cell.mat-column-name {
   min-height: 200px;
 }
 
+.role-management__empty {
+  flex: 1;
+  justify-content: center;
+  padding: 32px 16px;
+  text-align: center;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+button.role-management__action,
+a.role-management__action {
+  @include buttons.action-icon(var(--gns3-density-control-height-sm));
+  color: var(--role-management-action-color);
+  --mat-icon-button-state-layer-color: var(--role-management-action-color);
+
+  mat-icon {
+    color: var(--role-management-action-color);
+  }
+
+  &:disabled mat-icon {
+    color: var(--gns3-button-disabled-label-color);
+  }
+}
+
+.role-management__action--edit {
+  --role-management-action-color: var(--mat-sys-primary);
+}
+
+.role-management__action--delete {
+  --role-management-action-color: var(--mat-sys-error);
+}
+
+.role-management__actions-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+
 .role-management__spinner {
   width: 48px;
   height: 48px;
@@ -204,8 +227,12 @@ mat-cell.mat-column-name {
 // Paginator
 // ============================================= */
 mat-paginator {
-  background: var(--mat-sys-surface);
+  padding: 0 12px;
+  border-top: 1px solid var(--mat-sys-outline-variant);
+  background: color-mix(in srgb, var(--mat-sys-primary-container) 20%, var(--mat-sys-surface-container));
   color: var(--mat-sys-on-surface);
+  --mat-paginator-container-background-color: transparent;
+  --mat-paginator-container-size: var(--mat-table-footer-container-height);
 }
 
 /* =============================================

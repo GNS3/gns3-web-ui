@@ -103,7 +103,7 @@
           <span class="acl-group__allowed" [class.acl-group__allowed--denied]="!ace.allowed">
             {{ ace.allowed ? 'ALLOWED' : 'DENY' }}
           </span>
-          <span class="acl-group__cell-date">{{ ace.updated_at }}</span>
+          <span class="acl-group__cell-date">{{ ace.updated_at ? (ace.updated_at + 'Z' | date : 'medium') : '—' }}</span>
           <span class="acl-group__cell-actions">
             <button
               mat-icon-button

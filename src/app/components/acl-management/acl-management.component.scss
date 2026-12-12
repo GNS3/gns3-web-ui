@@ -61,10 +61,10 @@
 // List Container
 // ============================================= */
 .acl-management__table-container {
-  border-radius: 16px;
   width: 100%;
   background: var(--mat-sys-surface);
   @include page.surface;
+  border-radius: 16px;
   @include page.page-motion;
 }
 

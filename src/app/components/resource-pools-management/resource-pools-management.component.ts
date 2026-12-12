@@ -20,6 +20,7 @@ import { MatTableModule, MatTableDataSource } from '@angular/material/table';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatDialogModule, MatDialog } from '@angular/material/dialog';
@@ -49,6 +50,7 @@ import { HasPrivilegeDirective } from '@directives/has-privilege.directive';
     MatCheckboxModule,
     MatButtonModule,
     MatIconModule,
+    MatTooltipModule,
     MatFormFieldModule,
     MatInputModule,
     MatDialogModule,
@@ -71,7 +73,7 @@ export class ResourcePoolsManagementComponent implements OnInit, AfterViewInit {
   @ViewChildren('resourcePoolsPaginator') resourcePoolsPaginator: QueryList<MatPaginator>;
   @ViewChildren('resourcePoolsSort') resourcePoolsSort: QueryList<MatSort>;
 
-  public displayedColumns = ['select', 'name', 'created_at', 'updated_at'];
+  public displayedColumns = ['select', 'name', 'created_at', 'updated_at', 'actions'];
   selection = new SelectionModel<ResourcePool>(true, []);
   resourcePools = signal<ResourcePool[]>([]);
   dataSource = new MatTableDataSource<ResourcePool>();

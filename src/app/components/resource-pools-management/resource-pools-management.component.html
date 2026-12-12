@@ -17,6 +17,10 @@
     </mat-form-field>
   </form>
   <div class="resource-pools-management__actions">
+    <button mat-raised-button color="primary" class="resource-pools-management__refresh" (click)="refresh()">
+      <mat-icon>refresh</mat-icon>
+      Refresh
+    </button>
     <!-- POST/DELETE /pools = Pool.Allocate -->
     <button
       mat-flat-button
@@ -63,32 +67,58 @@
     <ng-container matColumnDef="name">
       <th mat-header-cell *matHeaderCellDef mat-sort-header>NAME</th>
       <td mat-cell *matCellDef="let element">
-        <a
-          class="resource-pools-management__link"
-          [routerLink]="['/controller', controller.id, 'management', 'pools', element.resource_pool_id]"
-        >
-          {{ element.name }}
-        </a>
+        <strong>{{ element.name }}</strong>
       </td>
     </ng-container>
 
     <ng-container matColumnDef="created_at">
       <th mat-header-cell *matHeaderCellDef mat-sort-header>CREATION DATE</th>
-      <td mat-cell *matCellDef="let element">{{ element.created_at }}</td>
+      <td mat-cell *matCellDef="let element">
+        {{ element.created_at ? (element.created_at + 'Z' | date : 'medium') : '—' }}
+      </td>
     </ng-container>
 
     <ng-container matColumnDef="updated_at">
       <th mat-header-cell *matHeaderCellDef mat-sort-header>LAST UPDATE</th>
-      <td mat-cell *matCellDef="let element">{{ element.updated_at }}</td>
+      <td mat-cell *matCellDef="let element">
+        {{ element.updated_at ? (element.updated_at + 'Z' | date : 'medium') : '—' }}
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef>ACTIONS</th>
+      <td mat-cell *matCellDef="let row" class="resource-pools-management__actions-cell">
+        <a
+          mat-icon-button
+          class="resource-pools-management__action resource-pools-management__action--edit"
+          [routerLink]="['/controller', controller.id, 'management', 'pools', row.resource_pool_id]"
+          matTooltip="Edit resource pool"
+        >
+          <mat-icon>edit</mat-icon>
+        </a>
+        <button
+          mat-icon-button
+          class="resource-pools-management__action resource-pools-management__action--delete"
+          (click)="onDelete([row])"
+          matTooltip="Delete resource pool"
+          *appHasPrivilege="'Pool.Allocate'"
+        >
+          <mat-icon>delete</mat-icon>
+        </button>
+      </td>
     </ng-container>
 
     <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
     <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+    <tr class="mat-mdc-row" *matNoDataRow>
+      <td class="mat-mdc-cell resource-pools-management__empty" [attr.colspan]="displayedColumns.length">No resource pools found</td>
+    </tr>
   </table>
 
   <mat-paginator
     #resourcePoolsPaginator="matPaginator"
-    [pageSizeOptions]="[5, 10, 20]"
+    [pageSize]="25"
+    [pageSizeOptions]="[5, 10, 25, 50, 100]"
     showFirstLastButtons
     aria-label="Select page"
   >
