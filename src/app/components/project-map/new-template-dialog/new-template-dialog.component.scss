@@ -92,13 +92,13 @@ button.new-template-wizard__method-option--selected {
 }
 
 .new-template-wizard__method-title {
-  font-size: 18px;
+  font-size: var(--gns3-font-size-section);
   font-weight: 600;
   line-height: 1.35;
 }
 
 .new-template-wizard__method-description {
-  font-size: 15px;
+  font-size: var(--gns3-font-size-md);
   font-weight: 400;
   line-height: 1.45;
   opacity: 0.85;
@@ -185,7 +185,7 @@ button.new-template-wizard__method-option--selected {
 
 .new-template-wizard__result-count {
   color: var(--mat-sys-on-surface-variant);
-  font-size: 13px;
+  font-size: var(--gns3-font-size-sm);
   margin: 0 0 var(--gns3-density-space-2);
 }
 
@@ -256,7 +256,7 @@ button.new-template-wizard__method-option--selected {
 .new-template-wizard__appliance-name {
   overflow: hidden;
   color: var(--mat-sys-on-surface);
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -265,7 +265,7 @@ button.new-template-wizard__method-option--selected {
 .new-template-wizard__appliance-meta {
   overflow: hidden;
   color: var(--mat-sys-on-surface-variant);
-  font-size: 12px;
+  font-size: var(--gns3-font-size-xs);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -322,7 +322,7 @@ button.new-template-wizard__method-option--selected {
 
 .new-template-wizard__import-text {
   color: var(--mat-sys-on-surface-variant);
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   text-align: center;
 }
 
@@ -392,7 +392,7 @@ button.new-template-wizard__method-option--selected {
   padding: 2px 10px;
   border-radius: 12px;
   background: var(--mat-sys-surface-container-highest);
-  font-size: 12px;
+  font-size: var(--gns3-font-size-xs);
   font-weight: 500;
 
   &--complete {
@@ -465,7 +465,7 @@ button.new-template-wizard__method-option--selected {
 .new-template-wizard__image-name {
   overflow-wrap: anywhere;
   color: var(--mat-sys-on-surface);
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
 }
 
 .new-template-wizard__status-badge {
@@ -475,7 +475,7 @@ button.new-template-wizard__method-option--selected {
   gap: 6px;
   padding: var(--gns3-density-space-1) 10px;
   border-radius: 16px;
-  font-size: 12px;
+  font-size: var(--gns3-font-size-xs);
   font-weight: 500;
 
   mat-icon {
@@ -559,13 +559,13 @@ button.new-template-wizard__method-option--selected {
 .new-template-wizard__usage-title {
   margin: 0 0 var(--gns3-density-space-1);
   color: var(--mat-sys-on-surface-variant);
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   font-weight: 500;
 }
 
 .new-template-wizard__usage-viewer {
   color: var(--mat-sys-on-surface);
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
@@ -583,7 +583,7 @@ button.new-template-wizard__method-option--selected {
   display: flex;
   align-items: center;
   gap: var(--gns3-density-space-2);
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   color: var(--mat-sys-on-surface);
 }
 
@@ -608,7 +608,7 @@ button.new-template-wizard__method-option--selected {
 }
 
 .new-template-wizard__docker-pull-status {
-  font-size: 12px;
+  font-size: var(--gns3-font-size-xs);
   color: var(--mat-sys-on-surface-variant);
 }
 
@@ -654,11 +654,11 @@ button.new-template-wizard__method-option--selected {
   }
 
   .new-template-wizard__method-title {
-    font-size: 16px;
+    font-size: var(--gns3-font-size-lg);
   }
 
   .new-template-wizard__method-description {
-    font-size: 13px;
+    font-size: var(--gns3-font-size-sm);
   }
 
   .new-template-wizard__appliance-icon {
@@ -731,7 +731,7 @@ button.new-template-wizard__method-option--selected {
 }
 
 .new-template-wizard__version-heading {
-  font-size: 16px;
+  font-size: var(--gns3-font-size-lg);
   font-weight: 500;
 }
 

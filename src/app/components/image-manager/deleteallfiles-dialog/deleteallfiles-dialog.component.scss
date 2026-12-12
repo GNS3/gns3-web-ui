@@ -16,7 +16,7 @@
 .delete-files__title {
   margin: 0;
   padding: var(--gns3-density-card-padding) var(--gns3-density-card-padding) 16px;
-  font-size: 18px;
+  font-size: var(--gns3-font-size-section);
   font-weight: 500;
   color: var(--mat-sys-on-surface);
 
@@ -40,7 +40,7 @@
 
 .delete-files__subtitle {
   margin: 0 0 var(--gns3-density-space-3);
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   color: var(--mat-sys-on-surface-variant);
 }
 
@@ -52,7 +52,7 @@
 
 .delete-files__list-item {
   padding: var(--gns3-density-space-1) 0;
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   color: var(--mat-sys-on-surface);
 
   &--error {
@@ -65,14 +65,14 @@
 // ============================================= */
 .delete-files__error-title {
   margin: 0 0 var(--gns3-density-space-3);
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   font-weight: 500;
   color: var(--mat-sys-error);
 }
 
 .delete-files__success-title {
   margin: var(--gns3-density-space-4) 0 0;
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   font-weight: 500;
   color: var(--mat-sys-primary);
 }

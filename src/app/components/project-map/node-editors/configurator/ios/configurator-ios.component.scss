@@ -27,7 +27,7 @@
 }
 
 .ios-configurator__slots-title {
-  font-size: 16px;
+  font-size: var(--gns3-font-size-lg);
   font-weight: 500;
   color: var(--mat-sys-on-surface);
   margin: 0;

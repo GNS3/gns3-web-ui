@@ -47,7 +47,7 @@
 
   &__description {
     color: var(--mat-sys-on-surface-variant);
-    font-size: 12px;
+    font-size: var(--gns3-font-size-xs);
   }
 
   &__actions {

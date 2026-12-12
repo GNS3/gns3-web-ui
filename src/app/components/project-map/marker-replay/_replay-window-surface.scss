@@ -70,7 +70,7 @@
 }
 
 .gns3-replay__window-title {
-  font-size: 12px;
+  font-size: var(--gns3-font-size-xs);
   font-weight: 500;
   color: var(--mat-sys-on-surface);
   white-space: nowrap;
@@ -81,7 +81,7 @@
 .gns3-replay__window-frame {
   margin-left: auto;
   flex-shrink: 0;
-  font-size: 10px;
+  font-size: var(--gns3-font-size-xs);
   font-variant-numeric: tabular-nums;
   color: var(--mat-sys-on-surface-variant);
   background: var(--mat-sys-surface-container-high);
@@ -91,7 +91,7 @@
 }
 
 .gns3-replay__window-hint {
-  font-size: 10px;
+  font-size: var(--gns3-font-size-xs);
   color: var(--mat-sys-on-error-container);
   background: var(--mat-sys-error-container);
   border-radius: 8px;

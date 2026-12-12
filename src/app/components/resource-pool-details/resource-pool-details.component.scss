@@ -82,7 +82,7 @@
   }
 
   &__info-label {
-    font-size: 12px;
+    font-size: var(--gns3-font-size-xs);
     font-weight: 500;
     color: var(--mat-sys-on-surface-variant);
     text-transform: uppercase;
@@ -92,13 +92,13 @@
   }
 
   &__info-value {
-    font-size: 14px;
+    font-size: var(--gns3-font-size-md);
     color: var(--mat-sys-on-surface);
     word-break: break-all;
 
     &--mono {
       font-family: var(--gns3-font-code);
-      font-size: 12px;
+      font-size: var(--gns3-font-size-xs);
     }
   }
 
@@ -134,7 +134,7 @@
   }
 
   &__resources-title {
-    font-size: 18px;
+    font-size: var(--gns3-font-size-section);
     font-weight: 600;
     color: var(--mat-sys-on-surface);
     margin: 0 0 var(--gns3-density-space-4) 0;
@@ -181,7 +181,7 @@
   }
 
   &__item-name {
-    font-size: 14px;
+    font-size: var(--gns3-font-size-md);
     color: var(--mat-sys-on-surface);
     overflow: hidden;
     text-overflow: ellipsis;
@@ -202,7 +202,7 @@
     justify-content: center;
     padding: var(--gns3-density-space-6);
     color: var(--mat-sys-on-surface-variant);
-    font-size: 14px;
+    font-size: var(--gns3-font-size-md);
     text-align: center;
   }
 }

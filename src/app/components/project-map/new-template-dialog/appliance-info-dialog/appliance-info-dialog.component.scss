@@ -11,7 +11,7 @@
   &__instructions {
     margin-top: var(--gns3-density-space-3);
     padding: var(--gns3-density-space-2) var(--gns3-density-space-3);
-    font-size: 13px;
+    font-size: var(--gns3-font-size-sm);
     white-space: pre-line;
     color: var(--mat-sys-on-surface-variant);
     background: var(--mat-sys-surface-container);

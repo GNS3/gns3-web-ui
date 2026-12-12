@@ -42,7 +42,7 @@
 /* Label — fixed width, uppercase, left-aligned */
 .project-details-info__label {
   flex: 0 0 84px;
-  font-size: 12px;
+  font-size: var(--gns3-font-size-xs);
   font-weight: 650;
   color: var(--mat-sys-on-surface-variant);
   text-transform: uppercase;
@@ -54,7 +54,7 @@
   flex: 1;
   min-width: 0;
   text-align: right;
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   font-weight: 500;
   color: var(--mat-sys-on-surface);
   line-height: 1.45;
@@ -63,12 +63,12 @@
 
 .project-details-info__value--mono {
   font-family: var(--gns3-font-code);
-  font-size: 12px;
+  font-size: var(--gns3-font-size-xs);
   color: var(--mat-sys-on-surface-variant);
 }
 
 .project-details-info__value--path {
-  font-size: 12px;
+  font-size: var(--gns3-font-size-xs);
   color: var(--mat-sys-on-surface-variant);
   word-break: break-all;
 }

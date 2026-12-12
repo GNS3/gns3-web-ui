@@ -2,7 +2,7 @@
   display: flex;
   align-items: center;
   gap: var(--gns3-density-space-2);
-  font-size: 13px;
+  font-size: var(--gns3-font-size-sm);
   color: var(--mat-sys-on-surface-variant);
   background: var(--mat-sys-surface-container-high);
   padding: var(--gns3-density-space-3);
@@ -21,14 +21,14 @@
 
   &__label {
     display: block;
-    font-size: 12px;
+    font-size: var(--gns3-font-size-xs);
     font-weight: 500;
     color: var(--mat-sys-on-surface-variant);
     margin-bottom: var(--gns3-density-space-1);
   }
 
   &__value {
-    font-size: 14px;
+    font-size: var(--gns3-font-size-md);
     color: var(--mat-sys-on-surface);
 
     &--key {
@@ -42,7 +42,7 @@
         background: var(--mat-sys-surface-container-highest);
         border-radius: 4px;
         font-family: var(--gns3-font-code);
-        font-size: 13px;
+        font-size: var(--gns3-font-size-sm);
         word-break: break-all;
         user-select: all;
       }

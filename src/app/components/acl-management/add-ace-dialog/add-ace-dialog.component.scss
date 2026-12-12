@@ -31,7 +31,7 @@
 
   button {
     flex: 1;
-    font-size: 13px;
+    font-size: var(--gns3-font-size-sm);
     font-weight: 500;
     opacity: 0.6;
     transition: opacity var(--gns3-motion-duration-standard);
@@ -80,7 +80,7 @@
 
   .pool-name {
     flex: 1;
-    font-size: 14px;
+    font-size: var(--gns3-font-size-md);
   }
 
   .check-icon {

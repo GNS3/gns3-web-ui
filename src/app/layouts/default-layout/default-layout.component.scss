@@ -64,14 +64,14 @@
 }
 
 .sidebar__brand-text {
-  font-size: 24px;
+  font-size: var(--gns3-font-size-subtitle);
   font-weight: 600;
   color: var(--mat-sys-on-surface);
   letter-spacing: -0.3px;
 }
 
 .sidebar__section-title {
-  font-size: 11px;
+  font-size: var(--gns3-font-size-xs);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -188,7 +188,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 16px;
+  font-size: var(--gns3-font-size-lg);
   font-weight: 600;
   margin: 0 var(--gns3-density-space-4) 0 var(--gns3-density-space-1);
   color: var(--mat-sys-on-primary);
@@ -242,7 +242,7 @@
   background: var(--mat-sys-error);
   border: 2px solid var(--mat-sys-primary);
   border-radius: 999px;
-  font-size: 9px;
+  font-size: var(--gns3-font-size-xs);
   font-weight: 700;
   line-height: 1;
 }
@@ -274,7 +274,7 @@
   max-width: 160px;
   overflow: hidden;
   margin-left: var(--gns3-density-space-2);
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   font-weight: 600;
   line-height: 36px;
   color: var(--mat-sys-on-primary);
@@ -359,7 +359,7 @@
   }
 
   .toolbar__brand {
-    font-size: 15px;
+    font-size: var(--gns3-font-size-md);
     margin: 0 12px 0 4px;
     line-height: 1;
   }
@@ -386,7 +386,7 @@
   }
 
   .toolbar__account-name {
-    font-size: 13px;
+    font-size: var(--gns3-font-size-sm);
     line-height: 30px;
   }
 
@@ -403,7 +403,7 @@
   }
 
   .sidebar__brand-text {
-    font-size: 24px;
+    font-size: var(--gns3-font-size-subtitle);
   }
 
   .sidebar__section-title {

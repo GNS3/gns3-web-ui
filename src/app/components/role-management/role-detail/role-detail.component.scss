@@ -73,7 +73,7 @@
     }
 
     mat-card-title {
-      font-size: 18px;
+      font-size: var(--gns3-font-size-section);
       font-weight: 600;
       color: var(--mat-sys-on-surface);
     }
@@ -121,7 +121,7 @@
   }
 
   &__readonly-label {
-    font-size: 12px;
+    font-size: var(--gns3-font-size-xs);
     font-weight: 500;
     color: var(--mat-sys-on-surface-variant);
     text-transform: uppercase;
@@ -129,7 +129,7 @@
   }
 
   &__readonly-value {
-    font-size: 14px;
+    font-size: var(--gns3-font-size-md);
     color: var(--mat-sys-on-surface);
   }
 
@@ -165,7 +165,7 @@
   }
 
   &__info-label {
-    font-size: 12px;
+    font-size: var(--gns3-font-size-xs);
     font-weight: 500;
     color: var(--mat-sys-on-surface-variant);
     text-transform: uppercase;
@@ -173,12 +173,12 @@
   }
 
   &__info-value {
-    font-size: 14px;
+    font-size: var(--gns3-font-size-md);
     color: var(--mat-sys-on-surface);
 
     &--mono {
       font-family: var(--gns3-font-code);
-      font-size: 12px;
+      font-size: var(--gns3-font-size-xs);
     }
   }
 }

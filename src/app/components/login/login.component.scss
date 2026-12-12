@@ -91,7 +91,7 @@
     overflow: hidden;
     margin-top: var(--gns3-density-space-1);
     color: var(--mat-sys-on-surface-variant);
-    font-size: 13px;
+    font-size: var(--gns3-font-size-sm);
     text-overflow: ellipsis;
     white-space: nowrap;
   }
@@ -128,13 +128,13 @@
 
 .login-card__controller-name {
   color: var(--mat-sys-on-surface);
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   font-weight: 600;
 }
 
 .login-card__controller-address {
   color: var(--mat-sys-on-surface-variant);
-  font-size: 12px;
+  font-size: var(--gns3-font-size-xs);
 }
 
 .login-card__form {
@@ -164,7 +164,7 @@
   border-radius: 8px;
   color: var(--custom-mat-sys-on-warning-container);
   background: var(--custom-mat-sys-warning-container);
-  font-size: 13px;
+  font-size: var(--gns3-font-size-sm);
 }
 
 .login-card__warning-icon {
@@ -198,7 +198,7 @@
   margin: 0;
   padding: 0;
   color: var(--mat-sys-on-surface-variant);
-  font-size: 12px;
+  font-size: var(--gns3-font-size-xs);
 }
 
 .login-page__social {

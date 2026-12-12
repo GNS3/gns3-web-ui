@@ -64,7 +64,7 @@
 .system-status__updated,
 .status-panel__meta {
   color: var(--mat-sys-on-surface-variant);
-  font-size: 12px;
+  font-size: var(--gns3-font-size-xs);
 }
 
 .system-status__notice {
@@ -147,13 +147,13 @@
 .metric-card__label,
 .metric-card__detail {
   color: var(--mat-sys-on-surface-variant);
-  font-size: 12px;
+  font-size: var(--gns3-font-size-xs);
   overflow-wrap: anywhere;
 }
 
 .metric-card strong {
   margin: 1px 0;
-  font-size: 26px;
+  font-size: var(--gns3-font-size-subtitle);
   line-height: 1.05;
 }
 
@@ -266,7 +266,7 @@
 .project-list__owner {
   overflow: hidden;
   color: var(--mat-sys-on-surface-variant);
-  font-size: 12px;
+  font-size: var(--gns3-font-size-xs);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -277,7 +277,7 @@
   gap: var(--gns3-density-space-2);
   padding: var(--gns3-density-space-1) 10px;
   border-radius: 20px;
-  font-size: 11px;
+  font-size: var(--gns3-font-size-xs);
   font-weight: 700;
   letter-spacing: 0.3px;
 }
@@ -346,12 +346,12 @@
 
 .compute-card h3 {
   margin: 0;
-  font-size: 16px;
+  font-size: var(--gns3-font-size-lg);
 }
 
 .compute-card__header span {
   color: var(--mat-sys-on-surface-variant);
-  font-size: 11px;
+  font-size: var(--gns3-font-size-xs);
 }
 
 .resource-meter {
@@ -375,7 +375,7 @@
   display: flex;
   justify-content: space-between;
   margin-bottom: var(--gns3-density-space-2);
-  font-size: 16px;
+  font-size: var(--gns3-font-size-lg);
 }
 
 .resource-meter__track {
@@ -397,7 +397,7 @@
   display: block;
   margin-top: 6px;
   color: var(--mat-sys-on-surface-variant);
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
 }
 
 .compute-card__load {
@@ -408,7 +408,7 @@
   padding-top: var(--gns3-density-space-3);
   border-top: 1px solid var(--mat-sys-outline-variant);
   color: var(--mat-sys-on-surface-variant);
-  font-size: 16px;
+  font-size: var(--gns3-font-size-lg);
 }
 
 .compute-card__load strong {
@@ -435,7 +435,7 @@
 .breakdown-list__row strong {
   margin-left: auto;
   color: var(--mat-sys-primary);
-  font-size: 18px;
+  font-size: var(--gns3-font-size-section);
 }
 
 .status-dot {
@@ -460,7 +460,7 @@
 .system-status__empty {
   padding: 22px 0;
   color: var(--mat-sys-on-surface-variant);
-  font-size: 13px;
+  font-size: var(--gns3-font-size-sm);
   text-align: center;
 }
 

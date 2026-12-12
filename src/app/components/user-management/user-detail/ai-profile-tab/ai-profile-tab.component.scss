@@ -10,7 +10,7 @@
     .toolbar-info {
       h3 {
         margin: 0 0 var(--gns3-density-space-1) 0;
-        font-size: 18px;
+        font-size: var(--gns3-font-size-section);
         font-weight: 500;
         display: flex;
         align-items: center;
@@ -19,7 +19,7 @@
 
       .subtitle {
         margin: 0;
-        font-size: 13px;
+        font-size: var(--gns3-font-size-sm);
       }
     }
 
@@ -61,7 +61,7 @@
     mat-card.list-card {
       mat-card-header {
         mat-card-title {
-          font-size: 16px;
+          font-size: var(--gns3-font-size-lg);
         }
       }
 
@@ -135,7 +135,7 @@
               background-color: var(--mat-sys-secondary-container);
               color: var(--mat-sys-on-secondary-container);
               border-radius: 4px;
-              font-size: 11px;
+              font-size: var(--gns3-font-size-xs);
               font-weight: 500;
               vertical-align: middle;
             }
@@ -150,18 +150,18 @@
               padding: var(--gns3-density-space-1) var(--gns3-density-space-2);
               background: var(--mat-sys-primary-container);
               border-radius: 4px;
-              font-size: 12px;
+              font-size: var(--gns3-font-size-xs);
               color: var(--mat-sys-on-primary-container);
             }
 
             .model-name {
               font-family: var(--gns3-font-code);
-              font-size: 13px;
+              font-size: var(--gns3-font-size-sm);
             }
 
             .temperature-value {
               font-family: var(--gns3-font-code);
-              font-size: 13px;
+              font-size: var(--gns3-font-size-sm);
             }
 
             .action-buttons {
@@ -259,7 +259,7 @@
           margin: var(--gns3-density-space-1) 0;
 
           &.empty-hint {
-            font-size: 13px;
+            font-size: var(--gns3-font-size-sm);
           }
         }
       }

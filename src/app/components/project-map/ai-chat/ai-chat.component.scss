@@ -184,7 +184,7 @@
 // =============================================
 .gns3-ai-chat__sidebar-title {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   font-weight: 500;
   color: var(--mat-sys-on-surface);
   display: flex;
@@ -301,7 +301,7 @@
   gap: var(--gns3-density-space-2);
   flex: 1;
   min-width: 0;
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   font-weight: 500;
   color: var(--mat-sys-on-surface);
 
@@ -344,13 +344,13 @@
   align-items: center;
   gap: var(--gns3-density-space-2);
   padding: 6px var(--gns3-density-space-4) 0;
-  font-size: 13px;
+  font-size: var(--gns3-font-size-sm);
   color: var(--mat-sys-on-surface-variant);
 }
 
 .gns3-ai-chat__executing-spinner {
   animation: gns3-ai-chat-spin 1s linear infinite;
-  font-size: 16px;
+  font-size: var(--gns3-font-size-lg);
   width: 16px;
   height: 16px;
 }

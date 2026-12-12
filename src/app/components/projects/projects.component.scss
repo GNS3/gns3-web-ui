@@ -190,7 +190,7 @@ mat-row:nth-child(even):hover {
   --mat-sort-arrow-color: var(--mat-sys-on-primary-container);
 
   mat-header-cell {
-    font-size: 13px;
+    font-size: var(--gns3-font-size-sm);
     font-weight: 600;
     color: var(--mat-sys-on-primary-container);
     letter-spacing: 0.5px;
@@ -209,7 +209,7 @@ mat-cell {
 }
 
 mat-cell {
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   color: var(--mat-sys-on-surface);
 }
 
@@ -287,7 +287,7 @@ mat-cell {
   gap: var(--gns3-density-space-2);
   padding: var(--gns3-density-space-1) 10px;
   border-radius: 20px;
-  font-size: 12px;
+  font-size: var(--gns3-font-size-xs);
   font-weight: 600;
   letter-spacing: 0.3px;
 }
@@ -440,7 +440,7 @@ mat-cell {
   gap: var(--gns3-density-space-2);
   padding: var(--gns3-density-space-1) 10px;
   border-radius: 20px;
-  font-size: 12px;
+  font-size: var(--gns3-font-size-xs);
   font-weight: 600;
   letter-spacing: 0.3px;
 }
@@ -485,7 +485,7 @@ mat-cell {
 
 .projects__card-name {
   margin: 0;
-  font-size: 16px;
+  font-size: var(--gns3-font-size-lg);
   font-weight: 600;
   color: var(--mat-sys-on-surface);
   line-height: 1.3;
@@ -498,7 +498,7 @@ mat-cell {
 
 .projects__card-owner {
   margin: var(--gns3-density-space-1) 0 0;
-  font-size: 13px;
+  font-size: var(--gns3-font-size-sm);
   color: var(--mat-sys-on-surface-variant);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -527,7 +527,7 @@ mat-cell {
 
   p {
     margin: var(--gns3-density-space-2) 0 0;
-    font-size: 15px;
+    font-size: var(--gns3-font-size-md);
   }
 }
 
@@ -614,7 +614,7 @@ mat-cell {
   flex: 1;
   min-width: 0;
   margin: 0;
-  font-size: 19px;
+  font-size: var(--gns3-font-size-section);
   font-weight: 650;
   color: var(--mat-sys-on-primary-container);
   line-height: 24px;
@@ -671,7 +671,7 @@ mat-cell {
 }
 
 .projects__preview-note {
-  font-size: 13px;
+  font-size: var(--gns3-font-size-sm);
   color: var(--mat-sys-on-surface-variant);
 }
 
@@ -719,7 +719,7 @@ mat-cell {
   }
 
   .projects__details-title {
-    font-size: 18px;
+    font-size: var(--gns3-font-size-section);
     line-height: 22px;
   }
 
@@ -766,7 +766,7 @@ mat-cell {
   margin: 0 auto;
   padding: var(--gns3-density-space-5) 20px;
   color: var(--mat-sys-on-surface-variant);
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   opacity: 0.7;
   flex-shrink: 0;
 }
@@ -877,12 +877,12 @@ mat-cell {
 
   mat-cell {
     padding: 0 12px;
-    font-size: 13px;
+    font-size: var(--gns3-font-size-sm);
   }
 
   .projects__footer {
     padding: 16px;
-    font-size: 12px;
+    font-size: var(--gns3-font-size-xs);
   }
 
   .projects__footer-content {

@@ -17,7 +17,7 @@
     h3,
     h4 {
       margin: 0;
-      font-size: 16px;
+      font-size: var(--gns3-font-size-lg);
       font-weight: 600;
       color: var(--mat-sys-on-surface);
     }
@@ -39,7 +39,7 @@
         }
 
         span {
-          font-size: 14px;
+          font-size: var(--gns3-font-size-md);
           font-weight: 500;
         }
       }
@@ -65,14 +65,14 @@
 
     .field-help {
       margin: var(--gns3-density-space-1) 0 0;
-      font-size: 12px;
+      font-size: var(--gns3-font-size-xs);
       color: var(--mat-sys-on-surface-variant);
     }
   }
 
   .field-help {
     margin: var(--gns3-density-space-1) 0 0;
-    font-size: 12px;
+    font-size: var(--gns3-font-size-xs);
     color: var(--mat-sys-on-surface-variant);
   }
 
@@ -103,7 +103,7 @@
       }
 
       span {
-        font-size: 13px;
+        font-size: var(--gns3-font-size-sm);
         white-space: nowrap;
       }
 
@@ -124,7 +124,7 @@
     align-items: center;
     gap: var(--gns3-density-space-1);
     margin: calc(var(--gns3-density-space-2) * -1) 0 var(--gns3-density-space-3);
-    font-size: 12px;
+    font-size: var(--gns3-font-size-xs);
     color: var(--mat-sys-error);
 
     .error-icon {
@@ -137,7 +137,7 @@
 
   .existing-key-hint {
     color: var(--mat-sys-primary);
-    font-size: 12px;
+    font-size: var(--gns3-font-size-xs);
   }
 
   .legacy-provider-note {
@@ -160,7 +160,7 @@
 
     p {
       margin: 0;
-      font-size: 14px;
+      font-size: var(--gns3-font-size-md);
       color: var(--mat-sys-on-surface-variant);
       line-height: 1.5;
 

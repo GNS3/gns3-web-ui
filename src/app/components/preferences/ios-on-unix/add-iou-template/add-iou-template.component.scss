@@ -78,7 +78,7 @@
 }
 
 .iou-add__radio {
-  font-size: 16px;
+  font-size: var(--gns3-font-size-lg);
 }
 
 .iou-add__form {
@@ -123,7 +123,7 @@
 .iou-add__cancel-btn {
   height: 48px;
   border-radius: 12px;
-  font-size: 16px;
+  font-size: var(--gns3-font-size-lg);
   font-weight: 500;
   text-transform: none;
 }
@@ -131,7 +131,7 @@
 .iou-add__submit-btn {
   height: 48px;
   border-radius: 12px;
-  font-size: 16px;
+  font-size: var(--gns3-font-size-lg);
   font-weight: 500;
   text-transform: none;
   letter-spacing: 0.5px;
@@ -156,7 +156,7 @@
   }
 
   .iou-add__title {
-    font-size: 24px;
+    font-size: var(--gns3-font-size-subtitle);
   }
 
   .iou-add__content {

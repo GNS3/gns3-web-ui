@@ -29,7 +29,7 @@
 
 .directory-management__subtitle {
   margin: var(--gns3-density-space-1) 0 0 0;
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   color: var(--mat-sys-on-surface-variant);
 }
 
@@ -104,13 +104,13 @@
 }
 
 .directory-management__banner-title {
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   font-weight: 600;
   color: var(--mat-sys-on-surface);
 }
 
 .directory-management__banner-desc {
-  font-size: 12px;
+  font-size: var(--gns3-font-size-xs);
   color: var(--mat-sys-on-surface-variant);
 }
 
@@ -138,7 +138,7 @@
 }
 
 .directory-management__card-title {
-  font-size: 15px;
+  font-size: var(--gns3-font-size-md);
   font-weight: 550;
   margin: 0;
   color: var(--mat-sys-on-surface);
@@ -155,7 +155,7 @@
 }
 
 .directory-management__card-desc {
-  font-size: 13px;
+  font-size: var(--gns3-font-size-sm);
   color: var(--mat-sys-on-surface-variant);
   margin-top: 2px;
   margin-bottom: 0;
@@ -218,7 +218,7 @@
 }
 
 .directory-management__section-label {
-  font-size: 13px;
+  font-size: var(--gns3-font-size-sm);
   font-weight: 550;
   color: var(--mat-sys-on-surface-variant);
   margin-bottom: var(--gns3-density-space-1);
@@ -232,7 +232,7 @@
 }
 
 .directory-management__preset-label {
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   font-weight: 550;
   color: var(--mat-sys-on-surface);
 }
@@ -261,7 +261,7 @@
 }
 
 .directory-management__panel-title {
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   font-weight: 550;
   display: flex;
   align-items: center;
@@ -277,7 +277,7 @@
 }
 
 .directory-management__panel-desc {
-  font-size: 12px;
+  font-size: var(--gns3-font-size-xs);
   color: var(--mat-sys-on-surface-variant);
 }
 
@@ -307,7 +307,7 @@
 
 .directory-management__fallback-group-desc {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--gns3-font-size-sm);
   color: var(--mat-sys-on-surface-variant);
   line-height: 1.4;
   flex: 1;
@@ -360,7 +360,7 @@
   padding: var(--gns3-density-space-6) var(--gns3-density-space-4);
   text-align: center;
   color: var(--mat-sys-on-surface-variant);
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
 }
 
 .directory-management__table-actions {
@@ -416,7 +416,7 @@
 }
 
 .directory-management__unsupported-title {
-  font-size: 16px;
+  font-size: var(--gns3-font-size-lg);
   font-weight: 600;
   margin: 0;
   color: var(--mat-sys-on-surface);
@@ -424,14 +424,14 @@
 
 .directory-management__unsupported-text {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   color: var(--mat-sys-on-surface);
   line-height: 1.5;
 }
 
 .directory-management__unsupported-subtext {
   margin: var(--gns3-density-space-1) 0 0 0;
-  font-size: 13px;
+  font-size: var(--gns3-font-size-sm);
   color: var(--mat-sys-on-surface-variant);
   line-height: 1.4;
 }
@@ -467,7 +467,7 @@
 }
 
 .directory-management__security-warning-title {
-  font-size: 15px;
+  font-size: var(--gns3-font-size-md);
   font-weight: 600;
   margin: 0;
   color: var(--mat-sys-on-error-container);
@@ -475,14 +475,14 @@
 
 .directory-management__security-warning-text {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--gns3-font-size-sm);
   color: var(--mat-sys-on-error-container);
   line-height: 1.4;
 }
 
 .directory-management__security-warning-subtext {
   margin: var(--gns3-density-space-1) 0 0 0;
-  font-size: 12px;
+  font-size: var(--gns3-font-size-xs);
   color: var(--mat-sys-on-error-container);
   opacity: 0.9;
   line-height: 1.4;
@@ -501,7 +501,7 @@
   }
 
   .directory-management__subtitle {
-    font-size: 12px;
+    font-size: var(--gns3-font-size-xs);
   }
 
   .directory-management__banner {
@@ -511,11 +511,11 @@
   }
 
   .directory-management__banner-title {
-    font-size: 13px;
+    font-size: var(--gns3-font-size-sm);
   }
 
   .directory-management__banner-desc {
-    font-size: 11px;
+    font-size: var(--gns3-font-size-xs);
   }
 
   .directory-management__card {
@@ -529,7 +529,7 @@
   }
 
   .directory-management__card-title {
-    font-size: 14px;
+    font-size: var(--gns3-font-size-md);
 
     mat-icon {
       font-size: 16px;
@@ -539,7 +539,7 @@
   }
 
   .directory-management__card-desc {
-    font-size: 12px;
+    font-size: var(--gns3-font-size-xs);
     line-height: 1.3;
     margin-top: 1px;
   }
@@ -551,7 +551,7 @@
 
   .directory-management__section-label,
   .directory-management__preset-label {
-    font-size: 12px;
+    font-size: var(--gns3-font-size-xs);
   }
 
   .directory-management__checkbox-group {
@@ -566,7 +566,7 @@
   }
 
   .directory-management__fallback-group-desc {
-    font-size: 12px;
+    font-size: var(--gns3-font-size-xs);
     line-height: 1.3;
   }
 
@@ -578,7 +578,7 @@
 
   .directory-management__table th.mat-mdc-header-cell {
     padding-block: 4px;
-    font-size: 12px;
+    font-size: var(--gns3-font-size-xs);
   }
 
   .directory-management__table td.mat-mdc-cell {
@@ -587,7 +587,7 @@
 
   .directory-management__empty-table {
     padding: 16px;
-    font-size: 12px;
+    font-size: var(--gns3-font-size-xs);
   }
 
   .directory-management__footer-actions {
@@ -607,15 +607,15 @@
   }
 
   .directory-management__unsupported-title {
-    font-size: 14px;
+    font-size: var(--gns3-font-size-md);
   }
 
   .directory-management__unsupported-text {
-    font-size: 13px;
+    font-size: var(--gns3-font-size-sm);
   }
 
   .directory-management__unsupported-subtext {
-    font-size: 12px;
+    font-size: var(--gns3-font-size-xs);
   }
 
   .directory-management__security-warning {
@@ -630,15 +630,15 @@
   }
 
   .directory-management__security-warning-title {
-    font-size: 13px;
+    font-size: var(--gns3-font-size-sm);
   }
 
   .directory-management__security-warning-text {
-    font-size: 12px;
+    font-size: var(--gns3-font-size-xs);
   }
 
   .directory-management__security-warning-subtext {
-    font-size: 11px;
+    font-size: var(--gns3-font-size-xs);
   }
 
   .directory-management__accordion {
@@ -655,7 +655,7 @@
   }
 
   .directory-management__panel-title {
-    font-size: 13px;
+    font-size: var(--gns3-font-size-sm);
 
     mat-icon {
       font-size: 16px;
@@ -665,7 +665,7 @@
   }
 
   .directory-management__panel-desc {
-    font-size: 11px;
+    font-size: var(--gns3-font-size-xs);
   }
 
   .directory-management__panel-content {
@@ -675,7 +675,7 @@
 
   mat-hint,
   mat-error {
-    font-size: 11px;
+    font-size: var(--gns3-font-size-xs);
     line-height: 1.2;
   }
 }

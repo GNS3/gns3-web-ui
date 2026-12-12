@@ -66,7 +66,7 @@
 
   /* Typography */
   font-family: var(--mat-sys-body-medium-font), sans-serif;
-  font-size: 13px;
+  font-size: var(--gns3-font-size-sm);
 
   /* Animation */
   animation: xtermContextMenuFadeIn var(--gns3-motion-duration-standard) var(--gns3-motion-easing-standard);
@@ -125,7 +125,7 @@
       content: attr(data-shortcut);
       margin-left: auto;
       opacity: 0.6;
-      font-size: 11px;
+      font-size: var(--gns3-font-size-xs);
       color: var(--mat-sys-on-surface-variant);
     }
   }

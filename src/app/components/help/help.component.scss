@@ -51,14 +51,14 @@ button.help-page__button {
   h2 {
     margin: 0;
     color: var(--mat-sys-on-surface);
-    font-size: 17px;
+    font-size: var(--gns3-font-size-lg);
     font-weight: 600;
   }
 
   p {
     margin: var(--gns3-density-space-1) 0 0;
     color: var(--mat-sys-on-surface-variant);
-    font-size: 14px;
+    font-size: var(--gns3-font-size-md);
   }
 }
 
@@ -111,7 +111,7 @@ button.help-page__button {
   display: inline-flex;
   align-items: center;
   gap: var(--gns3-density-space-3);
-  font-size: 15px;
+  font-size: var(--gns3-font-size-md);
   font-weight: 600;
 
   mat-icon {
@@ -139,7 +139,7 @@ button.help-page__button {
   padding: 10px 14px;
   color: var(--mat-sys-on-surface);
   background: var(--mat-sys-surface-container-low);
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
 
   > span:first-child {
     display: flex;
@@ -158,7 +158,7 @@ kbd {
   color: var(--mat-sys-on-surface);
   background: var(--mat-sys-surface-container-highest);
   font: inherit;
-  font-size: 12px;
+  font-size: var(--gns3-font-size-xs);
   font-weight: 600;
   line-height: 1;
   text-align: center;
@@ -171,7 +171,7 @@ kbd {
   gap: var(--gns3-density-space-2);
   padding-block: var(--gns3-density-space-2);
   color: var(--mat-sys-primary);
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   text-decoration: none;
 
   mat-icon {
@@ -196,7 +196,7 @@ kbd {
   overflow: auto;
   padding: var(--gns3-density-space-2) var(--gns3-density-space-1) var(--gns3-density-space-3);
   color: var(--mat-sys-on-surface);
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   line-height: 1.6;
   overflow-wrap: anywhere;
 }

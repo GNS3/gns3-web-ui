@@ -65,7 +65,7 @@
 
 .settings__unsaved-status {
   color: var(--mat-sys-on-surface);
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   font-weight: 500;
 }
 
@@ -187,7 +187,7 @@
   p {
     margin: 0;
     color: var(--mat-sys-on-surface-variant);
-    font-size: 14px;
+    font-size: var(--gns3-font-size-md);
     line-height: 1.5;
   }
 }
@@ -241,13 +241,13 @@
   }
 
   strong {
-    font-size: 16px;
+    font-size: var(--gns3-font-size-lg);
     font-weight: 600;
   }
 
   small {
     color: var(--mat-sys-on-surface-variant);
-    font-size: 12px;
+    font-size: var(--gns3-font-size-xs);
   }
 
   &:hover {
@@ -413,7 +413,7 @@
 
   strong {
     overflow: hidden;
-    font-size: 14px;
+    font-size: var(--gns3-font-size-md);
     font-weight: 600;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -421,7 +421,7 @@
 
   small {
     color: var(--mat-sys-on-surface-variant);
-    font-size: 11px;
+    font-size: var(--gns3-font-size-xs);
   }
 
   mat-icon {
@@ -453,7 +453,7 @@
   flex-wrap: wrap;
   gap: var(--gns3-density-space-2) var(--gns3-density-space-3);
   color: var(--mat-sys-on-surface-variant);
-  font-size: 11px;
+  font-size: var(--gns3-font-size-xs);
 
   code {
     padding: 1px var(--gns3-density-space-1);

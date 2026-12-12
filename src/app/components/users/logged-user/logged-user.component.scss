@@ -14,13 +14,13 @@
 }
 
 .logged-user__info-label {
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   font-weight: 500;
   color: var(--mat-sys-on-surface-variant);
 }
 
 .logged-user__info-value {
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   color: var(--mat-sys-on-surface);
 
   &--over {
@@ -39,7 +39,7 @@
 }
 
 .logged-user__quotas-title {
-  font-size: 12px;
+  font-size: var(--gns3-font-size-xs);
   font-weight: 500;
   color: var(--mat-sys-on-surface-variant);
   text-transform: uppercase;

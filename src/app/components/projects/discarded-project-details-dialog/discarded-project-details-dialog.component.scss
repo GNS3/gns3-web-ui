@@ -44,7 +44,7 @@
 }
 
 .discarded-project-details__preview-note {
-  font-size: 13px;
+  font-size: var(--gns3-font-size-sm);
   color: var(--mat-sys-on-surface-variant);
 }
 
@@ -58,7 +58,7 @@
   border-radius: 10px;
   background: color-mix(in srgb, var(--mat-sys-surface-container) 72%, transparent);
   color: var(--mat-sys-on-surface-variant);
-  font-size: 12px;
+  font-size: var(--gns3-font-size-xs);
   line-height: 1.5;
 
   mat-icon {

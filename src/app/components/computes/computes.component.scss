@@ -102,12 +102,12 @@ button.computes-page__button {
     display: flex;
     min-width: 0;
     flex-direction: column;
-    font-size: 12px;
+    font-size: var(--gns3-font-size-xs);
   }
 
   strong {
     color: var(--mat-sys-on-surface);
-    font-size: 20px;
+    font-size: var(--gns3-font-size-section);
     line-height: 1.15;
   }
 }
@@ -170,7 +170,7 @@ mat-table {
 
   mat-header-cell {
     color: var(--mat-sys-on-primary-container);
-    font-size: 13px;
+    font-size: var(--gns3-font-size-sm);
     font-weight: 650;
     letter-spacing: 0.5px;
     text-transform: uppercase;
@@ -292,13 +292,13 @@ mat-header-cell {
   }
 
   strong {
-    font-size: 14px;
+    font-size: var(--gns3-font-size-md);
     font-weight: 600;
   }
 
   small {
     color: var(--mat-sys-on-surface-variant);
-    font-size: 11px;
+    font-size: var(--gns3-font-size-xs);
   }
 }
 
@@ -312,7 +312,7 @@ mat-header-cell {
   border-radius: 18px;
   color: var(--mat-sys-on-error-container);
   background: var(--mat-sys-error-container);
-  font-size: 12px;
+  font-size: var(--gns3-font-size-xs);
   font-weight: 600;
 
   > span {
@@ -337,7 +337,7 @@ mat-header-cell {
 .computes-page__platform {
   gap: var(--gns3-density-space-2);
   color: var(--mat-sys-on-surface-variant);
-  font-size: 13px;
+  font-size: var(--gns3-font-size-sm);
 
   mat-icon {
     width: 17px;
@@ -353,7 +353,7 @@ mat-header-cell {
     display: inline-flex;
     align-items: center;
     gap: var(--gns3-density-space-1);
-    font-size: 12px;
+    font-size: var(--gns3-font-size-xs);
   }
 
   mat-icon {
@@ -368,7 +368,7 @@ mat-header-cell {
 .computes-page__managed-label,
 .computes-page__auto-connect-na {
   color: var(--mat-sys-on-surface-variant);
-  font-size: 12px;
+  font-size: var(--gns3-font-size-xs);
 }
 
 .computes-page__actions-cell {
@@ -423,12 +423,12 @@ button.computes-page__action--disconnect {
   h3 {
     margin: var(--gns3-density-space-3) 0 0;
     color: var(--mat-sys-on-surface);
-    font-size: 17px;
+    font-size: var(--gns3-font-size-lg);
   }
 
   p {
     margin: var(--gns3-density-space-1) 0 var(--gns3-density-space-4);
-    font-size: 14px;
+    font-size: var(--gns3-font-size-md);
   }
 }
 

@@ -22,7 +22,7 @@
   .zoom-level {
     min-width: 50px;
     text-align: center;
-    font-size: 14px;
+    font-size: var(--gns3-font-size-md);
     font-weight: 500;
   }
 }
@@ -119,7 +119,7 @@
   width: 100%;
 
   .selected-count {
-    font-size: 14px;
+    font-size: var(--gns3-font-size-md);
     font-weight: 500;
     color: var(--mat-sys-on-surface);
   }

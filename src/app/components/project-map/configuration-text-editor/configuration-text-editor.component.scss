@@ -19,7 +19,7 @@
   padding: var(--gns3-density-space-1) var(--gns3-density-space-2);
   border-bottom: 1px solid var(--mat-sys-outline-variant);
   background: var(--mat-sys-surface-container-low);
-  font-size: 12px;
+  font-size: var(--gns3-font-size-xs);
   button {
     --mat-icon-button-state-layer-size: 32px;
     --mat-icon-button-icon-size: 20px;

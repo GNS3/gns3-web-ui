@@ -25,7 +25,7 @@
   }
 
   &__section-title {
-    font-size: 16px;
+    font-size: var(--gns3-font-size-lg);
     font-weight: 600;
     color: var(--mat-sys-on-surface);
     margin: 0 0 var(--gns3-density-space-3) 0;
@@ -105,7 +105,7 @@
   }
 
   &__info-label {
-    font-size: 12px;
+    font-size: var(--gns3-font-size-xs);
     font-weight: 500;
     color: var(--mat-sys-on-surface-variant);
     text-transform: uppercase;
@@ -113,12 +113,12 @@
   }
 
   &__info-value {
-    font-size: 14px;
+    font-size: var(--gns3-font-size-md);
     color: var(--mat-sys-on-surface);
 
     &--mono {
       font-family: var(--gns3-font-code);
-      font-size: 12px;
+      font-size: var(--gns3-font-size-xs);
     }
   }
 
@@ -182,14 +182,14 @@
     }
 
     mat-header-cell {
-      font-size: 13px;
+      font-size: var(--gns3-font-size-sm);
       font-weight: 600;
       color: var(--mat-sys-on-surface-variant);
       text-transform: uppercase;
     }
 
     mat-cell {
-      font-size: 14px;
+      font-size: var(--gns3-font-size-md);
       color: var(--mat-sys-on-surface);
     }
 

@@ -18,14 +18,14 @@
 }
 
 .code-block-dialog__title-text {
-  font-size: 18px;
+  font-size: var(--gns3-font-size-section);
   font-weight: 500;
   color: var(--mat-sys-on-surface);
 }
 
 .code-block-dialog__language {
   margin-left: auto;
-  font-size: 11px;
+  font-size: var(--gns3-font-size-xs);
   color: var(--mat-sys-primary);
   background: var(--mat-sys-primary-container);
   padding: var(--gns3-density-space-1) 10px;
@@ -47,7 +47,7 @@
   color: var(--mat-sys-on-surface);
   padding: 20px;
   margin: 0;
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   line-height: 1.6;
   border-radius: 0;
   overflow-x: auto;
@@ -55,7 +55,7 @@
 
   code {
     font-family: var(--gns3-font-code);
-    font-size: 14px;
+    font-size: var(--gns3-font-size-md);
   }
 }
 

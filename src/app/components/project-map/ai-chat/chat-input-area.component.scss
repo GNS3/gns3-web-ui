@@ -29,7 +29,7 @@
   background: transparent;
   color: var(--mat-sys-on-surface);
   font-family: inherit;
-  font-size: 16px;
+  font-size: var(--gns3-font-size-lg);
   line-height: 1.5;
   resize: none;
   outline: none;
@@ -87,7 +87,7 @@
   position: relative;
   overflow: hidden;
   font-family: inherit;
-  font-size: 13px;
+  font-size: var(--gns3-font-size-sm);
   font-weight: 500;
 
   &::before {
@@ -149,7 +149,7 @@
 .gns3-chat-input-area__chip-arrow {
   width: 18px;
   height: 18px;
-  font-size: 18px;
+  font-size: var(--gns3-font-size-section);
   color: var(--mat-sys-on-primary);
   flex-shrink: 0;
 }
@@ -260,7 +260,7 @@
 }
 
 .gns3-chat-input-area__char-count {
-  font-size: 11px;
+  font-size: var(--gns3-font-size-xs);
   font-weight: 500;
   color: var(--mat-sys-on-surface-variant);
   transition: color var(--gns3-motion-duration-standard) ease;
@@ -272,7 +272,7 @@
 
 .gns3-chat-input-area__char-separator,
 .gns3-chat-input-area__char-max {
-  font-size: 11px;
+  font-size: var(--gns3-font-size-xs);
   color: var(--mat-sys-on-surface-variant);
   opacity: 0.7;
   margin: 0 2px;
@@ -283,18 +283,18 @@
 // =============================================
 .gns3-chat-input-area__model-menu-header {
   padding: var(--gns3-density-space-3) var(--gns3-density-space-4);
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   font-weight: 500;
   color: var(--mat-sys-on-surface-variant);
 }
 
 .gns3-chat-input-area__model-name {
   flex: 1;
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
 }
 
 .gns3-chat-input-area__model-source {
-  font-size: 11px;
+  font-size: var(--gns3-font-size-xs);
   color: var(--mat-sys-primary);
   background: color-mix(in srgb, var(--mat-sys-primary) 10%, transparent);
   padding: 2px var(--gns3-density-space-2);
@@ -317,7 +317,7 @@
 
 .gns3-chat-input-area__copilot-mode-header {
   padding: var(--gns3-density-space-3) var(--gns3-density-space-4) var(--gns3-density-space-2) var(--gns3-density-space-4);
-  font-size: 12px;
+  font-size: var(--gns3-font-size-xs);
   font-weight: 500;
   color: var(--mat-sys-on-surface-variant);
   letter-spacing: 0.5px;
@@ -337,13 +337,13 @@
 }
 
 .gns3-chat-input-area__mode-name {
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   font-weight: 500;
   color: var(--mat-sys-on-surface);
 }
 
 .gns3-chat-input-area__mode-description {
-  font-size: 11px;
+  font-size: var(--gns3-font-size-xs);
   color: var(--mat-sys-on-surface-variant);
   opacity: 0.8;
   line-height: 1.2;

@@ -171,7 +171,7 @@
     );
     color: var(--mat-sys-on-surface-variant);
     text-align: center;
-    font-size: 12px;
+    font-size: var(--gns3-font-size-xs);
     padding: var(--gns3-density-space-2) var(--gns3-density-space-4);
     border-radius: 20px;
     margin: 0 auto;
@@ -207,7 +207,7 @@ app-markdown-viewer.gns3-chat-message-list__text {
 }
 
 .gns3-chat-message-list__time {
-  font-size: 12px;
+  font-size: var(--gns3-font-size-xs);
   color: var(--mat-sys-on-surface-variant);
   opacity: 0.7;
   padding: 0 var(--gns3-density-space-1);
@@ -267,7 +267,7 @@ app-markdown-viewer.gns3-chat-message-list__text {
   cursor: pointer;
   transition: all var(--gns3-motion-duration-standard) ease;
   user-select: none;
-  font-size: 12px;
+  font-size: var(--gns3-font-size-xs);
 }
 
 .gns3-chat-message-list__tool-call {
@@ -308,7 +308,7 @@ app-markdown-viewer.gns3-chat-message-list__text {
 
 .gns3-chat-message-list__tool-name-text {
   font-family: var(--gns3-font-code);
-  font-size: 12px;
+  font-size: var(--gns3-font-size-xs);
   font-weight: 500;
   color: var(--mat-sys-on-surface);
 }
@@ -372,14 +372,14 @@ app-markdown-viewer.gns3-chat-message-list__text {
 }
 
 .gns3-chat-message-list__empty-title {
-  font-size: 18px;
+  font-size: var(--gns3-font-size-section);
   font-weight: 500;
   color: var(--mat-sys-on-surface);
   margin: 0 0 var(--gns3-density-space-2) 0;
 }
 
 .gns3-chat-message-list__empty-description {
-  font-size: 12px;
+  font-size: var(--gns3-font-size-xs);
   color: var(--mat-sys-on-surface-variant);
   margin: 0 0 var(--gns3-density-space-5) 0;
 }
@@ -420,7 +420,7 @@ app-markdown-viewer.gns3-chat-message-list__text {
   }
 
   span {
-    font-size: 12px;
+    font-size: var(--gns3-font-size-xs);
     color: var(--mat-sys-on-surface);
   }
 }

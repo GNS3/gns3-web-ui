@@ -7,7 +7,7 @@
 
 .share-project-dialog__section-title {
   color: var(--mat-sys-on-surface-variant);
-  font-size: 12px;
+  font-size: var(--gns3-font-size-xs);
   font-weight: 500;
   letter-spacing: 0.4px;
   margin: 0 0 var(--gns3-density-space-1);
@@ -16,7 +16,7 @@
 
 .share-project-dialog__hint {
   color: var(--mat-sys-on-surface-variant);
-  font-size: 13px;
+  font-size: var(--gns3-font-size-sm);
   margin: var(--gns3-density-space-1) 0;
 }
 
@@ -39,7 +39,7 @@
 
 .share-project-dialog__share-header {
   color: var(--mat-sys-on-surface-variant);
-  font-size: 12px;
+  font-size: var(--gns3-font-size-xs);
   font-weight: 500;
   letter-spacing: 0.4px;
   padding: var(--gns3-density-space-1) 0;
@@ -80,7 +80,7 @@
 
 .share-project-dialog__share-role {
   color: var(--mat-sys-on-surface-variant);
-  font-size: 13px;
+  font-size: var(--gns3-font-size-sm);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;

@@ -124,7 +124,7 @@ mat-table {
 
   mat-header-cell {
     color: var(--mat-sys-on-primary-container);
-    font-size: 13px;
+    font-size: var(--gns3-font-size-sm);
     font-weight: 650;
     letter-spacing: 0.5px;
     text-transform: uppercase;
@@ -248,7 +248,7 @@ mat-header-cell .mat-sort-header-container {
   a,
   strong {
     color: var(--mat-sys-on-surface);
-    font-size: 14px;
+    font-size: var(--gns3-font-size-md);
     font-weight: 600;
   }
 
@@ -268,7 +268,7 @@ mat-header-cell .mat-sort-header-container {
   align-items: center;
   width: fit-content;
   white-space: nowrap;
-  font-size: 12px;
+  font-size: var(--gns3-font-size-xs);
   font-weight: 600;
 }
 
@@ -385,12 +385,12 @@ button.controllers-page__action--delete {
   h3 {
     margin: var(--gns3-density-space-3) 0 0;
     color: var(--mat-sys-on-surface);
-    font-size: 17px;
+    font-size: var(--gns3-font-size-lg);
   }
 
   p {
     margin: var(--gns3-density-space-1) 0 var(--gns3-density-space-4);
-    font-size: 14px;
+    font-size: var(--gns3-font-size-md);
   }
 }
 
@@ -398,7 +398,7 @@ button.controllers-page__action--delete {
   justify-content: space-between;
   padding: var(--gns3-density-space-1) 20px 20px;
   color: var(--mat-sys-on-surface-variant);
-  font-size: 12px;
+  font-size: var(--gns3-font-size-xs);
 
   > div {
     gap: var(--gns3-density-space-3);

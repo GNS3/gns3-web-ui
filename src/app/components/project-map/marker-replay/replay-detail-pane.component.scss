@@ -25,7 +25,7 @@
 }
 
 .gns3-replay__crumb {
-  font-size: 10px;
+  font-size: var(--gns3-font-size-xs);
   font-weight: 600;
   letter-spacing: 0.5px;
   text-transform: uppercase;
@@ -34,7 +34,7 @@
 }
 
 .gns3-replay__crumb-sep {
-  font-size: 10px;
+  font-size: var(--gns3-font-size-xs);
   color: var(--mat-sys-outline);
 }
 
@@ -50,7 +50,7 @@
 }
 
 .gns3-replay__chip {
-  font-size: 10px;
+  font-size: var(--gns3-font-size-xs);
   color: var(--mat-sys-on-surface);
   background: var(--mat-sys-surface-container);
   border-radius: 8px;
@@ -105,7 +105,7 @@
   align-items: center;
   gap: var(--gns3-density-space-2);
   padding: 14px var(--gns3-density-space-3);
-  font-size: 11px;
+  font-size: var(--gns3-font-size-xs);
   color: var(--mat-sys-on-surface-variant);
 }
 
@@ -118,7 +118,7 @@
   flex-direction: column;
   gap: var(--gns3-density-space-2);
   padding: var(--gns3-density-space-3);
-  font-size: 11px;
+  font-size: var(--gns3-font-size-xs);
   color: var(--mat-sys-error);
 }
 

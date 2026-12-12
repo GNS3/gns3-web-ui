@@ -52,14 +52,14 @@
 }
 
 .gns3-replay__title-text {
-  font-size: 12px;
+  font-size: var(--gns3-font-size-xs);
   font-weight: 500;
   color: var(--mat-sys-on-surface);
   white-space: nowrap;
 }
 
 .gns3-replay__tag {
-  font-size: 11px;
+  font-size: var(--gns3-font-size-xs);
   color: var(--mat-sys-on-surface-variant);
   background: var(--mat-sys-surface-container-high);
   border-radius: 8px;
@@ -69,7 +69,7 @@
 
 .gns3-replay__count {
   margin-left: auto;
-  font-size: 11px;
+  font-size: var(--gns3-font-size-xs);
   color: var(--mat-sys-on-surface-variant);
   white-space: nowrap;
   overflow: hidden;
@@ -132,7 +132,7 @@
   background: transparent;
   color: var(--mat-sys-on-surface);
   font-family: var(--gns3-font-code);
-  font-size: 11px;
+  font-size: var(--gns3-font-size-xs);
 }
 
 .gns3-replay__filter-clear {
@@ -162,7 +162,7 @@
 
 .gns3-replay__filter-error {
   padding: 4px 10px 6px 31px; // aligns with the input (icon + gap)
-  font-size: 10px;
+  font-size: var(--gns3-font-size-xs);
   color: var(--mat-sys-error);
   border-bottom: 1px solid var(--mat-sys-outline-variant);
   overflow-wrap: anywhere;
@@ -189,7 +189,7 @@
   border-radius: 4px;
   background: transparent;
   color: var(--mat-sys-on-surface-variant);
-  font-size: 11px;
+  font-size: var(--gns3-font-size-xs);
   cursor: pointer;
 
   .mat-icon {
@@ -246,7 +246,7 @@
   align-items: center;
   gap: 10px;
   padding: var(--gns3-density-space-4) var(--gns3-density-space-3);
-  font-size: 12px;
+  font-size: var(--gns3-font-size-xs);
   color: var(--mat-sys-on-surface-variant);
 }
 
@@ -355,7 +355,7 @@
   background: transparent;
   color: var(--mat-sys-on-surface);
   font-family: inherit;
-  font-size: 12px;
+  font-size: var(--gns3-font-size-xs);
   text-align: left;
   cursor: pointer;
 

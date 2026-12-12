@@ -6,7 +6,7 @@
   background-color: var(--mat-sys-primary-container);
   padding-top: 10px;
   padding-bottom: 10px;
-  font-size: 12px;
+  font-size: var(--gns3-font-size-xs);
   font-weight: bold;
   opacity: 0.8;
 }
@@ -43,7 +43,7 @@ button {
   padding: var(--gns3-density-space-1);
   color: var(--mat-sys-on-primary);
   font-weight: bold;
-  font-size: 11px;
+  font-size: var(--gns3-font-size-xs);
   padding-right: var(--gns3-density-space-4);
   padding-left: var(--gns3-density-space-4);
   border-radius: 6px;

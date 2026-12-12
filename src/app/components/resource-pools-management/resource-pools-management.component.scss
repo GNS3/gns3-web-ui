@@ -115,7 +115,7 @@
 
   .mat-mdc-header-cell {
     color: var(--mat-sys-on-surface);
-    font-size: 13px;
+    font-size: var(--gns3-font-size-sm);
     font-weight: 650;
     letter-spacing: 0.5px;
     text-transform: uppercase;
@@ -131,7 +131,7 @@
 }
 
 .mat-mdc-cell {
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   color: var(--mat-sys-on-surface);
 }
 
@@ -240,7 +240,7 @@ mat-paginator {
   .mat-mdc-header-cell,
   .mat-mdc-cell {
     padding: 0 var(--gns3-density-space-3);
-    font-size: 13px;
+    font-size: var(--gns3-font-size-sm);
   }
 }
 

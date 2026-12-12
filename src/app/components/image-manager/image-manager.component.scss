@@ -91,13 +91,13 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 13px;
+  font-size: var(--gns3-font-size-sm);
   color: var(--mat-sys-on-surface);
 }
 
 .image-manager__docker-job-status {
   flex: 0 0 auto;
-  font-size: 12px;
+  font-size: var(--gns3-font-size-xs);
   color: var(--mat-sys-on-surface-variant);
   white-space: nowrap;
 }
@@ -106,7 +106,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 12px;
+  font-size: var(--gns3-font-size-xs);
   color: var(--mat-sys-on-surface-variant);
 }
 
@@ -228,7 +228,7 @@ mat-table {
 
   mat-header-cell {
     color: var(--mat-sys-on-primary-container);
-    font-size: 13px;
+    font-size: var(--gns3-font-size-sm);
     font-weight: 650;
     letter-spacing: 0.5px;
     text-transform: uppercase;
@@ -338,7 +338,7 @@ mat-header-cell {
   border-radius: 16px;
   color: var(--mat-sys-secondary);
   background: color-mix(in srgb, var(--mat-sys-secondary) 10%, transparent);
-  font-size: 12px;
+  font-size: var(--gns3-font-size-xs);
   font-weight: 600;
 
   mat-icon {
@@ -359,7 +359,7 @@ mat-header-cell {
   display: block;
   margin-top: var(--gns3-density-space-1);
   color: var(--mat-sys-on-surface-variant);
-  font-size: 12px;
+  font-size: var(--gns3-font-size-xs);
   line-height: 1.3;
 }
 
@@ -484,7 +484,7 @@ button.image-manager__action-button--cancel {
   overflow: hidden;
   margin: 0;
   color: var(--mat-sys-on-surface);
-  font-size: 16px;
+  font-size: var(--gns3-font-size-lg);
   font-weight: 650;
   line-height: 1.35;
   overflow-wrap: anywhere;
@@ -501,7 +501,7 @@ button.image-manager__action-button--cancel {
   border-radius: 20px;
   color: var(--mat-sys-primary);
   background: color-mix(in srgb, var(--mat-sys-primary) 12%, transparent);
-  font-size: 12px;
+  font-size: var(--gns3-font-size-xs);
   font-weight: 600;
 }
 
@@ -537,7 +537,7 @@ button.image-manager__action-button--cancel {
 
   dt {
     color: var(--mat-sys-on-surface-variant);
-    font-size: 12px;
+    font-size: var(--gns3-font-size-xs);
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.5px;
@@ -548,7 +548,7 @@ button.image-manager__action-button--cancel {
     margin: 0;
     overflow: hidden;
     color: var(--mat-sys-on-surface);
-    font-size: 13px;
+    font-size: var(--gns3-font-size-sm);
     font-weight: 500;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -588,7 +588,7 @@ button.image-manager__action-button--cancel {
 
   p {
     margin: 10px 0 0;
-    font-size: 15px;
+    font-size: var(--gns3-font-size-md);
   }
 }
 
@@ -635,7 +635,7 @@ button.image-manager__action-button--cancel {
   overflow: hidden;
   margin: 0;
   color: var(--mat-sys-on-primary-container);
-  font-size: 19px;
+  font-size: var(--gns3-font-size-section);
   font-weight: 650;
   line-height: 24px;
   overflow-wrap: anywhere;
@@ -687,7 +687,7 @@ button.image-manager__action-button--cancel {
   flex: 0 0 104px;
   white-space: nowrap;
   color: var(--mat-sys-on-surface-variant);
-  font-size: 12px;
+  font-size: var(--gns3-font-size-xs);
   font-weight: 650;
   letter-spacing: 0.6px;
   text-transform: uppercase;
@@ -697,7 +697,7 @@ button.image-manager__action-button--cancel {
   flex: 1;
   min-width: 0;
   color: var(--mat-sys-on-surface);
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   font-weight: 500;
   line-height: 1.45;
   text-align: right;
@@ -708,7 +708,7 @@ button.image-manager__action-button--cancel {
 .image-manager__detail-value--path {
   color: var(--mat-sys-on-surface-variant);
   font-family: var(--gns3-font-code);
-  font-size: 12px;
+  font-size: var(--gns3-font-size-xs);
   word-break: break-all;
 }
 
@@ -746,7 +746,7 @@ button.image-manager__details-action {
   }
 
   .image-manager__details-title {
-    font-size: 18px;
+    font-size: var(--gns3-font-size-section);
     line-height: 22px;
   }
 

@@ -21,7 +21,7 @@
 
 .gns3-replay__tree-summary {
   margin-right: auto;
-  font-size: 10px;
+  font-size: var(--gns3-font-size-xs);
   letter-spacing: 0.4px;
   text-transform: uppercase;
   color: var(--mat-sys-on-surface-variant);
@@ -30,7 +30,7 @@
 // Cross-window diff counter (pinned comparison) — tertiary, matching the
 // changed-leaf highlight below.
 .gns3-replay__tree-diff-count {
-  font-size: 10px;
+  font-size: var(--gns3-font-size-xs);
   color: var(--mat-sys-on-tertiary-container);
   background: var(--mat-sys-tertiary-container);
   border-radius: 8px;
@@ -84,11 +84,11 @@
   background: transparent;
   color: var(--mat-sys-on-surface);
   font-family: var(--gns3-font-code);
-  font-size: 11px;
+  font-size: var(--gns3-font-size-xs);
 }
 
 .gns3-replay__search-count {
-  font-size: 10px;
+  font-size: var(--gns3-font-size-xs);
   color: var(--mat-sys-on-surface-variant);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
@@ -105,7 +105,7 @@
   min-height: 20px;
   padding-right: var(--gns3-density-space-2);
   font-family: var(--gns3-font-code);
-  font-size: 11px;
+  font-size: var(--gns3-font-size-xs);
   color: var(--mat-sys-on-surface);
   cursor: default;
 
@@ -185,7 +185,7 @@
 }
 
 .gns3-replay__tree-chevron {
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   width: 14px;
   height: 14px;
   flex-shrink: 0;

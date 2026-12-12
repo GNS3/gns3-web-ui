@@ -46,7 +46,7 @@
 }
 
 .rule-library__editor-title {
-  font-size: 12px;
+  font-size: var(--gns3-font-size-xs);
   font-weight: 600;
   color: var(--mat-sys-on-surface);
 }
@@ -75,7 +75,7 @@
 
 .rule-library__empty {
   padding: var(--gns3-density-space-4) 0;
-  font-size: 12px;
+  font-size: var(--gns3-font-size-xs);
   color: var(--mat-sys-on-surface-variant);
 }
 
@@ -84,7 +84,7 @@
   align-items: center;
   gap: var(--gns3-density-space-2);
   margin: var(--gns3-density-space-2) 0 var(--gns3-density-space-1);
-  font-size: 10px;
+  font-size: var(--gns3-font-size-xs);
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -131,7 +131,7 @@
   flex-shrink: 0;
   width: 18px;
   height: 18px;
-  font-size: 18px;
+  font-size: var(--gns3-font-size-section);
   color: var(--mat-sys-primary);
 }
 
@@ -143,7 +143,7 @@
 }
 
 .rule-library__name {
-  font-size: 12px;
+  font-size: var(--gns3-font-size-xs);
   font-weight: 600;
   color: var(--mat-sys-on-surface);
   overflow: hidden;
@@ -153,7 +153,7 @@
 
 .rule-library__expression {
   font-family: var(--mat-sys-label-large-font);
-  font-size: 11px;
+  font-size: var(--gns3-font-size-xs);
   color: var(--mat-sys-on-surface-variant);
   overflow: hidden;
   text-overflow: ellipsis;

@@ -42,7 +42,7 @@
 .server-settings__state-message {
   margin: 0;
   color: var(--mat-sys-on-surface-variant);
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
 }
 
 .server-settings__banner {
@@ -85,13 +85,13 @@
   gap: var(--gns3-density-space-1);
 
   strong {
-    font-size: 14px;
+    font-size: var(--gns3-font-size-md);
     font-weight: 500;
   }
 
   span {
     color: var(--mat-sys-on-surface-variant);
-    font-size: 13px;
+    font-size: var(--gns3-font-size-sm);
     line-height: 1.4;
     overflow-wrap: anywhere;
   }
@@ -107,7 +107,7 @@
     background: var(--mat-sys-surface-container-highest);
     border-radius: var(--gns3-density-radius-sm);
     color: var(--mat-sys-primary);
-    font-size: 12px;
+    font-size: var(--gns3-font-size-xs);
   }
 }
 
@@ -419,7 +419,7 @@
 
 .server-settings__field-hint {
   color: var(--mat-sys-on-surface-variant);
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
@@ -465,7 +465,7 @@
   flex-shrink: 0;
   width: 16px;
   height: 16px;
-  font-size: 16px;
+  font-size: var(--gns3-font-size-lg);
   line-height: 16px;
   color: var(--mat-sys-on-surface-variant);
 }
@@ -515,7 +515,7 @@
 
 .server-settings__unsaved-status {
   color: var(--mat-sys-on-surface);
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   font-weight: 500;
 }
 
@@ -600,7 +600,7 @@
 }
 
 .server-settings__actions-banner-desc {
-  font-size: 13px;
+  font-size: var(--gns3-font-size-sm);
   color: var(--mat-sys-on-surface-variant);
 }
 

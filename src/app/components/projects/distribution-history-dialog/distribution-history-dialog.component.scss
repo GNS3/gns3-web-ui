@@ -53,7 +53,7 @@
   &__status {
     padding: 2px 10px;
     border-radius: 12px;
-    font-size: 12px;
+    font-size: var(--gns3-font-size-xs);
     font-weight: 600;
     letter-spacing: 0.3px;
     text-transform: uppercase;
@@ -86,14 +86,14 @@
   &__live {
     padding: 2px var(--gns3-density-space-2);
     border-radius: 12px;
-    font-size: 12px;
+    font-size: var(--gns3-font-size-xs);
     font-weight: 600;
     background-color: color-mix(in srgb, var(--mat-sys-tertiary) 12%, transparent);
     color: var(--mat-sys-tertiary);
   }
 
   &__date {
-    font-size: 12px;
+    font-size: var(--gns3-font-size-xs);
     color: var(--mat-sys-on-surface-variant);
   }
 
@@ -117,7 +117,7 @@
     align-items: baseline;
     gap: var(--gns3-density-space-3);
     flex-wrap: wrap;
-    font-size: 13px;
+    font-size: var(--gns3-font-size-sm);
     color: var(--mat-sys-on-surface-variant);
   }
 
@@ -137,7 +137,7 @@
     gap: var(--gns3-density-space-1);
     padding: 2px var(--gns3-density-space-2);
     border-radius: 12px;
-    font-size: 12px;
+    font-size: var(--gns3-font-size-xs);
     background-color: color-mix(in srgb, var(--mat-sys-primary) 10%, transparent);
     color: var(--mat-sys-on-surface);
 

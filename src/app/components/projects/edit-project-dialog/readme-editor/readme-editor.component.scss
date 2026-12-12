@@ -46,7 +46,7 @@
 }
 
 .readme-empty-text {
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   color: var(--mat-sys-on-surface-variant);
   margin: 0;
   text-align: center;
@@ -68,7 +68,7 @@
 
 .editor-label {
   display: block;
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   font-weight: 500;
   color: var(--mat-sys-on-surface-variant);
   margin-bottom: 0;
@@ -80,7 +80,7 @@
   max-height: calc(70vh - 80px);
   padding: var(--gns3-density-space-3);
   font-family: var(--gns3-font-code);
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   line-height: 1.6;
   border: 1px solid var(--mat-sys-outline);
   border-radius: 8px;
@@ -101,7 +101,7 @@
 }
 
 .editor-hint {
-  font-size: 12px;
+  font-size: var(--gns3-font-size-xs);
   color: var(--mat-sys-on-surface-variant);
   margin: var(--gns3-density-space-2) 0 0 0;
   opacity: 0.7;
@@ -114,7 +114,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 13px;
+  font-size: var(--gns3-font-size-sm);
   padding: var(--gns3-density-space-1) var(--gns3-density-space-3);
   border-radius: 16px;
   transition: all var(--gns3-motion-duration-standard) ease;

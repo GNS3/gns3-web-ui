@@ -38,7 +38,7 @@
 
 .cloud-nodes-details__title {
   flex: 1;
-  font-size: 28px;
+  font-size: var(--gns3-density-page-title-size);
   font-weight: 500;
   color: var(--mat-sys-on-surface);
   margin: 0;
@@ -87,7 +87,7 @@
 
 .cloud-nodes-details__section-title {
   margin: 0;
-  font-size: 16px;
+  font-size: var(--gns3-font-size-lg);
   font-weight: 500;
   color: var(--mat-sys-on-surface-variant);
 }
@@ -132,7 +132,7 @@
 
 .cloud-nodes-details__port-item {
   padding: var(--gns3-density-space-2) 0;
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   color: var(--mat-sys-on-surface-variant);
 }
 
@@ -169,13 +169,13 @@
   background: transparent;
 
   th {
-    font-size: 12px;
+    font-size: var(--gns3-font-size-xs);
     font-weight: 500;
     color: var(--mat-sys-on-surface-variant);
   }
 
   td {
-    font-size: 14px;
+    font-size: var(--gns3-font-size-md);
     color: var(--mat-sys-on-surface);
   }
 }
@@ -193,7 +193,7 @@
 .cloud-nodes-details__cancel-btn {
   height: 48px;
   border-radius: 12px;
-  font-size: 16px;
+  font-size: var(--gns3-font-size-lg);
   font-weight: 500;
   text-transform: none;
 }
@@ -201,7 +201,7 @@
 .cloud-nodes-details__save-btn {
   height: 48px;
   border-radius: 12px;
-  font-size: 16px;
+  font-size: var(--gns3-font-size-lg);
   font-weight: 500;
   text-transform: none;
   letter-spacing: 0.5px;
@@ -226,7 +226,7 @@
   }
 
   .cloud-nodes-details__title {
-    font-size: 22px;
+    font-size: var(--gns3-font-size-subtitle);
   }
 
   .cloud-nodes-details__content {

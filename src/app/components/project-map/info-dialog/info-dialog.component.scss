@@ -17,7 +17,7 @@
   &__label {
     margin: 0;
     white-space: nowrap;
-    font-size: 12px;
+    font-size: var(--gns3-font-size-xs);
     font-weight: 500;
     color: var(--mat-sys-on-surface-variant);
   }
@@ -25,7 +25,7 @@
   &__value {
     min-width: 0;
     overflow-wrap: anywhere;
-    font-size: 14px;
+    font-size: var(--gns3-font-size-md);
     color: var(--mat-sys-on-surface);
 
     &--status {
@@ -44,7 +44,7 @@
       color: var(--mat-sys-on-surface);
       border-radius: 4px;
       font-family: var(--gns3-font-code);
-      font-size: 13px;
+      font-size: var(--gns3-font-size-sm);
       overflow-wrap: anywhere;
       user-select: all;
     }
@@ -92,7 +92,7 @@
     padding: 6px var(--gns3-density-space-4) 6px 0;
     border-bottom: 1px solid var(--mat-sys-outline-variant);
     text-align: left;
-    font-size: 12px;
+    font-size: var(--gns3-font-size-xs);
     font-weight: 500;
     color: var(--mat-sys-on-surface-variant);
   }
@@ -100,7 +100,7 @@
   td {
     padding: 6px var(--gns3-density-space-4) 6px 0;
     border-bottom: 1px solid var(--mat-sys-outline-variant);
-    font-size: 13px;
+    font-size: var(--gns3-font-size-sm);
     color: var(--mat-sys-on-surface);
   }
 
@@ -122,7 +122,7 @@
   color: var(--mat-sys-on-surface);
   border-radius: 8px;
   font-family: var(--gns3-font-code);
-  font-size: 13px;
+  font-size: var(--gns3-font-size-sm);
   line-height: 1.5;
   white-space: pre-wrap;
   word-break: break-word;
@@ -131,7 +131,7 @@
 
 .info-dialog__empty-note {
   margin: var(--gns3-density-space-4) 0 var(--gns3-density-space-2);
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   color: var(--mat-sys-on-surface-variant);
 }
 

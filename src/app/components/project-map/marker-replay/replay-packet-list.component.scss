@@ -22,7 +22,7 @@
 .gns3-replay__list-cols {
   display: grid;
   padding: var(--gns3-density-space-1) 10px var(--gns3-density-space-1);
-  font-size: 9px;
+  font-size: var(--gns3-font-size-xs);
   font-weight: 600;
   letter-spacing: 0.4px;
   text-transform: uppercase;
@@ -93,7 +93,7 @@
   height: 22px;
   padding: 0 10px;
   font-family: var(--gns3-font-code);
-  font-size: 11px;
+  font-size: var(--gns3-font-size-xs);
   // Wireshark coloring-rule DATA colors arrive as row CSS custom properties
   // (inline-bound in the template, '#' prepended there) — index-independent
   // bindings, so moving the selection does not re-evaluate them. The

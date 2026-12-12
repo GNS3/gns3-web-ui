@@ -35,7 +35,7 @@
 
 .adapter-header-label,
 .adapter-header-field {
-  font-size: 13px;
+  font-size: var(--gns3-font-size-sm);
   font-weight: 600;
   color: var(--mat-sys-on-surface-variant);
   text-transform: uppercase;
@@ -47,12 +47,12 @@
   margin: 0;
 
   input {
-    font-size: 16px;
+    font-size: var(--gns3-font-size-lg);
   }
 }
 
 .adapter-label {
-  font-size: 16px;
+  font-size: var(--gns3-font-size-lg);
   font-weight: 500;
   color: var(--mat-sys-on-surface);
   text-align: center;

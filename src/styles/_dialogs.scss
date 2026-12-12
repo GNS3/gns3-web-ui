@@ -74,7 +74,7 @@
 
   /* Info note text */
   .info-note {
-    font-size: 13px;
+    font-size: var(--gns3-font-size-sm);
     color: var(--mat-sys-on-surface-variant);
     background: var(--mat-sys-surface-container-high);
     padding: var(--gns3-density-space-3);
@@ -94,20 +94,20 @@
   /* Info note text for compact inline display */
   .info-note-text {
     flex: 1;
-    font-size: 12px;
+    font-size: var(--gns3-font-size-xs);
     color: var(--mat-sys-on-surface-variant);
     line-height: 1.4;
     padding-top: 6px;
   }
 
   mat-card-title {
-    font-size: 16px;
+    font-size: var(--gns3-font-size-lg);
     font-weight: 500;
     color: var(--mat-sys-on-surface);
   }
 
   mat-card-subtitle {
-    font-size: 14px;
+    font-size: var(--gns3-font-size-md);
     font-weight: 400;
     color: var(--mat-sys-on-surface-variant);
   }
@@ -197,7 +197,7 @@
   /* File upload section */
   .file-upload-section {
     .file-upload-hint {
-      font-size: 12px;
+      font-size: var(--gns3-font-size-xs);
       color: var(--mat-sys-on-surface-variant);
       margin: var(--gns3-density-space-1) 0 0 0;
     }
@@ -237,14 +237,14 @@
   }
 
   .disk-card__title {
-    font-size: 16px;
+    font-size: var(--gns3-font-size-lg);
     font-weight: 500;
     color: var(--mat-sys-on-surface);
     margin: 0;
   }
 
   .disk-card__badge {
-    font-size: 12px;
+    font-size: var(--gns3-font-size-xs);
     padding: var(--gns3-density-space-1) var(--gns3-density-space-2);
     border-radius: 4px;
     background: var(--mat-sys-primary-container);
@@ -273,7 +273,7 @@
   }
 
   .option-label {
-    font-size: 14px;
+    font-size: var(--gns3-font-size-md);
     font-weight: 500;
     color: var(--mat-sys-on-surface-variant);
     margin-bottom: var(--gns3-density-space-2);
@@ -340,7 +340,7 @@
   }
 
   .mat-mdc-dialog-title {
-    font-size: 18px;
+    font-size: var(--gns3-font-size-section);
     font-weight: 500;
     color: var(--mat-sys-on-surface);
     margin-bottom: var(--gns3-density-space-5);
@@ -366,7 +366,7 @@
   }
 
   .mat-mdc-dialog-title {
-    font-size: 18px;
+    font-size: var(--gns3-font-size-section);
     font-weight: 500;
     color: var(--mat-sys-on-surface);
     margin-bottom: var(--gns3-density-space-5);
@@ -624,7 +624,7 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
 
       h2 {
         margin: 0;
-        font-size: 20px;
+        font-size: var(--gns3-font-size-section);
         font-weight: 500;
         color: var(--mat-sys-on-surface);
       }
@@ -663,7 +663,7 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
 
     &__intro {
       margin: 0 0 var(--gns3-density-space-4) 0;
-      font-size: 14px;
+      font-size: var(--gns3-font-size-md);
       line-height: 1.5;
       color: var(--mat-sys-on-surface-variant);
     }
@@ -692,7 +692,7 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
 
     &__node-name {
       margin: 0;
-      font-size: 15px;
+      font-size: var(--gns3-font-size-md);
       font-weight: 500;
       color: var(--mat-sys-on-surface);
     }
@@ -703,7 +703,7 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
       border-radius: 999px;
       background: var(--mat-sys-surface-container-highest);
       color: var(--mat-sys-on-surface-variant);
-      font-size: 11px;
+      font-size: var(--gns3-font-size-xs);
       letter-spacing: 0.04em;
       text-transform: uppercase;
     }
@@ -723,7 +723,7 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
     }
 
     &__property {
-      font-size: 13px;
+      font-size: var(--gns3-font-size-sm);
       font-weight: 500;
       color: var(--mat-sys-on-surface);
     }
@@ -732,7 +732,7 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
-      font-size: 12px;
+      font-size: var(--gns3-font-size-xs);
       color: var(--mat-sys-error);
     }
 
@@ -751,7 +751,7 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
       width: 420px;
       min-width: 300px;
       max-width: 420px;
-      font-size: 13px;
+      font-size: var(--gns3-font-size-sm);
       color: var(--mat-sys-error);
 
       mat-icon {
@@ -816,7 +816,7 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
     align-items: center;
     gap: var(--gns3-density-space-2);
     margin-bottom: var(--gns3-density-space-4);
-    font-size: 14px;
+    font-size: var(--gns3-font-size-md);
     color: var(--mat-sys-on-surface-variant);
   }
 
@@ -1120,7 +1120,7 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
     width: 100%;
     align-items: center;
     gap: 10px;
-    font-size: 15px;
+    font-size: var(--gns3-font-size-md);
     font-weight: 500;
 
     mat-icon {
@@ -1157,7 +1157,7 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
     margin: 0 0 20px;
     color: var(--mat-sys-on-surface);
     font-family: var(--mat-sys-title-medium-font);
-    font-size: 18px;
+    font-size: var(--gns3-font-size-section);
     font-weight: 650;
     line-height: 1.3;
   }
@@ -1286,7 +1286,7 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
   h6 {
     margin: var(--gns3-density-space-2) 0 0;
     color: var(--mat-sys-on-surface);
-    font-size: 15px;
+    font-size: var(--gns3-font-size-md);
     font-weight: 600;
   }
 
@@ -1378,7 +1378,7 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
     }
 
     .node-config__title {
-      font-size: 18px;
+      font-size: var(--gns3-font-size-section);
     }
 
     mat-tab-group {
@@ -1562,7 +1562,7 @@ html[data-density='compact'] .node-configurator-dialog-panel {
 
   .node-config__tab-label {
     gap: 8px;
-    font-size: 14px;
+    font-size: var(--gns3-font-size-md);
 
     mat-icon {
       width: 18px;
@@ -1573,7 +1573,7 @@ html[data-density='compact'] .node-configurator-dialog-panel {
 
   .node-config__section-heading {
     margin-bottom: 12px;
-    font-size: 16px;
+    font-size: var(--gns3-font-size-lg);
   }
 
   .form-container {
@@ -1613,7 +1613,7 @@ html[data-density='compact'] .node-configurator-dialog-panel {
   mat-radio-button {
     min-height: 32px;
     margin: 0;
-    font-size: 14px;
+    font-size: var(--gns3-font-size-md);
   }
 
   .form-container > mat-checkbox + mat-checkbox {
@@ -1671,7 +1671,7 @@ html[data-density='compact'] .node-configurator-dialog-panel {
 
   h6 {
     margin-top: 4px;
-    font-size: 14px;
+    font-size: var(--gns3-font-size-md);
   }
 
   .mat-mdc-dialog-actions {
@@ -1842,13 +1842,13 @@ html[data-density='compact'] .node-configurator-dialog-panel {
     mat-header-cell {
       font-weight: 500;
       color: var(--mat-sys-on-surface-variant);
-      font-size: 13px;
+      font-size: var(--gns3-font-size-sm);
       padding: var(--gns3-density-space-3) var(--gns3-density-space-4);
     }
 
     mat-cell {
       color: var(--mat-sys-on-surface);
-      font-size: 14px;
+      font-size: var(--gns3-font-size-md);
       padding: var(--gns3-density-space-3) var(--gns3-density-space-4);
     }
 
@@ -1975,13 +1975,13 @@ html[data-density='compact'] .node-configurator-dialog-panel {
   mat-header-cell {
     font-weight: 500;
     color: var(--mat-sys-on-surface-variant);
-    font-size: 13px;
+    font-size: var(--gns3-font-size-sm);
     padding: var(--gns3-density-space-3) var(--gns3-density-space-4);
   }
 
   mat-cell {
     color: var(--mat-sys-on-surface);
-    font-size: 14px;
+    font-size: var(--gns3-font-size-md);
     padding: var(--gns3-density-space-3) var(--gns3-density-space-4);
   }
 }
@@ -2301,7 +2301,7 @@ html[data-density='compact']
   mat-checkbox,
   mat-radio-button {
     min-height: 32px;
-    font-size: 14px;
+    font-size: var(--gns3-font-size-md);
   }
 }
 

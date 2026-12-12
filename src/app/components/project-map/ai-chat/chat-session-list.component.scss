@@ -128,7 +128,7 @@
 }
 
 .gns3-chat-session-list__title {
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   font-weight: 500;
   color: var(--mat-sys-on-surface);
   overflow: hidden;
@@ -143,12 +143,12 @@
 }
 
 .gns3-chat-session-list__stats {
-  font-size: 11px;
+  font-size: var(--gns3-font-size-xs);
   color: var(--mat-sys-on-surface-variant);
 }
 
 .gns3-chat-session-list__time {
-  font-size: 11px;
+  font-size: var(--gns3-font-size-xs);
   color: var(--mat-sys-on-surface-variant);
   opacity: 0.7;
 }
@@ -162,7 +162,7 @@
   }
 
   input {
-    font-size: 14px;
+    font-size: var(--gns3-font-size-md);
   }
 }
 
@@ -202,14 +202,14 @@
 }
 
 .gns3-chat-session-list__no-sessions-text {
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   font-weight: 500;
   color: var(--mat-sys-on-surface);
   margin: 0 0 var(--gns3-density-space-1) 0;
 }
 
 .gns3-chat-session-list__no-sessions-hint {
-  font-size: 12px;
+  font-size: var(--gns3-font-size-xs);
   color: var(--mat-sys-on-surface-variant);
   margin: 0;
 }

@@ -47,7 +47,7 @@ button.templates-page__manual {
   height: var(--gns3-density-control-height);
   border-radius: 12px;
   padding-inline: 18px;
-  font-size: 15px;
+  font-size: var(--gns3-font-size-md);
   font-weight: 500;
   letter-spacing: 0.3px;
   text-transform: none;
@@ -58,7 +58,7 @@ button.templates-page__manual {
 [class*='-templates__header'] {
   box-sizing: border-box;
   width: 100%;
-  height: calc(var(--gns3-density-space-4) * 2 + (var(--gns3-density-section-title-size) + 2px) * 1.2 + 1px);
+  height: calc(var(--gns3-density-space-4) * 2 + var(--gns3-density-section-header-title-size) * 1.2 + 1px);
   max-width: none;
   margin: 0;
   padding: 0 var(--gns3-density-page-padding);
@@ -90,7 +90,7 @@ button.templates-page__manual {
   margin: 0;
   padding-bottom: 0;
   color: var(--mat-sys-on-primary-container);
-  font-size: calc(var(--gns3-density-section-title-size) + 2px);
+  font-size: var(--gns3-density-section-header-title-size);
   font-weight: 650;
   line-height: 1.2;
   letter-spacing: -0.01em;
@@ -117,7 +117,7 @@ button.templates-page__manual {
   color: var(--mat-sys-on-surface-variant);
   background: transparent;
   font: inherit;
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   font-weight: 550;
   cursor: pointer;
 
@@ -143,7 +143,7 @@ button.templates-page__manual {
     border-radius: 12px;
     color: var(--mat-sys-on-surface-variant);
     background: var(--mat-sys-surface-container-high);
-    font-size: 11px;
+    font-size: var(--gns3-font-size-xs);
     text-align: center;
   }
 }
@@ -267,7 +267,7 @@ mat-table {
 
   mat-header-cell {
     color: var(--mat-sys-on-surface);
-    font-size: 13px;
+    font-size: var(--gns3-font-size-sm);
     font-weight: 650;
     letter-spacing: 0.5px;
     text-transform: uppercase;
@@ -354,7 +354,7 @@ mat-header-cell {
 
   strong {
     color: var(--mat-sys-on-surface);
-    font-size: 14px;
+    font-size: var(--gns3-font-size-md);
     font-weight: 600;
   }
 }
@@ -404,7 +404,7 @@ mat-header-cell {
   width: fit-content;
   padding: var(--gns3-density-space-1) var(--gns3-density-space-2);
   border-radius: 16px;
-  font-size: 12px;
+  font-size: var(--gns3-font-size-xs);
   font-weight: 600;
   white-space: nowrap;
 }
@@ -584,7 +584,7 @@ button.templates-page__action--delete {
     overflow: hidden;
     margin: 0 0 var(--gns3-density-space-2);
     color: var(--mat-sys-on-surface);
-    font-size: 17px;
+    font-size: var(--gns3-font-size-lg);
     font-weight: 650;
     line-height: 1.35;
     overflow-wrap: anywhere;
@@ -607,7 +607,7 @@ button.templates-page__action--delete {
     dt {
       flex: 0 0 auto;
       color: var(--mat-sys-on-surface-variant);
-      font-size: 11px;
+      font-size: var(--gns3-font-size-xs);
       font-weight: 650;
       letter-spacing: 0.5px;
       text-transform: uppercase;
@@ -618,7 +618,7 @@ button.templates-page__action--delete {
       margin: 0;
       overflow: hidden;
       color: var(--mat-sys-on-surface);
-      font-size: 13px;
+      font-size: var(--gns3-font-size-sm);
       font-weight: 500;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -677,12 +677,12 @@ button.templates-page__action--delete {
   h3 {
     margin: var(--gns3-density-space-3) 0 0;
     color: var(--mat-sys-on-surface);
-    font-size: 17px;
+    font-size: var(--gns3-font-size-lg);
   }
 
   p {
     margin: var(--gns3-density-space-1) 0 0;
-    font-size: 14px;
+    font-size: var(--gns3-font-size-md);
   }
 }
 
@@ -732,7 +732,7 @@ button.templates-page__action--delete {
     overflow: hidden;
     margin: 0;
     color: var(--mat-sys-on-primary-container);
-    font-size: 19px;
+    font-size: var(--gns3-font-size-section);
     font-weight: 650;
     line-height: 1.25;
     text-overflow: ellipsis;
@@ -764,7 +764,7 @@ button.templates-page__action--delete {
 
   > span {
     color: var(--mat-sys-on-surface-variant);
-    font-size: 11px;
+    font-size: var(--gns3-font-size-xs);
     font-weight: 650;
     letter-spacing: 0.6px;
     text-transform: uppercase;
@@ -806,7 +806,7 @@ button.templates-page__action--delete {
 
   > span {
     color: var(--mat-sys-on-surface-variant);
-    font-size: 12px;
+    font-size: var(--gns3-font-size-xs);
     font-weight: 650;
     letter-spacing: 0.5px;
     text-transform: uppercase;
@@ -816,7 +816,7 @@ button.templates-page__action--delete {
   strong {
     min-width: 0;
     color: var(--mat-sys-on-surface);
-    font-size: 14px;
+    font-size: var(--gns3-font-size-md);
     font-weight: 500;
     line-height: 1.45;
     text-align: right;
@@ -832,7 +832,7 @@ button.templates-page__action--delete {
 .templates-page__detail-row strong.templates-page__path {
   color: var(--mat-sys-on-surface-variant);
   font-family: var(--gns3-font-code);
-  font-size: 12px;
+  font-size: var(--gns3-font-size-xs);
   word-break: break-all;
 }
 
@@ -852,7 +852,7 @@ button.templates-page__action--delete {
   border-radius: 14px;
   color: var(--mat-sys-on-secondary-container);
   background: var(--mat-sys-secondary-container);
-  font-size: 11px;
+  font-size: var(--gns3-font-size-xs);
   font-weight: 550;
 }
 
@@ -871,7 +871,7 @@ button.templates-page__details-action {
   border-radius: 12px;
   color: var(--details-action-color);
   border-color: color-mix(in srgb, var(--details-action-color) 48%, transparent);
-  font-size: 13px;
+  font-size: var(--gns3-font-size-sm);
   font-weight: 500;
 
   mat-icon {
@@ -913,7 +913,7 @@ button.templates-page__details-action--delete {
   }
 
   .templates-page__details-heading h2 {
-    font-size: 18px;
+    font-size: var(--gns3-font-size-section);
   }
 
   .templates-page__details-body {

@@ -15,7 +15,7 @@
     margin-bottom: var(--gns3-density-card-gap);
 
     .instructions {
-      font-size: 16px;
+      font-size: var(--gns3-font-size-lg);
       color: var(--mat-sys-on-surface);
       margin: 0;
     }
@@ -64,7 +64,7 @@
 
     p {
       margin: 0;
-      font-size: 16px;
+      font-size: var(--gns3-font-size-lg);
     }
   }
 
@@ -87,7 +87,7 @@
   padding: 40px 20px;
 
   .instructions {
-    font-size: 16px;
+    font-size: var(--gns3-font-size-lg);
     color: var(--mat-sys-on-surface);
     text-align: center;
     margin: 0;
@@ -95,7 +95,7 @@
 
   .supported-formats,
   .recommended-size {
-    font-size: 14px;
+    font-size: var(--gns3-font-size-md);
     color: var(--mat-sys-on-surface-variant);
     text-align: center;
     margin: 0;
@@ -109,7 +109,7 @@
     margin-top: var(--gns3-density-space-4);
     padding: var(--gns3-density-space-3) var(--gns3-density-space-4);
     border-radius: 8px;
-    font-size: 14px;
+    font-size: var(--gns3-font-size-md);
     text-align: center;
 
     &.success {

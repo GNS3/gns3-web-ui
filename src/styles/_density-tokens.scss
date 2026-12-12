@@ -16,6 +16,13 @@
  */
 
 :root {
+  --gns3-font-size-xs: 12px;
+  --gns3-font-size-sm: 13px;
+  --gns3-font-size-md: 14px;
+  --gns3-font-size-lg: 16px;
+  --gns3-font-size-section: 18px;
+  --gns3-font-size-subtitle: 24px;
+  --gns3-font-size-page: 32px;
   --gns3-font-code: ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace;
   --gns3-surface-border: 1px solid var(--mat-sys-outline-variant);
   --gns3-motion-duration-standard: 160ms;
@@ -26,11 +33,11 @@
   --gns3-status-available-color: var(--custom-mat-sys-success);
   --gns3-status-unavailable-color: var(--mat-sys-error);
   /* Shared button typography in both densities. */
-  --gns3-button-label-size: 15px;
+  --gns3-button-label-size: var(--gns3-font-size-md);
   --gns3-button-label-weight: 500;
   --gns3-button-label-line-height: 20px;
   --gns3-button-label-spacing: 0.3px;
-  --gns3-helper-text-size: 12px;
+  --gns3-helper-text-size: var(--gns3-font-size-xs);
   --gns3-helper-text-line-height: 16px;
   --gns3-helper-text-weight: 400;
   --gns3-button-disabled-label-color: color-mix(in srgb, var(--mat-sys-on-surface) 38%, transparent);
@@ -44,9 +51,9 @@
   --gns3-density-form-field-height: 56px; // matches Material density 0
   --gns3-density-dialog-icon-container: 36px;
   --gns3-density-dialog-icon-size: 24px;
-  --gns3-density-dialog-title-size: 21px;
-  --gns3-density-dialog-body-size: 15px;
-  --gns3-density-dialog-action-size: 15px;
+  --gns3-density-dialog-title-size: var(--gns3-font-size-subtitle);
+  --gns3-density-dialog-body-size: var(--gns3-font-size-md);
+  --gns3-density-dialog-action-size: var(--gns3-font-size-md);
 
   /* ---- Spacing scale (gaps & padding) ---- */
   --gns3-density-space-1: 4px;
@@ -76,10 +83,10 @@
   --gns3-density-radius-xl: 14px;
 
   /* ---- Typography (density-responsive) ---- */
-  --gns3-density-page-title-size: 32px;
-  --gns3-density-section-title-size: 21px;
+  --gns3-density-page-title-size: var(--gns3-font-size-page);
+  --gns3-density-section-title-size: var(--gns3-font-size-section);
   --gns3-density-section-header-font: var(--mat-sys-title-large-font), sans-serif;
-  --gns3-density-section-header-title-size: calc(var(--gns3-density-section-title-size) + 2px);
+  --gns3-density-section-header-title-size: var(--gns3-font-size-subtitle);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -90,6 +97,10 @@
 
 /* Compact density: scale all tokens down to the density -2 baseline. */
 html[data-density='compact'] {
+  --gns3-font-size-section: 16px;
+  --gns3-font-size-subtitle: 20px;
+  --gns3-font-size-page: 24px;
+
   /* ---- Control heights ---- */
   --gns3-density-control-height: 40px;
   --gns3-density-control-height-sm: 32px;
@@ -98,9 +109,9 @@ html[data-density='compact'] {
   --gns3-density-form-field-height: 48px; // matches Material density -2
   --gns3-density-dialog-icon-container: 28px;
   --gns3-density-dialog-icon-size: 20px;
-  --gns3-density-dialog-title-size: 19px;
-  --gns3-density-dialog-body-size: 15px;
-  --gns3-density-dialog-action-size: 15px;
+  --gns3-density-dialog-title-size: var(--gns3-font-size-subtitle);
+  --gns3-density-dialog-body-size: var(--gns3-font-size-md);
+  --gns3-density-dialog-action-size: var(--gns3-font-size-md);
 
   /* ---- Spacing scale ---- */
   --gns3-density-space-1: 2px;
@@ -127,8 +138,8 @@ html[data-density='compact'] {
   --gns3-density-radius-xl: 12px;
 
   /* ---- Typography ---- */
-  --gns3-density-page-title-size: 24px;
-  --gns3-density-section-title-size: 18px;
+  --gns3-density-page-title-size: var(--gns3-font-size-page);
+  --gns3-density-section-title-size: var(--gns3-font-size-section);
   --gns3-density-section-header-font: var(--mat-sys-title-large-font), sans-serif;
-  --gns3-density-section-header-title-size: calc(var(--gns3-density-section-title-size) + 2px);
+  --gns3-density-section-header-title-size: var(--gns3-font-size-subtitle);
 }

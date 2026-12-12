@@ -26,7 +26,7 @@
   // Strip layout/cursors come from gns3-window__header*; only typography and
   // the buttons below are window-specific.
   &__title {
-    font-size: 12px;
+    font-size: var(--gns3-font-size-xs);
     font-weight: 500;
     color: var(--mat-sys-on-surface);
 
@@ -38,7 +38,7 @@
     }
 
     .node-info {
-      font-size: 10px;
+      font-size: var(--gns3-font-size-xs);
       color: var(--mat-sys-on-surface-variant);
       font-weight: 400;
       margin-left: var(--gns3-density-space-1);
@@ -111,7 +111,7 @@
   }
 
   span {
-    font-size: 14px;
+    font-size: var(--gns3-font-size-md);
     color: var(--mat-sys-on-surface-variant);
   }
 }

@@ -14,7 +14,7 @@ mat-chip-set {
   margin: 0 0 var(--gns3-density-space-3);
   padding: 10px var(--gns3-density-space-3);
   border-radius: 8px;
-  font-size: 13px;
+  font-size: var(--gns3-font-size-sm);
   background-color: color-mix(in srgb, var(--mat-sys-tertiary) 12%, transparent);
   color: var(--mat-sys-on-surface);
 }

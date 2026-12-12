@@ -38,7 +38,7 @@
 
 .ethernet-switch-add__title {
   flex: 1;
-  font-size: 28px;
+  font-size: var(--gns3-density-page-title-size);
   font-weight: 500;
   color: var(--mat-sys-on-surface);
   margin: 0;
@@ -74,7 +74,7 @@
 }
 
 .ethernet-switch-add__radio {
-  font-size: 16px;
+  font-size: var(--gns3-font-size-lg);
 }
 
 .ethernet-switch-add__form {
@@ -100,7 +100,7 @@
 .ethernet-switch-add__cancel-btn {
   height: 48px;
   border-radius: 12px;
-  font-size: 16px;
+  font-size: var(--gns3-font-size-lg);
   font-weight: 500;
   text-transform: none;
 }
@@ -108,7 +108,7 @@
 .ethernet-switch-add__submit-btn {
   height: 48px;
   border-radius: 12px;
-  font-size: 16px;
+  font-size: var(--gns3-font-size-lg);
   font-weight: 500;
   text-transform: none;
   letter-spacing: 0.5px;
@@ -133,7 +133,7 @@
   }
 
   .ethernet-switch-add__title {
-    font-size: 22px;
+    font-size: var(--gns3-font-size-subtitle);
   }
 
   .ethernet-switch-add__content {

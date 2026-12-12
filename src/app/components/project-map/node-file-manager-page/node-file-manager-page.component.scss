@@ -18,7 +18,7 @@
   min-width: 0;
   flex: 1;
   font-family: var(--gns3-font-code);
-  font-size: 13px;
+  font-size: var(--gns3-font-size-sm);
   padding: var(--gns3-density-space-3);
   border-radius: 0 8px 8px 0;
   background: var(--mat-sys-surface-container-low);
@@ -43,7 +43,7 @@
   border-radius: 8px 0 0 8px;
   background: var(--mat-sys-surface-container);
   font-family: var(--gns3-font-code);
-  font-size: 13px;
+  font-size: var(--gns3-font-size-sm);
   line-height: 1.5;
   user-select: none;
 }
@@ -135,14 +135,14 @@
   z-index: 1;
   border: none;
   background: transparent;
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
 }
 
 .node-file-manager__progress-label {
   display: flex;
   align-items: center;
   gap: var(--gns3-density-space-1);
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   padding: var(--gns3-density-space-1) var(--gns3-density-space-4);
   position: relative;
   z-index: 1;
@@ -228,7 +228,7 @@
 }
 
 .node-file-manager__tree-name {
-  font-size: 13px;
+  font-size: var(--gns3-font-size-sm);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -259,7 +259,7 @@
 .node-file-manager__crumb {
   min-width: 0;
   padding: 0 var(--gns3-density-space-1);
-  font-size: 13px;
+  font-size: var(--gns3-font-size-sm);
   line-height: 24px;
 }
 
@@ -302,7 +302,7 @@
   min-width: 0;
   overflow-wrap: anywhere;
   font-weight: 500;
-  font-size: 16px;
+  font-size: var(--gns3-font-size-lg);
 }
 
 .node-file-manager__icon-lg {
@@ -312,12 +312,12 @@
 }
 
 .node-file-manager__text-sm {
-  font-size: 13px;
+  font-size: var(--gns3-font-size-sm);
 }
 
 .node-file-manager__hint {
   margin-top: var(--gns3-density-space-2);
-  font-size: 13px;
+  font-size: var(--gns3-font-size-sm);
   color: var(--mat-sys-on-surface-variant);
   flex-shrink: 0;
 }

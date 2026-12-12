@@ -38,7 +38,7 @@
 
 .ios-details__title {
   flex: 1;
-  font-size: 28px;
+  font-size: var(--gns3-density-page-title-size);
   font-weight: 500;
   color: var(--mat-sys-on-surface);
   margin: 0;
@@ -87,7 +87,7 @@
 
 .ios-details__section-title {
   margin: 0;
-  font-size: 16px;
+  font-size: var(--gns3-font-size-lg);
   font-weight: 500;
   color: var(--mat-sys-on-surface-variant);
 }
@@ -159,19 +159,19 @@
 }
 
 .ios-details__info-label {
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   font-weight: 500;
   color: var(--mat-sys-on-surface-variant);
   min-width: 100px;
 }
 
 .ios-details__info-value {
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   color: var(--mat-sys-on-surface);
 }
 
 .ios-details__section-subtitle {
-  font-size: 12px;
+  font-size: var(--gns3-font-size-xs);
   font-weight: 600;
   color: var(--mat-sys-on-surface-variant);
   text-transform: uppercase;
@@ -202,7 +202,7 @@
 .ios-details__cancel-btn {
   height: 48px;
   border-radius: 12px;
-  font-size: 16px;
+  font-size: var(--gns3-font-size-lg);
   font-weight: 500;
   text-transform: none;
 }
@@ -210,7 +210,7 @@
 .ios-details__save-btn {
   height: 48px;
   border-radius: 12px;
-  font-size: 16px;
+  font-size: var(--gns3-font-size-lg);
   font-weight: 500;
   text-transform: none;
   letter-spacing: 0.5px;
@@ -235,7 +235,7 @@
   }
 
   .ios-details__title {
-    font-size: 22px;
+    font-size: var(--gns3-font-size-subtitle);
   }
 
   .ios-details__content {

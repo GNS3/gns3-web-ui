@@ -68,7 +68,7 @@
       background-color: var(--mat-sys-surface-container);
       border-radius: 8px;
       margin-bottom: var(--gns3-density-space-1);
-      font-size: 14px;
+      font-size: var(--gns3-font-size-md);
 
       &:hover {
         background-color: var(--mat-sys-surface-container-high);
@@ -104,7 +104,7 @@
       align-self: center;
       padding: 1px var(--gns3-density-space-2);
       border-radius: 10px;
-      font-size: 11px;
+      font-size: var(--gns3-font-size-xs);
       font-weight: 500;
       color: var(--mat-sys-on-surface-variant);
       background-color: var(--mat-sys-surface-container-highest);
@@ -158,7 +158,7 @@
     }
 
     &--header {
-      font-size: 11px;
+      font-size: var(--gns3-font-size-xs);
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.5px;
@@ -184,7 +184,7 @@
 
     &--name {
       font-family: var(--gns3-font-code);
-      font-size: 13px;
+      font-size: var(--gns3-font-size-sm);
       color: var(--mat-sys-on-surface);
       overflow-wrap: anywhere;
       padding-top: 10px;
@@ -193,7 +193,7 @@
     // Docstrings use significant indentation (aligned continuation lines);
     // pre-wrap keeps the author's layout while still wrapping long lines.
     &--desc {
-      font-size: 12px;
+      font-size: var(--gns3-font-size-xs);
       line-height: 1.5;
       color: var(--mat-sys-on-surface-variant);
       white-space: pre-wrap;
@@ -208,7 +208,7 @@
 
   &__hint {
     margin-top: var(--gns3-density-space-3);
-    font-size: 12px;
+    font-size: var(--gns3-font-size-xs);
     color: var(--mat-sys-on-surface-variant);
   }
 

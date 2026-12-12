@@ -67,7 +67,7 @@
 .notification-center__unread {
   flex: 0 0 auto;
   color: color-mix(in srgb, var(--mat-sys-on-primary-container) 76%, transparent);
-  font-size: 13px;
+  font-size: var(--gns3-font-size-sm);
   line-height: 1.2;
   white-space: nowrap;
 }
@@ -103,13 +103,13 @@
 
     span {
       overflow: hidden;
-      font-size: 11px;
+      font-size: var(--gns3-font-size-xs);
       text-overflow: ellipsis;
       white-space: nowrap;
     }
 
     strong {
-      font-size: 16px;
+      font-size: var(--gns3-font-size-lg);
     }
   }
 }
@@ -159,7 +159,7 @@
     color: var(--mat-sys-on-surface);
     background: transparent;
     font: inherit;
-    font-size: 13px;
+    font-size: var(--gns3-font-size-sm);
   }
 }
 
@@ -241,21 +241,21 @@
   gap: var(--gns3-density-space-2);
 
   strong {
-    font-size: 12px;
+    font-size: var(--gns3-font-size-xs);
     font-weight: 650;
   }
 
   time {
     flex: 0 0 auto;
     color: var(--mat-sys-on-surface-variant);
-    font-size: 11px;
+    font-size: var(--gns3-font-size-xs);
   }
 }
 
 .notification-center__item-message {
   overflow-wrap: anywhere;
   color: var(--mat-sys-on-surface-variant);
-  font-size: 13px;
+  font-size: var(--gns3-font-size-sm);
   line-height: 1.4;
   white-space: pre-line;
 }
@@ -291,7 +291,7 @@
   }
 
   span {
-    font-size: 13px;
+    font-size: var(--gns3-font-size-sm);
   }
 }
 

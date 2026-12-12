@@ -26,7 +26,7 @@
   // NO overflow:hidden here (floating-window standard): the resize handles sit
   // entirely OUTSIDE the border box and would be clipped. `.console-content`
   // carries the corner rounding instead.
-  font-size: 12px;
+  font-size: var(--gns3-font-size-xs);
   border-radius: 4px;
   outline: none;
   transition: box-shadow var(--gns3-motion-duration-standard) cubic-bezier(0.4, 0, 0.2, 1);
@@ -91,7 +91,7 @@
 
   &__label {
     flex: 1;
-    font-size: 12px;
+    font-size: var(--gns3-font-size-xs);
     font-weight: 500;
     color: var(--mat-sys-on-surface);
     white-space: nowrap;
@@ -162,7 +162,7 @@
 
 .tab-label-text {
   flex: 1;
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   font-weight: 500;
   text-align: center;
   overflow: hidden;

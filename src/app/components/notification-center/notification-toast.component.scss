@@ -48,14 +48,14 @@
   gap: var(--gns3-density-space-1);
 
   strong {
-    font-size: 14px;
+    font-size: var(--gns3-font-size-md);
     font-weight: 650;
   }
 
   span {
     overflow-wrap: anywhere;
     color: var(--mat-sys-on-surface-variant);
-    font-size: 13px;
+    font-size: var(--gns3-font-size-sm);
     line-height: 1.4;
     white-space: pre-line;
   }

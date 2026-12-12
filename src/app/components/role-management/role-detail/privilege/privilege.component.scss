@@ -37,7 +37,7 @@ app-privilege {
   }
 
   &__title {
-    font-size: 18px;
+    font-size: var(--gns3-font-size-section);
     font-weight: 600;
     color: var(--mat-sys-on-surface);
     margin: 0;
@@ -93,7 +93,7 @@ app-privilege {
     white-space: nowrap;
     background: var(--mat-sys-surface-container-high);
     color: var(--mat-sys-on-surface);
-    font-size: 13px;
+    font-size: var(--gns3-font-size-sm);
 
     &--added {
       background: var(--mat-sys-primary-container);

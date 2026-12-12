@@ -8,7 +8,7 @@
 
 .netmiko-device-type-select__telnet {
   margin-left: var(--gns3-density-space-2);
-  font-size: 11px;
+  font-size: var(--gns3-font-size-xs);
   line-height: 16px;
   color: var(--mat-sys-on-surface-variant);
   border: 1px solid var(--mat-sys-outline-variant);
@@ -17,7 +17,7 @@
 }
 
 .netmiko-device-type-select__not-in-list {
-  font-size: 11px;
+  font-size: var(--gns3-font-size-xs);
   color: var(--mat-sys-on-surface-variant);
   white-space: nowrap;
 }
