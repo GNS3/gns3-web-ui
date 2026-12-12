@@ -46,7 +46,7 @@
 .adapter-header {
   align-items: center;
   padding-block: var(--gns3-density-space-2);
-  margin-bottom: 8px;
+  margin-bottom: var(--gns3-density-space-2);
   border-bottom: 2px solid color-mix(in srgb, var(--mat-sys-outline) 30%, transparent);
   position: sticky;
   top: 0;

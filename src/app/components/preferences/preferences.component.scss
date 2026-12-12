@@ -19,7 +19,7 @@
   gap: 20px;
   max-width: 1600px;
   margin: 0 auto;
-  padding: 24px 20px 16px;
+  padding: var(--gns3-density-space-5) 20px var(--gns3-density-space-4);
 }
 
 .templates-page__heading,
@@ -99,9 +99,9 @@ button.templates-page__manual {
 /* Scope tabs */
 .templates-page__scopes {
   display: flex;
-  gap: 4px;
+  gap: var(--gns3-density-space-1);
   max-width: 1560px;
-  margin: 0 auto 16px;
+  margin: 0 auto var(--gns3-density-space-4);
   padding: 0 20px;
   border-bottom: 1px solid var(--mat-sys-outline-variant);
 }
@@ -110,9 +110,9 @@ button.templates-page__manual {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--gns3-density-space-2);
   min-height: 48px;
-  padding: 0 16px;
+  padding: 0 var(--gns3-density-space-4);
   border: 0;
   color: var(--mat-sys-on-surface-variant);
   background: transparent;
@@ -168,7 +168,7 @@ button.templates-page__manual {
   gap: var(--gns3-density-card-gap);
   max-width: 1600px;
   margin: 0 auto;
-  padding: 0 20px 8px;
+  padding: 0 20px var(--gns3-density-space-2);
 }
 
 .templates-page__search {
@@ -192,7 +192,7 @@ button.templates-page__manual {
   display: flex;
   align-items: center;
   gap: 2px;
-  padding: 4px 2px;
+  padding: var(--gns3-density-space-1) 2px;
   border-radius: 8px;
   background: var(--mat-sys-surface-container-high);
 }
@@ -331,7 +331,7 @@ mat-header-cell {
   min-width: 180px;
   box-sizing: border-box;
   justify-content: flex-start;
-  padding-right: 24px;
+  padding-right: var(--gns3-density-space-5);
 }
 
 .templates-page__name-cell {
@@ -402,7 +402,7 @@ mat-header-cell {
   display: inline-flex;
   align-items: center;
   width: fit-content;
-  padding: 4px 8px;
+  padding: var(--gns3-density-space-1) var(--gns3-density-space-2);
   border-radius: 16px;
   font-size: 12px;
   font-weight: 600;
@@ -480,7 +480,7 @@ mat-header-cell {
   display: flex;
   align-items: center;
   min-height: var(--mat-table-footer-container-height);
-  padding: 0 12px;
+  padding: 0 var(--gns3-density-space-3);
   border-top: 1px solid var(--mat-sys-outline-variant);
   background: color-mix(in srgb, var(--mat-sys-primary-container) 20%, var(--mat-sys-surface-container));
 
@@ -496,7 +496,7 @@ mat-header-cell {
 .templates-page__card-actions {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--gns3-density-space-1);
 }
 
 button.templates-page__action {
@@ -548,7 +548,7 @@ button.templates-page__action--delete {
   display: flex;
   min-width: 0;
   flex-direction: column;
-  padding: 16px;
+  padding: var(--gns3-density-space-4);
   border: 1px solid color-mix(in srgb, var(--mat-sys-outline-variant) 65%, transparent);
   border-radius: 16px;
   background: var(--mat-sys-surface);
@@ -577,12 +577,12 @@ button.templates-page__action--delete {
 .templates-page__card-body {
   flex: 1;
   min-width: 0;
-  padding: 14px 0 12px;
+  padding: 14px 0 var(--gns3-density-space-3);
 
   h3 {
     display: -webkit-box;
     overflow: hidden;
-    margin: 0 0 8px;
+    margin: 0 0 var(--gns3-density-space-2);
     color: var(--mat-sys-on-surface);
     font-size: 17px;
     font-weight: 650;
@@ -594,14 +594,14 @@ button.templates-page__action--delete {
 
   dl {
     display: grid;
-    gap: 8px;
-    margin: 16px 0 0;
+    gap: var(--gns3-density-space-2);
+    margin: var(--gns3-density-space-4) 0 0;
 
     div {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      gap: 12px;
+      gap: var(--gns3-density-space-3);
     }
 
     dt {
@@ -642,7 +642,7 @@ button.templates-page__action--delete {
 .templates-page__card-actions {
   justify-content: flex-end;
   min-height: 33px;
-  padding-top: 8px;
+  padding-top: var(--gns3-density-space-2);
   border-top: 1px solid color-mix(in srgb, var(--mat-sys-outline-variant) 45%, transparent);
 }
 
@@ -663,7 +663,7 @@ button.templates-page__action--delete {
   align-items: center;
   justify-content: center;
   min-height: 230px;
-  padding: 32px;
+  padding: var(--gns3-density-space-6);
   color: var(--mat-sys-on-surface-variant);
   text-align: center;
 
@@ -675,13 +675,13 @@ button.templates-page__action--delete {
   }
 
   h3 {
-    margin: 12px 0 0;
+    margin: var(--gns3-density-space-3) 0 0;
     color: var(--mat-sys-on-surface);
     font-size: 17px;
   }
 
   p {
-    margin: 4px 0 0;
+    margin: var(--gns3-density-space-1) 0 0;
     font-size: 14px;
   }
 }
@@ -710,7 +710,7 @@ button.templates-page__action--delete {
   gap: var(--gns3-density-space-3);
   min-height: 56px;
   box-sizing: border-box;
-  padding: 8px 10px 8px 16px;
+  padding: var(--gns3-density-space-2) 10px var(--gns3-density-space-2) var(--gns3-density-space-4);
   border-bottom: 1px solid var(--mat-sys-outline-variant);
   background: color-mix(in srgb, var(--mat-sys-primary-container) 72%, var(--mat-sys-surface));
 
@@ -755,7 +755,7 @@ button.templates-page__action--delete {
 .templates-page__details-body {
   flex: 1;
   overflow-y: auto;
-  padding: 12px 20px;
+  padding: var(--gns3-density-space-3) 20px;
 }
 
 .templates-page__description {
@@ -777,8 +777,8 @@ button.templates-page__action--delete {
   // --markdown-viewer-* tokens. Padding is slim because the global paragraph
   // margin (8px) completes the visual inset inside the card.
   display: block;
-  margin-top: 8px;
-  padding: 2px 12px;
+  margin-top: var(--gns3-density-space-2);
+  padding: 2px var(--gns3-density-space-3);
   border-radius: 10px;
   background: var(--mat-sys-surface-container-low);
   overflow-wrap: anywhere;
@@ -794,7 +794,7 @@ button.templates-page__action--delete {
   gap: var(--gns3-density-space-3);
   min-height: 40px;
   box-sizing: border-box;
-  padding: 8px 0;
+  padding: var(--gns3-density-space-2) 0;
   border-bottom: 1px solid color-mix(in srgb, var(--mat-sys-outline-variant) 45%, transparent);
 
   mat-icon {
@@ -843,12 +843,12 @@ button.templates-page__action--delete {
     display: flex;
     flex-wrap: wrap;
     justify-content: flex-end;
-    gap: 8px;
+    gap: var(--gns3-density-space-2);
   }
 }
 
 .templates-page__tag {
-  padding: 4px 8px;
+  padding: var(--gns3-density-space-1) var(--gns3-density-space-2);
   border-radius: 14px;
   color: var(--mat-sys-on-secondary-container);
   background: var(--mat-sys-secondary-container);
@@ -860,7 +860,7 @@ button.templates-page__action--delete {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
   gap: var(--gns3-density-space-2);
-  padding: 14px 16px 18px;
+  padding: 14px var(--gns3-density-space-4) 18px;
   border-top: 1px solid var(--mat-sys-outline-variant);
   background: color-mix(in srgb, var(--mat-sys-surface-container) 72%, transparent);
 }

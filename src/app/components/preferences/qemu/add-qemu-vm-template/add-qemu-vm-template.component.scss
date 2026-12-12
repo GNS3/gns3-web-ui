@@ -7,8 +7,8 @@
 .qemu-add__radio-group {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  margin-bottom: 24px;
+  gap: var(--gns3-density-space-3);
+  margin-bottom: var(--gns3-density-space-5);
 }
 
 .qemu-add__radio {
@@ -26,7 +26,7 @@
 .qemu-add__file-row {
   display: flex;
   align-items: flex-start;
-  gap: 16px;
+  gap: var(--gns3-density-space-4);
 }
 
 .qemu-add__file-input {
@@ -47,7 +47,7 @@
 .qemu-add__symbol-options {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: var(--gns3-density-space-3);
 }
 
 button.qemu-add__symbol-option {
@@ -58,7 +58,7 @@ button.qemu-add__symbol-option {
   text-transform: none;
 
   mat-icon {
-    margin-right: 8px;
+    margin-right: var(--gns3-density-space-2);
   }
 }
 
@@ -75,7 +75,7 @@ button.qemu-add__symbol-option--selected {
     display: grid;
     grid-template-columns: minmax(140px, 0.35fr) 1fr;
     gap: 20px;
-    padding: 12px 0;
+    padding: var(--gns3-density-space-3) 0;
     border-bottom: 1px solid var(--mat-sys-outline-variant);
   }
 

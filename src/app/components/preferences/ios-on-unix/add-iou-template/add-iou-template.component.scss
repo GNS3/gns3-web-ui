@@ -17,10 +17,10 @@
 .iou-add__header {
   max-width: 800px;
   margin: 0 auto;
-  padding: 32px 20px 16px;
+  padding: var(--gns3-density-space-6) 20px var(--gns3-density-space-4);
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: var(--gns3-density-space-4);
   animation: none;
 }
 
@@ -63,7 +63,7 @@
   overflow: hidden;
   box-shadow: 0 8px 32px color-mix(in srgb, var(--mat-sys-shadow) 20%, transparent),
     0 2px 8px color-mix(in srgb, var(--mat-sys-shadow) 10%, transparent);
-  padding: 24px;
+  padding: var(--gns3-density-space-5);
 }
 
 .iou-add__stepper {
@@ -73,8 +73,8 @@
 .iou-add__radio-group {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  margin-bottom: 24px;
+  gap: var(--gns3-density-space-3);
+  margin-bottom: var(--gns3-density-space-5);
 }
 
 .iou-add__radio {
@@ -84,7 +84,7 @@
 .iou-add__form {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--gns3-density-space-4);
 }
 
 .iou-add__field {
@@ -98,7 +98,7 @@
 .iou-add__file-row {
   display: flex;
   align-items: flex-start;
-  gap: 16px;
+  gap: var(--gns3-density-space-4);
 }
 
 .iou-add__file-input {
@@ -116,8 +116,8 @@
 .iou-add__actions {
   display: flex;
   justify-content: flex-end;
-  gap: 12px;
-  margin-top: 24px;
+  gap: var(--gns3-density-space-3);
+  margin-top: var(--gns3-density-space-5);
 }
 
 .iou-add__cancel-btn {

@@ -17,7 +17,7 @@
 .docker-details__header {
   max-width: 800px;
   margin: 0 auto;
-  padding: 32px 20px 16px;
+  padding: var(--gns3-density-space-6) 20px var(--gns3-density-space-4);
   display: flex;
   align-items: center;
   gap: var(--gns3-density-card-gap);
@@ -120,7 +120,7 @@
   .three-column-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
+    gap: var(--gns3-density-space-4);
     align-items: start;
   }
 }

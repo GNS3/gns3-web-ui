@@ -19,10 +19,10 @@
 .ios-add__header {
   max-width: 800px;
   margin: 0 auto;
-  padding: 32px 20px 16px;
+  padding: var(--gns3-density-space-6) 20px var(--gns3-density-space-4);
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: var(--gns3-density-space-4);
   animation: none;
 }
 
@@ -75,16 +75,16 @@
 // Step Content
 // ============================================= */
 .ios-add__step-content {
-  padding: 16px 24px 24px;
+  padding: var(--gns3-density-space-4) var(--gns3-density-space-5) var(--gns3-density-space-5);
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--gns3-density-space-4);
 }
 
 .ios-add__radio-group {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--gns3-density-space-3);
 }
 
 .ios-add__radio {
@@ -102,11 +102,11 @@
 .ios-add__image-source-row {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: var(--gns3-density-space-4);
 }
 
 .ios-add__image-select {
-  margin-top: 16px;
+  margin-top: var(--gns3-density-space-4);
 }
 
 .ios-add__or-text {
@@ -117,7 +117,7 @@
 .ios-add__form {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--gns3-density-space-4);
 }
 
 .ios-add__field {
@@ -125,7 +125,7 @@
 }
 
 .ios-add__checkbox {
-  margin-top: 8px;
+  margin-top: var(--gns3-density-space-2);
 }
 
 .ios-add__ram-link {
@@ -145,7 +145,7 @@
 .ios-add__adapters {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 16px;
+  gap: var(--gns3-density-space-4);
 }
 
 .ios-add__action-btn {
@@ -160,8 +160,8 @@
 .ios-add__actions {
   display: flex;
   justify-content: flex-end;
-  gap: 12px;
-  margin-top: 24px;
+  gap: var(--gns3-density-space-3);
+  margin-top: var(--gns3-density-space-5);
 }
 
 .ios-add__cancel-btn {

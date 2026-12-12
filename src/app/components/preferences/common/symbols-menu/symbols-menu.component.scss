@@ -31,14 +31,14 @@
 }
 
 .default-header {
-  padding: 16px 24px;
+  padding: var(--gns3-density-space-4) var(--gns3-density-space-5);
   border-bottom: 1px solid color-mix(in srgb, var(--mat-sys-outline) 30%, transparent);
 
   .row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
+    gap: var(--gns3-density-space-4);
   }
 
   h1 {
@@ -50,7 +50,7 @@
 }
 
 .default-content {
-  padding: 24px;
+  padding: var(--gns3-density-space-5);
 }
 
 .top-button {

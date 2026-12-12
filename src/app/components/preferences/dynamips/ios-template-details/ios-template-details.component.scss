@@ -17,7 +17,7 @@
 .ios-details__header {
   max-width: 800px;
   margin: 0 auto;
-  padding: 32px 20px 16px;
+  padding: var(--gns3-density-space-6) 20px var(--gns3-density-space-4);
   display: flex;
   align-items: center;
   gap: var(--gns3-density-card-gap);
@@ -137,7 +137,7 @@
 
 .ios-details__field--full {
   width: 100%;
-  padding: 0 24px 24px;
+  padding: 0 var(--gns3-density-space-5) var(--gns3-density-space-5);
 }
 
 .ios-details__symbol-row {
@@ -155,7 +155,7 @@
   display: flex;
   align-items: center;
   gap: var(--gns3-density-card-gap);
-  padding: 8px 0;
+  padding: var(--gns3-density-space-2) 0;
 }
 
 .ios-details__info-label {
@@ -176,7 +176,7 @@
   color: var(--mat-sys-on-surface-variant);
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  margin: 8px 0;
+  margin: var(--gns3-density-space-2) 0;
 }
 
 .ios-details__adapters {
@@ -186,7 +186,7 @@
 }
 
 .ios-details__checkbox {
-  margin-top: 8px;
+  margin-top: var(--gns3-density-space-2);
 }
 
 /* =============================================
@@ -196,7 +196,7 @@
   display: flex;
   justify-content: flex-end;
   gap: var(--gns3-density-space-3);
-  margin-top: 24px;
+  margin-top: var(--gns3-density-space-5);
 }
 
 .ios-details__cancel-btn {
