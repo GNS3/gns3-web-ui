@@ -294,7 +294,7 @@
             </div>
             <div>
               <dt>Last login</dt>
-              <dd>{{ user.last_login ? (user.last_login | date : 'medium') : 'Never' }}</dd>
+              <dd>{{ user.last_login ? ((user.last_login + 'Z') | date : 'medium') : 'Never' }}</dd>
             </div>
           </dl>
         </div>
@@ -381,15 +381,15 @@
         </div>
         <div class="users-page__detail-row">
           <mat-icon>login</mat-icon><span>Last login</span>
-          <strong>{{ user.last_login ? (user.last_login | date : 'medium') : 'Never' }}</strong>
+          <strong>{{ user.last_login ? ((user.last_login + 'Z') | date : 'medium') : 'Never' }}</strong>
         </div>
         <div class="users-page__detail-row">
           <mat-icon>event</mat-icon><span>Created</span>
-          <strong>{{ user.created_at ? (user.created_at | date : 'medium') : '—' }}</strong>
+          <strong>{{ user.created_at ? ((user.created_at + 'Z') | date : 'medium') : '—' }}</strong>
         </div>
         <div class="users-page__detail-row">
           <mat-icon>update</mat-icon><span>Updated</span>
-          <strong>{{ user.updated_at ? (user.updated_at | date : 'medium') : '—' }}</strong>
+          <strong>{{ user.updated_at ? ((user.updated_at + 'Z') | date : 'medium') : '—' }}</strong>
         </div>
         <div class="users-page__detail-row users-page__detail-row--id">
           <mat-icon>fingerprint</mat-icon><span>User ID</span><strong>{{ user.user_id }}</strong>
