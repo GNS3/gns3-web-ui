@@ -172,10 +172,6 @@ body {
 /* =============================================
 // Menu Styles
 // ============================================= */
-mat-menu-panel {
-  min-height: 0px;
-}
-
 .template-menu.mat-mdc-menu-panel,
 .mat-mdc-menu-panel.template-menu {
   max-width: 500px;
@@ -225,24 +221,6 @@ body .cdk-overlay-container .cdk-overlay-pane .mat-mdc-menu-panel.template-menu 
 /* =============================================
 // Tab Styles
 // ============================================= */
-.mat-tab-body-content {
-  height: 100%;
-  overflow: initial;
-}
-
-.mat-tab-body.mat-tab-body-active {
-  overflow-y: clip;
-}
-
-.mat-tab-label {
-  padding: 0 var(--gns3-density-space-2);
-  min-width: 152px;
-}
-
-.mat-tab-header-pagination-controls-enabled .mat-tab-header-pagination {
-  display: none;
-}
-
 /* Topology inspector tabs are scoped here because Material owns the nested tab DOM. */
 .topology-inspector .inspector-tabs {
   .mat-mdc-tab-header {
@@ -446,29 +424,8 @@ body .cdk-overlay-container .cdk-overlay-pane .mat-mdc-menu-panel.template-menu 
  */
 
 /* =============================================
-// AI Chat Menu Icon Alignment
-// ============================================= */
-
-/* Fix alignment: menu items with icons */
-.mat-menu-panel .mat-menu-item {
-  display: flex;
-  align-items: center;
-  gap: var(--gns3-density-space-3);
-}
-
-.mat-menu-panel .mat-menu-item:hover .menu-item-icon {
-  fill: var(--mat-sys-primary);
-}
-
-/* =============================================
 // Fix SVG and text alignment in AI Chat buttons
 // ============================================= */
-
-.ai-chat-container .new-session-button .mat-button-wrapper {
-  display: flex;
-  align-items: center;
-  gap: var(--gns3-density-space-2);
-}
 
 .ai-chat-container .session-list-icon {
   flex-shrink: 0;
