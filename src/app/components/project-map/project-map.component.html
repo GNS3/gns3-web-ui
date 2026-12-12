@@ -105,7 +105,7 @@
     </div>
 
     <!-- Project Settings sub-menu -->
-    <mat-menu #projectMenu="matMenu" [overlapTrigger]="false">
+    <mat-menu #projectMenu="matMenu" class="project-settings-menu" [overlapTrigger]="false">
       <div>
         <button mat-menu-item *appHasProjectPrivilege="'Project.Allocate'" (click)="addNewProject()">
           <mat-icon>add</mat-icon>
