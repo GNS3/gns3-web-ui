@@ -54,7 +54,7 @@ import {
 })
 export class DiscardedProjectsComponent implements OnInit {
   controller: Controller;
-  displayedColumns = ['name', 'created_by', 'discarded_at', 'discard_reason', 'details', 'actions'];
+  displayedColumns = ['name', 'created_by', 'discarded_at', 'discard_reason', 'actions'];
 
   private readonly _projects = signal<Project[]>([]);
   readonly tableDataSource = new MatTableDataSource<Project>([]);
