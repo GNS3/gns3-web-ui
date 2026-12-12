@@ -266,7 +266,7 @@
   }
 
   .network-editor__sidebar {
-    gap: 16px;
+    gap: var(--gns3-density-space-5);
     padding: 14px 10px 10px;
 
     nav {
@@ -276,8 +276,8 @@
 
   .network-editor__nav-button {
     min-height: 40px;
-    gap: 8px;
-    padding: 8px 10px;
+    gap: var(--gns3-density-space-3);
+    padding: var(--gns3-density-space-3) 10px;
     font-size: var(--gns3-font-size-sm);
 
     mat-icon {
@@ -292,7 +292,7 @@
   }
 
   .network-editor__section-header {
-    margin-bottom: 12px;
+    margin-bottom: var(--gns3-density-space-4);
 
     h2 {
       font-size: var(--gns3-font-size-section);
@@ -310,17 +310,17 @@
 
   .network-editor__interface-header {
     min-height: 48px;
-    padding: 8px 12px;
+    padding: var(--gns3-density-space-3) var(--gns3-density-space-4);
   }
 
   .network-editor__interface-body {
-    gap: 12px;
-    padding: 12px;
+    gap: var(--gns3-density-space-4);
+    padding: var(--gns3-density-space-4);
   }
 
   .network-editor__subsection {
     h4 {
-      margin-bottom: 8px;
+      margin-bottom: var(--gns3-density-space-3);
     }
 
     + .network-editor__subsection {

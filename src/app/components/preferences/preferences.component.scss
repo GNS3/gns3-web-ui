@@ -917,16 +917,16 @@ button.templates-page__details-action--delete {
   }
 
   .templates-page__details-body {
-    padding-block: 8px;
+    padding-block: var(--gns3-density-space-3);
   }
 
   .templates-page__detail-row {
     min-height: 36px;
-    padding-block: 6px;
+    padding-block: var(--gns3-density-space-2);
   }
 
   .templates-page__card {
-    padding: 12px;
+    padding: var(--gns3-density-space-4);
   }
 }
 

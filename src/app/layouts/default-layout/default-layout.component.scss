@@ -360,7 +360,7 @@
 
   .toolbar__brand {
     font-size: var(--gns3-font-size-md);
-    margin: 0 12px 0 4px;
+    margin: 0 var(--gns3-density-space-4) 0 4px;
     line-height: 1;
   }
 
@@ -371,7 +371,7 @@
 
   .toolbar__account {
     height: 42px;
-    padding-block: 2px;
+    padding-block: var(--gns3-density-space-1);
   }
 
   .toolbar__account-avatar {
@@ -392,7 +392,7 @@
 
   /* —— Denser sidebar navigation in compact mode —— */
   .sidebar__brand {
-    padding: 0 16px;
+    padding: 0 var(--gns3-density-space-5);
     margin-bottom: 4px;
   }
 
@@ -407,11 +407,11 @@
   }
 
   .sidebar__section-title {
-    padding: 8px 16px 4px;
+    padding: var(--gns3-density-space-3) var(--gns3-density-space-5) 4px;
   }
 
   .sidebar__nav {
-    padding: 0 6px;
+    padding: 0 var(--gns3-density-space-2);
   }
 
   .sidebar__nav-item {
@@ -429,7 +429,7 @@
   }
 
   .sidebar__divider {
-    margin: 8px 16px;
+    margin: var(--gns3-density-space-3) var(--gns3-density-space-5);
   }
 }
 

@@ -335,7 +335,7 @@ g.node:hover {
   --gns3-project-titlebar-height: 48px;
 
   #project-titlebar {
-    padding: 0 12px;
+    padding: 0 var(--gns3-density-space-4);
 
     .menu-button-group {
       height: 36px;
@@ -344,13 +344,13 @@ g.node:hover {
     .menu-button {
       width: 36px;
       height: 36px;
-      margin: 0 6px;
+      margin: 0 var(--gns3-density-space-2);
       border-radius: var(--gns3-radius-pill);
     }
 
     .primary-controls {
-      padding-right: 12px;
-      margin-right: 12px;
+      padding-right: var(--gns3-density-space-4);
+      margin-right: var(--gns3-density-space-4);
     }
   }
 }

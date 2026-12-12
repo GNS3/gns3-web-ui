@@ -116,7 +116,7 @@
 :host-context([data-density='compact']) {
   .project-details-info__item {
     min-height: 36px;
-    padding-top: 6px;
-    padding-bottom: 6px;
+    padding-top: var(--gns3-density-space-2);
+    padding-bottom: var(--gns3-density-space-2);
   }
 }

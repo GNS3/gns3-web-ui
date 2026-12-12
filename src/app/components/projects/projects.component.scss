@@ -724,13 +724,13 @@ mat-cell {
   }
 
   .projects__details-body {
-    padding-top: 8px;
-    padding-bottom: 8px;
+    padding-top: var(--gns3-density-space-3);
+    padding-bottom: var(--gns3-density-space-3);
   }
 
   .projects__details-actions {
     padding-top: 10px;
-    padding-bottom: 12px;
+    padding-bottom: var(--gns3-density-space-4);
   }
 }
 

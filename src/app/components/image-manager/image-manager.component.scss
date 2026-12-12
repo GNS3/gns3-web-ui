@@ -751,16 +751,16 @@ button.image-manager__details-action {
   }
 
   .image-manager__details-body {
-    padding-block: 8px;
+    padding-block: var(--gns3-density-space-3);
   }
 
   .image-manager__detail-item {
     min-height: 36px;
-    padding-block: 6px;
+    padding-block: var(--gns3-density-space-2);
   }
 
   .image-manager__card {
-    padding: 12px;
+    padding: var(--gns3-density-space-4);
   }
 }
 

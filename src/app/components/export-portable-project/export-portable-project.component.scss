@@ -29,7 +29,7 @@
 }
 
 :host-context(html[data-density='compact']) .export-portable-project__options {
-  margin-top: 12px;
+  margin-top: var(--gns3-density-space-4);
   gap: 4px;
 }
 

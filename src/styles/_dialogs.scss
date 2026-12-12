@@ -1527,7 +1527,7 @@ html[data-density='compact'] .node-configurator-dialog-panel {
 
   mat-tab-group {
     .mat-mdc-tab-body-content {
-      padding: 16px 20px;
+      padding: var(--gns3-density-space-5) 20px;
     }
   }
 
@@ -1561,7 +1561,7 @@ html[data-density='compact'] .node-configurator-dialog-panel {
   }
 
   .node-config__tab-label {
-    gap: 8px;
+    gap: var(--gns3-density-space-3);
     font-size: var(--gns3-font-size-md);
 
     mat-icon {
@@ -1572,7 +1572,7 @@ html[data-density='compact'] .node-configurator-dialog-panel {
   }
 
   .node-config__section-heading {
-    margin-bottom: 12px;
+    margin-bottom: var(--gns3-density-space-4);
     font-size: var(--gns3-font-size-lg);
   }
 
@@ -1582,7 +1582,7 @@ html[data-density='compact'] .node-configurator-dialog-panel {
 
   .interfaces-list,
   .card-stack {
-    gap: 8px;
+    gap: var(--gns3-density-space-3);
   }
 
   .disk-card__content {
@@ -1590,19 +1590,19 @@ html[data-density='compact'] .node-configurator-dialog-panel {
   }
 
   .add-interface-row {
-    gap: 8px;
-    padding: 8px;
+    gap: var(--gns3-density-space-3);
+    padding: var(--gns3-density-space-3);
   }
 
   .form-grid,
   .two-column-grid,
   .node-config__quad-grid,
   .node-config__two-grid {
-    gap: 8px 12px;
+    gap: var(--gns3-density-space-3) var(--gns3-density-space-4);
   }
 
   .node-config__file-row {
-    gap: 6px;
+    gap: var(--gns3-density-space-2);
 
     button {
       height: 32px;
@@ -1627,30 +1627,30 @@ html[data-density='compact'] .node-configurator-dialog-panel {
   .fr-switch__input-grid,
   .atm-switch__input-grid,
   .udp-tunnels__input-grid {
-    gap: 0 12px;
+    gap: 0 var(--gns3-density-space-4);
   }
 
   .fr-switch__add-btn,
   .atm-switch__add-btn {
-    margin-bottom: 8px;
+    margin-bottom: var(--gns3-density-space-3);
   }
 
   .node-config__meta {
-    margin-bottom: 8px;
+    margin-bottom: var(--gns3-density-space-3);
   }
 
   .node-config__inline-actions {
-    gap: 6px;
-    margin-bottom: 2px;
+    gap: var(--gns3-density-space-2);
+    margin-bottom: var(--gns3-density-space-1);
   }
 
   .node-config__secondary-actions {
-    gap: 8px;
+    gap: var(--gns3-density-space-3);
     margin-top: 4px;
   }
 
   app-udp-tunnels .udp-tunnels__add-btn {
-    margin-bottom: 8px;
+    margin-bottom: var(--gns3-density-space-3);
   }
 
   mat-card.mat-mdc-card:not(:has(mat-tab-group)) {
@@ -1658,7 +1658,7 @@ html[data-density='compact'] .node-configurator-dialog-panel {
   }
 
   .disk-card {
-    padding: 12px;
+    padding: var(--gns3-density-space-4);
   }
 
   .disk-card__header {
@@ -1666,7 +1666,7 @@ html[data-density='compact'] .node-configurator-dialog-panel {
   }
 
   :is(mat-header-cell, mat-cell, .mat-mdc-header-cell, .mat-mdc-cell) {
-    padding: 8px 10px;
+    padding: var(--gns3-density-space-3) 10px;
   }
 
   h6 {
@@ -1676,7 +1676,7 @@ html[data-density='compact'] .node-configurator-dialog-panel {
 
   .mat-mdc-dialog-actions {
     min-height: 52px;
-    padding: 8px 16px;
+    padding: var(--gns3-density-space-3) var(--gns3-density-space-5);
 
     button {
       min-width: 96px;
@@ -2311,7 +2311,7 @@ html[data-density='compact'] .mat-mdc-dialog-actions {
   box-sizing: border-box;
   gap: var(--gns3-density-space-2);
   margin: 0;
-  padding: 8px var(--gns3-density-space-4);
+  padding: var(--gns3-density-space-3) var(--gns3-density-space-4);
   border-top: 1px solid var(--mat-sys-outline-variant);
   background: var(--mat-sys-surface-container);
 
@@ -2339,12 +2339,12 @@ html[data-density='compact'] .mat-mdc-dialog-actions {
 html[data-density='compact'] .dialog-small-panel {
   .mat-mdc-dialog-content,
   .modal-form-container {
-    padding-block: 16px;
+    padding-block: var(--gns3-density-space-5);
   }
 
   .mat-mdc-dialog-title
     + :not(.mat-mdc-dialog-content):not(.mat-mdc-dialog-actions):not(:has(> .mat-mdc-dialog-content)) {
-    padding-block: 16px;
+    padding-block: var(--gns3-density-space-5);
   }
 }
 

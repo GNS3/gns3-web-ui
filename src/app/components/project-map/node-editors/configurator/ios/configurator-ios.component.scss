@@ -41,14 +41,14 @@
 
 :host-context([data-density='compact']) {
   .ios-configurator__slots-section {
-    gap: 16px;
+    gap: var(--gns3-density-space-5);
   }
 
   .ios-configurator__slots-group {
-    gap: 8px;
+    gap: var(--gns3-density-space-3);
   }
 
   .ios-configurator__slots-grid {
-    gap: 8px;
+    gap: var(--gns3-density-space-3);
   }
 }

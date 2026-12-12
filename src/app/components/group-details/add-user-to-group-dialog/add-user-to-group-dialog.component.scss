@@ -178,7 +178,7 @@
 :host-context(html[data-density='compact']) {
   .dialog-actions {
     min-height: 52px;
-    padding: 8px var(--gns3-density-space-4);
+    padding: var(--gns3-density-space-3) var(--gns3-density-space-4);
   }
 
   .action-buttons button {
