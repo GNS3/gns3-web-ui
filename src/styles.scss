@@ -677,7 +677,7 @@ html[data-density='compact'] mat-form-field:has(mat-chip-grid) .mat-mdc-form-fie
   padding-block: var(--gns3-density-space-1);
 }
 
-.mat-mdc-menu-panel:is(.context-menu-items, .interface-menu-panel, .map-settings-menu) {
+.mat-mdc-menu-panel:is(.context-menu-items, .interface-menu-panel, .map-settings-menu, .project-settings-menu) {
   --gns3-menu-item-min-height: var(--gns3-density-control-height-sm);
 
   .mat-mdc-menu-content {
