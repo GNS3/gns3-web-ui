@@ -85,7 +85,7 @@
 .directory-management__banner {
   @include page.surface;
   border-radius: var(--gns3-density-radius-md);
-  padding: 12px 16px;
+  padding: var(--gns3-density-space-3) var(--gns3-density-space-4);
   margin-bottom: var(--gns3-density-space-3);
   display: flex;
   align-items: center;
@@ -125,7 +125,7 @@
 .directory-management__card {
   @include page.surface;
   border-radius: var(--gns3-density-radius-md);
-  padding: 16px 20px;
+  padding: var(--gns3-density-space-4) 20px;
   margin-bottom: var(--gns3-density-space-3);
   background: var(--mat-sys-surface);
   border: var(--gns3-surface-border);
@@ -254,7 +254,7 @@
     box-shadow: none;
 
     mat-expansion-panel-header {
-      padding: 0 16px;
+      padding: 0 var(--gns3-density-space-4);
       font-family: inherit;
     }
   }
@@ -357,7 +357,7 @@
 }
 
 .directory-management__empty-table {
-  padding: 32px 16px;
+  padding: var(--gns3-density-space-6) var(--gns3-density-space-4);
   text-align: center;
   color: var(--mat-sys-on-surface-variant);
   font-size: 14px;
@@ -391,7 +391,7 @@
 .directory-management__unsupported-card {
   @include page.surface;
   border-radius: var(--gns3-density-radius-md);
-  padding: 24px;
+  padding: var(--gns3-density-space-5);
   margin-top: var(--gns3-density-space-3);
   display: flex;
   align-items: flex-start;
@@ -438,7 +438,7 @@
 
 .directory-management__security-warning {
   border-radius: var(--gns3-density-radius-md);
-  padding: 16px 20px;
+  padding: var(--gns3-density-space-4) 20px;
   margin-top: var(--gns3-density-space-3);
   margin-bottom: var(--gns3-density-space-3);
   display: flex;

@@ -148,7 +148,7 @@
 
 .acl-group__type {
   flex-shrink: 0;
-  padding: 2px 8px;
+  padding: 2px var(--gns3-density-space-2);
   border-radius: var(--gns3-density-radius-sm);
   background: var(--mat-sys-surface-container-high);
   color: var(--mat-sys-on-surface-variant);
@@ -230,7 +230,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: var(--gns3-density-space-1);
 }
 
 .acl-group__allowed {

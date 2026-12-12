@@ -1,11 +1,11 @@
 .info-note {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--gns3-density-space-2);
   font-size: 13px;
   color: var(--mat-sys-on-surface-variant);
   background: var(--mat-sys-surface-container-high);
-  padding: 12px;
+  padding: var(--gns3-density-space-3);
   border-radius: 8px;
   margin: 0 0 20px 0;
 
@@ -17,14 +17,14 @@
 }
 
 .detail-row {
-  margin-bottom: 16px;
+  margin-bottom: var(--gns3-density-space-4);
 
   &__label {
     display: block;
     font-size: 12px;
     font-weight: 500;
     color: var(--mat-sys-on-surface-variant);
-    margin-bottom: 4px;
+    margin-bottom: var(--gns3-density-space-1);
   }
 
   &__value {
@@ -34,11 +34,11 @@
     &--key {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: var(--gns3-density-space-2);
 
       code {
         flex: 1;
-        padding: 8px 12px;
+        padding: var(--gns3-density-space-2) var(--gns3-density-space-3);
         background: var(--mat-sys-surface-container-highest);
         border-radius: 4px;
         font-family: var(--gns3-font-code);

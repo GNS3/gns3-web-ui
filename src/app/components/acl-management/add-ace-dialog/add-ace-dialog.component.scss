@@ -25,8 +25,8 @@
 
 .ace-form__toggle-buttons {
   display: flex;
-  gap: 8px;
-  padding: 8px;
+  gap: var(--gns3-density-space-2);
+  padding: var(--gns3-density-space-2);
   border-bottom: 1px solid var(--mat-sys-outline-variant);
 
   button {
@@ -49,7 +49,7 @@
 }
 
 .ace-form__resource-pools {
-  padding: 8px;
+  padding: var(--gns3-density-space-2);
   overflow-y: auto;
   flex: 1;
 }
@@ -57,8 +57,8 @@
 .ace-form__pool-item {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 12px;
+  gap: var(--gns3-density-space-2);
+  padding: var(--gns3-density-space-2) var(--gns3-density-space-3);
   border-radius: 8px;
   cursor: pointer;
   transition: background-color var(--gns3-motion-duration-standard);
@@ -100,7 +100,7 @@
 
 .ace-form__divider {
   flex-shrink: 0;
-  margin: 0 16px;
+  margin: 0 var(--gns3-density-space-4);
   height: auto;
   align-self: stretch;
 }
@@ -155,7 +155,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 8px;
+  gap: var(--gns3-density-space-2);
 }
 
 .ace-form__checkbox-left {
@@ -190,7 +190,7 @@
   display: flex;
   flex-wrap: nowrap;
   justify-content: flex-end;
-  gap: 8px;
+  gap: var(--gns3-density-space-2);
 }
 
 @container ace-dialog (max-width: 620px) {

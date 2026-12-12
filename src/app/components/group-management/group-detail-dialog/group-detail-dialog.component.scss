@@ -21,15 +21,15 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 12px;
+    margin-bottom: var(--gns3-density-space-3);
   }
 
   &__section-title {
     font-size: 16px;
     font-weight: 600;
     color: var(--mat-sys-on-surface);
-    margin: 0 0 12px 0;
-    padding-bottom: 8px;
+    margin: 0 0 var(--gns3-density-space-3) 0;
+    padding-bottom: var(--gns3-density-space-2);
     border-bottom: 2px solid var(--mat-sys-primary);
     display: inline-block;
 
@@ -45,11 +45,11 @@
     border-radius: 12px;
 
     mat-card-content {
-      padding-top: 16px;
+      padding-top: var(--gns3-density-space-4);
     }
 
     mat-card-actions {
-      padding: 16px;
+      padding: var(--gns3-density-space-4);
       border-top: 1px solid var(--mat-sys-outline-variant);
     }
 
@@ -97,7 +97,7 @@
   &__info-item {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: var(--gns3-density-space-1);
 
     &--full {
       grid-column: 1 / -1;
@@ -133,7 +133,7 @@
   &__members-list {
     background: var(--mat-sys-surface-container-low);
     border-radius: 8px;
-    padding: 8px 0;
+    padding: var(--gns3-density-space-2) 0;
 
     ul {
       list-style: none;
@@ -145,7 +145,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 8px 16px;
+      padding: var(--gns3-density-space-2) var(--gns3-density-space-4);
       border-bottom: 1px solid var(--mat-sys-outline-variant);
 
       &:last-child {

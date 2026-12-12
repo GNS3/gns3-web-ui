@@ -13,7 +13,7 @@
   align-items: center;
   justify-content: center;
   min-height: 160px;
-  gap: 12px;
+  gap: var(--gns3-density-space-3);
   color: var(--mat-sys-on-surface-variant);
 
   mat-icon {

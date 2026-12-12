@@ -5,16 +5,16 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 16px;
+    margin-bottom: var(--gns3-density-space-4);
 
     .toolbar-info {
       h3 {
-        margin: 0 0 4px 0;
+        margin: 0 0 var(--gns3-density-space-1) 0;
         font-size: 18px;
         font-weight: 500;
         display: flex;
         align-items: center;
-        gap: 12px;
+        gap: var(--gns3-density-space-3);
       }
 
       .subtitle {
@@ -25,12 +25,12 @@
 
     .toolbar-actions {
       display: flex;
-      gap: 8px;
+      gap: var(--gns3-density-space-2);
 
       button {
         display: flex;
         align-items: center;
-        gap: 4px;
+        gap: var(--gns3-density-space-1);
         white-space: nowrap;
         flex-shrink: 0;
       }
@@ -45,7 +45,7 @@
     padding: 60px 20px;
 
     mat-spinner {
-      margin-bottom: 16px;
+      margin-bottom: var(--gns3-density-space-4);
     }
 
     p {
@@ -56,7 +56,7 @@
   .content-area {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: var(--gns3-density-space-4);
 
     mat-card.list-card {
       mat-card-header {
@@ -130,7 +130,7 @@
 
             .group-badge {
               display: inline-block;
-              margin-left: 8px;
+              margin-left: var(--gns3-density-space-2);
               padding: 2px 6px;
               background-color: var(--mat-sys-secondary-container);
               color: var(--mat-sys-on-secondary-container);
@@ -147,7 +147,7 @@
             }
 
             .provider-badge {
-              padding: 4px 8px;
+              padding: var(--gns3-density-space-1) var(--gns3-density-space-2);
               background: var(--mat-sys-primary-container);
               border-radius: 4px;
               font-size: 12px;
@@ -166,7 +166,7 @@
 
             .action-buttons {
               display: flex;
-              gap: 4px;
+              gap: var(--gns3-density-space-1);
 
               button {
                 width: 32px;
@@ -251,12 +251,12 @@
 
         .empty-icon {
           font-size: 64px;
-          margin-bottom: 16px;
+          margin-bottom: var(--gns3-density-space-4);
           opacity: 0.3;
         }
 
         p {
-          margin: 4px 0;
+          margin: var(--gns3-density-space-1) 0;
 
           &.empty-hint {
             font-size: 13px;
