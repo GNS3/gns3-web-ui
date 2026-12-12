@@ -42,9 +42,9 @@
 }
 
 [class$='__breadcrumb'] mat-icon {
-  width: 18px;
-  height: 18px;
-  font-size: 18px;
+  width: var(--gns3-icon-size-md);
+  height: var(--gns3-icon-size-md);
+  font-size: var(--gns3-icon-size-md);
   color: var(--mat-sys-on-surface-variant);
 }
 

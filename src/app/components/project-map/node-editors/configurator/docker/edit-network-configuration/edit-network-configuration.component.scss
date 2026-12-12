@@ -202,10 +202,10 @@
   font-size: var(--gns3-font-size-sm);
 
   mat-icon {
-    width: 19px;
-    height: 19px;
+    width: var(--gns3-icon-size-md);
+    height: var(--gns3-icon-size-md);
     flex: 0 0 auto;
-    font-size: 19px;
+    font-size: var(--gns3-icon-size-md);
   }
 }
 

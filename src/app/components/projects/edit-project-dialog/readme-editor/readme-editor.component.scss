@@ -120,9 +120,9 @@
   transition: all var(--gns3-motion-duration-standard) ease;
 
   .save-status-icon {
-    font-size: 16px;
-    width: 16px;
-    height: 16px;
+    font-size: var(--gns3-icon-size-sm);
+    width: var(--gns3-icon-size-sm);
+    height: var(--gns3-icon-size-sm);
   }
 
   &--saving {

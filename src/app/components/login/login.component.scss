@@ -168,9 +168,9 @@
 }
 
 .login-card__warning-icon {
-  width: 18px;
-  height: 18px;
-  font-size: 18px;
+  width: var(--gns3-icon-size-md);
+  height: var(--gns3-icon-size-md);
+  font-size: var(--gns3-icon-size-md);
 }
 
 .login-card__checkbox {
@@ -217,10 +217,10 @@
   }
 
   mat-icon {
-    width: 19px;
-    height: 19px;
+    width: var(--gns3-icon-size-md);
+    height: var(--gns3-icon-size-md);
     overflow: visible;
-    font-size: 19px;
+    font-size: var(--gns3-icon-size-md);
   }
 }
 

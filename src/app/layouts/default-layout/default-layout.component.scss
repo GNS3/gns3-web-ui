@@ -55,8 +55,8 @@
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  width: 32px;
-  height: 32px;
+  width: var(--gns3-icon-size-xl);
+  height: var(--gns3-icon-size-xl);
   padding: var(--gns3-density-space-1);
   border-radius: var(--gns3-density-radius-md);
   color: var(--mat-sys-on-primary);
@@ -200,8 +200,8 @@
   display: block;
   object-fit: contain;
   flex-shrink: 0;
-  width: 24px;
-  height: 24px;
+  width: var(--gns3-icon-size-lg);
+  height: var(--gns3-icon-size-lg);
 }
 
 .toolbar__account {
@@ -259,9 +259,9 @@
   vertical-align: middle;
 
   mat-icon {
-    width: 20px;
-    height: 20px;
-    font-size: 20px;
+    width: var(--gns3-icon-size-md);
+    height: var(--gns3-icon-size-md);
+    font-size: var(--gns3-icon-size-md);
   }
 }
 

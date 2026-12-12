@@ -430,11 +430,11 @@
 }
 
 .template-wizard__step-label > mat-icon {
-  width: 24px;
-  height: 24px;
+  width: var(--gns3-icon-size-lg);
+  height: var(--gns3-icon-size-lg);
   margin-top: 1px;
   color: var(--mat-sys-on-surface-variant);
-  font-size: 24px;
+  font-size: var(--gns3-icon-size-lg);
 }
 
 .mat-step-label-selected .template-wizard__step-label > mat-icon {

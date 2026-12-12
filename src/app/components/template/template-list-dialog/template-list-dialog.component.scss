@@ -202,10 +202,10 @@
 }
 
 .template-card__fallback-icon {
-  width: 24px;
-  height: 24px;
+  width: var(--gns3-icon-size-lg);
+  height: var(--gns3-icon-size-lg);
   color: var(--mat-sys-on-surface-variant);
-  font-size: 24px;
+  font-size: var(--gns3-icon-size-lg);
 }
 
 .template-card__name {
@@ -227,10 +227,10 @@
   position: absolute;
   top: var(--gns3-density-space-1);
   right: var(--gns3-density-space-1);
-  width: 18px;
-  height: 18px;
+  width: var(--gns3-icon-size-md);
+  height: var(--gns3-icon-size-md);
   color: var(--mat-sys-primary);
-  font-size: 18px;
+  font-size: var(--gns3-icon-size-md);
 }
 
 /* List view: one full-width row per template (symbol + full name + type).

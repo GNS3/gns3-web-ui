@@ -216,9 +216,9 @@
 }
 
 .node-file-manager__tree-icon {
-  font-size: 16px;
-  width: 16px;
-  height: 16px;
+  font-size: var(--gns3-icon-size-sm);
+  width: var(--gns3-icon-size-sm);
+  height: var(--gns3-icon-size-sm);
   flex-shrink: 0;
 }
 
@@ -264,7 +264,7 @@
 }
 
 .node-file-manager__row-icon {
-  font-size: 20px;
+  font-size: var(--gns3-icon-size-md);
 }
 
 .node-file-manager__menu-trigger {
@@ -306,9 +306,9 @@
 }
 
 .node-file-manager__icon-lg {
-  font-size: 18px;
-  width: 18px;
-  height: 18px;
+  font-size: var(--gns3-icon-size-md);
+  width: var(--gns3-icon-size-md);
+  height: var(--gns3-icon-size-md);
 }
 
 .node-file-manager__text-sm {
@@ -348,7 +348,7 @@
 
 .node-file-browser__table .mat-column-icon {
   flex: 0 0 28px;
-  min-width: 28px;
+  min-width: var(--gns3-icon-size-lg);
   padding-inline: 0;
   justify-content: center;
 

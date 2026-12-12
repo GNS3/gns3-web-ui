@@ -130,9 +130,9 @@
 }
 
 .gns3-chat-input-area__chip-icon {
-  width: 16px;
-  height: 16px;
-  font-size: 16px;
+  width: var(--gns3-icon-size-sm);
+  height: var(--gns3-icon-size-sm);
+  font-size: var(--gns3-icon-size-sm);
   color: var(--mat-sys-on-primary);
   flex-shrink: 0;
 }
@@ -228,9 +228,9 @@
   }
 
   mat-icon {
-    width: 20px;
-    height: 20px;
-    font-size: 20px;
+    width: var(--gns3-icon-size-md);
+    height: var(--gns3-icon-size-md);
+    font-size: var(--gns3-icon-size-md);
     color: var(--mat-sys-on-primary);
   }
 }

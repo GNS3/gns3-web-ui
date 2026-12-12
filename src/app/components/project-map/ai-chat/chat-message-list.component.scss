@@ -82,9 +82,9 @@
   }
 
   mat-icon {
-    width: 20px;
-    height: 20px;
-    font-size: 20px;
+    width: var(--gns3-icon-size-md);
+    height: var(--gns3-icon-size-md);
+    font-size: var(--gns3-icon-size-md);
     color: inherit;
   }
 
@@ -293,9 +293,9 @@ app-markdown-viewer.gns3-chat-message-list__text {
 }
 
 .gns3-chat-message-list__tool-icon {
-  width: 16px;
-  height: 16px;
-  font-size: 16px;
+  width: var(--gns3-icon-size-sm);
+  height: var(--gns3-icon-size-sm);
+  font-size: var(--gns3-icon-size-sm);
 
   .gns3-chat-message-list__tool-call & {
     color: var(--mat-sys-primary-container);
@@ -314,9 +314,9 @@ app-markdown-viewer.gns3-chat-message-list__text {
 }
 
 .gns3-chat-message-list__expand-icon {
-  width: 14px;
-  height: 14px;
-  font-size: 14px;
+  width: var(--gns3-icon-size-sm);
+  height: var(--gns3-icon-size-sm);
+  font-size: var(--gns3-icon-size-sm);
   color: var(--mat-sys-on-surface-variant);
   opacity: 0.5;
 }
@@ -413,9 +413,9 @@ app-markdown-viewer.gns3-chat-message-list__text {
   }
 
   mat-icon {
-    width: 18px;
-    height: 18px;
-    font-size: 18px;
+    width: var(--gns3-icon-size-md);
+    height: var(--gns3-icon-size-md);
+    font-size: var(--gns3-icon-size-md);
     color: var(--mat-sys-primary);
   }
 

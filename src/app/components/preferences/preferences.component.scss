@@ -205,7 +205,7 @@ button.templates-page__view-button {
   /* Keep the state layer in sync with the button size (48px normal /
      40px compact) so the icon stays perfectly centered in both modes. */
   --mat-icon-button-state-layer-size: var(--gns3-density-icon-button);
-  --mat-icon-button-icon-size: 22px;
+  --mat-icon-button-icon-size: var(--gns3-icon-size-md);
 }
 
 button.templates-page__view-button--active {
@@ -391,9 +391,9 @@ mat-header-cell {
   border-radius: var(--gns3-density-radius-md);
 
   mat-icon {
-    width: 21px;
-    height: 21px;
-    font-size: 21px;
+    width: var(--gns3-icon-size-lg);
+    height: var(--gns3-icon-size-lg);
+    font-size: var(--gns3-icon-size-lg);
   }
 }
 
@@ -798,10 +798,10 @@ button.templates-page__action--delete {
   border-bottom: 1px solid color-mix(in srgb, var(--mat-sys-outline-variant) 45%, transparent);
 
   mat-icon {
-    width: 19px;
-    height: 19px;
+    width: var(--gns3-icon-size-md);
+    height: var(--gns3-icon-size-md);
     color: var(--mat-sys-primary);
-    font-size: 19px;
+    font-size: var(--gns3-icon-size-md);
   }
 
   > span {

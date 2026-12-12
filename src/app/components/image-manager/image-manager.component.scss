@@ -79,9 +79,9 @@
 
 .image-manager__docker-job-icon {
   flex: 0 0 auto;
-  font-size: 18px;
-  width: 18px;
-  height: 18px;
+  font-size: var(--gns3-icon-size-md);
+  width: var(--gns3-icon-size-md);
+  height: var(--gns3-icon-size-md);
   color: var(--mat-sys-on-surface-variant);
 }
 
@@ -179,7 +179,7 @@ button.image-manager__button--danger {
 button.image-manager__view-toggle-btn {
   @include buttons.icon;
   color: var(--mat-sys-on-surface-variant);
-  --mat-icon-button-icon-size: 22px;
+  --mat-icon-button-icon-size: var(--gns3-icon-size-md);
 }
 
 button.image-manager__view-toggle-btn--active {
@@ -467,9 +467,9 @@ button.image-manager__action-button--cancel {
   background: var(--mat-sys-primary-container);
 
   mat-icon {
-    width: 24px;
-    height: 24px;
-    font-size: 24px;
+    width: var(--gns3-icon-size-lg);
+    height: var(--gns3-icon-size-lg);
+    font-size: var(--gns3-icon-size-lg);
   }
 }
 
@@ -675,11 +675,11 @@ button.image-manager__action-button--cancel {
   margin-right: var(--gns3-density-space-3);
 
   mat-icon {
-    width: 19px;
-    height: 19px;
+    width: var(--gns3-icon-size-md);
+    height: var(--gns3-icon-size-md);
     color: var(--mat-sys-primary);
-    font-size: 19px;
-    line-height: 19px;
+    font-size: var(--gns3-icon-size-md);
+    line-height: var(--gns3-icon-size-md);
   }
 }
 

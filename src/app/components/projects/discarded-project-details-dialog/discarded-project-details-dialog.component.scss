@@ -62,10 +62,10 @@
   line-height: 1.5;
 
   mat-icon {
-    font-size: 16px;
-    width: 16px;
-    height: 16px;
-    line-height: 16px;
+    font-size: var(--gns3-icon-size-sm);
+    width: var(--gns3-icon-size-sm);
+    height: var(--gns3-icon-size-sm);
+    line-height: var(--gns3-icon-size-sm);
     flex-shrink: 0;
     margin-top: var(--gns3-density-space-0);
   }

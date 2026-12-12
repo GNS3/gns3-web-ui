@@ -159,9 +159,9 @@
   }
 
   mat-icon {
-    width: 20px;
-    height: 20px;
-    font-size: 20px;
+    width: var(--gns3-icon-size-md);
+    height: var(--gns3-icon-size-md);
+    font-size: var(--gns3-icon-size-md);
   }
 
   &:hover {
@@ -246,10 +246,10 @@
   gap: var(--gns3-density-space-1);
 
   mat-icon {
-    width: 16px;
-    height: 16px;
-    font-size: 16px;
-    line-height: 16px;
+    width: var(--gns3-icon-size-sm);
+    height: var(--gns3-icon-size-sm);
+    font-size: var(--gns3-icon-size-sm);
+    line-height: var(--gns3-icon-size-sm);
   }
 }
 
@@ -300,9 +300,9 @@
 
   > mat-icon {
     flex: 0 0 20px;
-    width: 20px;
-    height: 20px;
-    font-size: 20px;
+    width: var(--gns3-icon-size-md);
+    height: var(--gns3-icon-size-md);
+    font-size: var(--gns3-icon-size-md);
     color: var(--mat-sys-on-surface-variant);
   }
 

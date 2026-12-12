@@ -53,9 +53,9 @@
 }
 
 .panel-icon {
-  font-size: 14px;
-  width: 14px;
-  height: 14px;
+  font-size: var(--gns3-icon-size-sm);
+  width: var(--gns3-icon-size-sm);
+  height: var(--gns3-icon-size-sm);
   color: var(--mat-sys-primary);
 }
 
@@ -150,9 +150,9 @@
 }
 
 .empty-icon {
-  font-size: 24px;
-  width: 24px;
-  height: 24px;
+  font-size: var(--gns3-icon-size-lg);
+  width: var(--gns3-icon-size-lg);
+  height: var(--gns3-icon-size-lg);
   color: var(--mat-sys-on-surface-variant);
   opacity: 0.4;
   margin-bottom: var(--gns3-density-space-2);

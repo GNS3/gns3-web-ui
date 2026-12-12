@@ -35,10 +35,10 @@
     color: var(--mat-sys-on-surface);
 
     .header-icon {
-      font-size: 14px;
+      font-size: var(--gns3-icon-size-sm);
       color: var(--mat-sys-primary);
-      width: 14px;
-      height: 14px;
+      width: var(--gns3-icon-size-sm);
+      height: var(--gns3-icon-size-sm);
     }
 
     .link-info {
@@ -67,9 +67,9 @@
       vertical-align: middle;
 
       mat-icon {
-        font-size: 16px;
-        width: 16px;
-        height: 16px;
+        font-size: var(--gns3-icon-size-sm);
+        width: var(--gns3-icon-size-sm);
+        height: var(--gns3-icon-size-sm);
         vertical-align: middle;
       }
 
@@ -90,9 +90,9 @@
       vertical-align: middle;
 
       mat-icon {
-        font-size: 16px;
-        width: 16px;
-        height: 16px;
+        font-size: var(--gns3-icon-size-sm);
+        width: var(--gns3-icon-size-sm);
+        height: var(--gns3-icon-size-sm);
         vertical-align: middle;
         color: var(--mat-sys-primary);
       }

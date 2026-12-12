@@ -38,9 +38,9 @@
     color: var(--mat-sys-on-surface-variant);
 
     &-icon {
-      font-size: 20px;
-      width: 20px;
-      height: 20px;
+      font-size: var(--gns3-icon-size-md);
+      width: var(--gns3-icon-size-md);
+      height: var(--gns3-icon-size-md);
       flex-shrink: 0;
     }
   }
@@ -87,9 +87,9 @@
 
     &-icon {
       margin-right: var(--gns3-density-space-2);
-      font-size: 20px;
-      width: 20px;
-      height: 20px;
+      font-size: var(--gns3-icon-size-md);
+      width: var(--gns3-icon-size-md);
+      height: var(--gns3-icon-size-md);
       color: var(--mat-sys-primary);
     }
 

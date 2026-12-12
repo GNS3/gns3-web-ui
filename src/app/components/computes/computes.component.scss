@@ -273,9 +273,9 @@ mat-header-cell {
   background: color-mix(in srgb, var(--mat-sys-primary-container) 82%, var(--mat-sys-surface));
 
   mat-icon {
-    width: 21px;
-    height: 21px;
-    font-size: 21px;
+    width: var(--gns3-icon-size-lg);
+    height: var(--gns3-icon-size-lg);
+    font-size: var(--gns3-icon-size-lg);
   }
 }
 
@@ -357,10 +357,10 @@ mat-header-cell {
   }
 
   mat-icon {
-    width: 16px;
-    height: 16px;
+    width: var(--gns3-icon-size-sm);
+    height: var(--gns3-icon-size-sm);
     color: var(--mat-sys-on-surface-variant);
-    font-size: 16px;
+    font-size: var(--gns3-icon-size-sm);
   }
 }
 

@@ -23,7 +23,7 @@
 
 /* Icon column — fixed width */
 .project-details-info__icon {
-  width: 22px;
+  width: var(--gns3-icon-size-lg);
   flex-shrink: 0;
   display: flex;
   align-items: center;
@@ -31,10 +31,10 @@
   margin-right: var(--gns3-density-space-3);
 
   mat-icon {
-    font-size: 19px;
-    width: 19px;
-    height: 19px;
-    line-height: 19px;
+    font-size: var(--gns3-icon-size-md);
+    width: var(--gns3-icon-size-md);
+    height: var(--gns3-icon-size-md);
+    line-height: var(--gns3-icon-size-md);
     color: var(--mat-sys-primary);
   }
 }

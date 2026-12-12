@@ -45,9 +45,9 @@
 }
 
 .gns3-replay__icon {
-  font-size: 16px;
-  width: 16px;
-  height: 16px;
+  font-size: var(--gns3-icon-size-sm);
+  width: var(--gns3-icon-size-sm);
+  height: var(--gns3-icon-size-sm);
   color: var(--mat-sys-primary);
 }
 
@@ -89,9 +89,9 @@
   vertical-align: middle;
 
   mat-icon {
-    font-size: 16px;
-    width: 16px;
-    height: 16px;
+    font-size: var(--gns3-icon-size-sm);
+    width: var(--gns3-icon-size-sm);
+    height: var(--gns3-icon-size-sm);
     vertical-align: middle;
   }
 }
@@ -154,9 +154,9 @@
   }
 
   mat-icon {
-    font-size: 14px;
-    width: 14px;
-    height: 14px;
+    font-size: var(--gns3-icon-size-sm);
+    width: var(--gns3-icon-size-sm);
+    height: var(--gns3-icon-size-sm);
   }
 }
 
@@ -300,9 +300,9 @@
   }
 
   mat-icon {
-    font-size: 16px;
-    width: 16px;
-    height: 16px;
+    font-size: var(--gns3-icon-size-sm);
+    width: var(--gns3-icon-size-sm);
+    height: var(--gns3-icon-size-sm);
   }
 }
 
@@ -365,9 +365,9 @@
   }
 
   mat-icon {
-    font-size: 16px;
-    width: 16px;
-    height: 16px;
+    font-size: var(--gns3-icon-size-sm);
+    width: var(--gns3-icon-size-sm);
+    height: var(--gns3-icon-size-sm);
     color: var(--mat-sys-tertiary);
   }
 }

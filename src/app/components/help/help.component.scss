@@ -176,9 +176,9 @@ kbd {
 
   mat-icon {
     flex: 0 0 auto;
-    width: 19px;
-    height: 19px;
-    font-size: 19px;
+    width: var(--gns3-icon-size-md);
+    height: var(--gns3-icon-size-md);
+    font-size: var(--gns3-icon-size-md);
   }
 
   span {

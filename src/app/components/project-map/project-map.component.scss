@@ -209,7 +209,7 @@ g.node:hover {
   }
 
   .add-menu-button mat-icon {
-    font-size: 28px;
+    font-size: var(--gns3-icon-size-lg);
   }
 
   .selected {
@@ -262,8 +262,8 @@ g.node:hover {
     width: 40px;
     height: 40px;
     padding: 0;
-    --mdc-icon-button-icon-size: 20px;
-    --mat-icon-button-icon-size: 20px;
+    --mdc-icon-button-icon-size: var(--gns3-icon-size-md);
+    --mat-icon-button-icon-size: var(--gns3-icon-size-md);
     --mat-icon-button-state-layer-size: 40px;
     --mdc-icon-button-state-layer-size: 40px;
 
@@ -271,14 +271,14 @@ g.node:hover {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 20px;
-      height: 20px;
-      font-size: 20px;
+      width: var(--gns3-icon-size-md);
+      height: var(--gns3-icon-size-md);
+      font-size: var(--gns3-icon-size-md);
       margin: 0;
 
       svg {
-        width: 20px;
-        height: 20px;
+        width: var(--gns3-icon-size-md);
+        height: var(--gns3-icon-size-md);
       }
     }
   }
@@ -571,9 +571,9 @@ g.drawing_body.drawing_selected .rotation-handle-knob {
   }
 
   &__icon-type {
-    font-size: 20px;
-    width: 20px;
-    height: 20px;
+    font-size: var(--gns3-icon-size-md);
+    width: var(--gns3-icon-size-md);
+    height: var(--gns3-icon-size-md);
     color: var(--mat-sys-primary);
     flex-shrink: 0;
   }

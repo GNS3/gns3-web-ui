@@ -58,10 +58,10 @@
   mat-icon {
     display: inline-block;
     vertical-align: middle;
-    font-size: 18px;
-    width: 18px;
-    height: 18px;
-    line-height: 18px;
+    font-size: var(--gns3-icon-size-md);
+    width: var(--gns3-icon-size-md);
+    height: var(--gns3-icon-size-md);
+    line-height: var(--gns3-icon-size-md);
     margin-right: var(--gns3-density-space-2);
     position: relative;
     top: -1px;
@@ -147,9 +147,9 @@
   gap: var(--gns3-density-space-2);
 
   mat-icon {
-    font-size: 18px;
-    width: 18px;
-    height: 18px;
+    font-size: var(--gns3-icon-size-md);
+    width: var(--gns3-icon-size-md);
+    height: var(--gns3-icon-size-md);
     color: var(--mat-sys-primary);
   }
 }
@@ -198,10 +198,10 @@
 }
 
 .directory-management__info-icon {
-  font-size: 16px;
-  width: 16px;
-  height: 16px;
-  line-height: 16px;
+  font-size: var(--gns3-icon-size-sm);
+  width: var(--gns3-icon-size-sm);
+  height: var(--gns3-icon-size-sm);
+  line-height: var(--gns3-icon-size-sm);
   color: var(--mat-sys-on-surface-variant);
   cursor: help;
   opacity: 0.75;
@@ -269,9 +269,9 @@
   color: var(--mat-sys-on-surface);
 
   mat-icon {
-    font-size: 18px;
-    width: 18px;
-    height: 18px;
+    font-size: var(--gns3-icon-size-md);
+    width: var(--gns3-icon-size-md);
+    height: var(--gns3-icon-size-md);
     color: var(--mat-sys-primary);
   }
 }
@@ -319,10 +319,10 @@
   font-weight: 500;
 
   mat-icon {
-    font-size: 18px;
-    width: 18px;
-    height: 18px;
-    line-height: 18px;
+    font-size: var(--gns3-icon-size-md);
+    width: var(--gns3-icon-size-md);
+    height: var(--gns3-icon-size-md);
+    line-height: var(--gns3-icon-size-md);
     margin-right: var(--gns3-density-space-2);
     vertical-align: middle;
   }
@@ -402,9 +402,9 @@
 }
 
 .directory-management__unsupported-icon {
-  font-size: 28px;
-  width: 28px;
-  height: 28px;
+  font-size: var(--gns3-icon-size-lg);
+  width: var(--gns3-icon-size-lg);
+  height: var(--gns3-icon-size-lg);
   color: var(--mat-sys-primary);
   flex-shrink: 0;
 }
@@ -450,9 +450,9 @@
 }
 
 .directory-management__security-warning-icon {
-  font-size: 24px;
-  width: 24px;
-  height: 24px;
+  font-size: var(--gns3-icon-size-lg);
+  width: var(--gns3-icon-size-lg);
+  height: var(--gns3-icon-size-lg);
   color: var(--mat-sys-error);
   flex-shrink: 0;
   margin-top: var(--gns3-density-space-0);

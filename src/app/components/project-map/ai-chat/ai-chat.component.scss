@@ -148,9 +148,9 @@
   margin: var(--gns3-density-space-2) 0;
 
   mat-icon {
-    font-size: 24px;
-    width: 24px;
-    height: 24px;
+    font-size: var(--gns3-icon-size-lg);
+    width: var(--gns3-icon-size-lg);
+    height: var(--gns3-icon-size-lg);
     color: var(--mat-sys-primary);
     transition: all var(--gns3-motion-duration-standard) ease;
   }
@@ -424,8 +424,8 @@
   .gns3-ai-chat__header-icon {
     fill: var(--mat-sys-on-surface);
     transition: all var(--gns3-motion-duration-standard) ease;
-    width: 24px;
-    height: 24px;
+    width: var(--gns3-icon-size-lg);
+    height: var(--gns3-icon-size-lg);
     position: relative;
     z-index: 1;
   }
@@ -493,9 +493,9 @@
 }
 
 .gns3-ai-chat__minimized-icon {
-  font-size: 28px;
-  width: 28px;
-  height: 28px;
+  font-size: var(--gns3-icon-size-lg);
+  width: var(--gns3-icon-size-lg);
+  height: var(--gns3-icon-size-lg);
   color: var(--mat-sys-outline);
   position: relative;
   z-index: 1;

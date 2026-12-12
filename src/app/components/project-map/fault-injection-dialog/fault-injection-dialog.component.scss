@@ -6,9 +6,9 @@
 }
 
 .fault-injection-icon {
-  font-size: 24px;
-  width: 24px;
-  height: 24px;
+  font-size: var(--gns3-icon-size-lg);
+  width: var(--gns3-icon-size-lg);
+  height: var(--gns3-icon-size-lg);
   color: var(--mat-sys-error);
 }
 
@@ -159,9 +159,9 @@
 }
 
 .completion-icon {
-  font-size: 32px;
-  width: 32px;
-  height: 32px;
+  font-size: var(--gns3-icon-size-xl);
+  width: var(--gns3-icon-size-xl);
+  height: var(--gns3-icon-size-xl);
   flex-shrink: 0;
   color: var(--mat-sys-primary);
 
@@ -231,9 +231,9 @@
   }
 
   mat-icon {
-    font-size: 20px;
-    width: 20px;
-    height: 20px;
+    font-size: var(--gns3-icon-size-md);
+    width: var(--gns3-icon-size-md);
+    height: var(--gns3-icon-size-md);
     flex-shrink: 0;
     color: var(--mat-sys-on-surface-variant);
   }

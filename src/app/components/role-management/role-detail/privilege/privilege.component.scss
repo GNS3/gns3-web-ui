@@ -112,9 +112,9 @@ app-privilege {
   }
 
   &__info-icon {
-    font-size: 16px;
-    width: 16px;
-    height: 16px;
+    font-size: var(--gns3-icon-size-sm);
+    width: var(--gns3-icon-size-sm);
+    height: var(--gns3-icon-size-sm);
     margin-left: var(--gns3-density-space-1);
     color: var(--mat-sys-on-surface-variant);
     cursor: help;

@@ -66,9 +66,9 @@
 .share-project-dialog__share-icon {
   color: var(--mat-sys-on-surface-variant);
   flex: 0 0 auto;
-  font-size: 20px;
-  height: 20px;
-  width: 20px;
+  font-size: var(--gns3-icon-size-md);
+  height: var(--gns3-icon-size-md);
+  width: var(--gns3-icon-size-md);
 }
 
 .share-project-dialog__share-name {

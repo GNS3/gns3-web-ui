@@ -340,7 +340,7 @@
   mat-icon {
     display: block;
     margin: 0;
-    line-height: 24px;
+    line-height: var(--gns3-icon-size-lg);
   }
 }
 

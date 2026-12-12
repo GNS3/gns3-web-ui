@@ -226,9 +226,9 @@ mat-header-cell .mat-sort-header-container {
   background: color-mix(in srgb, var(--mat-sys-primary-container) 82%, var(--mat-sys-surface));
 
   mat-icon {
-    width: 21px;
-    height: 21px;
-    font-size: 21px;
+    width: var(--gns3-icon-size-lg);
+    height: var(--gns3-icon-size-lg);
+    font-size: var(--gns3-icon-size-lg);
   }
 }
 
@@ -308,9 +308,9 @@ mat-header-cell .mat-sort-header-container {
   background: color-mix(in srgb, var(--mat-sys-secondary) 10%, transparent);
 
   mat-icon {
-    width: 16px;
-    height: 16px;
-    font-size: 16px;
+    width: var(--gns3-icon-size-sm);
+    height: var(--gns3-icon-size-sm);
+    font-size: var(--gns3-icon-size-sm);
   }
 }
 
@@ -427,9 +427,9 @@ button.controllers-page__action--delete {
   }
 
   .controllers-page__footer-icon {
-    font-size: 20px;
-    width: 20px;
-    height: 20px;
+    font-size: var(--gns3-icon-size-md);
+    width: var(--gns3-icon-size-md);
+    height: var(--gns3-icon-size-md);
     display: flex;
     align-items: center;
     justify-content: center;

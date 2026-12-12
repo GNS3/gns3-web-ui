@@ -27,7 +27,11 @@
   --gns3-surface-border: 1px solid var(--mat-sys-outline-variant);
   --gns3-motion-duration-standard: 160ms;
   --gns3-motion-easing-standard: cubic-bezier(0.4, 0, 0.2, 1);
-  --gns3-action-icon-size: 20px;
+  --gns3-icon-size-sm: 16px;
+  --gns3-icon-size-md: 20px;
+  --gns3-icon-size-lg: 24px;
+  --gns3-icon-size-xl: 32px;
+  --gns3-action-icon-size: var(--gns3-icon-size-md);
   --gns3-action-gap: var(--gns3-density-space-1);
   --gns3-status-indicator-size: 10px;
   --gns3-status-available-color: var(--custom-mat-sys-success);
@@ -101,6 +105,9 @@
 
 /* Compact density: scale all tokens down to the density -2 baseline. */
 html[data-density='compact'] {
+  --gns3-icon-size-md: 18px;
+  --gns3-icon-size-lg: 20px;
+  --gns3-icon-size-xl: 28px;
   --gns3-font-size-section: 16px;
   --gns3-font-size-subtitle: 20px;
   --gns3-font-size-page: 24px;

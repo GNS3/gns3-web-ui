@@ -351,8 +351,8 @@ body .cdk-overlay-container .cdk-overlay-pane .mat-mdc-menu-panel.template-menu 
 
   .mat-mdc-icon-button {
     --mat-icon-button-state-layer-size: 32px;
-    width: 32px;
-    height: 32px;
+    width: var(--gns3-icon-size-xl);
+    height: var(--gns3-icon-size-xl);
     padding: 0;
     display: inline-flex;
     align-items: center;
@@ -360,9 +360,9 @@ body .cdk-overlay-container .cdk-overlay-pane .mat-mdc-menu-panel.template-menu 
   }
 
   .mat-icon {
-    font-size: 18px;
-    width: 18px;
-    height: 18px;
+    font-size: var(--gns3-icon-size-md);
+    width: var(--gns3-icon-size-md);
+    height: var(--gns3-icon-size-md);
     color: var(--mat-sys-on-surface);
   }
 }
@@ -514,8 +514,8 @@ body .cdk-overlay-container .cdk-overlay-pane .mat-mdc-menu-panel.template-menu 
   }
 
   .menu-item-icon {
-    width: 20px;
-    height: 20px;
+    width: var(--gns3-icon-size-md);
+    height: var(--gns3-icon-size-md);
     margin-right: var(--gns3-density-space-3);
     vertical-align: middle;
   }

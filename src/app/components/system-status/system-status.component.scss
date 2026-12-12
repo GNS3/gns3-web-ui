@@ -40,10 +40,10 @@
 }
 
 .system-status__title mat-icon {
-  width: 32px;
-  height: 32px;
+  width: var(--gns3-icon-size-xl);
+  height: var(--gns3-icon-size-xl);
   color: var(--mat-sys-primary);
-  font-size: 32px;
+  font-size: var(--gns3-icon-size-xl);
 }
 
 .system-status__header-actions {
@@ -257,10 +257,10 @@
 
 .project-list__name mat-icon {
   flex: 0 0 auto;
-  width: 18px;
-  height: 18px;
+  width: var(--gns3-icon-size-md);
+  height: var(--gns3-icon-size-md);
   color: var(--mat-sys-primary);
-  font-size: 18px;
+  font-size: var(--gns3-icon-size-md);
 }
 
 .project-list__owner {

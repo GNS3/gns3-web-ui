@@ -88,7 +88,7 @@ button.projects__view-toggle-btn {
   color: var(--mat-sys-on-surface-variant);
   /* Keep the state layer in sync with the button size (48px normal /
      40px compact) so the icon stays perfectly centered in both modes. */
-  --mat-icon-button-icon-size: 22px;
+  --mat-icon-button-icon-size: var(--gns3-icon-size-md);
 
   &:hover {
     color: var(--mat-sys-on-surface);
@@ -808,9 +808,9 @@ mat-cell {
 }
 
 .projects__footer-icon {
-  font-size: 20px;
-  width: 20px;
-  height: 20px;
+  font-size: var(--gns3-icon-size-md);
+  width: var(--gns3-icon-size-md);
+  height: var(--gns3-icon-size-md);
   display: flex;
   align-items: center;
   justify-content: center;

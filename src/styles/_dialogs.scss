@@ -641,9 +641,9 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
       color: var(--mat-sys-on-error-container);
 
       mat-icon {
-        font-size: 22px;
-        height: 22px;
-        width: 22px;
+        font-size: var(--gns3-icon-size-lg);
+        height: var(--gns3-icon-size-lg);
+        width: var(--gns3-icon-size-lg);
       }
     }
 
@@ -685,9 +685,9 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
 
     &__node-icon {
       color: var(--mat-sys-primary);
-      font-size: 20px;
-      height: 20px;
-      width: 20px;
+      font-size: var(--gns3-icon-size-md);
+      height: var(--gns3-icon-size-md);
+      width: var(--gns3-icon-size-md);
     }
 
     &__node-name {
@@ -755,9 +755,9 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
       color: var(--mat-sys-error);
 
       mat-icon {
-        font-size: 18px;
-        height: 18px;
-        width: 18px;
+        font-size: var(--gns3-icon-size-md);
+        height: var(--gns3-icon-size-md);
+        width: var(--gns3-icon-size-md);
       }
     }
 
@@ -825,9 +825,9 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
   }
 
   .add-image-dialog-hint-icon {
-    font-size: 18px;
-    height: 18px;
-    width: 18px;
+    font-size: var(--gns3-icon-size-md);
+    height: var(--gns3-icon-size-md);
+    width: var(--gns3-icon-size-md);
   }
 
   /* File input */
@@ -988,7 +988,7 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
     mat-icon {
       display: block;
       margin: 0;
-      line-height: 24px;
+      line-height: var(--gns3-icon-size-lg);
     }
 
     &:hover {
@@ -1124,9 +1124,9 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
     font-weight: 500;
 
     mat-icon {
-      width: 21px;
-      height: 21px;
-      font-size: 21px;
+      width: var(--gns3-icon-size-lg);
+      height: var(--gns3-icon-size-lg);
+      font-size: var(--gns3-icon-size-lg);
     }
   }
 

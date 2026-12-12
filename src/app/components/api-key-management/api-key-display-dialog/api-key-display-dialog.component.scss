@@ -10,9 +10,9 @@
   margin: 0 0 var(--gns3-density-space-4) 0;
 
   mat-icon {
-    font-size: 18px;
-    width: 18px;
-    height: 18px;
+    font-size: var(--gns3-icon-size-md);
+    width: var(--gns3-icon-size-md);
+    height: var(--gns3-icon-size-md);
   }
 }
 

@@ -104,9 +104,9 @@
   }
 
   mat-icon {
-    width: 20px;
-    height: 20px;
-    font-size: 20px;
+    width: var(--gns3-icon-size-md);
+    height: var(--gns3-icon-size-md);
+    font-size: var(--gns3-icon-size-md);
   }
 
   &:hover {
@@ -425,11 +425,11 @@
   }
 
   mat-icon {
-    width: 18px;
-    height: 18px;
+    width: var(--gns3-icon-size-md);
+    height: var(--gns3-icon-size-md);
     color: var(--mat-sys-primary);
     flex: 0 0 18px;
-    font-size: 18px;
+    font-size: var(--gns3-icon-size-md);
   }
 }
 

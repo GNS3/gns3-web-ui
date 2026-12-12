@@ -281,9 +281,9 @@
   text-align: center;
 
   mat-icon {
-    width: 32px;
-    height: 32px;
-    font-size: 32px;
+    width: var(--gns3-icon-size-xl);
+    height: var(--gns3-icon-size-xl);
+    font-size: var(--gns3-icon-size-xl);
   }
 
   strong {
