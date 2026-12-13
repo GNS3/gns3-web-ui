@@ -87,10 +87,18 @@ export class ResourcePoolDetailsComponent implements OnInit {
   }
 
   addResource(): void {
-    const selected = this.addResourceFormControl.value;
-    // An exact name wins, even when it is also part of other project names
+    const selected = (this.addResourceFormControl.value || '').trim();
+    if (!selected) {
+      this.toastService.error('Please select a project to add');
+      return;
+    }
+    // An exact name wins, even when it is also part of other project names.
+    // The partial match ignores case, like the suggestions in the dropdown.
     const exact = this.projects().filter((p) => p.name === selected);
-    const project = exact.length === 1 ? exact : this.projects().filter((p) => p.name.includes(selected));
+    const project =
+      exact.length === 1
+        ? exact
+        : this.projects().filter((p) => p.name.toLowerCase().includes(selected.toLowerCase()));
     if (project.length === 1) {
       this.resourcePoolsService.addResource(this.controller, this.pool(), project[0]).subscribe({
         next: () => {
