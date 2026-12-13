@@ -1,7 +1,7 @@
 <h2 mat-dialog-title>Symbols manager</h2>
 <mat-dialog-content class="symbols-manager-content">
   <mat-tab-group [(selectedIndex)]="activeTab" (selectedIndexChange)="onTabChange($event)">
-    <mat-tab label="Add Symbol">
+    <mat-tab label="Add symbol">
       <ng-template matTabContent>
         <div class="add-symbol-section">
           <p class="instructions">Select an image file to upload as a new symbol.</p>
@@ -26,7 +26,7 @@
         </div>
       </ng-template>
     </mat-tab>
-    <mat-tab label="Manage Symbols">
+    <mat-tab label="Manage symbols">
       <ng-template matTabContent>
         <div class="manage-symbols-section">
           <div class="manage-header">
@@ -65,7 +65,7 @@
             </div>
           </div>
           @if (isLoading()) {
-          <div class="loading-message">Loading symbols...</div>
+          <div class="loading-message">Loading symbols…</div>
           } @else if (customSymbols().length === 0) {
           <div class="empty-message">
             <mat-icon>info</mat-icon>

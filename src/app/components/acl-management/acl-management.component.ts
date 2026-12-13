@@ -374,7 +374,7 @@ export class AclManagementComponent implements OnInit {
       if (pool) {
         return `Resource pool "${pool.name}"`;
       }
-      return `Resource pool (${poolId.slice(0, 8)}...)`;
+      return `Resource pool (${poolId.slice(0, 8)}…)`;
     }
 
     // Otherwise, look up in endpoints

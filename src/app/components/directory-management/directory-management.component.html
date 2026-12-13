@@ -1,7 +1,7 @@
 @if (isLoading()) {
   <div class="directory-management__loading">
     <mat-progress-spinner mode="indeterminate"></mat-progress-spinner>
-    <span>Loading directory configuration...</span>
+    <span>Loading directory configuration…</span>
   </div>
 } @else {
   <div class="directory-management">
@@ -18,6 +18,36 @@
           <mat-slide-toggle [(ngModel)]="ldapSettings.enabled">
             Enable directory authentication
           </mat-slide-toggle>
+          <button
+            mat-stroked-button
+            type="button"
+            class="directory-management__button directory-management__button--secondary"
+            [disabled]="isSaving() || isTesting()"
+            (mousedown)="$event.preventDefault()"
+            (click)="discardChanges()"
+          >
+            <span>Discard</span>
+          </button>
+          <button
+            mat-flat-button
+            color="primary"
+            type="button"
+            class="directory-management__button directory-management__button--primary"
+            [disabled]="isSaving() || isTesting() || (ldapSettings.enabled && !isFormValid())"
+            (mousedown)="$event.preventDefault()"
+            (click)="save()"
+          >
+            @if (isSaving()) {
+              <mat-progress-spinner
+                diameter="16"
+                mode="indeterminate"
+                class="directory-management__spinner"
+              ></mat-progress-spinner>
+            } @else {
+              <mat-icon>save</mat-icon>
+            }
+            <span>{{ isSaving() ? 'Saving…' : 'Save Changes' }}</span>
+          </button>
         </div>
       }
     </header>
@@ -83,7 +113,7 @@
           } @else {
             <mat-icon>network_check</mat-icon>
           }
-          <span>{{ isTesting() ? 'Testing...' : 'Test Connection' }}</span>
+          <span>{{ isTesting() ? 'Testing…' : 'Test Connection' }}</span>
         </button>
       </section>
 
@@ -457,7 +487,7 @@
               <mat-divider></mat-divider>
               <mat-option value="__ADD_NEW_GROUP__" class="directory-management__select-add-option">
                 <mat-icon>add</mat-icon>
-                <span>Add Group...</span>
+                <span>Add Group…</span>
               </mat-option>
             </mat-select>
           </mat-form-field>
@@ -498,7 +528,7 @@
                     <mat-divider></mat-divider>
                     <mat-option value="__ADD_NEW_GROUP__" class="directory-management__select-add-option">
                       <mat-icon>add</mat-icon>
-                      <span>Add Group...</span>
+                      <span>Add Group…</span>
                     </mat-option>
                   </mat-select>
                 </mat-form-field>
@@ -576,7 +606,7 @@
         } @else {
           <mat-icon>save</mat-icon>
         }
-        <span>{{ isSaving() ? 'Saving...' : 'Save Changes' }}</span>
+        <span>{{ isSaving() ? 'Saving…' : 'Save Changes' }}</span>
       </button>
     </div>
   }

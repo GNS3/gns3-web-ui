@@ -137,7 +137,7 @@ export class StartCaptureDialogComponent implements OnInit {
     // Show loading state for Web Wireshark
     if (this.webWireshark()) {
       this.isLoading.set(true);
-      this.loadingMessage.set('Starting Web Wireshark, please wait...');
+      this.loadingMessage.set('Starting Web Wireshark, please wait…');
 
       this.linkService.startCaptureOnLink(this.controller, this.link, captureSettings).subscribe({
         next: (updatedLink: Link) => {

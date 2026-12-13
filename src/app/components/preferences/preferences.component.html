@@ -240,7 +240,7 @@
 
           <ng-container matColumnDef="category">
             <mat-header-cell *matHeaderCellDef mat-sort-header>Category</mat-header-cell>
-            <mat-cell *matCellDef="let template">{{ template.category || 'Uncategorized' }}</mat-cell>
+            <mat-cell *matCellDef="let template">{{ templateCategoryLabel(template.category) }}</mat-cell>
           </ng-container>
 
           <ng-container matColumnDef="compute_id">
@@ -380,7 +380,7 @@
               }
               <div>
                 <dt>Category</dt>
-                <dd>{{ template.category || 'Uncategorized' }}</dd>
+                <dd>{{ templateCategoryLabel(template.category) }}</dd>
               </div>
               <div>
                 <dt>Compute</dt>
@@ -487,7 +487,7 @@
           <div class="templates-page__detail-row">
             <mat-icon>category</mat-icon>
             <span>Category</span>
-            <strong>{{ template.category || 'Uncategorized' }}</strong>
+            <strong>{{ templateCategoryLabel(template.category) }}</strong>
           </div>
           <div class="templates-page__detail-row">
             <mat-icon>dns</mat-icon>

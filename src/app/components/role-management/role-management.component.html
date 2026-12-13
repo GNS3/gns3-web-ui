@@ -29,7 +29,7 @@
       (click)="onDelete(selection.selected)"
       *appHasPrivilege="'Role.Allocate'"
     >
-      Delete roles
+      Delete selected
     </button>
     <button
       mat-raised-button
@@ -79,7 +79,7 @@
     </ng-container>
 
     <ng-container matColumnDef="is_builtin">
-      <mat-header-cell *matHeaderCellDef mat-sort-header>IS BUILT-IN</mat-header-cell>
+      <mat-header-cell *matHeaderCellDef mat-sort-header>BUILT-IN</mat-header-cell>
       <mat-cell *matCellDef="let row">{{ row.is_builtin ? 'Yes' : 'No' }}</mat-cell>
     </ng-container>
 

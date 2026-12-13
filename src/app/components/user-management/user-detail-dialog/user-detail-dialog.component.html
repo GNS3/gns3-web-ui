@@ -47,7 +47,7 @@
               </mat-form-field>
 
               <div class="user-detail-dialog__checkbox">
-                <mat-checkbox formControlName="is_active">Is active</mat-checkbox>
+                <mat-checkbox formControlName="is_active">Active</mat-checkbox>
               </div>
             </div>
 
@@ -139,7 +139,7 @@
       <h3 class="user-detail-dialog__section-title">Groups</h3>
       <div class="user-detail-dialog__groups-list">
         @if (!groupsLoaded) {
-          <p class="user-detail-dialog__loading">Loading...</p>
+          <p class="user-detail-dialog__loading">Loading…</p>
         } @else if (groups.length === 0) {
           <p class="user-detail-dialog__empty-message">User is not member of any group</p>
         } @else {
@@ -158,7 +158,7 @@
     <section class="user-detail-dialog__section">
       <h3 class="user-detail-dialog__section-title">ACEs</h3>
       @if (!acesLoaded) {
-        <p class="user-detail-dialog__loading">Loading...</p>
+        <p class="user-detail-dialog__loading">Loading…</p>
       } @else if (aces.length === 0) {
         <p class="user-detail-dialog__empty-message">No ACEs found for this user</p>
       } @else {

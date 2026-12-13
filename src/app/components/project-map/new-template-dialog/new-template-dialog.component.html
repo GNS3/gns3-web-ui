@@ -127,7 +127,7 @@
                   } @else {
                   <mat-icon>refresh</mat-icon>
                   }
-                  <span>{{ isUpdatingAppliances() ? 'Updating...' : 'Update registry' }}</span>
+                  <span>{{ isUpdatingAppliances() ? 'Updating…' : 'Update registry' }}</span>
                 </button>
               </div>
 
@@ -202,7 +202,7 @@
               @if (isLoadingAppliances()) {
               <div class="new-template-wizard__loading">
                 <mat-spinner diameter="40"></mat-spinner>
-                <span>Loading appliances...</span>
+                <span>Loading appliances…</span>
               </div>
               } @else {
               <div class="new-template-wizard__appliance-list" role="listbox" aria-label="Appliances">
@@ -285,7 +285,7 @@
                 >
                   @if (isImportingAppliance()) {
                   <mat-spinner diameter="18"></mat-spinner>
-                  <span>Importing...</span>
+                  <span>Importing…</span>
                   } @else {
                   <span>Browse files</span>
                   }
@@ -372,7 +372,7 @@
                         @if (isImportingImage(image.filename)) {
                         <span class="new-template-wizard__status-badge new-template-wizard__status-badge--importing">
                           <mat-icon>sync</mat-icon>
-                          <span>Importing...</span>
+                          <span>Importing…</span>
                         </span>
                         } @else if (checkImageFromVersion(image.filename)) {
                         <span class="new-template-wizard__status-badge new-template-wizard__status-badge--ready">
@@ -439,7 +439,7 @@
                     @if (isImportingImage(image.filename)) {
                     <span class="new-template-wizard__status-badge new-template-wizard__status-badge--importing">
                       <mat-icon>sync</mat-icon>
-                      <span>Importing...</span>
+                      <span>Importing…</span>
                     </span>
                     } @else if (checkImageFromVersion(image.filename)) {
                     <span class="new-template-wizard__status-badge new-template-wizard__status-badge--ready">
@@ -726,7 +726,7 @@
           } @else {
           <mat-icon iconPositionEnd>arrow_forward</mat-icon>
           }
-          <span>{{ isCreating() ? 'Creating...' : 'Create template' }}</span>
+          <span>{{ isCreating() ? 'Creating…' : 'Create template' }}</span>
         </button>
         }
       </div>

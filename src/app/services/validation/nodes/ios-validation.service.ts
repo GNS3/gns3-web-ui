@@ -111,7 +111,7 @@ export class IosValidationService {
     if (!this.idlePcRegex.test(idlepcValue)) {
       return {
         isValid: false,
-        errorMessage: 'Invalid Idle-PC format (expected 0x..., e.g. 0x1234)',
+        errorMessage: 'Invalid Idle-PC format (expected 0x…, e.g. 0x1234)',
       };
     }
     return { isValid: true };
