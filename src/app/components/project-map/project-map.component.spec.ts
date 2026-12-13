@@ -901,7 +901,7 @@ describe('ProjectMapComponent', () => {
     it('should have default initial values', () => {
       expect(component.isProjectMapMenuVisible).toBe(false);
       expect(component.isConsoleVisible).toBe(true);
-      expect(component.isTopologySummaryVisible).toBe(true);
+      expect(component.isTopologySummaryVisible).toBe(false);
       expect(component.isInterfaceLabelVisible).toBe(false);
       expect(component.notificationsVisibility).toBe(false);
       expect(component.layersVisibility).toBe(false);

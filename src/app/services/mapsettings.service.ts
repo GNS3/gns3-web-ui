@@ -25,7 +25,7 @@ export class MapSettingsService {
 
   public isScrollDisabled = new Subject<boolean>();
   public isMapLocked = new Subject<boolean>();
-  public isTopologySummaryVisible: boolean = true;
+  public isTopologySummaryVisible: boolean = false;
   public isLogConsoleVisible: boolean = false;
   public isLayerNumberVisible: boolean = false;
   public isItemLockStatusVisible: boolean = false;
