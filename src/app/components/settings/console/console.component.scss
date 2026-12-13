@@ -12,3 +12,8 @@
 .help {
   font-size: var(--gns3-font-size-md);
 }
+
+:host {
+  display: block;
+  padding: 0 var(--gns3-density-space-4);
+}
