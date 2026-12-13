@@ -12,6 +12,7 @@ import { LinkNode } from '@models/link-node';
 import { Project } from '@models/project';
 import { Controller } from '@models/controller';
 import { ProjectService } from '@services/project.service';
+import { LinksDataSource } from '../../../cartography/datasources/links-datasource';
 import { HasProjectPrivilegeDirective } from '@directives/has-project-privilege.directive';
 import { ProjectPermissionService } from '@services/project-permission.service';
 import { CUSTOM_ELEMENTS_SCHEMA, getDebugNode, signal } from '@angular/core';
@@ -265,6 +266,7 @@ describe('ContextMenuComponent', () => {
       providers: [
         { provide: DomSanitizer, useValue: mockSanitizer },
         { provide: ProjectService, useValue: mockProjectService },
+        LinksDataSource,
         {
           provide: ProjectPermissionService,
           useValue: {
@@ -603,6 +605,31 @@ describe('ContextMenuComponent', () => {
     });
   });
 
+  describe('isolate and unisolate availability', () => {
+    const linkOf = (nodeId: string, suspend: boolean) =>
+      ({ link_id: `${nodeId}-${suspend}`, suspend, nodes: [{ node_id: nodeId }] }) as unknown as Link;
+
+    it('offers neither action for a node without links', () => {
+      const node = createMockNode({ node_id: 'n1' });
+      expect(component.canIsolate(node)).toBe(false);
+      expect(component.canUnisolate(node)).toBe(false);
+    });
+
+    it('offers only Isolate when no attached link is suspended', () => {
+      TestBed.inject(LinksDataSource).set([linkOf('n1', false), linkOf('n2', true)]);
+      const node = createMockNode({ node_id: 'n1' });
+      expect(component.canIsolate(node)).toBe(true);
+      expect(component.canUnisolate(node)).toBe(false);
+    });
+
+    it('offers only Unisolate when every attached link is suspended', () => {
+      TestBed.inject(LinksDataSource).set([linkOf('n1', true), linkOf('n2', false)]);
+      const node = createMockNode({ node_id: 'n1' });
+      expect(component.canIsolate(node)).toBe(false);
+      expect(component.canUnisolate(node)).toBe(true);
+    });
+  });
+
   describe('integration behaviors', () => {
     it('should clear previous selections when opening different menu types', () => {
       // Open for node first
@@ -657,6 +684,7 @@ describe('ContextMenuComponent configuration actions', () => {
       imports: [ContextMenuComponent],
       providers: [
         { provide: ProjectService, useValue: { isReadOnly: (project: Project) => !!project?.readonly } },
+        LinksDataSource,
         { provide: StartupConfigurationsService, useValue: { exportConfiguration } },
         { provide: NodeWipeService, useValue: { wipe } },
         { provide: MatDialog, useValue: { open: openDialog } },

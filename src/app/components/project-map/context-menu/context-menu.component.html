@@ -96,13 +96,13 @@
       [controller]="controller"
       [nodes]="nodes"
     ></app-startup-selection-action>
-    } @if (nodes.length === 1 && !isFrozen) {
+    } @if (nodes.length === 1 && !isFrozen && canIsolate(nodes[0])) {
     <app-isolate-node-action
       *appHasProjectPrivilege="'Link.Modify'"
       [controller]="controller"
       [node]="nodes[0]"
     ></app-isolate-node-action>
-    } @if (nodes.length === 1 && !isFrozen) {
+    } @if (nodes.length === 1 && !isFrozen && canUnisolate(nodes[0])) {
     <app-unisolate-node-action
       *appHasProjectPrivilege="'Link.Modify'"
       [controller]="controller"
