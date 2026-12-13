@@ -13,7 +13,7 @@
   align-items: center;
   justify-content: center;
   min-height: 160px;
-  gap: 12px;
+  gap: var(--gns3-density-space-3);
   color: var(--mat-sys-on-surface-variant);
 
   mat-icon {
@@ -25,7 +25,7 @@
 
   p {
     margin: 0;
-    font-size: 15px;
+    font-size: var(--gns3-font-size-md);
   }
 
   button {
@@ -43,18 +43,18 @@
 
   code {
     font-family: var(--gns3-font-code);
-    font-size: 13px;
+    font-size: var(--gns3-font-size-sm);
     background: var(--mat-sys-surface-container-highest);
-    padding: 2px 6px;
-    border-radius: 3px;
+    padding: var(--gns3-density-space-0) var(--gns3-density-space-1);
+    border-radius: var(--gns3-density-radius-xs);
   }
 }
 
 .status-badge {
   display: inline-block;
-  padding: 2px 10px;
-  border-radius: 12px;
-  font-size: 12px;
+  padding: var(--gns3-density-space-0) var(--gns3-density-space-2);
+  border-radius: var(--gns3-density-radius-lg);
+  font-size: var(--gns3-font-size-xs);
   font-weight: 500;
 
   &--active {

@@ -1,6 +1,6 @@
 .form-row {
   display: flex;
-  gap: 16px;
+  gap: var(--gns3-density-space-4);
 
   mat-form-field {
     flex: 1;
@@ -9,4 +9,9 @@
 
 .full-width-field {
   width: 100%;
+}
+
+.add-user-dialog__toggle {
+  font-size: var(--gns3-font-size-section);
+  cursor: pointer;
 }

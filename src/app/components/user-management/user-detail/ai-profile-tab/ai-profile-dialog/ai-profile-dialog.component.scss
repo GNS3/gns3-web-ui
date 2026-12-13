@@ -14,7 +14,7 @@
 
   p {
     margin: 0;
-    font-size: 14px;
+    font-size: var(--gns3-font-size-md);
     color: var(--mat-sys-on-surface-variant);
   }
 }
@@ -38,7 +38,7 @@
   p {
     margin: 0;
     max-width: 420px;
-    font-size: 14px;
+    font-size: var(--gns3-font-size-md);
     line-height: 1.5;
     color: var(--mat-sys-on-surface-variant);
   }

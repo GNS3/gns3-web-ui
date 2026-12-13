@@ -226,7 +226,7 @@ export class ProjectMapComponent implements OnInit, OnDestroy {
   private livenessTimer: ReturnType<typeof setInterval> | null = null;
   public isProjectMapMenuVisible: boolean = false;
   public isConsoleVisible: boolean = true;
-  public isTopologySummaryVisible: boolean = true;
+  public isTopologySummaryVisible: boolean = false;
   public isInterfaceLabelVisible: boolean = false;
   public notificationsVisibility: boolean = false;
   public layersVisibility: boolean = false;
@@ -795,6 +795,7 @@ export class ProjectMapComponent implements OnInit, OnDestroy {
 
     this.readonly = this.projectService.isReadOnly(project);
     this.recentlyOpenedProjectService.setProjectId(this.project.project_id);
+    this.projectService.projectUpdateLockIcon();
 
     const subscription = this.fetchTopologyData(project).subscribe({
       next: () => {

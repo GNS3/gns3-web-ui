@@ -137,11 +137,11 @@
   height: 16px;
   box-sizing: border-box;
   place-items: center;
-  padding-inline: 3px;
-  border-radius: 8px;
+  padding-inline: var(--gns3-density-space-1);
+  border-radius: var(--gns3-density-radius-sm);
   color: var(--mat-sys-on-primary);
   background: var(--mat-sys-primary);
-  font: var(--mat-sys-label-small);
+  font: var(--gns3-font-label-small);
 }
 
 .sort-control {
@@ -165,7 +165,7 @@
 
 .filter-menu__label {
   color: var(--mat-sys-on-surface-variant);
-  font: var(--mat-sys-label-small);
+  font: var(--gns3-font-label-small);
 }
 
 .node-table {
@@ -200,8 +200,10 @@
   border-bottom: 1px solid var(--mat-sys-outline-variant);
   color: var(--mat-sys-on-surface-variant);
   background: var(--mat-sys-surface-container);
-  font: var(--mat-sys-label-medium);
-  font-weight: 600;
+  font-size: var(--gns3-font-size-sm);
+  font-weight: 650;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
 }
 
 .node-table__body,
@@ -300,7 +302,7 @@
 
   span {
     color: var(--mat-sys-on-surface-variant);
-    font: var(--mat-sys-label-small);
+    font: var(--gns3-font-label-small);
   }
 }
 
@@ -340,7 +342,7 @@
   mat-icon {
     display: block;
     margin: 0;
-    line-height: 24px;
+    line-height: var(--gns3-icon-size-lg);
   }
 }
 
@@ -388,7 +390,7 @@
 
   span {
     color: var(--mat-sys-on-surface-variant);
-    font: var(--mat-sys-label-small);
+    font: var(--gns3-font-label-small);
   }
 
   strong {

@@ -6,15 +6,15 @@
  */
 
 mat-chip-set {
-  margin-bottom: 8px;
+  margin-bottom: var(--gns3-density-space-2);
 }
 
 // Lifecycle hint: the source becomes a frozen template on the first call.
 .distribute-project__note {
-  margin: 0 0 12px;
-  padding: 10px 12px;
-  border-radius: 8px;
-  font-size: 13px;
+  margin: 0 0 var(--gns3-density-space-3);
+  padding: var(--gns3-density-space-2) var(--gns3-density-space-3);
+  border-radius: var(--gns3-density-radius-sm);
+  font-size: var(--gns3-font-size-sm);
   background-color: color-mix(in srgb, var(--mat-sys-tertiary) 12%, transparent);
   color: var(--mat-sys-on-surface);
 }

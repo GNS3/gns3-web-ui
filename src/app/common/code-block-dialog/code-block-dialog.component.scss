@@ -6,30 +6,30 @@
 .code-block-dialog__title {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--gns3-density-space-3);
 }
 
 .code-block-dialog__icon {
   color: var(--mat-sys-primary);
-  font-size: 24px;
-  width: 24px;
-  height: 24px;
+  font-size: var(--gns3-icon-size-lg);
+  width: var(--gns3-icon-size-lg);
+  height: var(--gns3-icon-size-lg);
   flex-shrink: 0;
 }
 
 .code-block-dialog__title-text {
-  font-size: 18px;
+  font-size: var(--gns3-font-size-section);
   font-weight: 500;
   color: var(--mat-sys-on-surface);
 }
 
 .code-block-dialog__language {
   margin-left: auto;
-  font-size: 11px;
+  font-size: var(--gns3-font-size-xs);
   color: var(--mat-sys-primary);
   background: var(--mat-sys-primary-container);
-  padding: 4px 10px;
-  border-radius: 12px;
+  padding: var(--gns3-density-space-1) var(--gns3-density-space-2);
+  border-radius: var(--gns3-density-radius-lg);
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -45,9 +45,9 @@
   display: block;
   background-color: var(--mat-sys-surface-container-highest);
   color: var(--mat-sys-on-surface);
-  padding: 20px;
+  padding: var(--gns3-density-space-4);
   margin: 0;
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   line-height: 1.6;
   border-radius: 0;
   overflow-x: auto;
@@ -55,14 +55,14 @@
 
   code {
     font-family: var(--gns3-font-code);
-    font-size: 14px;
+    font-size: var(--gns3-font-size-md);
   }
 }
 
 .code-block-dialog__close-btn {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--gns3-density-space-2);
   color: var(--mat-sys-on-surface-variant);
   font-weight: 500;
 
@@ -72,8 +72,8 @@
   }
 
   mat-icon {
-    font-size: 20px;
-    width: 20px;
-    height: 20px;
+    font-size: var(--gns3-icon-size-md);
+    width: var(--gns3-icon-size-md);
+    height: var(--gns3-icon-size-md);
   }
 }

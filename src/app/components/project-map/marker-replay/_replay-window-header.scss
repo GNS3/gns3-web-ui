@@ -15,7 +15,7 @@
 .gns3-replay__header-drag {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--gns3-density-space-1);
   flex: 1;
   min-width: 0; // the title ellipsizes instead of pushing the actions off
   cursor: grab;
@@ -32,9 +32,9 @@
 .gns3-replay__window-actions {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--gns3-density-space-1);
   flex-shrink: 0;
   // The visible boundary between "title bar" and "toolbar".
-  padding-left: 6px;
+  padding-left: var(--gns3-density-space-1);
   border-left: 1px solid var(--mat-sys-outline-variant);
 }

@@ -354,8 +354,9 @@ const routes: Routes = [
     canActivate: [LoginGuard],
   },
   {
-    path: '**',
-    component: PageNotFoundComponent,
+    path: '',
+    component: DefaultLayoutComponent,
+    children: [{ path: '**', component: PageNotFoundComponent }],
   },
 ];
 

@@ -51,7 +51,7 @@
       </button>
     </div>
     <div class="dialog-fields">
-      <mat-form-field subscriptSizing="dynamic">
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
         <mat-label>Search templates</mat-label>
         <mat-icon matPrefix>search</mat-icon>
         <input
@@ -61,7 +61,7 @@
           (input)="searchText.set($event.target.value); filterTemplates()"
         />
       </mat-form-field>
-      <mat-form-field subscriptSizing="dynamic">
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
         <mat-label>Template type</mat-label>
         <mat-select [value]="selectedType()" (selectionChange)="selectedType.set($event.value); filterTemplates()">
           @for (type of templateTypes; track type) {
@@ -118,12 +118,12 @@
 
       <div class="dialog-fields">
         <div [formGroup]="configurationForm">
-          <mat-form-field subscriptSizing="dynamic">
+          <mat-form-field appearance="outline" subscriptSizing="dynamic">
             <mat-label>Number of nodes</mat-label>
             <input type="number" min="1" step="1" matInput formControlName="numberOfNodes" />
           </mat-form-field>
         </div>
-        <mat-form-field subscriptSizing="dynamic">
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
           <mat-label>Compute</mat-label>
           <mat-select
             [value]="selectedComputeId()"
@@ -143,11 +143,11 @@
       <div class="advanced-options__divider" role="separator"></div>
 
       <form class="dialog-fields" [formGroup]="positionForm">
-        <mat-form-field subscriptSizing="dynamic">
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
           <mat-label>Left (X)</mat-label>
           <input matInput type="number" formControlName="left" />
         </mat-form-field>
-        <mat-form-field subscriptSizing="dynamic">
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
           <mat-label>Top (Y)</mat-label>
           <input matInput type="number" formControlName="top" />
         </mat-form-field>

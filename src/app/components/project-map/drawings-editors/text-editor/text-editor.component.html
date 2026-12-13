@@ -3,12 +3,12 @@
 <div mat-dialog-content>
   <div class="text-editor-grid">
     <!-- Row 1: Basic color and font settings -->
-    <mat-form-field>
+    <mat-form-field appearance="outline">
       <mat-label>Fill color</mat-label>
       <input matInput type="color" [value]="element.fill" (input)="changeTextColor($any($event.target).value)" />
     </mat-form-field>
 
-    <mat-form-field>
+    <mat-form-field appearance="outline">
       <mat-label>Font family</mat-label>
       <mat-select [(value)]="element.font_family" (selectionChange)="changeFontFamily($event)">
         <mat-option value="TypeWriter">TypeWriter</mat-option>
@@ -22,13 +22,13 @@
       </mat-select>
     </mat-form-field>
 
-    <mat-form-field>
+    <mat-form-field appearance="outline">
       <mat-label>Font size</mat-label>
       <input matInput type="number" [value]="element.font_size" (input)="changeFontSize($any($event.target).value)" min="1" max="200" step="0.5" />
     </mat-form-field>
 
     <!-- Row 2: Font style and other settings -->
-    <mat-form-field>
+    <mat-form-field appearance="outline">
       <mat-label>Font weight</mat-label>
       <mat-select [(value)]="element.font_weight" (selectionChange)="changeFontWeight($event)">
         <mat-option value="normal">Normal</mat-option>
@@ -47,7 +47,7 @@
       </mat-select>
     </mat-form-field>
 
-    <mat-form-field>
+    <mat-form-field appearance="outline">
       <mat-label>Text decoration</mat-label>
       <mat-select [value]="element.text_decoration || 'none'" (selectionChange)="changeTextDecoration($event)">
         <mat-option value="none">None</mat-option>
@@ -58,7 +58,7 @@
     </mat-form-field>
 
     <form [formGroup]="formGroup">
-      <mat-form-field>
+      <mat-form-field appearance="outline">
         <mat-label>Rotation</mat-label>
         <input formControlName="rotation" matInput type="text" />
       </mat-form-field>

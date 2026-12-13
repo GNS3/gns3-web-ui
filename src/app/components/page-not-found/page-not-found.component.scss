@@ -1,7 +1,5 @@
 :host {
   display: block;
-  min-height: 100vh;
-  background-color: var(--mat-sys-background);
   color: var(--mat-sys-on-background);
 }
 
@@ -9,10 +7,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 100vh;
-  padding: 24px;
+  gap: var(--gns3-density-space-2);
+  padding: calc(2 * var(--gns3-density-space-6)) var(--gns3-density-space-5);
   text-align: center;
 
   &__logo {
@@ -32,7 +28,7 @@
   }
 
   &__text {
-    margin: 0 0 16px;
+    margin: 0 0 var(--gns3-density-space-4);
     font: var(--mat-sys-body-large);
     color: var(--mat-sys-on-surface-variant);
   }

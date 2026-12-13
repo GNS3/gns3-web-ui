@@ -28,7 +28,7 @@
 
 ::-webkit-scrollbar-thumb {
   background-color: var(--mat-sys-outline);
-  border-radius: 4px;
+  border-radius: var(--gns3-density-radius-xs);
 }
 
 ::-webkit-scrollbar-thumb:hover {
@@ -64,13 +64,6 @@
 /* =============================================
 // Global markdown list fix (deprecated - moved to _markdown.scss)
 // ============================================= */
-
-/* =============================================
-// Dialog Styles
-// ============================================= */
-.mat-dialog-actions {
-  margin-bottom: -12px;
-}
 
 /* =============================================
 // Notification toast overlay
@@ -172,7 +165,7 @@ body {
 // Match inherited application text to Material controls. Roboto is bundled
 // locally through angular.json so this baseline also works offline.
 body {
-  font-family: var(--mat-sys-body-medium-font, 'Roboto'), sans-serif;
+  font-family: var(--mat-sys-body-medium-font), sans-serif;
   color: var(--mat-sys-on-surface);
   @include forms.outlined;
 }
@@ -180,10 +173,6 @@ body {
 /* =============================================
 // Menu Styles
 // ============================================= */
-mat-menu-panel {
-  min-height: 0px;
-}
-
 .template-menu.mat-mdc-menu-panel,
 .mat-mdc-menu-panel.template-menu {
   max-width: 500px;
@@ -233,24 +222,6 @@ body .cdk-overlay-container .cdk-overlay-pane .mat-mdc-menu-panel.template-menu 
 /* =============================================
 // Tab Styles
 // ============================================= */
-.mat-tab-body-content {
-  height: 100%;
-  overflow: initial;
-}
-
-.mat-tab-body.mat-tab-body-active {
-  overflow-y: clip;
-}
-
-.mat-tab-label {
-  padding: 0 8px;
-  min-width: 152px;
-}
-
-.mat-tab-header-pagination-controls-enabled .mat-tab-header-pagination {
-  display: none;
-}
-
 /* Topology inspector tabs are scoped here because Material owns the nested tab DOM. */
 .topology-inspector .inspector-tabs {
   .mat-mdc-tab-header {
@@ -306,7 +277,7 @@ body .cdk-overlay-container .cdk-overlay-pane .mat-mdc-menu-panel.template-menu 
   min-width: 140px;
   flex: 0 0 auto;
   // Horizontal padding on both sides
-  padding: 0 10px;
+  padding: 0 var(--gns3-density-space-2);
 }
 
 .console-wrapper__tabs .mdc-tab__content {
@@ -329,7 +300,7 @@ body .cdk-overlay-container .cdk-overlay-pane .mat-mdc-menu-panel.template-menu 
 /* Active tab — M3 primary-container token: purpose-built for active-state backgrounds */
 .console-wrapper__tabs .mat-mdc-tab.mdc-tab--active {
   background: var(--mat-sys-primary-container);
-  border-radius: 4px;
+  border-radius: var(--gns3-density-radius-xs);
 }
 
 .console-wrapper__tabs .mat-mdc-tab.mdc-tab--active .tab-label-text {
@@ -352,8 +323,8 @@ body .cdk-overlay-container .cdk-overlay-pane .mat-mdc-menu-panel.template-menu 
 
   .mat-mdc-icon-button {
     --mat-icon-button-state-layer-size: 32px;
-    width: 32px;
-    height: 32px;
+    width: var(--gns3-icon-size-xl);
+    height: var(--gns3-icon-size-xl);
     padding: 0;
     display: inline-flex;
     align-items: center;
@@ -361,9 +332,9 @@ body .cdk-overlay-container .cdk-overlay-pane .mat-mdc-menu-panel.template-menu 
   }
 
   .mat-icon {
-    font-size: 18px;
-    width: 18px;
-    height: 18px;
+    font-size: var(--gns3-icon-size-md);
+    width: var(--gns3-icon-size-md);
+    height: var(--gns3-icon-size-md);
     color: var(--mat-sys-on-surface);
   }
 }
@@ -454,29 +425,8 @@ body .cdk-overlay-container .cdk-overlay-pane .mat-mdc-menu-panel.template-menu 
  */
 
 /* =============================================
-// AI Chat Menu Icon Alignment
-// ============================================= */
-
-/* Fix alignment: menu items with icons */
-.mat-menu-panel .mat-menu-item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.mat-menu-panel .mat-menu-item:hover .menu-item-icon {
-  fill: var(--mat-sys-primary);
-}
-
-/* =============================================
 // Fix SVG and text alignment in AI Chat buttons
 // ============================================= */
-
-.ai-chat-container .new-session-button .mat-button-wrapper {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
 
 .ai-chat-container .session-list-icon {
   flex-shrink: 0;
@@ -500,24 +450,24 @@ body .cdk-overlay-container .cdk-overlay-pane .mat-mdc-menu-panel.template-menu 
   overflow: visible;
 
   .mat-mdc-menu-content {
-    padding: 4px 0;
+    padding: var(--gns3-density-space-1) 0;
     max-height: none;
   }
 
   .mat-mdc-menu-item {
     height: 40px;
     min-height: 40px;
-    padding: 0 12px;
+    padding: 0 var(--gns3-density-space-3);
   }
 
   .mdc-list-item__primary-text {
-    font-size: 14px;
+    font-size: var(--gns3-font-size-md);
   }
 
   .menu-item-icon {
-    width: 20px;
-    height: 20px;
-    margin-right: 12px;
+    width: var(--gns3-icon-size-md);
+    height: var(--gns3-icon-size-md);
+    margin-right: var(--gns3-density-space-3);
     vertical-align: middle;
   }
 
@@ -572,7 +522,7 @@ body .cdk-overlay-container .cdk-overlay-pane .mat-mdc-menu-panel.template-menu 
   }
 
   .mat-expansion-panel-header {
-    padding: 16px 24px;
+    padding: var(--gns3-density-space-4) var(--gns3-density-space-5);
     height: auto;
     min-height: 64px;
 
@@ -586,7 +536,7 @@ body .cdk-overlay-container .cdk-overlay-pane .mat-mdc-menu-panel.template-menu 
   }
 
   .mat-expansion-panel-content {
-    padding: 8px 24px 20px;
+    padding: var(--gns3-density-space-2) var(--gns3-density-space-5) var(--gns3-density-space-4);
   }
 }
 
@@ -622,12 +572,12 @@ mat-form-field:has(mat-chip-grid) {
   mat-chip-grid {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px;
+    gap: var(--gns3-density-space-1);
     margin-top: var(--gns3-density-space-4);
   }
 
   .mat-mdc-form-field-subscript-wrapper {
-    margin-top: 4px;
+    margin-top: var(--gns3-density-space-1);
   }
 
   /* Ensure label floats above chips when present */
@@ -682,7 +632,7 @@ html[data-density='compact'] mat-form-field:has(mat-chip-grid) .mat-mdc-form-fie
   --gns3-menu-item-min-height: var(--gns3-density-control-height-sm);
 
   .mat-mdc-menu-content {
-    padding: 4px 0;
+    padding: var(--gns3-density-space-1) 0;
   }
 }
 
@@ -741,7 +691,7 @@ app-settings {
     code {
       overflow: hidden;
       color: var(--mat-sys-on-surface);
-      font: var(--mat-sys-label-small);
+      font: var(--gns3-font-label-small);
       text-overflow: ellipsis;
       text-transform: uppercase;
     }

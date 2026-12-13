@@ -1,5 +1,5 @@
 .temporaryElement {
-  padding-left: 4px;
+  padding-left: var(--gns3-density-space-1);
   width: fit-content;
   position: absolute;
   z-index: 99;

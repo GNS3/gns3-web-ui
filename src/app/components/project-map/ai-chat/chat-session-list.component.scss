@@ -46,9 +46,9 @@
 .gns3-chat-session-list__session {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--gns3-density-space-1);
   padding: var(--gns3-density-space-2) var(--gns3-density-space-3);
-  border-radius: 8px;
+  border-radius: var(--gns3-density-radius-sm);
   cursor: pointer;
   transition: background-color var(--gns3-motion-duration-standard);
   position: relative;
@@ -84,14 +84,14 @@
 .gns3-chat-session-list__type-icons {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--gns3-density-space-1);
   flex-shrink: 0;
 }
 
 .gns3-chat-session-list__fault-icon {
-  font-size: 14px;
-  width: 14px;
-  height: 14px;
+  font-size: var(--gns3-icon-size-sm);
+  width: var(--gns3-icon-size-sm);
+  height: var(--gns3-icon-size-sm);
   color: var(--mat-sys-error);
   flex-shrink: 0;
 }
@@ -123,12 +123,12 @@
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--gns3-density-space-1);
   min-width: 0;
 }
 
 .gns3-chat-session-list__title {
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   font-weight: 500;
   color: var(--mat-sys-on-surface);
   overflow: hidden;
@@ -143,12 +143,12 @@
 }
 
 .gns3-chat-session-list__stats {
-  font-size: 11px;
+  font-size: var(--gns3-font-size-xs);
   color: var(--mat-sys-on-surface-variant);
 }
 
 .gns3-chat-session-list__time {
-  font-size: 11px;
+  font-size: var(--gns3-font-size-xs);
   color: var(--mat-sys-on-surface-variant);
   opacity: 0.7;
 }
@@ -162,7 +162,7 @@
   }
 
   input {
-    font-size: 14px;
+    font-size: var(--gns3-font-size-md);
   }
 }
 
@@ -198,18 +198,18 @@
 
 .gns3-chat-session-list__no-sessions-icon {
   fill: var(--mat-sys-outline-variant);
-  margin-bottom: 12px;
+  margin-bottom: var(--gns3-density-space-3);
 }
 
 .gns3-chat-session-list__no-sessions-text {
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   font-weight: 500;
   color: var(--mat-sys-on-surface);
-  margin: 0 0 4px 0;
+  margin: 0 0 var(--gns3-density-space-1) 0;
 }
 
 .gns3-chat-session-list__no-sessions-hint {
-  font-size: 12px;
+  font-size: var(--gns3-font-size-xs);
   color: var(--mat-sys-on-surface-variant);
   margin: 0;
 }
@@ -226,7 +226,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin-right: 12px;
+  margin-right: var(--gns3-density-space-3);
   flex-shrink: 0;
   fill: var(--mat-sys-on-surface);
 }

@@ -1,0 +1,68 @@
+@use 'sass:map';
+
+// One colour family per kind of template or image, and a style (solid, tinted,
+// outlined) per type inside it. Only --mat-sys-* roles, so colors adapt to the
+// active theme. Machines: primary. IOS emulators: tertiary. Switching devices:
+// secondary. Cloud and NAT: neutral.
+$styles: (
+  qemu: (
+    color: var(--mat-sys-on-primary),
+    background: var(--mat-sys-primary),
+  ),
+  docker: (
+    color: var(--mat-sys-on-primary-container),
+    background: var(--mat-sys-primary-container),
+  ),
+  vpcs: (
+    color: var(--mat-sys-primary),
+    outline: var(--mat-sys-primary),
+  ),
+  dynamips: (
+    color: var(--mat-sys-on-tertiary),
+    background: var(--mat-sys-tertiary),
+  ),
+  iou: (
+    color: var(--mat-sys-on-tertiary-container),
+    background: var(--mat-sys-tertiary-container),
+  ),
+  ethernet-switch: (
+    color: var(--mat-sys-on-secondary),
+    background: var(--mat-sys-secondary),
+  ),
+  ethernet-hub: (
+    color: var(--mat-sys-on-secondary-container),
+    background: var(--mat-sys-secondary-container),
+  ),
+  cloud: (
+    color: var(--mat-sys-on-surface),
+    background: var(--mat-sys-surface-container-highest),
+  ),
+  nat: (
+    color: var(--mat-sys-on-surface-variant),
+    outline: var(--mat-sys-outline),
+  ),
+);
+
+// Colors for the types without a style of their own (outlined secondary).
+@mixin base {
+  color: var(--mat-sys-secondary);
+  box-shadow: inset 0 0 0 1px var(--mat-sys-secondary);
+}
+
+// $types maps each modifier suffix to a key of $styles.
+@mixin variants($block, $types) {
+  @each $suffix, $key in $types {
+    $style: map.get($styles, $key);
+
+    .#{$block}--#{$suffix} {
+      color: map.get($style, color);
+
+      @if map.has-key($style, background) {
+        background: map.get($style, background);
+        box-shadow: none;
+      } @else {
+        box-shadow: inset 0 0 0 1px map.get($style, outline);
+      }
+    }
+  }
+}

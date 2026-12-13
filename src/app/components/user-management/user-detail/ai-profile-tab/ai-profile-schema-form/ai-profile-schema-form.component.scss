@@ -17,7 +17,7 @@
     h3,
     h4 {
       margin: 0;
-      font-size: 16px;
+      font-size: var(--gns3-font-size-lg);
       font-weight: 600;
       color: var(--mat-sys-on-surface);
     }
@@ -33,13 +33,13 @@
         gap: var(--gns3-density-space-1);
 
         mat-icon {
-          font-size: 20px;
-          width: 20px;
-          height: 20px;
+          font-size: var(--gns3-icon-size-md);
+          width: var(--gns3-icon-size-md);
+          height: var(--gns3-icon-size-md);
         }
 
         span {
-          font-size: 14px;
+          font-size: var(--gns3-font-size-md);
           font-weight: 500;
         }
       }
@@ -64,15 +64,15 @@
     }
 
     .field-help {
-      margin: 4px 0 0;
-      font-size: 12px;
+      margin: var(--gns3-density-space-1) 0 0;
+      font-size: var(--gns3-font-size-xs);
       color: var(--mat-sys-on-surface-variant);
     }
   }
 
   .field-help {
-    margin: 4px 0 0;
-    font-size: 12px;
+    margin: var(--gns3-density-space-1) 0 0;
+    font-size: var(--gns3-font-size-xs);
     color: var(--mat-sys-on-surface-variant);
   }
 
@@ -94,16 +94,16 @@
       // offset is half the height difference of the two Material 3 spec
       // sizes: outlined text field container 56px, outlined button 40px.
       align-self: flex-start;
-      margin-top: 8px;
+      margin-top: var(--gns3-density-space-2);
 
       mat-icon {
-        font-size: 18px;
-        width: 18px;
-        height: 18px;
+        font-size: var(--gns3-icon-size-md);
+        width: var(--gns3-icon-size-md);
+        height: var(--gns3-icon-size-md);
       }
 
       span {
-        font-size: 13px;
+        font-size: var(--gns3-font-size-sm);
         white-space: nowrap;
       }
 
@@ -124,20 +124,20 @@
     align-items: center;
     gap: var(--gns3-density-space-1);
     margin: calc(var(--gns3-density-space-2) * -1) 0 var(--gns3-density-space-3);
-    font-size: 12px;
+    font-size: var(--gns3-font-size-xs);
     color: var(--mat-sys-error);
 
     .error-icon {
       flex-shrink: 0;
-      font-size: 16px;
-      width: 16px;
-      height: 16px;
+      font-size: var(--gns3-icon-size-sm);
+      width: var(--gns3-icon-size-sm);
+      height: var(--gns3-icon-size-sm);
     }
   }
 
   .existing-key-hint {
     color: var(--mat-sys-primary);
-    font-size: 12px;
+    font-size: var(--gns3-font-size-xs);
   }
 
   .legacy-provider-note {
@@ -147,20 +147,20 @@
     margin-bottom: var(--gns3-density-space-3);
     background: var(--mat-sys-surface-container);
     border: 1px solid var(--mat-sys-outline-variant);
-    border-radius: 8px;
+    border-radius: var(--gns3-density-radius-sm);
 
     .info-icon {
       flex-shrink: 0;
       color: var(--mat-sys-on-surface-variant);
-      font-size: 20px;
-      height: 20px;
-      width: 20px;
-      margin-top: 2px;
+      font-size: var(--gns3-icon-size-md);
+      height: var(--gns3-icon-size-md);
+      width: var(--gns3-icon-size-md);
+      margin-top: var(--gns3-density-space-0);
     }
 
     p {
       margin: 0;
-      font-size: 14px;
+      font-size: var(--gns3-font-size-md);
       color: var(--mat-sys-on-surface-variant);
       line-height: 1.5;
 

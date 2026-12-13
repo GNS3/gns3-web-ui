@@ -26,8 +26,8 @@
   // NO overflow:hidden here (floating-window standard): the resize handles sit
   // entirely OUTSIDE the border box and would be clipped. `.console-content`
   // carries the corner rounding instead.
-  font-size: 12px;
-  border-radius: 4px;
+  font-size: var(--gns3-font-size-xs);
+  border-radius: var(--gns3-density-radius-xs);
   outline: none;
   transition: box-shadow var(--gns3-motion-duration-standard) cubic-bezier(0.4, 0, 0.2, 1);
   z-index: 900;
@@ -61,15 +61,15 @@
   z-index: 901;
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 12px;
+  gap: var(--gns3-density-space-2);
+  padding: var(--gns3-density-space-2) var(--gns3-density-space-3);
   height: 48px;
   width: 180px;
   cursor: pointer;
   user-select: none;
   transition: background-color var(--gns3-motion-duration-standard) linear;
   background: var(--mat-sys-surface);
-  border-radius: 8px;
+  border-radius: var(--gns3-density-radius-sm);
   box-shadow: 0 2px 8px color-mix(in srgb, var(--mat-sys-shadow) 25%, transparent),
     0 0 0 1px var(--mat-sys-outline-variant);
 
@@ -82,16 +82,16 @@
   }
 
   &__icon {
-    font-size: 20px;
-    width: 20px;
-    height: 20px;
+    font-size: var(--gns3-icon-size-md);
+    width: var(--gns3-icon-size-md);
+    height: var(--gns3-icon-size-md);
     color: var(--mat-sys-primary);
     flex-shrink: 0;
   }
 
   &__label {
     flex: 1;
-    font-size: 12px;
+    font-size: var(--gns3-font-size-xs);
     font-weight: 500;
     color: var(--mat-sys-on-surface);
     white-space: nowrap;
@@ -113,7 +113,7 @@
   overflow: hidden;
   overflow: clip;
   display: flex;
-  padding: 0 2px;
+  padding: 0 var(--gns3-density-space-0);
   justify-content: space-between;
   align-items: center;
   background: var(--mat-sys-surface);
@@ -124,9 +124,9 @@
   border-bottom: 1px solid var(--mat-sys-outline-variant);
 
   mat-icon {
-    font-size: 16px;
-    width: 16px;
-    height: 16px;
+    font-size: var(--gns3-icon-size-sm);
+    width: var(--gns3-icon-size-sm);
+    height: var(--gns3-icon-size-sm);
   }
 }
 
@@ -139,9 +139,9 @@
 .console-header-actions {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--gns3-density-space-1);
   flex-shrink: 0;
-  padding-left: 6px;
+  padding-left: var(--gns3-density-space-1);
   border-left: 1px solid var(--mat-sys-outline-variant);
   cursor: default;
 }
@@ -162,7 +162,7 @@
 
 .tab-label-text {
   flex: 1;
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   font-weight: 500;
   text-align: center;
   overflow: hidden;
@@ -179,7 +179,7 @@
   height: 20px;
   border: none;
   background: transparent;
-  border-radius: 3px;
+  border-radius: var(--gns3-density-radius-xs);
   cursor: pointer;
   color: var(--mat-sys-on-surface-variant);
   padding: 0;
@@ -194,10 +194,10 @@
   }
 
   mat-icon {
-    font-size: 18px;
-    width: 18px;
-    height: 18px;
-    line-height: 18px;
+    font-size: var(--gns3-icon-size-md);
+    width: var(--gns3-icon-size-md);
+    height: var(--gns3-icon-size-md);
+    line-height: var(--gns3-icon-size-md);
   }
 }
 
@@ -211,15 +211,15 @@
   --mat-icon-button-state-layer-size: 32px;
 
   mat-icon {
-    font-size: 18px;
-    width: 18px;
-    height: 18px;
+    font-size: var(--gns3-icon-size-md);
+    width: var(--gns3-icon-size-md);
+    height: var(--gns3-icon-size-md);
   }
 
   &.active {
     color: var(--mat-sys-primary);
     background: color-mix(in srgb, var(--mat-sys-primary) 12%, transparent);
-    border-radius: 4px;
+    border-radius: var(--gns3-density-radius-xs);
   }
 
   &--close {
@@ -240,7 +240,7 @@
   height: 100%;
   overflow: hidden;
   // Corner rounding moved down from the (now unclipped) window root.
-  border-radius: 4px;
+  border-radius: var(--gns3-density-radius-xs);
 }
 
 .console-area {

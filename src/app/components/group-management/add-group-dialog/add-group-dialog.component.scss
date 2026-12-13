@@ -8,7 +8,7 @@
 
 .userList {
   display: flex;
-  margin: 10px;
+  margin: var(--gns3-density-space-2);
   justify-content: space-between;
   flex: 1 1 auto;
 }

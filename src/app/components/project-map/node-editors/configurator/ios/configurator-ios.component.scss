@@ -17,7 +17,7 @@
 .ios-configurator__slots-section {
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: var(--gns3-density-space-6);
 }
 
 .ios-configurator__slots-group {
@@ -27,7 +27,7 @@
 }
 
 .ios-configurator__slots-title {
-  font-size: 16px;
+  font-size: var(--gns3-font-size-lg);
   font-weight: 500;
   color: var(--mat-sys-on-surface);
   margin: 0;
@@ -41,14 +41,14 @@
 
 :host-context([data-density='compact']) {
   .ios-configurator__slots-section {
-    gap: 16px;
+    gap: var(--gns3-density-space-5);
   }
 
   .ios-configurator__slots-group {
-    gap: 8px;
+    gap: var(--gns3-density-space-3);
   }
 
   .ios-configurator__slots-grid {
-    gap: 8px;
+    gap: var(--gns3-density-space-3);
   }
 }

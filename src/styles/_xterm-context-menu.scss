@@ -56,7 +56,7 @@
   /* Material Design 3 Surface */
   background: var(--mat-sys-surface);
   border: 1px solid var(--mat-sys-outline-variant);
-  border-radius: 8px;
+  border-radius: var(--gns3-density-radius-sm);
   box-shadow: 0 4px 12px color-mix(in srgb, var(--mat-sys-shadow) 25%, transparent);
 
   /* Spacing */
@@ -65,8 +65,8 @@
   max-width: 240px;
 
   /* Typography */
-  font-family: var(--mat-sys-body-medium-font, Roboto), sans-serif;
-  font-size: 13px;
+  font-family: var(--mat-sys-body-medium-font), sans-serif;
+  font-size: var(--gns3-font-size-sm);
 
   /* Animation */
   animation: xtermContextMenuFadeIn var(--gns3-motion-duration-standard) var(--gns3-motion-easing-standard);
@@ -125,7 +125,7 @@
       content: attr(data-shortcut);
       margin-left: auto;
       opacity: 0.6;
-      font-size: 11px;
+      font-size: var(--gns3-font-size-xs);
       color: var(--mat-sys-on-surface-variant);
     }
   }

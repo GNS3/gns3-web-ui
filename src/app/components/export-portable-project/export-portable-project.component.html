@@ -13,7 +13,7 @@
 
   <div mat-dialog-content>
     <div class="export-portable-project__settings">
-      <mat-form-field subscriptSizing="dynamic">
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
         <mat-label>Compression</mat-label>
         <mat-select formControlName="compression" (selectionChange)="selectCompression($event)" required>
           @for (compressionValue of compression_methods; track compressionValue?.name) {
@@ -23,7 +23,7 @@
       </mat-form-field>
 
       @if (compression_filter_value.length) {
-      <mat-form-field subscriptSizing="dynamic">
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
         <mat-label>Compression level</mat-label>
         <mat-select formControlName="compression_level">
           @for (compressionLevel of compression_filter_value; track compressionLevel) {

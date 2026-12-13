@@ -5,13 +5,13 @@
 .form-container {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: var(--gns3-density-space-4);
 }
 
 .gns3-form-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
+  gap: var(--gns3-density-space-4);
 }
 
 .form-field {

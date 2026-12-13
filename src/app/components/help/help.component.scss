@@ -13,7 +13,7 @@
 
 .help-page__header,
 .help-page__main {
-  max-width: 1600px;
+  max-width: var(--gns3-page-max-width);
   margin-inline: auto;
 }
 
@@ -21,8 +21,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
-  padding: 24px 20px 16px;
+  gap: var(--gns3-density-space-4);
+  padding: var(--gns3-density-space-5) var(--gns3-density-space-4) var(--gns3-density-space-4);
 }
 
 .help-page__title {
@@ -35,7 +35,7 @@ button.help-page__button {
 }
 
 .help-page__main {
-  padding: 0 20px 24px;
+  padding: 0 var(--gns3-density-space-4) var(--gns3-density-space-5);
 }
 
 .help-page__overview {
@@ -43,22 +43,22 @@ button.help-page__button {
   align-items: center;
   gap: var(--gns3-density-card-gap);
   margin-bottom: var(--gns3-density-card-gap);
-  padding: 16px 18px;
+  padding: var(--gns3-density-space-4) var(--gns3-density-space-4);
   border: 1px solid var(--mat-sys-outline-variant);
-  border-radius: 14px;
+  border-radius: var(--gns3-density-radius-xl);
   background: var(--mat-sys-surface-container);
 
   h2 {
     margin: 0;
     color: var(--mat-sys-on-surface);
-    font-size: 17px;
+    font-size: var(--gns3-font-size-lg);
     font-weight: 600;
   }
 
   p {
-    margin: 3px 0 0;
+    margin: var(--gns3-density-space-1) 0 0;
     color: var(--mat-sys-on-surface-variant);
-    font-size: 14px;
+    font-size: var(--gns3-font-size-md);
   }
 }
 
@@ -75,7 +75,7 @@ button.help-page__button {
 
 .help-page__panel {
   overflow: hidden;
-  border-radius: 16px;
+  border-radius: var(--gns3-density-radius-2xl);
   background: var(--mat-sys-surface);
   border: var(--gns3-surface-border);
   box-shadow: none;
@@ -94,7 +94,7 @@ button.help-page__button {
 
 .mat-expansion-panel-header {
   min-height: var(--gns3-density-section-header-height);
-  padding-inline: 20px;
+  padding-inline: var(--gns3-density-space-4);
   color: var(--mat-sys-on-surface);
   background: color-mix(in srgb, var(--mat-sys-primary-container) 28%, var(--mat-sys-surface));
 }
@@ -111,7 +111,7 @@ button.help-page__button {
   display: inline-flex;
   align-items: center;
   gap: var(--gns3-density-space-3);
-  font-size: 15px;
+  font-size: var(--gns3-font-size-md);
   font-weight: 600;
 
   mat-icon {
@@ -124,9 +124,9 @@ button.help-page__button {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1px;
   overflow: hidden;
-  margin: 4px 0 8px;
+  margin: var(--gns3-density-space-1) 0 var(--gns3-density-space-2);
   border: 1px solid var(--mat-sys-outline-variant);
-  border-radius: 12px;
+  border-radius: var(--gns3-density-radius-lg);
   background: var(--mat-sys-outline-variant);
 }
 
@@ -136,29 +136,29 @@ button.help-page__button {
   justify-content: space-between;
   min-height: 54px;
   gap: var(--gns3-density-card-gap);
-  padding: 10px 14px;
+  padding: var(--gns3-density-space-2) var(--gns3-density-space-3);
   color: var(--mat-sys-on-surface);
   background: var(--mat-sys-surface-container-low);
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
 
   > span:first-child {
     display: flex;
     flex: 0 0 auto;
     align-items: center;
-    gap: 5px;
+    gap: var(--gns3-density-space-1);
   }
 }
 
 kbd {
   min-width: 25px;
-  padding: 4px 7px;
+  padding: var(--gns3-density-space-1) var(--gns3-density-space-2);
   border: 1px solid var(--mat-sys-outline-variant);
   border-bottom-width: 2px;
-  border-radius: 6px;
+  border-radius: var(--gns3-density-radius-sm);
   color: var(--mat-sys-on-surface);
   background: var(--mat-sys-surface-container-highest);
   font: inherit;
-  font-size: 12px;
+  font-size: var(--gns3-font-size-xs);
   font-weight: 600;
   line-height: 1;
   text-align: center;
@@ -168,17 +168,17 @@ kbd {
   display: inline-flex;
   align-items: flex-start;
   max-width: 100%;
-  gap: 8px;
-  padding-block: 8px;
+  gap: var(--gns3-density-space-2);
+  padding-block: var(--gns3-density-space-2);
   color: var(--mat-sys-primary);
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   text-decoration: none;
 
   mat-icon {
     flex: 0 0 auto;
-    width: 19px;
-    height: 19px;
-    font-size: 19px;
+    width: var(--gns3-icon-size-md);
+    height: var(--gns3-icon-size-md);
+    font-size: var(--gns3-icon-size-md);
   }
 
   span {
@@ -194,9 +194,9 @@ kbd {
 .help-page__release-notes {
   max-height: min(60vh, 640px);
   overflow: auto;
-  padding: 8px 4px 12px;
+  padding: var(--gns3-density-space-2) var(--gns3-density-space-1) var(--gns3-density-space-3);
   color: var(--mat-sys-on-surface);
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   line-height: 1.6;
   overflow-wrap: anywhere;
 }

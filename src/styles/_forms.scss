@@ -111,7 +111,7 @@
     .mat-mdc-form-field-subscript-wrapper:not(.mat-mdc-form-field-subscript-dynamic-size):has(mat-hint, mat-error) {
       box-sizing: border-box;
       min-height: var(--gns3-form-row-gap);
-      padding-block: 4px 8px;
+      padding-block: var(--gns3-density-space-1) var(--gns3-density-space-2);
 
       &::before {
         display: none;
@@ -160,7 +160,7 @@
     min-width: 0;
     margin-top: var(--gns3-density-space-2);
     // Match Material input insets and leave room for chip remove touch targets.
-    padding-inline: 16px;
+    padding-inline: var(--gns3-density-space-4);
 
     &--empty {
       display: none;

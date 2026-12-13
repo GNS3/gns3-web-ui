@@ -13,7 +13,7 @@
 }
 
 .resource-pool-details {
-  padding: 20px 24px;
+  padding: var(--gns3-density-space-4) var(--gns3-density-space-5);
   animation: none;
   display: flex;
   flex-direction: column;
@@ -23,15 +23,15 @@
   // Header
   // ============================================= */
   &__header {
-    margin-bottom: 24px;
+    margin-bottom: var(--gns3-density-space-5);
     width: 100%;
-    max-width: 1000px;
+    max-width: var(--gns3-detail-max-width);
   }
 
   &__header-content {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--gns3-density-space-2);
   }
 
   &__back-btn {
@@ -47,9 +47,9 @@
   // ============================================= */
   &__content {
     width: 100%;
-    max-width: 1000px;
+    max-width: var(--gns3-detail-max-width);
     display: flex;
-    gap: 24px;
+    gap: var(--gns3-density-space-5);
 
     @media (max-width: 768px) {
       flex-direction: column;
@@ -64,10 +64,10 @@
     flex-shrink: 0;
     display: flex;
     flex-direction: column;
-    gap: 16px;
-    padding: 24px;
+    gap: var(--gns3-density-space-4);
+    padding: var(--gns3-density-space-5);
     background: var(--mat-sys-surface);
-    border-radius: 12px;
+    border-radius: var(--gns3-density-radius-lg);
     border: 1px solid var(--mat-sys-outline-variant);
   }
 
@@ -78,11 +78,11 @@
   &__info-grid {
     display: grid;
     grid-template-columns: auto 1fr;
-    gap: 8px 16px;
+    gap: var(--gns3-density-space-2) var(--gns3-density-space-4);
   }
 
   &__info-label {
-    font-size: 12px;
+    font-size: var(--gns3-font-size-xs);
     font-weight: 500;
     color: var(--mat-sys-on-surface-variant);
     text-transform: uppercase;
@@ -92,20 +92,20 @@
   }
 
   &__info-value {
-    font-size: 14px;
+    font-size: var(--gns3-font-size-md);
     color: var(--mat-sys-on-surface);
     word-break: break-all;
 
     &--mono {
       font-family: var(--gns3-font-code);
-      font-size: 12px;
+      font-size: var(--gns3-font-size-xs);
     }
   }
 
   &__actions {
     display: flex;
     justify-content: flex-start;
-    padding-top: 8px;
+    padding-top: var(--gns3-density-space-2);
   }
 
   /* =============================================
@@ -114,7 +114,7 @@
   &__divider {
     width: 1px;
     background: var(--mat-sys-outline-variant);
-    margin: 0 16px;
+    margin: 0 var(--gns3-density-space-4);
 
     @media (max-width: 768px) {
       display: none;
@@ -127,17 +127,17 @@
   &__resources {
     flex: 1;
     min-width: 0;
-    padding: 24px;
+    padding: var(--gns3-density-space-5);
     background: var(--mat-sys-surface);
-    border-radius: 12px;
+    border-radius: var(--gns3-density-radius-lg);
     border: 1px solid var(--mat-sys-outline-variant);
   }
 
   &__resources-title {
-    font-size: 18px;
+    font-size: var(--gns3-font-size-section);
     font-weight: 600;
     color: var(--mat-sys-on-surface);
-    margin: 0 0 16px 0;
+    margin: 0 0 var(--gns3-density-space-4) 0;
   }
 
   /* =============================================
@@ -145,8 +145,8 @@
   // ============================================= */
   &__add-form {
     display: flex;
-    gap: 8px;
-    margin-bottom: 16px;
+    gap: var(--gns3-density-space-2);
+    margin-bottom: var(--gns3-density-space-4);
   }
 
   &__add-input {
@@ -163,16 +163,16 @@
   &__list {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: var(--gns3-density-space-2);
   }
 
   &__item {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 12px 16px;
+    padding: var(--gns3-density-space-3) var(--gns3-density-space-4);
     background: var(--mat-sys-surface-container-low);
-    border-radius: 8px;
+    border-radius: var(--gns3-density-radius-sm);
     transition: background-color var(--gns3-motion-duration-standard) ease;
 
     &:hover {
@@ -181,7 +181,7 @@
   }
 
   &__item-name {
-    font-size: 14px;
+    font-size: var(--gns3-font-size-md);
     color: var(--mat-sys-on-surface);
     overflow: hidden;
     text-overflow: ellipsis;
@@ -200,9 +200,9 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 32px;
+    padding: var(--gns3-density-space-6);
     color: var(--mat-sys-on-surface-variant);
-    font-size: 14px;
+    font-size: var(--gns3-font-size-md);
     text-align: center;
   }
 }

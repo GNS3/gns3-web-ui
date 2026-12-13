@@ -46,7 +46,7 @@
     width: 12px;
     height: 12px;
     flex: 0 0 12px;
-    border-radius: 3px;
+    border-radius: var(--gns3-density-radius-xs);
 
     &--default {
       background-color: var(--mat-sys-primary);
@@ -74,7 +74,7 @@
 
     span {
       color: var(--mat-sys-on-surface-variant);
-      font: var(--mat-sys-label-small);
+      font: var(--gns3-font-label-small);
     }
   }
 

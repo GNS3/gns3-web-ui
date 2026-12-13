@@ -4,31 +4,31 @@
 :host {
   @include forms.outlined;
   display: block;
-  margin-top: 6px;
+  margin-top: var(--gns3-density-space-1);
 }
 
 .template-info-fields {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--gns3-density-space-3);
 }
 
 .template-info-fields__symbols {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--gns3-density-space-2);
 }
 
 .template-info-fields__label {
   color: var(--mat-sys-on-surface);
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   font-weight: 550;
 }
 
 .template-info-fields__options {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: var(--gns3-density-space-2);
 }
 
 button.template-info-fields__option {
@@ -38,7 +38,7 @@ button.template-info-fields__option {
   text-transform: none;
 
   mat-icon {
-    margin-right: 7px;
+    margin-right: var(--gns3-density-space-2);
   }
 }
 

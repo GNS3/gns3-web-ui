@@ -20,7 +20,7 @@
   padding: 0;
   flex-shrink: 0;
   border: none;
-  border-radius: 4px;
+  border-radius: var(--gns3-density-radius-xs);
   background: transparent;
   color: var(--mat-sys-tertiary);
   cursor: pointer;
@@ -35,9 +35,9 @@
   }
 
   mat-icon {
-    font-size: 14px;
-    width: 14px;
-    height: 14px;
+    font-size: var(--gns3-icon-size-sm);
+    width: var(--gns3-icon-size-sm);
+    height: var(--gns3-icon-size-sm);
   }
 }
 
@@ -46,13 +46,13 @@
 .gns3-replay__zoom-level {
   min-width: 34px;
   height: 20px;
-  padding: 0 4px;
+  padding: 0 var(--gns3-density-space-1);
   flex-shrink: 0;
   border: none;
-  border-radius: 4px;
+  border-radius: var(--gns3-density-radius-xs);
   background: transparent;
   color: var(--mat-sys-on-surface-variant);
-  font-size: 10px;
+  font-size: var(--gns3-font-size-xs);
   font-variant-numeric: tabular-nums;
   cursor: pointer;
 

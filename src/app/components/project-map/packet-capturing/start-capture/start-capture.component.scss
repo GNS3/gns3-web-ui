@@ -3,7 +3,7 @@
 }
 
 .nested-checkbox {
-  margin-left: 24px;
+  margin-left: var(--gns3-density-space-5);
 }
 
 .loading-content {
@@ -11,8 +11,8 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 24px;
-  gap: 16px;
+  padding: var(--gns3-density-space-5);
+  gap: var(--gns3-density-space-4);
 
   mat-spinner {
     width: 40px;
@@ -23,7 +23,7 @@
     margin: 0;
     text-align: center;
     color: var(--mat-sys-on-surface);
-    font-size: 14px;
+    font-size: var(--gns3-font-size-md);
   }
 }
 

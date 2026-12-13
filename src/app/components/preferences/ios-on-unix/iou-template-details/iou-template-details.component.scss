@@ -15,9 +15,9 @@
 // Header
 // ============================================= */
 .iou-template-details__header {
-  max-width: 800px;
+  max-width: var(--gns3-form-max-width);
   margin: 0 auto;
-  padding: 32px 20px 16px;
+  padding: var(--gns3-density-space-6) var(--gns3-density-space-4) var(--gns3-density-space-4);
   display: flex;
   align-items: center;
   gap: var(--gns3-density-card-gap);
@@ -27,7 +27,7 @@
 .iou-template-details__back-btn {
   width: var(--gns3-density-icon-button);
   height: var(--gns3-density-icon-button);
-  border-radius: 12px;
+  border-radius: var(--gns3-density-radius-lg);
   color: var(--mat-sys-on-surface);
   transition: all var(--gns3-motion-duration-standard) cubic-bezier(0.4, 0, 0.2, 1);
 
@@ -38,7 +38,7 @@
 
 .iou-template-details__title {
   flex: 1;
-  font-size: 28px;
+  font-size: var(--gns3-density-page-title-size);
   font-weight: 500;
   color: var(--mat-sys-on-surface);
   margin: 0;
@@ -48,9 +48,9 @@
 // Content
 // ============================================= */
 .iou-template-details__content {
-  max-width: 800px;
+  max-width: var(--gns3-form-max-width);
   margin: 0 auto;
-  padding: 0 20px 20px;
+  padding: 0 var(--gns3-density-space-4) var(--gns3-density-space-4);
   animation: none;
 }
 
@@ -64,7 +64,7 @@
 // ============================================= */
 .iou-template-details__form-card {
   background: var(--mat-sys-surface);
-  border-radius: 16px;
+  border-radius: var(--gns3-density-radius-2xl);
   overflow: hidden;
   box-shadow: 0 8px 32px color-mix(in srgb, var(--mat-sys-shadow) 20%, transparent),
     0 2px 8px color-mix(in srgb, var(--mat-sys-shadow) 10%, transparent);
@@ -86,7 +86,7 @@
   .three-column-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
+    gap: var(--gns3-density-space-4);
     align-items: start;
   }
 }
@@ -109,7 +109,7 @@
 
 .iou-template-details__section-title {
   margin: 0;
-  font-size: 16px;
+  font-size: var(--gns3-font-size-lg);
   font-weight: 500;
   color: var(--mat-sys-on-surface-variant);
 }
@@ -165,21 +165,21 @@
   display: flex;
   justify-content: flex-end;
   gap: var(--gns3-density-space-3);
-  margin-top: 24px;
+  margin-top: var(--gns3-density-space-5);
 }
 
 .iou-template-details__cancel-btn {
-  height: 48px;
-  border-radius: 12px;
-  font-size: 16px;
+  height: var(--gns3-density-button-height);
+  border-radius: var(--gns3-density-radius-lg);
+  font-size: var(--gns3-font-size-lg);
   font-weight: 500;
   text-transform: none;
 }
 
 .iou-template-details__save-btn {
-  height: 48px;
-  border-radius: 12px;
-  font-size: 16px;
+  height: var(--gns3-density-button-height);
+  border-radius: var(--gns3-density-radius-lg);
+  font-size: var(--gns3-font-size-lg);
   font-weight: 500;
   text-transform: none;
   letter-spacing: 0.5px;
@@ -200,11 +200,11 @@
 
   .iou-template-details__back-btn {
     width: 44px;
-    height: 44px;
+    height: var(--gns3-density-control-height);
   }
 
   .iou-template-details__title {
-    font-size: 22px;
+    font-size: var(--gns3-font-size-subtitle);
   }
 
   .iou-template-details__content {
@@ -234,6 +234,6 @@
   .iou-template-details__cancel-btn,
   .iou-template-details__save-btn {
     width: 100%;
-    height: 44px;
+    height: var(--gns3-density-control-height);
   }
 }

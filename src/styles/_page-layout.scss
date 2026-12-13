@@ -26,7 +26,7 @@
   color: var(--mat-sys-on-surface);
   font-size: var(--gns3-density-page-title-size);
   font-weight: 500;
-  font-family: var(--mat-sys-title-large-font, Roboto), sans-serif;
+  font-family: var(--mat-sys-title-large-font), sans-serif;
   line-height: 1.2;
   letter-spacing: normal;
 }
@@ -76,9 +76,9 @@
   display: inline-flex;
   align-items: center;
   gap: var(--gns3-density-space-2);
-  padding: 6px 14px;
-  border-radius: 999px;
-  font-size: 13px;
+  padding: var(--gns3-density-space-1) var(--gns3-density-space-3);
+  border-radius: var(--gns3-radius-pill);
+  font-size: var(--gns3-font-size-sm);
   font-weight: 500;
 }
 

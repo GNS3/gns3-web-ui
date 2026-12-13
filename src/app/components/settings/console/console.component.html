@@ -1,13 +1,13 @@
 <div class="content">
   <div class="default-header">
     <div class="row">
-      <h1 class="col">Console settings</h1>
+      <h1 class="col console-settings__title">Console settings</h1>
     </div>
   </div>
   <div class="default-content">
     <mat-card>
       <form [formGroup]="consoleForm">
-        <mat-form-field class="form-field full-width-field">
+        <mat-form-field appearance="outline" class="form-field full-width-field">
           <textarea matInput formControlName="command" placeholder="Command"></textarea>
         </mat-form-field>
         <div class="help">

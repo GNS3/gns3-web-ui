@@ -25,13 +25,13 @@
 
 .ace-form__toggle-buttons {
   display: flex;
-  gap: 8px;
-  padding: 8px;
+  gap: var(--gns3-density-space-2);
+  padding: var(--gns3-density-space-2);
   border-bottom: 1px solid var(--mat-sys-outline-variant);
 
   button {
     flex: 1;
-    font-size: 13px;
+    font-size: var(--gns3-font-size-sm);
     font-weight: 500;
     opacity: 0.6;
     transition: opacity var(--gns3-motion-duration-standard);
@@ -49,7 +49,7 @@
 }
 
 .ace-form__resource-pools {
-  padding: 8px;
+  padding: var(--gns3-density-space-2);
   overflow-y: auto;
   flex: 1;
 }
@@ -57,9 +57,9 @@
 .ace-form__pool-item {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 12px;
-  border-radius: 8px;
+  gap: var(--gns3-density-space-2);
+  padding: var(--gns3-density-space-2) var(--gns3-density-space-3);
+  border-radius: var(--gns3-density-radius-sm);
   cursor: pointer;
   transition: background-color var(--gns3-motion-duration-standard);
 
@@ -72,35 +72,35 @@
   }
 
   .pool-icon {
-    font-size: 20px;
-    width: 20px;
-    height: 20px;
+    font-size: var(--gns3-icon-size-md);
+    width: var(--gns3-icon-size-md);
+    height: var(--gns3-icon-size-md);
     color: var(--mat-sys-primary);
   }
 
   .pool-name {
     flex: 1;
-    font-size: 14px;
+    font-size: var(--gns3-font-size-md);
   }
 
   .check-icon {
-    font-size: 20px;
-    width: 20px;
-    height: 20px;
+    font-size: var(--gns3-icon-size-md);
+    width: var(--gns3-icon-size-md);
+    height: var(--gns3-icon-size-md);
     color: var(--mat-sys-primary);
   }
 
   .select-icon {
-    font-size: 20px;
-    width: 20px;
-    height: 20px;
+    font-size: var(--gns3-icon-size-md);
+    width: var(--gns3-icon-size-md);
+    height: var(--gns3-icon-size-md);
     color: var(--mat-sys-outline);
   }
 }
 
 .ace-form__divider {
   flex-shrink: 0;
-  margin: 0 16px;
+  margin: 0 var(--gns3-density-space-4);
   height: auto;
   align-self: stretch;
 }
@@ -142,9 +142,9 @@
 }
 
 .ace-form__tree-node button.mat-mdc-icon-button .mat-icon {
-  font-size: 18px;
-  width: 18px;
-  height: 18px;
+  font-size: var(--gns3-icon-size-md);
+  width: var(--gns3-icon-size-md);
+  height: var(--gns3-icon-size-md);
 }
 
 .selected button.mat-mdc-icon-button .mat-icon {
@@ -155,7 +155,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 8px;
+  gap: var(--gns3-density-space-2);
 }
 
 .ace-form__checkbox-left {
@@ -190,7 +190,7 @@
   display: flex;
   flex-wrap: nowrap;
   justify-content: flex-end;
-  gap: 8px;
+  gap: var(--gns3-density-space-2);
 }
 
 @container ace-dialog (max-width: 620px) {

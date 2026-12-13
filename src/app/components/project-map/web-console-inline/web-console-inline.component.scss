@@ -18,7 +18,7 @@
     width: 100%;
     height: 100%;
     overflow: hidden;
-    border-radius: 6px;
+    border-radius: var(--gns3-density-radius-sm);
   }
 }
 
@@ -26,23 +26,23 @@
   // Strip layout/cursors come from gns3-window__header*; only typography and
   // the buttons below are window-specific.
   &__title {
-    font-size: 12px;
+    font-size: var(--gns3-font-size-xs);
     font-weight: 500;
     color: var(--mat-sys-on-surface);
 
     .header-icon {
-      font-size: 14px;
+      font-size: var(--gns3-icon-size-sm);
       color: var(--mat-sys-primary);
-      width: 14px;
-      height: 14px;
+      width: var(--gns3-icon-size-sm);
+      height: var(--gns3-icon-size-sm);
     }
 
     .node-info {
-      font-size: 10px;
+      font-size: var(--gns3-font-size-xs);
       color: var(--mat-sys-on-surface-variant);
       font-weight: 400;
-      margin-left: 4px;
-      padding-left: 4px;
+      margin-left: var(--gns3-density-space-1);
+      padding-left: var(--gns3-density-space-1);
       border-left: 1px solid var(--mat-sys-outline-variant);
     }
   }
@@ -60,9 +60,9 @@
       vertical-align: middle;
 
       mat-icon {
-        font-size: 16px;
-        width: 16px;
-        height: 16px;
+        font-size: var(--gns3-icon-size-sm);
+        width: var(--gns3-icon-size-sm);
+        height: var(--gns3-icon-size-sm);
         vertical-align: middle;
       }
 
@@ -99,7 +99,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 16px;
+  gap: var(--gns3-density-space-4);
   background: var(--mat-sys-surface);
   z-index: 1;
 
@@ -111,7 +111,7 @@
   }
 
   span {
-    font-size: 14px;
+    font-size: var(--gns3-font-size-md);
     color: var(--mat-sys-on-surface-variant);
   }
 }

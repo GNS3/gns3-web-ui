@@ -7,6 +7,7 @@ import { TextElement } from '../../../cartography/models/drawings/text-element';
 import { Label } from '../../../cartography/models/label';
 import { Node } from '../../../cartography/models/node';
 import { Link } from '@models/link';
+import { LinksDataSource } from '../../../cartography/datasources/links-datasource';
 import { LinkNode } from '@models/link-node';
 import { Project } from '@models/project';
 import { Controller } from '@models/controller';
@@ -115,6 +116,7 @@ import { HasProjectPrivilegeDirective } from '@directives/has-project-privilege.
 export class ContextMenuComponent implements OnInit {
   private sanitizer = inject(DomSanitizer);
   private changeDetector = inject(ChangeDetectorRef);
+  private linksDataSource = inject(LinksDataSource);
   public projectService = inject(ProjectService);
 
   @Input() project: Project;
@@ -218,6 +220,20 @@ export class ContextMenuComponent implements OnInit {
   }
 
   /** The project is a frozen distributed template: edits are refused server-side. */
+  canIsolate(node: Node): boolean {
+    return this.attachedLinks(node).some((link) => !link.suspend);
+  }
+
+  canUnisolate(node: Node): boolean {
+    return this.attachedLinks(node).some((link) => link.suspend);
+  }
+
+  private attachedLinks(node: Node): Link[] {
+    return this.linksDataSource
+      .getItems()
+      .filter((link) => link.nodes.some((linkNode) => linkNode.node_id === node.node_id));
+  }
+
   get isFrozen(): boolean {
     return !!this.project?.frozen;
   }

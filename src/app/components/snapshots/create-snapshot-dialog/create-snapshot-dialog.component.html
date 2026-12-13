@@ -5,10 +5,10 @@
     Once started, snapshot creation cannot be cancelled — it runs on the server and may take a while on large projects.
   </p>
   <form [formGroup]="inputForm" class="gns3-form-stack">
-    <mat-form-field class="name-input" subscriptSizing="dynamic">
+    <mat-form-field appearance="outline" class="name-input" subscriptSizing="dynamic">
       <input matInput tabindex="1" formControlName="snapshotName" placeholder="Name" />
     </mat-form-field>
-    <mat-form-field subscriptSizing="dynamic">
+    <mat-form-field appearance="outline" subscriptSizing="dynamic">
       <textarea
         matInput
         tabindex="2"

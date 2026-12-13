@@ -1,12 +1,12 @@
 .logged-user__info {
-  padding: 8px 0;
+  padding: var(--gns3-density-space-2) 0;
 }
 
 .logged-user__info-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 10px 0;
+  padding: var(--gns3-density-space-2) 0;
 
   &:not(:last-child) {
     border-bottom: 1px solid var(--mat-sys-outline-variant);
@@ -14,13 +14,13 @@
 }
 
 .logged-user__info-label {
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   font-weight: 500;
   color: var(--mat-sys-on-surface-variant);
 }
 
 .logged-user__info-value {
-  font-size: 14px;
+  font-size: var(--gns3-font-size-md);
   color: var(--mat-sys-on-surface);
 
   &--over {
@@ -30,16 +30,16 @@
 }
 
 .logged-user__quotas {
-  margin-top: 8px;
-  padding-top: 8px;
+  margin-top: var(--gns3-density-space-2);
+  padding-top: var(--gns3-density-space-2);
   border-top: 1px solid var(--mat-sys-outline-variant);
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--gns3-density-space-3);
 }
 
 .logged-user__quotas-title {
-  font-size: 12px;
+  font-size: var(--gns3-font-size-xs);
   font-weight: 500;
   color: var(--mat-sys-on-surface-variant);
   text-transform: uppercase;
@@ -49,7 +49,7 @@
 .logged-user__quota {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--gns3-density-space-1);
 }
 
 .logged-user__quota-figures {
@@ -61,5 +61,5 @@
 .logged-user__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--gns3-density-space-2);
 }

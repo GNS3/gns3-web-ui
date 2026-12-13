@@ -1,0 +1,15 @@
+@use '../../../styles/page-layout' as page;
+
+.installed-software__title {
+  @include page.page-title;
+}
+
+
+.installed-software__actions-cell {
+  text-align: right;
+}
+
+:host {
+  display: block;
+  padding: 0 var(--gns3-density-space-4);
+}
