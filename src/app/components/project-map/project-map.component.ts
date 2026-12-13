@@ -795,6 +795,7 @@ export class ProjectMapComponent implements OnInit, OnDestroy {
 
     this.readonly = this.projectService.isReadOnly(project);
     this.recentlyOpenedProjectService.setProjectId(this.project.project_id);
+    this.projectService.projectUpdateLockIcon();
 
     const subscription = this.fetchTopologyData(project).subscribe({
       next: () => {

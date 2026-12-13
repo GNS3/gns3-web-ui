@@ -101,7 +101,7 @@ export class ProjectMapMenuComponent implements OnInit, OnDestroy {
     // the toolbar lock icon never synced with the server on project open.
     // Watching the input revives that sync (read-only: GET requests only).
     effect(() => {
-      if (this.project()?.project_id) {
+      if (this.project()?.project_id && this.project().status === 'opened') {
         this.getAllNodesAndDrawingStatus();
       }
     });
