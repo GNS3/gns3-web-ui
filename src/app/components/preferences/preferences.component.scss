@@ -1,5 +1,6 @@
 @use '../../../styles/buttons' as buttons;
 @use '../../../styles/page-layout' as page;
+@use '../../../styles/type-badges' as types;
 
 :host {
   display: block;
@@ -410,56 +411,23 @@ mat-header-cell {
 }
 
 .templates-page__type-badge {
-  color: var(--mat-sys-secondary);
-  background: color-mix(in srgb, var(--mat-sys-secondary) 11%, transparent);
+  @include types.base;
 }
 
-/* Theme-color coding per template type so each type is easily identifiable.
-   Uses only --mat-sys-* roles, so colors adapt to the active theme. */
-.templates-page__type-badge--qemu {
-  color: var(--mat-sys-on-primary-container);
-  background: var(--mat-sys-primary-container);
-}
-
-.templates-page__type-badge--docker {
-  color: var(--mat-sys-on-secondary-container);
-  background: var(--mat-sys-secondary-container);
-}
-
-.templates-page__type-badge--dynamips {
-  color: var(--mat-sys-on-tertiary-container);
-  background: var(--mat-sys-tertiary-container);
-}
-
-.templates-page__type-badge--cloud {
-  color: var(--mat-sys-on-error-container);
-  background: var(--mat-sys-error-container);
-}
-
-.templates-page__type-badge--vpcs {
-  color: var(--mat-sys-on-primary);
-  background: var(--mat-sys-primary);
-}
-
-.templates-page__type-badge--ethernet-hub {
-  color: var(--mat-sys-on-secondary);
-  background: var(--mat-sys-secondary);
-}
-
-.templates-page__type-badge--ethernet-switch {
-  color: var(--mat-sys-on-tertiary);
-  background: var(--mat-sys-tertiary);
-}
-
-.templates-page__type-badge--iou {
-  color: var(--mat-sys-on-error);
-  background: var(--mat-sys-error);
-}
-
-.templates-page__type-badge--nat {
-  color: var(--mat-sys-on-surface-variant);
-  background: var(--mat-sys-surface-container-highest);
-}
+@include types.variants(
+  'templates-page__type-badge',
+  (
+    qemu: qemu,
+    docker: docker,
+    vpcs: vpcs,
+    dynamips: dynamips,
+    iou: iou,
+    ethernet-switch: ethernet-switch,
+    ethernet-hub: ethernet-hub,
+    cloud: cloud,
+    nat: nat,
+  )
+);
 
 .templates-page__source-badge {
   color: var(--mat-sys-primary);

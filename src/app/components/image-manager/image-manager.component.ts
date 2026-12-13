@@ -566,6 +566,11 @@ export class ImageManagerComponent implements OnInit, OnDestroy {
     return 'memory';
   }
 
+  imageTypeBadgeClass(row: ImageTableRow): string {
+    const type = (row.image_type || '').toLowerCase();
+    return ['qemu', 'docker', 'iou', 'ios'].includes(type) ? `image-manager__type-badge--${type}` : '';
+  }
+
   imageStatusLabel(row: ImageTableRow): string {
     return this.hasUploadState(row) ? row.uploadStatus || 'queued' : row.availability || 'Available';
   }

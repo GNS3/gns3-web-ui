@@ -1,6 +1,7 @@
 @use '../../../styles/page-layout' as page;
 @use '../../../styles/buttons' as buttons;
 @use '../../../styles/toolbar' as toolbar;
+@use '../../../styles/type-badges' as types;
 
 :host {
   display: block;
@@ -336,8 +337,7 @@ mat-header-cell {
   min-width: 0;
   padding: var(--gns3-density-space-1) var(--gns3-density-space-2);
   border-radius: var(--gns3-density-radius-2xl);
-  color: var(--mat-sys-secondary);
-  background: color-mix(in srgb, var(--mat-sys-secondary) 10%, transparent);
+  @include types.base;
   font-size: var(--gns3-font-size-xs);
   font-weight: 600;
 
@@ -347,6 +347,16 @@ mat-header-cell {
     font-size: 17px;
   }
 }
+
+@include types.variants(
+  'image-manager__type-badge',
+  (
+    qemu: qemu,
+    docker: docker,
+    iou: iou,
+    ios: dynamips,
+  )
+);
 
 .image-manager__upload-status,
 .image-manager__detail-upload {
