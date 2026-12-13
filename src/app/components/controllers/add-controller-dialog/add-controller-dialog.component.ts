@@ -48,7 +48,7 @@ export class AddControllerDialogComponent {
   controllerForm = new UntypedFormGroup({
     name: new UntypedFormControl('', [Validators.required]),
     host: new UntypedFormControl('', [Validators.required]),
-    port: new UntypedFormControl('', [Validators.required, Validators.min(1)]),
+    port: new UntypedFormControl('', [Validators.required, Validators.min(1), Validators.max(65535), Validators.pattern(/^\d+$/)]),
     protocol: new UntypedFormControl('http:'),
   });
 
