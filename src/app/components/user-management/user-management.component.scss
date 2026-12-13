@@ -26,6 +26,7 @@
 
 .users-page__title {
   @include page.page-title;
+  font-size: var(--gns3-font-size-section);
 }
 
 .users-page__header-actions,
@@ -258,8 +259,8 @@ mat-header-cell {
 }
 
 .mat-column-is_active {
-  flex: 0 0 95px;
-  min-width: 95px;
+  flex: 0 0 100px;
+  min-width: 100px;
 }
 
 .mat-column-actions {

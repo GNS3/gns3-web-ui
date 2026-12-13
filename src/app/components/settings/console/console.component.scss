@@ -1,8 +1,19 @@
+@use '../../../../styles/page-layout' as page;
+
 /**
  * GNS3 Settings Console Component Styles
  * Using MD3 CSS variables
  */
 
+.console-settings__title {
+  @include page.page-title;
+}
+
 .help {
   font-size: var(--gns3-font-size-md);
+}
+
+:host {
+  display: block;
+  padding: 0 var(--gns3-density-space-4);
 }
