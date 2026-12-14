@@ -132,7 +132,6 @@ const routes: Routes = [
       {
         path: 'controller/:controller_ip/:controller_port/project/:project_id',
         component: DirectLinkComponent,
-        canActivate: [LoginGuard],
       },
       {
         // Management page: readable with Template.Audit, but it only exists
