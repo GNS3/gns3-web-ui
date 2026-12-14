@@ -13,7 +13,7 @@ import {
   DestroyRef,
 } from '@angular/core';
 import { Router } from '@angular/router';
-import { CommonModule } from '@angular/common';
+import { CommonModule, Location } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { ResizableDirective } from 'angular-resizable-element';
@@ -70,6 +70,7 @@ export class NodeFileManagerInlineComponent {
   private windowManagement = inject(WindowManagementService);
   private cdr = inject(ChangeDetectorRef);
   private router = inject(Router);
+  private location = inject(Location);
 
   readonly windowWrapper = viewChild<ElementRef>('windowWrapper');
 
@@ -145,7 +146,7 @@ export class NodeFileManagerInlineComponent {
       }
     });
 
-    const fullUrl = window.location.origin + this.router.serializeUrl(url);
+    const fullUrl = window.location.origin + this.location.prepareExternalUrl(this.router.serializeUrl(url));
     window.open(fullUrl, '_blank');
   }
 }
