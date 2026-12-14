@@ -140,6 +140,7 @@ export class SettingsComponent implements OnInit {
     this.allCategories.filter((category) => category.id !== 'ai' || this.canManageAiSkills()),
   );
   private readonly dirtyFields = new Set<SettingsField>();
+  private savedValues = {} as Record<SettingsField, string>;
   mapTheme: string;
   currentTheme: PrebuiltTheme;
   availableThemes = this.themeService.availableThemes;
@@ -192,6 +193,7 @@ export class SettingsComponent implements OnInit {
     this.defaultLabelStyle.set(this.mapSettingsService.getDefaultLabelStyle());
     this.defaultNoteStyle.set(this.mapSettingsService.getDefaultNoteStyle());
     this.defaultLinkStyle.set(this.mapSettingsService.getDefaultLinkStyle());
+    this.snapshotSavedValues();
     this.cdr.markForCheck();
   }
 
@@ -444,13 +446,49 @@ export class SettingsComponent implements OnInit {
     this.dirtyFields.clear();
     this.dirtyCount.set(0);
     this.isDirty.set(false);
+    this.snapshotSavedValues();
     this.toaster.success('Settings saved');
   }
 
+  private snapshotSavedValues(): void {
+    const values = this.currentValues();
+    for (const field of Object.keys(values) as SettingsField[]) {
+      this.savedValues[field] = JSON.stringify(values[field]);
+    }
+  }
+
+  private currentValues(): Record<SettingsField, unknown> {
+    return {
+      crashReports: this.crashReports(),
+      anonymousStatistics: this.anonymousStatistics(),
+      integrateLinkLabels: this.integrateLinksLabelsToLinks(),
+      openReadme: this.openReadme(),
+      openConsolesInWidget: this.openConsolesInWidget(),
+      consoleCommand: this.consoleCommand(),
+      theme: this.currentTheme,
+      mapTheme: this.mapTheme,
+      interfaceDensity: this.interfaceDensity(),
+      defaultSceneWidth: this.defaultSceneWidth(),
+      defaultSceneHeight: this.defaultSceneHeight(),
+      defaultGridSize: this.defaultGridSize(),
+      defaultDrawingGridSize: this.defaultDrawingGridSize(),
+      defaultShowGrid: this.defaultShowGrid(),
+      defaultSnapToGrid: this.defaultSnapToGrid(),
+      defaultLabelStyle: this.defaultLabelStyle(),
+      defaultNoteStyle: this.defaultNoteStyle(),
+      defaultLinkStyle: this.defaultLinkStyle(),
+    };
+  }
+
   private markDirty(field: SettingsField): void {
-    this.dirtyFields.add(field);
+    // A field is only dirty while it differs from the last loaded/saved value.
+    if (JSON.stringify(this.currentValues()[field]) !== this.savedValues[field]) {
+      this.dirtyFields.add(field);
+    } else {
+      this.dirtyFields.delete(field);
+    }
     this.dirtyCount.set(this.dirtyFields.size);
-    this.isDirty.set(true);
+    this.isDirty.set(this.dirtyFields.size > 0);
   }
 
   @HostListener('window:beforeunload', ['$event'])
