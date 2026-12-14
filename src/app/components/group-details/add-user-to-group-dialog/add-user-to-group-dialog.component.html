@@ -10,8 +10,7 @@
         matInput
         type="text"
         [value]="searchText()"
-        (input)="searchText.set($event.target.value)"
-        (keydown)="onSearch()"
+        (input)="searchText.set($event.target.value); onSearch()"
         placeholder="Type to filter users…"
       />
       <mat-icon matPrefix>search</mat-icon>
