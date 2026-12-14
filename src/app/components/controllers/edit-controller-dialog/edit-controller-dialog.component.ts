@@ -41,7 +41,7 @@ export class EditControllerDialogComponent implements OnInit {
     this.controllerForm = new UntypedFormGroup({
       name: new UntypedFormControl(this.controller.name, [Validators.required]),
       host: new UntypedFormControl(this.controller.host, [Validators.required]),
-      port: new UntypedFormControl(this.controller.port, [Validators.required, Validators.min(1)]),
+      port: new UntypedFormControl(this.controller.port, [Validators.required, Validators.min(1), Validators.max(65535), Validators.pattern(/^\d+$/)]),
       protocol: new UntypedFormControl(this.controller.protocol || 'http:'),
     });
   }
