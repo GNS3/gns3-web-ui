@@ -213,23 +213,27 @@ export class LogConsoleComponent implements OnInit, AfterViewInit, OnDestroy {
       this.showCommand('Current version: ' + this.version);
     } else if (this.command() === 'start all') {
       this.showCommand('Starting all nodes…');
-      this.nodeService.startAll(this.controller, this.project()).subscribe(() => {
-        this.showCommand('All nodes started.');
+      this.nodeService.startAll(this.controller, this.project()).subscribe({
+        next: () => this.showCommand('All nodes started.'),
+        error: (err) => this.showCommandError('Could not start all nodes', err),
       });
     } else if (this.command() === 'stop all') {
       this.showCommand('Stopping all nodes…');
-      this.nodeService.stopAll(this.controller, this.project()).subscribe(() => {
-        this.showCommand('All nodes stopped.');
+      this.nodeService.stopAll(this.controller, this.project()).subscribe({
+        next: () => this.showCommand('All nodes stopped.'),
+        error: (err) => this.showCommandError('Could not stop all nodes', err),
       });
     } else if (this.command() === 'suspend all') {
       this.showCommand('Suspending all nodes…');
-      this.nodeService.suspendAll(this.controller, this.project()).subscribe(() => {
-        this.showCommand('All nodes suspended.');
+      this.nodeService.suspendAll(this.controller, this.project()).subscribe({
+        next: () => this.showCommand('All nodes suspended.'),
+        error: (err) => this.showCommandError('Could not suspend all nodes', err),
       });
     } else if (this.command() === 'reload all') {
       this.showCommand('Reloading all nodes…');
-      this.nodeService.reloadAll(this.controller, this.project()).subscribe(() => {
-        this.showCommand('All nodes reloaded.');
+      this.nodeService.reloadAll(this.controller, this.project()).subscribe({
+        next: () => this.showCommand('All nodes reloaded.'),
+        error: (err) => this.showCommandError('Could not reload all nodes', err),
       });
     } else if (
       this.regexStart.test(this.command()) ||
@@ -252,23 +256,29 @@ export class LogConsoleComponent implements OnInit, AfterViewInit, OnDestroy {
             );
           } else {
             this.showCommand(`Starting node ${splittedCommand[1]}…`);
-            this.nodeService
-              .start(this.controller, node)
-              .subscribe(() => this.showCommand(`Node ${node.name} started.`));
+            this.nodeService.start(this.controller, node).subscribe({
+              next: () => this.showCommand(`Node ${node.name} started.`),
+              error: (err) => this.showCommandError(`Could not start node ${node.name}`, err),
+            });
           }
         } else if (this.regexStop.test(this.command())) {
           this.showCommand(`Stopping node ${splittedCommand[1]}…`);
-          this.nodeService.stop(this.controller, node).subscribe(() => this.showCommand(`Node ${node.name} stopped.`));
+          this.nodeService.stop(this.controller, node).subscribe({
+            next: () => this.showCommand(`Node ${node.name} stopped.`),
+            error: (err) => this.showCommandError(`Could not stop node ${node.name}`, err),
+          });
         } else if (this.regexSuspend.test(this.command())) {
           this.showCommand(`Suspending node ${splittedCommand[1]}…`);
-          this.nodeService
-            .suspend(this.controller, node)
-            .subscribe(() => this.showCommand(`Node ${node.name} suspended.`));
+          this.nodeService.suspend(this.controller, node).subscribe({
+            next: () => this.showCommand(`Node ${node.name} suspended.`),
+            error: (err) => this.showCommandError(`Could not suspend node ${node.name}`, err),
+          });
         } else if (this.regexReload.test(this.command())) {
           this.showCommand(`Reloading node ${splittedCommand[1]}…`);
-          this.nodeService
-            .reload(this.controller, node)
-            .subscribe(() => this.showCommand(`Node ${node.name} reloaded.`));
+          this.nodeService.reload(this.controller, node).subscribe({
+            next: () => this.showCommand(`Node ${node.name} reloaded.`),
+            error: (err) => this.showCommandError(`Could not reload node ${node.name}`, err),
+          });
         } else if (this.regexConsole.test(this.command())) {
           if (node.status === 'started') {
             this.showCommand(`Launching console for node ${splittedCommand[1]}…`);
@@ -320,6 +330,10 @@ export class LogConsoleComponent implements OnInit, AfterViewInit, OnDestroy {
   clearConsole() {
     this.filteredEvents = [];
     this.console().nativeElement.scrollTop = this.console().nativeElement.scrollHeight;
+  }
+
+  private showCommandError(message: string, err: any) {
+    this.showCommand(`${message}: ${err?.error?.message || err?.message || 'unknown error'}`);
   }
 
   showCommand(message: string) {
