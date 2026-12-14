@@ -223,11 +223,18 @@ export class GroupManagementComponent implements OnInit, AfterViewInit {
   }
 
   openGroupDetailDialog(group: Group) {
-    this.dialog.open(GroupDetailDialogComponent, {
-      panelClass: ['base-dialog-panel', 'configurator-dialog-panel', 'dialog-large-panel'],
-      data: { group, controller: this.controller } as GroupDetailDialogData,
-      maxWidth: '90vw',
-    });
+    this.dialog
+      .open(GroupDetailDialogComponent, {
+        panelClass: ['base-dialog-panel', 'configurator-dialog-panel', 'dialog-large-panel'],
+        data: { group, controller: this.controller } as GroupDetailDialogData,
+        maxWidth: '90vw',
+      })
+      .afterClosed()
+      .subscribe((updated: boolean) => {
+        if (updated) {
+          this.refresh();
+        }
+      });
   }
 
   openGroupAiProfileDialog(group: Group) {

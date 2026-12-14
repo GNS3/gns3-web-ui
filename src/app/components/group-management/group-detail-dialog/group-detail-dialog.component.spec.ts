@@ -470,20 +470,6 @@ describe('GroupDetailDialogComponent', () => {
     });
   });
 
-  describe('zoneless view refresh', () => {
-    it('marks the dialog for check after a successful rename so the title leaves the old name', async () => {
-      component.ngOnInit();
-      component.editGroupForm.get('groupname')?.setValue('RenamedGroup');
-      const markForCheck = vi.spyOn(component['cd'], 'markForCheck');
-
-      component.onUpdate();
-      await vi.runAllTimersAsync();
-
-      expect(component.group.name).toBe('RenamedGroup');
-      expect(markForCheck).toHaveBeenCalled();
-    });
-  });
-
   describe('onUpdate', () => {
     it('should not update if form is invalid', () => {
       component.editGroupForm.get('groupname')?.setValue('');
@@ -515,6 +501,24 @@ describe('GroupDetailDialogComponent', () => {
       component.onUpdate();
 
       expect(component.group.name).toBe(newName);
+    });
+
+    it('should close the dialog with true after a successful update', () => {
+      component.editGroupForm.get('groupname')?.setValue('UpdatedGroup');
+      mockGroupService.update.mockReturnValue(of({}));
+
+      component.onUpdate();
+
+      expect(mockDialogRef.close).toHaveBeenCalledWith(true);
+    });
+
+    it('should keep the dialog open after a failed update', () => {
+      component.editGroupForm.get('groupname')?.setValue('UpdatedGroup');
+      mockGroupService.update.mockReturnValue(throwError(() => ({ error: { message: 'Update failed' } })));
+
+      component.onUpdate();
+
+      expect(mockDialogRef.close).not.toHaveBeenCalled();
     });
 
     it('should show success toast on successful update', () => {
