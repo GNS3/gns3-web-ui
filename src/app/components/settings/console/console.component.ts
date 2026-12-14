@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup, ReactiveFormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -21,6 +21,7 @@ export class ConsoleComponent implements OnInit {
   });
 
   private router = inject(Router);
+  private route = inject(ActivatedRoute);
   private consoleService = inject(ConsoleService);
   private toasterService = inject(ToasterService);
 
@@ -30,7 +31,7 @@ export class ConsoleComponent implements OnInit {
   }
 
   goBack() {
-    this.router.navigate(['/settings']);
+    this.router.navigate(['/controller', this.route.snapshot.paramMap.get('controller_id'), 'settings']);
   }
 
   save() {

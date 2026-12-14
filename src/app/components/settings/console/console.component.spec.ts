@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { ConsoleComponent } from './console.component';
 import { ConsoleService } from '@services/settings/console.service';
 import { ToasterService } from '@services/toaster.service';
@@ -32,6 +32,7 @@ describe('ConsoleComponent', () => {
         { provide: ConsoleService, useValue: mockConsoleService },
         { provide: ToasterService, useValue: mockToasterService },
         { provide: Router, useValue: mockRouter },
+        { provide: ActivatedRoute, useValue: { snapshot: { paramMap: { get: () => '1' } } } },
       ],
     }).compileComponents();
 
@@ -80,10 +81,10 @@ describe('ConsoleComponent', () => {
   });
 
   describe('goBack', () => {
-    it('should navigate to /settings', () => {
+    it('should navigate to the controller settings', () => {
       component.goBack();
 
-      expect(mockRouter.navigate).toHaveBeenCalledWith(['/settings']);
+      expect(mockRouter.navigate).toHaveBeenCalledWith(['/controller', '1', 'settings']);
     });
 
     it('should be called during ngOnInit for default navigation', () => {
@@ -107,10 +108,10 @@ describe('ConsoleComponent', () => {
       expect(mockToasterService.success).toHaveBeenCalledWith('Console command has been updated.');
     });
 
-    it('should navigate to /settings after saving', () => {
+    it('should navigate to the controller settings after saving', () => {
       component.save();
 
-      expect(mockRouter.navigate).toHaveBeenCalledWith(['/settings']);
+      expect(mockRouter.navigate).toHaveBeenCalledWith(['/controller', '1', 'settings']);
     });
 
     it('should navigate after saving even if command is empty', () => {
@@ -118,7 +119,7 @@ describe('ConsoleComponent', () => {
 
       component.save();
 
-      expect(mockRouter.navigate).toHaveBeenCalledWith(['/settings']);
+      expect(mockRouter.navigate).toHaveBeenCalledWith(['/controller', '1', 'settings']);
     });
 
     it('should save special characters in command', () => {
