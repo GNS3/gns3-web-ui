@@ -140,6 +140,7 @@ export class PreferencesComponent implements OnInit, OnDestroy {
           template.name,
           template.template_type,
           template.category,
+          this.templateCategoryLabel(template.category),
           template.compute_id,
           template.usage,
           ...(template.tags || []),
