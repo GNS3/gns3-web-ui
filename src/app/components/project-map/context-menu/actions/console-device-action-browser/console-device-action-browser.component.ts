@@ -72,7 +72,7 @@ export class ConsoleDeviceActionBrowserComponent {
         } else if (node.console_type === 'telnet' || node.console_type === 'ssh' || node.console_type === 'docker_exec') {
           uri = `gns3+${node.console_type}://${host}:${node.console}?name=${encodeURIComponent(node.name)}&project_id=${node.project_id}&node_id=${node.node_id}`;
         } else if (node.console_type === 'vnc') {
-          uri = `gns3+vnc://${host}:${node.console}?name=${node.name}&project_id=${node.project_id}&node_id=${node.node_id}`;
+          uri = `gns3+vnc://${host}:${node.console}?name=${encodeURIComponent(node.name)}&project_id=${node.project_id}&node_id=${node.node_id}`;
         } else if (node.console_type && node.console_type.startsWith('spice')) {
           uri = `gns3+spice://${host}:${node.console}?name=${encodeURIComponent(node.name)}&project_id=${node.project_id}&node_id=${node.node_id}`;
         } else if (node.console_type && node.console_type.startsWith('http')) {

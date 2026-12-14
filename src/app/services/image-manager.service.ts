@@ -34,8 +34,12 @@ export class ImageManagerService {
     return this.httpController.post<ImageCompatibility[]>(controller, '/images/compatibility', { checksums });
   }
 
+  private encodePath(path: string): string {
+    return path.split('/').map(encodeURIComponent).join('/');
+  }
+
   getImagePath(controller: Controller, install_appliance: boolean, image_path: string, subdirectory = ''): string {
-    const encodedPath = image_path.split('/').map(encodeURIComponent).join('/');
+    const encodedPath = this.encodePath(image_path);
     const folder = subdirectory ? `&subdirectory=${encodeURIComponent(subdirectory)}` : '';
     return `${controller.protocol}//${controller.host}:${controller.port}/${environment.current_version}/images/upload/${encodedPath}?install_appliances=${install_appliance}${folder}`;
   }
@@ -43,13 +47,13 @@ export class ImageManagerService {
   uploadedImage(controller: Controller, install_appliance, image_path, file) {
     return this.httpController.post<Image[]>(
       controller,
-      `/images/upload/${image_path}?install_appliances=${install_appliance}`,
+      `/images/upload/${this.encodePath(image_path)}?install_appliances=${install_appliance}`,
       file
     ) as Observable<Image[]>;
   }
 
   deleteFile(controller: Controller, image_path) {
-    return this.httpController.delete<Image[]>(controller, `/images/${image_path}`) as Observable<Image[]>;
+    return this.httpController.delete<Image[]>(controller, `/images/${this.encodePath(image_path)}`) as Observable<Image[]>;
   }
 
   pruneImages(controller: Controller) {
