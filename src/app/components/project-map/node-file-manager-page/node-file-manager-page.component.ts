@@ -190,9 +190,6 @@ export class NodeFileManagerPageComponent implements OnInit {
     this.navigateToDir(node.path);
     expanded.add(node.path);
     this.expandedDirs.set(new Set(expanded));
-    if (!this.dirCache().has(node.path)) {
-      this.loadDir(node.path);
-    }
   }
 
   private addToTree(dirPath: string) {
@@ -314,6 +311,15 @@ export class NodeFileManagerPageComponent implements OnInit {
     });
   }
 
+  private refreshCurrentDir() {
+    const path = this.currentPath();
+    if (path) {
+      this.loadDir(path);
+    } else {
+      this.loadFiles();
+    }
+  }
+
   navigateToDir(path: string) {
     this.currentPath.set(path);
     if (!this.getDirCache(path).length) {
@@ -407,7 +413,7 @@ export class NodeFileManagerPageComponent implements OnInit {
         this.toaster.success(`File "${file.path}" saved.`);
         this.saving.set(false);
         this.editingFile.set(null);
-        this.loadFiles();
+        this.refreshCurrentDir();
         this.cd.markForCheck();
       },
       error: (err) => {
@@ -487,10 +493,7 @@ export class NodeFileManagerPageComponent implements OnInit {
         this.uploading.set(false);
         this.uploadProgress.set(0);
         this.toaster.success(`File "${file.name}" uploaded.`);
-        // Add to current dir cache without full reload
-        const current = this.getDirCache(this.currentPath());
-        const newFile = { path: uploadPath, size: file.size, created_at: '', modified_at: '', file_type: 'ASCII text' };
-        this.setDirCache(this.currentPath(), [...current, newFile]);
+        this.refreshCurrentDir();
         this.cd.markForCheck();
       },
     });
