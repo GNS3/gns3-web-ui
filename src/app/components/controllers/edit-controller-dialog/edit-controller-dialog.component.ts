@@ -46,6 +46,10 @@ export class EditControllerDialogComponent implements OnInit {
     });
   }
 
+  private detectLocation(host: string): 'local' | 'remote' {
+    return host === '127.0.0.1' || host === 'localhost' ? 'local' : 'remote';
+  }
+
   onSave(): void {
     if (!this.controllerForm.valid) {
       return;
@@ -71,6 +75,7 @@ export class EditControllerDialogComponent implements OnInit {
       host: this.controllerForm.value.host,
       port: this.controllerForm.value.port,
       protocol: this.controllerForm.value.protocol,
+      location: this.controller.location === 'bundled' ? 'bundled' : this.detectLocation(this.controllerForm.value.host),
     };
 
     this.controllerService.update(updatedController).then(

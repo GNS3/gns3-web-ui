@@ -12,11 +12,19 @@
     <mat-form-field appearance="outline" class="full-width-field">
       <mat-label>Host</mat-label>
       <input matInput tabindex="1" formControlName="host" placeholder="127.0.0.1" />
+      @if (controllerForm.get('host').hasError('required')) {
+      <mat-error>Host is required</mat-error>
+      }
     </mat-form-field>
 
     <mat-form-field appearance="outline" class="full-width-field">
       <mat-label>Port</mat-label>
       <input matInput type="number" tabindex="1" formControlName="port" placeholder="3080" />
+      @if (controllerForm.get('port').hasError('required')) {
+      <mat-error>Port is required</mat-error>
+      } @if (controllerForm.get('port').hasError('min') || controllerForm.get('port').hasError('max') || controllerForm.get('port').hasError('pattern')) {
+      <mat-error>Port must be an integer between 1 and 65535</mat-error>
+      }
     </mat-form-field>
 
     <mat-form-field appearance="outline" class="full-width-field">

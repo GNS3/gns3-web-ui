@@ -76,6 +76,7 @@ export class AddControllerDialogComponent {
 
   onAddClick(): void {
     if (!this.controllerForm.valid) {
+      this.controllerForm.markAllAsTouched();
       return;
     }
 
