@@ -29,14 +29,9 @@
     font-weight: 600;
     color: var(--mat-sys-on-surface);
     margin: 0 0 var(--gns3-density-space-3) 0;
-    padding-bottom: var(--gns3-density-space-2);
-    border-bottom: 2px solid var(--mat-sys-primary);
-    display: inline-block;
 
     .group-detail-dialog__section-header & {
       margin-bottom: 0;
-      padding-bottom: 0;
-      border-bottom: none;
     }
   }
 
@@ -48,11 +43,6 @@
       padding-top: var(--gns3-density-space-4);
     }
 
-    mat-card-actions {
-      padding: var(--gns3-density-space-4);
-      border-top: 1px solid var(--mat-sys-outline-variant);
-    }
-
     &--muted {
       background: var(--mat-sys-surface-container-low);
     }
@@ -61,7 +51,7 @@
   &__form {
     display: flex;
     flex-direction: column;
-    gap: var(--gns3-density-card-gap);
+    gap: var(--gns3-density-space-2);
   }
 
   &__quota-row {
@@ -82,6 +72,7 @@
   &__checkbox {
     display: flex;
     align-items: center;
+    padding-top: var(--gns3-density-space-1);
   }
 
   &__info-grid {

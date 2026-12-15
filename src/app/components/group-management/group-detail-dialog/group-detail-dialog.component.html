@@ -58,20 +58,6 @@
             </div>
           </form>
         </mat-card-content>
-        <mat-card-actions>
-          <!-- Group writes (PUT /access/groups/{id}) = Group.Modify; the dialog
-               itself stays readable with Group.Audit. Built-in groups accept
-              quota-only updates (the name field is locked above). -->
-          <button
-            mat-raised-button
-            color="primary"
-            (click)="onUpdate()"
-            [disabled]="!editGroupForm.valid"
-            *appHasPrivilege="'Group.Modify'"
-          >
-            Update group
-          </button>
-        </mat-card-actions>
       </mat-card>
 
       <!-- Read-only Info Card -->
@@ -105,12 +91,14 @@
       <div class="group-detail-dialog__section-header">
         <h3 class="group-detail-dialog__section-title">Members</h3>
         <button
-          mat-icon-button
-          matTooltip="Add user"
+          mat-stroked-button
+          color="primary"
+          type="button"
           (click)="openAddUserDialog()"
           *appHasPrivilege="'Group.Modify'"
         >
           <mat-icon>person_add</mat-icon>
+          Add user
         </button>
       </div>
 
@@ -191,5 +179,18 @@
 </mat-dialog-content>
 
 <mat-dialog-actions>
-  <button mat-button (click)="onClose()">Close</button>
+  <button mat-button type="button" (click)="onClose()">Cancel</button>
+  <!-- Group writes (PUT /access/groups/{id}) = Group.Modify; the dialog itself
+       stays readable with Group.Audit. Built-in groups accept quota-only
+       updates (the name field is locked in the form). -->
+  <button
+    mat-raised-button
+    color="primary"
+    type="button"
+    (click)="onUpdate()"
+    [disabled]="!editGroupForm.valid"
+    *appHasPrivilege="'Group.Modify'"
+  >
+    Save changes
+  </button>
 </mat-dialog-actions>
