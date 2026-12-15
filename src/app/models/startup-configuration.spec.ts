@@ -218,6 +218,7 @@ describe('configurationFileExtension', () => {
 
 describe('configurationFileProblem', () => {
   it('rejects oversized and binary files, accepts normal text', () => {
+    expect(configurationFileProblem(0)).toBe('empty');
     expect(configurationFileProblem(2 * 1024 * 1024 + 1)).toBe('too_large');
     expect(configurationFileProblem(10, 'hostname R1\r\n\tdescription x\f')).toBeUndefined();
     expect(configurationFileProblem(10, 'abc\u0000def')).toBe('binary');

@@ -244,19 +244,21 @@ export function assignStartupSet(document: StartupDocument, nodeId: string, setI
 /** Control characters other than tab, newline, carriage return and form feed mean "not a text file". */
 const BINARY_CONTROL = /[\x00-\x08\x0e-\x1f]/;
 
-type ConfigurationFileProblem = 'too_large' | 'binary';
+type ConfigurationFileProblem = 'empty' | 'too_large' | 'binary';
 
 /**
  * Client-side check of a text configuration before it is sent. The server stays
  * authoritative; this only avoids a round trip and gives a clear reason.
  */
 export function configurationFileProblem(size: number, text?: string): ConfigurationFileProblem | undefined {
+  if (size === 0) return 'empty';
   if (size > MAX_CONFIGURATION_BYTES) return 'too_large';
   if (text !== undefined && BINARY_CONTROL.test(text)) return 'binary';
   return undefined;
 }
 
 export const CONFIGURATION_FILE_PROBLEMS: Record<ConfigurationFileProblem, string> = {
+  empty: 'This file is empty. It would erase the configuration; choose a file with content.',
   too_large: 'Configuration exceeds 2 MiB.',
   binary: 'This file looks binary, not a text configuration. Choose a text configuration file.',
 };
