@@ -97,6 +97,17 @@ describe('StartupSelectionDialogComponent', () => {
     expect(toaster.success.mock.calls[0][0]).toContain('Startup cleared for 2 nodes');
   });
 
+  it('says where a capture reads from, and does not call it the running configuration', () => {
+    const fixture = TestBed.createComponent(StartupSelectionDialogComponent);
+    fixture.detectChanges();
+    const text = fixture.nativeElement.textContent;
+    expect(text).toContain('Capture selected nodes configurations into a set');
+    expect(text).toContain('VPCS and Docker nodes read config from their saved files');
+    fixture.componentInstance.setMode('assign');
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).not.toContain('read config from their saved files');
+  });
+
   it('does not offer a new, empty set outside a capture', () => {
     const component = create();
     component.setId.set(NEW_SET);

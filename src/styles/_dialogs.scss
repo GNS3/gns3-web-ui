@@ -2211,6 +2211,11 @@ html[data-density='compact'] .node-configurator-dialog-panel {
     display: flex;
     flex-direction: column;
   }
+
+  .startup-selection__hint {
+    margin: 0;
+    color: var(--mat-sys-on-surface-variant);
+  }
 }
 
 // Static topology preview: 70% of the viewport in both axes. Width flows

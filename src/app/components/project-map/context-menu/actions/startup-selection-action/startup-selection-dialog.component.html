@@ -15,10 +15,16 @@
       [value]="mode()"
       (change)="setMode($event.value)"
     >
-      <mat-radio-button value="capture">Capture selected nodes running configuration into a set</mat-radio-button>
+      <mat-radio-button value="capture">Capture selected nodes configurations into a set</mat-radio-button>
       <mat-radio-button value="assign">Start selected nodes from a configuration set</mat-radio-button>
       <mat-radio-button value="clear">Clear startup configuration of selected nodes</mat-radio-button>
     </mat-radio-group>
+    @if (mode() === 'capture') {
+      <p class="startup-selection__hint">
+        VPCS and Docker nodes read config from their saved files. Other nodes must be started to read the running
+        configuration.
+      </p>
+    }
 
     @if (mode() !== 'clear') {
       <mat-form-field appearance="outline" subscriptSizing="dynamic">
