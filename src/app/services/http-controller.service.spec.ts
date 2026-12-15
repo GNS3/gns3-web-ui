@@ -685,6 +685,74 @@ describe('ControllerErrorHandler', () => {
     expect(result).toBe(error);
   });
 
+  it('should extract the server message from a parsed object body', () => {
+    const error = new HttpErrorResponse({
+      status: 400,
+      statusText: 'Bad Request',
+      error: { message: 'This is a rootfs filesystem tarball, not a docker-save archive' },
+    });
+
+    let result: any;
+    handler.handleError(error).subscribe({
+      error: (err) => {
+        result = err;
+      },
+    });
+
+    expect(result).toBeInstanceOf(ControllerError);
+    expect(result.message).toBe('This is a rootfs filesystem tarball, not a docker-save archive');
+  });
+
+  it('should parse the server message out of a string body (raw upload path)', () => {
+    // postFile builds its request with responseType 'text', so Angular hands
+    // the error body over unparsed: without this, upload failures surface as
+    // the "Http failure response for ..." default instead of the server text.
+    const error = new HttpErrorResponse({
+      status: 400,
+      statusText: 'Bad Request',
+      error: '{"message":"This is a docker-save archive and it carries its own image name"}',
+    });
+
+    let result: any;
+    handler.handleError(error).subscribe({
+      error: (err) => {
+        result = err;
+      },
+    });
+
+    expect(result).toBeInstanceOf(ControllerError);
+    expect(result.message).toBe('This is a docker-save archive and it carries its own image name');
+  });
+
+  it('should pass through a non-JSON string body untouched', () => {
+    const error = new HttpErrorResponse({
+      status: 502,
+      statusText: 'Bad Gateway',
+      error: '<html>gateway error</html>',
+    });
+
+    let result: any;
+    handler.handleError(error).subscribe({
+      error: (err) => {
+        result = err;
+      },
+    });
+
+    expect(result).toBe(error);
+  });
+
+  it('should toast the parsed message when a raw upload is denied (403 on a text endpoint)', () => {
+    const error = new HttpErrorResponse({
+      status: 403,
+      statusText: 'Forbidden',
+      error: '{"message":"Compute.Modify privilege required"}',
+    });
+
+    handler.handleError(error, '/computes/local/docker/images/import').subscribe({ error: () => undefined });
+
+    expect(toasterMock.error).toHaveBeenCalledWith('Compute.Modify privilege required');
+  });
+
   it('should handle error with status 401', () => {
     const error = new HttpErrorResponse({
       status: 401,
