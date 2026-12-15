@@ -317,6 +317,23 @@ describe('Startup configurations', () => {
         component.selectSet(setId);
         expect(component.currentSet().nodes).toEqual({});
       });
+      it('saves only the edited node, also after visiting another node', () => {
+        component.draft.update((draft) => ({ ...draft, content: 'hostname edited\n' }));
+        component.changed();
+        component.selectNode(otherId);
+        component.save();
+        expect(Object.keys(service.save.mock.calls[0][2].sets[0].nodes)).toEqual([nodeId]);
+
+        component.selectNode(nodeId);
+        component.selectNode(otherId);
+        component.selectNode(nodeId);
+        component.draft.update((draft) => ({ ...draft, content: 'hostname again\n' }));
+        component.changed();
+        component.selectNode(otherId);
+        component.selectNode(nodeId);
+        component.save();
+        expect(Object.keys(service.save.mock.calls[1][2].sets[0].nodes)).toEqual([nodeId]);
+      });
       it('does flush a real edit when the user moves to another node', () => {
         component.draft.update((draft) => ({ ...draft, content: 'hostname edited\n' }));
         component.changed();

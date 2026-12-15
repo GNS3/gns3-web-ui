@@ -110,6 +110,8 @@ export class StartupConfigurationsComponent implements OnInit {
   readonly nodeId = signal('');
   readonly busy = signal(false);
   readonly dirty = signal(false);
+  /** The draft as `readDraft` loaded it: the draft is replaced on every edit, so a different object means an edit. */
+  private loadedDraft: StartupEntry | null = null;
   readonly loading = signal(false);
   readonly loadError = signal('');
   readonly statusError = signal('');
@@ -360,7 +362,8 @@ export class StartupConfigurationsComponent implements OnInit {
    */
   flushDraft() {
     const set = this.currentSet();
-    if (this.dirty() && set && this.nodeId() && this.draft().device_type) this.updateEntry(this.nodeId(), this.draft());
+    if (this.draft() !== this.loadedDraft && set && this.nodeId() && this.draft().device_type)
+      this.updateEntry(this.nodeId(), this.draft());
   }
 
   private updateEntry(nodeId: string, entry: StartupEntry, assign = false) {
@@ -383,6 +386,7 @@ export class StartupConfigurationsComponent implements OnInit {
         ? { ...saved }
         : { device_type: startupDeviceType(this.currentNode(), this.profileType) || null, content: '', enabled: false },
     );
+    this.loadedDraft = this.draft();
   }
   selectNode(id: string) {
     this.flushDraft();
@@ -515,6 +519,7 @@ export class StartupConfigurationsComponent implements OnInit {
     const draft = this.draft();
     const viewing = this.viewing();
     const dirty = this.dirty();
+    const loadedDraft = this.loadedDraft;
     this.flushDraft();
     change();
     return this.persist(false).pipe(
@@ -524,6 +529,7 @@ export class StartupConfigurationsComponent implements OnInit {
         this.viewing.set(viewing);
         this.draft.set(draft);
         this.dirty.set(dirty);
+        this.loadedDraft = loadedDraft;
         return throwError(() => error);
       }),
     );
