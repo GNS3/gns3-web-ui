@@ -478,6 +478,17 @@ export const SETTINGS_METADATA: SettingsSectionMeta[] = [
       ],
     },
   ]),
+  buildSection('Docker', 'Docker', 'deployed_code', [
+    {
+      id: 'general',
+      label: 'Host path binds',
+      summary: 'extra_volumes host:container binds',
+      fields: [
+        { key: 'allow_host_binds', label: 'Allow host binds', type: 'boolean', width: 'half', defaultValue: false },
+        { key: 'host_bind_roots', label: 'Host bind roots', type: 'list', defaultValue: [] },
+      ],
+    },
+  ]),
   buildSection('WebWireshark', 'Web Wireshark', 'insights', [
     {
       id: 'general',

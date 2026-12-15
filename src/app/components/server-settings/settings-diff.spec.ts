@@ -97,6 +97,7 @@ function baseSettings(): ServerSettings {
       allow_unsafe_options: false,
       ovmf_firmware_dir: '/usr/share/OVMF',
     },
+    Docker: { allow_host_binds: false, host_bind_roots: [] },
     WebWireshark: {
       enabled: true,
       image: 'gns3/web-wireshark:latest',
@@ -252,7 +253,7 @@ describe('SETTINGS_METADATA integrity', () => {
     }
   });
 
-  it('should provide options for every enum field and cover 69 writable fields', () => {
+  it('should provide options for every enum field and cover 71 writable fields', () => {
     let count = 0;
     for (const section of SETTINGS_METADATA) {
       for (const field of section.groups.flatMap((group) => group.fields)) {
@@ -263,6 +264,6 @@ describe('SETTINGS_METADATA integrity', () => {
         }
       }
     }
-    expect(count).toBe(69);
+    expect(count).toBe(71);
   });
 });
