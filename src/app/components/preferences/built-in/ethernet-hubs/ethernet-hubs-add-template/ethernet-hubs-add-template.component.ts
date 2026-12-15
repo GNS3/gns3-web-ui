@@ -60,7 +60,7 @@ export class EthernetHubsAddTemplateComponent implements OnInit {
   constructor() {
     this.formGroup = this.formBuilder.group({
       templateName: new UntypedFormControl('', Validators.required),
-      numberOfPorts: new UntypedFormControl(8, Validators.required),
+      numberOfPorts: new UntypedFormControl(8, [Validators.required, Validators.pattern(/^\d+$/)]),
     });
   }
 

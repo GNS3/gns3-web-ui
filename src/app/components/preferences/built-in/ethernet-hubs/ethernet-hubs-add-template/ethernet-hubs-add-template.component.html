@@ -69,6 +69,9 @@
                   min="0"
                   placeholder="Number of ports"
                 />
+                @if (formGroup.get('numberOfPorts')?.hasError('pattern')) {
+                  <mat-error class="gns3-validation-message">Enter a whole number of ports</mat-error>
+                }
               </mat-form-field>
             </form>
             <app-template-info-fields [(usage)]="usage" [(symbol)]="symbol"></app-template-info-fields>
