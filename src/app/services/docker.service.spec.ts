@@ -159,6 +159,22 @@ describe('DockerService', () => {
     });
   });
 
+  describe('importImage', () => {
+    it('should stream the rootfs tarball to the compute import endpoint with the encoded name', () => {
+      mockHttpController.postFile.mockReturnValue(of({ type: HttpEventType.Response, body: '' }));
+
+      const file = new File(['tar-bytes'], 'rootfs.tar');
+      const result = service.importImage(mockController, 'remote-compute', file, 'ceos:4.25.1F');
+
+      expect(mockHttpController.postFile).toHaveBeenCalledWith(
+        mockController,
+        '/computes/remote-compute/docker/images/import?image=ceos%3A4.25.1F',
+        file
+      );
+      expect(result).toBeInstanceOf(Observable);
+    });
+  });
+
   describe('deleteImage', () => {
     it('should delete by encoded image reference without force by default', () => {
       mockHttpController.delete.mockReturnValue(of(undefined));

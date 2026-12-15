@@ -526,10 +526,11 @@ describe('ImageManagerComponent', () => {
     it('should render tar load progress in its own row below the actions', () => {
       const events = new Subject<any>();
       mockDockerService.loadImage.mockReturnValue(events);
-      const input = document.createElement('input');
-      Object.defineProperty(input, 'files', { value: [new File(['tar'], 'iol-xe.tar.gz')] });
+      mockDialog.open.mockReturnValue({
+        afterClosed: () => of({ file: new File(['tar'], 'iol-xe.tar.gz'), uploadType: 'docker-archive' }),
+      });
 
-      component.onDockerLoadFileSelected({ target: input } as unknown as Event);
+      component.openDockerUploadDialog();
       events.next({ type: HttpEventType.UploadProgress, loaded: 5, total: 10 });
       fixture.detectChanges();
 
@@ -546,10 +547,11 @@ describe('ImageManagerComponent', () => {
       const events = new Subject<any>();
       mockDockerService.loadImage.mockReturnValue(events);
       const callsBefore = mockDockerService.getImagesForCompute.mock.calls.length;
-      const input = document.createElement('input');
-      Object.defineProperty(input, 'files', { value: [new File(['tar'], 'image.tar')] });
+      mockDialog.open.mockReturnValue({
+        afterClosed: () => of({ file: new File(['tar'], 'image.tar'), uploadType: 'docker-archive' }),
+      });
 
-      component.onDockerLoadFileSelected({ target: input } as unknown as Event);
+      component.openDockerUploadDialog();
       events.next({ type: HttpEventType.Response, body: '' });
 
       expect(mockDockerService.getImagesForCompute.mock.calls.length).toBe(callsBefore + 1);

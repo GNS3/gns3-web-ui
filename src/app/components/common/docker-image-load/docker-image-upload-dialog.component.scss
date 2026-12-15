@@ -1,0 +1,53 @@
+.docker-image-upload-dialog__hint {
+  margin: 0 0 var(--gns3-density-space-4);
+  font-size: var(--gns3-font-size-md);
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.docker-image-upload-dialog__hint code {
+  color: var(--mat-sys-on-surface);
+}
+
+.docker-image-upload-dialog__file-row {
+  display: flex;
+  align-items: center;
+  gap: var(--gns3-density-space-3);
+  margin-bottom: var(--gns3-density-space-4);
+  min-inline-size: 0;
+}
+
+.docker-image-upload-dialog__input {
+  display: none;
+}
+
+.docker-image-upload-dialog__file-name {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--gns3-font-size-sm);
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.docker-image-upload-dialog__type {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gns3-density-space-1);
+}
+
+.docker-image-upload-dialog__type-hint {
+  margin: var(--gns3-density-space-2) 0 var(--gns3-density-space-4);
+  font-size: var(--gns3-font-size-sm);
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.docker-image-upload-dialog__name-field {
+  width: 100%;
+}
+
+.docker-image-upload-dialog__error {
+  margin: 0 0 var(--gns3-density-space-2);
+  font-size: var(--gns3-font-size-xs);
+  color: var(--mat-sys-error);
+}

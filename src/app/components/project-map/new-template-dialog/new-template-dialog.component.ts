@@ -60,6 +60,7 @@ import {
 } from '@services/appliance-normalizer';
 import { ControllerService } from '@services/controller.service';
 import { DockerImagePullService } from '@services/docker-image-pull.service';
+import { DockerImageLoadService } from '@components/common/docker-image-load/docker-image-load.service';
 import { DockerService } from '@services/docker.service';
 import { IosService } from '@services/ios.service';
 import { IouService } from '@services/iou.service';
@@ -101,7 +102,7 @@ import { MarkdownViewerComponent } from '../../../common/markdown-viewer/markdow
   selector: 'app-new-template-dialog',
   templateUrl: './new-template-dialog.component.html',
   styleUrls: ['./new-template-dialog.component.scss'],
-  providers: [ProjectNameValidator, DockerImagePullService],
+  providers: [ProjectNameValidator, DockerImagePullService, DockerImageLoadService],
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     MarkdownViewerComponent,

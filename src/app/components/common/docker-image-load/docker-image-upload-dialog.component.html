@@ -1,0 +1,67 @@
+<h2 mat-dialog-title>Upload Docker image</h2>
+
+<mat-dialog-content>
+  <p class="docker-image-upload-dialog__hint">
+    Send an image file to the local server as either a <code>docker save</code> archive or a plain rootfs
+    filesystem tarball.
+  </p>
+
+  <div class="docker-image-upload-dialog__file-row">
+    <input
+      #fileInput
+      type="file"
+      class="docker-image-upload-dialog__input"
+      accept=".tar,.tar.gz,.tgz"
+      (change)="onFileSelected($event)"
+    />
+    <button mat-stroked-button type="button" (click)="fileInput.click()">
+      <mat-icon>upload_file</mat-icon>
+      Choose file
+    </button>
+    <span class="docker-image-upload-dialog__file-name" [title]="fileName()">
+      {{ fileName() || 'No file selected' }}
+    </span>
+  </div>
+
+  <!-- The file kind decides the endpoint: a docker-save archive is loaded
+       as-is (it carries its own name), a rootfs tarball is imported under an
+       explicit name. The labels match the server's wrong-type 400 messages. -->
+  <mat-radio-group
+    class="docker-image-upload-dialog__type"
+    [value]="uploadType()"
+    (change)="onTypeChanged($any($event).value)"
+    aria-label="Type of Docker image file"
+  >
+    <mat-radio-button value="docker-archive">Docker archive</mat-radio-button>
+    <mat-radio-button value="rootfs-image">Rootfs image</mat-radio-button>
+  </mat-radio-group>
+  @if (uploadType() === 'rootfs-image') {
+  <p class="docker-image-upload-dialog__type-hint">
+    A rootfs tarball carries no name of its own: the image is imported under the name below, which node templates
+    reference.
+  </p>
+  <mat-form-field appearance="outline" class="docker-image-upload-dialog__name-field" subscriptSizing="dynamic">
+    <mat-label>Image name</mat-label>
+    <input
+      matInput
+      type="text"
+      placeholder="ceos:4.25.1F"
+      autocomplete="off"
+      [value]="imageName()"
+      (input)="onImageNameInput($any($event.target).value)"
+    />
+  </mat-form-field>
+  @if (imageNameError()) {
+  <p class="docker-image-upload-dialog__error" role="alert">{{ imageNameError() }}</p>
+  }
+  } @else {
+  <p class="docker-image-upload-dialog__type-hint">
+    The archive carries its own image name — nothing else to fill in.
+  </p>
+  }
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button type="button" class="cancel-button" (click)="cancel()">Cancel</button>
+  <button mat-flat-button color="primary" type="button" [disabled]="!file()" (click)="upload()">Upload</button>
+</mat-dialog-actions>

@@ -663,6 +663,7 @@
                   </button>
                   <app-docker-image-load
                     [controller]="controller"
+                    [imageNamePrefill]="appliance.docker.image"
                     [disabled]="dockerPull.isPulling()"
                     (imageLoaded)="onDockerImageLoaded()"
                   />
