@@ -49,7 +49,7 @@
           <div class="marker-manager__panel">
             <!-- Create / edit form (Project.Marker: create/update definition) -->
             <form
-              #definitionFormDirective="ngForm"
+              #markerDefinitionForm="ngForm"
               [formGroup]="definitionForm"
               (ngSubmit)="submitDefinition()"
               *appHasProjectPrivilege="'Project.Marker'"

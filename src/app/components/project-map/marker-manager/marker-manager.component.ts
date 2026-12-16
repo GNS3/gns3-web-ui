@@ -403,7 +403,7 @@ export class MarkerManagerComponent implements OnInit, OnDestroy {
   private dialog = inject(MatDialog);
 
   readonly windowWrapper = viewChild<ElementRef>('windowWrapper');
-  private readonly definitionFormDirective = viewChild<FormGroupDirective>('definitionFormDirective');
+  private readonly definitionFormDirective = viewChild<FormGroupDirective>('markerDefinitionForm');
 
   constructor() {
     effect(() => {
