@@ -136,6 +136,15 @@ describe('GroupFilterPipe', () => {
       });
     });
 
+    it('should match the group name only, not the timestamps', () => {
+      const dataSource = createMockDataSource([
+        createMockGroup({ name: 'Engineering', created_at: '2024-05-01T10:00:00' }),
+      ]);
+
+      expect(pipe.transform(dataSource, '2024').filteredData).toEqual([]);
+      expect(pipe.transform(dataSource, 'engineer').filteredData.length).toBe(1);
+    });
+
     describe('edge cases', () => {
       it('should handle searchText with only spaces', () => {
         // Arrange
