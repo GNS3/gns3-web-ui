@@ -48,7 +48,12 @@
           @if (activeTabIndex() === 0) {
           <div class="marker-manager__panel">
             <!-- Create / edit form (Project.Marker: create/update definition) -->
-            <form [formGroup]="definitionForm" (ngSubmit)="submitDefinition()" *appHasProjectPrivilege="'Project.Marker'">
+            <form
+              #definitionFormDirective="ngForm"
+              [formGroup]="definitionForm"
+              (ngSubmit)="submitDefinition()"
+              *appHasProjectPrivilege="'Project.Marker'"
+            >
               <div class="marker-manager__form-title">
                 {{ editingDefinition() ? 'Edit definition' : 'New definition' }}
               </div>
