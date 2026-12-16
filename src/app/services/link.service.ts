@@ -108,8 +108,8 @@ export class LinkService {
           rotation: linkNode.label.rotation,
           style: linkNode.label.style,
           text: linkNode.label.text,
-          x: linkNode.label.x,
-          y: linkNode.label.y,
+          x: Math.round(linkNode.label.x),
+          y: Math.round(linkNode.label.y),
         },
       };
     });

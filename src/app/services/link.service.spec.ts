@@ -608,6 +608,26 @@ describe('LinkService', () => {
       expect(payload.nodes[0].label.y).toBe(200);
     });
 
+    it('should send whole-number label coordinates when a drag at a fractional zoom made them fractional', () => {
+      const mockLink = { link_id: 'link-3', project_id: 'project-3' } as unknown as Link;
+      const mockNodes = [
+        {
+          node_id: 'node-1',
+          port_number: 0,
+          adapter_number: 0,
+          label: { rotation: 0, style: 'style', text: 'e0', x: 329.3333435058594, y: -134.6666717529297 },
+        },
+      ] as LinkNode[];
+
+      mockHttpController.put.mockReturnValue(of({}));
+
+      service.updateNodes(mockController, mockLink, mockNodes);
+
+      const payload = mockHttpController.put.mock.calls[0][2];
+      expect(payload.nodes[0].label.x).toBe(329);
+      expect(payload.nodes[0].label.y).toBe(-135);
+    });
+
     it('should handle multiple nodes', () => {
       const mockLink: Link = {
         link_id: 'link-4',
