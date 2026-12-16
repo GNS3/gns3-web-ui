@@ -59,7 +59,7 @@ For a clean boot from the base image, turn startup OFF or clear the assignment, 
 
 Select two or more nodes on the map and choose _Configuration sets_ in the context menu (node types without a configuration engine are left out). A single node has these actions in its _Configuration_ tab.
 
-- **Capture selected nodes running configuration into a set** reads the selected nodes into an existing or new set. Console-based captures require a running node. VPCS, Docker network files, and FRR can also be read while stopped. The result reports per-node failures. Existing entries keep their startup setting, and new entries start OFF.
+- **Capture selected nodes configurations into a set** reads the selected nodes into an existing or new set. VPCS, Docker network files and FRR are read from their saved files, even while running, and can be read while stopped. Console-based devices are read from their running configuration and must be started. The result reports per-node failures. Existing entries keep their startup setting, and new entries start OFF.
 - **Start selected nodes from a configuration set** assigns a set to those nodes. The dialog lists nodes without an enabled entry. Those nodes use their image defaults after a wipe and start.
 - **Clear startup configuration of selected nodes** clears their assignments and keeps the saved texts in their sets.
 
