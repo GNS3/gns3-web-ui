@@ -23,10 +23,10 @@
 
         <div class="resource-pool-details__info-grid">
           <span class="resource-pool-details__info-label">Creation date:</span>
-          <span class="resource-pool-details__info-value">{{ pool().created_at | date : 'medium' }}</span>
+          <span class="resource-pool-details__info-value">{{ pool().created_at ? (pool().created_at + 'Z' | date : 'medium') : '—' }}</span>
 
           <span class="resource-pool-details__info-label">Last update:</span>
-          <span class="resource-pool-details__info-value">{{ pool().updated_at | date : 'medium' }}</span>
+          <span class="resource-pool-details__info-value">{{ pool().updated_at ? (pool().updated_at + 'Z' | date : 'medium') : '—' }}</span>
 
           <span class="resource-pool-details__info-label">UUID:</span>
           <span class="resource-pool-details__info-value resource-pool-details__info-value--mono">
