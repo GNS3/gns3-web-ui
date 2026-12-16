@@ -105,8 +105,11 @@ export class ControllerErrorHandler {
 
     if (error.name === 'HttpErrorResponse' && error.status === 0) {
       err = ControllerError.fromError('Controller is unreachable', error);
-    } else if (error.error?.message) {
-      err = ControllerError.fromError(error.error.message, error);
+    } else {
+      const serverMessage = this.extractServerMessage(error);
+      if (serverMessage) {
+        err = ControllerError.fromError(serverMessage, error);
+      }
     }
 
     //if (error.status === 401) {
@@ -125,6 +128,36 @@ export class ControllerErrorHandler {
     return throwError(() => err);
   }
 
+  /**
+   * GNS3 controller/compute error bodies are uniformly {"message": ...}
+   * (gns3server/api/errors.py error_response is the single funnel). Raw
+   * uploads (HttpController postFile, responseType 'text') deliver that body
+   * as a JSON *string*, which `.message` access cannot read — parse it too,
+   * or every upload failure surfaces as Angular's "Http failure response
+   * for ..." default instead of the server's explanation.
+   */
+  private extractServerMessage(error: HttpErrorResponse): string | null {
+    const body: unknown = error.error;
+    if (body !== null && typeof body === 'object') {
+      return this.plainMessage((body as { message?: unknown }).message);
+    }
+    if (typeof body === 'string' && body) {
+      try {
+        const parsed: unknown = JSON.parse(body);
+        if (parsed !== null && typeof parsed === 'object') {
+          return this.plainMessage((parsed as { message?: unknown }).message);
+        }
+      } catch {
+        // Not JSON (e.g. a gateway error page): keep the framework default.
+      }
+    }
+    return null;
+  }
+
+  private plainMessage(message: unknown): string | null {
+    return typeof message === 'string' && message ? message : null;
+  }
+
   private isAuthEndpoint(url?: string): boolean {
     if (!url) {
       return false;
@@ -137,7 +170,7 @@ export class ControllerErrorHandler {
   }
 
   private notifyForbidden(error: HttpErrorResponse): void {
-    const message = error.error?.message || 'Permission denied';
+    const message = this.extractServerMessage(error) || 'Permission denied';
     const now = Date.now();
     if (message === this.lastForbiddenMessage && now - this.lastForbiddenToastAt < ControllerErrorHandler.FORBIDDEN_TOAST_THROTTLE_MS) {
       return;

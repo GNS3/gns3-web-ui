@@ -60,6 +60,21 @@ export class DockerService {
   }
 
   /**
+   * Import a plain rootfs filesystem tarball onto a compute with docker
+   * import semantics. `image` is the repo:tag node templates will reference
+   * (a rootfs tarball carries no name of its own). The server refuses a
+   * docker-save archive with a 400 telling the caller to use the load
+   * endpoint instead.
+   */
+  importImage(controller: Controller, computeId: string, file: File, image: string): Observable<HttpEvent<unknown>> {
+    return this.httpController.postFile(
+      controller,
+      `/computes/${computeId}/docker/images/import?image=${encodeURIComponent(image)}`,
+      file
+    );
+  }
+
+  /**
    * Remove a Docker image from a compute's daemon. The daemon refuses with a
    * 409 when a container still uses the image unless `force` is set.
    */

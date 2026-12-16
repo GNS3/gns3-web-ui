@@ -56,6 +56,20 @@ import { ToasterService } from '@services/toaster.service';
 import { HasPrivilegeDirective } from '@directives/has-privilege.directive';
 import { ConfirmationDialogComponent } from '@components/dialogs/confirmation-dialog/confirmation-dialog.component';
 
+// Compiled-metadata defaults for one section: fields without a declared
+// default (server-resolved values) fall back to null. Used to render a
+// section the running server does not return (older server, newer UI).
+function sectionSkeleton(name: ServerSettingsSectionName): Record<string, SettingsFieldValue> {
+  const section = SETTINGS_METADATA.find((entry) => entry.name === name);
+  const skeleton: Record<string, SettingsFieldValue> = {};
+  for (const group of section?.groups ?? []) {
+    for (const field of group.fields) {
+      skeleton[field.key] = field.defaultValue !== undefined ? field.defaultValue : null;
+    }
+  }
+  return skeleton;
+}
+
 @Component({
   selector: 'app-server-settings',
   templateUrl: './server-settings.component.html',
@@ -543,8 +557,16 @@ export class ServerSettingsComponent implements OnInit, OnDestroy {
   }
 
   private applyLoadedSettings(settings: ServerSettings) {
-    this.initialValues = structuredClone(settings);
-    this.formValues.set(settings);
+    const sections = { ...settings };
+    // A section the running server does not return (older server, newer UI)
+    // gets a skeleton from the compiled metadata so the form still renders.
+    for (const section of SETTINGS_METADATA) {
+      if (!sections[section.name]) {
+        (sections as Record<string, unknown>)[section.name] = sectionSkeleton(section.name);
+      }
+    }
+    this.initialValues = structuredClone(sections);
+    this.formValues.set(sections);
     this.pendingRemoves.set(new Set());
     this.secrets.set({});
   }

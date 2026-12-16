@@ -96,6 +96,11 @@ export interface WebWiresharkSection {
   pids_limit: number;
 }
 
+export interface DockerSection {
+  allow_host_binds: boolean;
+  host_bind_roots: string[];
+}
+
 export interface LdapSection {
   enabled: boolean;
   uri: string;
@@ -118,7 +123,7 @@ export interface LdapSection {
 }
 
 export type ServerSettingsSectionName =
-  'Server' | 'Controller' | 'LDAP' | 'VPCS' | 'Dynamips' | 'IOU' | 'Qemu' | 'WebWireshark';
+  'Server' | 'Controller' | 'LDAP' | 'VPCS' | 'Dynamips' | 'IOU' | 'Qemu' | 'Docker' | 'WebWireshark';
 
 export interface ServerSettings {
   Server: ServerSection;
@@ -128,6 +133,7 @@ export interface ServerSettings {
   Dynamips: DynamipsSection;
   IOU: IouSection;
   Qemu: QemuSection;
+  Docker: DockerSection;
   WebWireshark: WebWiresharkSection;
 }
 

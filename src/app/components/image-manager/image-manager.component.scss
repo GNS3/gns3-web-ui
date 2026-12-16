@@ -47,10 +47,6 @@
   margin-left: auto;
 }
 
-.image-manager__docker-load-input {
-  display: none;
-}
-
 /* Docker pull/load progress: its own column under the actions bar, aligned
    with the buttons. The width is bounded so long image names cannot stretch
    the surrounding layout. */

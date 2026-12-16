@@ -27,6 +27,11 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ConfirmationDialogComponent } from '@components/dialogs/confirmation-dialog/confirmation-dialog.component';
 import { DockerImageLoadService } from '@components/common/docker-image-load/docker-image-load.service';
+import {
+  DockerImageUploadDialogComponent,
+  DockerImageUploadDialogData,
+  DockerImageUploadDialogResult,
+} from '@components/common/docker-image-load/docker-image-upload-dialog.component';
 import { DockerImagePullService } from '@services/docker-image-pull.service';
 import { Controller } from '@models/controller';
 import { DockerImage } from '@models/docker/docker-image';
@@ -264,12 +269,22 @@ export class ImageManagerComponent implements OnInit, OnDestroy {
   }
 
   /** Start a tar upload from the toolbar's hidden file input. */
-  onDockerLoadFileSelected(event: Event): void {
-    const input = event.target as HTMLInputElement;
-    const file = input.files?.[0];
-    input.value = '';
-    if (!file || !this.controller) return;
-    this.dockerLoad.start(this.controller, 'local', file);
+  /** Collect file, kind and (for a rootfs import) name in the shared upload dialog. */
+  openDockerUploadDialog(): void {
+    if (!this.controller) return;
+    const dialogRef = this.dialog.open<
+      DockerImageUploadDialogComponent,
+      DockerImageUploadDialogData,
+      DockerImageUploadDialogResult
+    >(DockerImageUploadDialogComponent, {
+      panelClass: ['base-dialog-panel', 'dialog-small-panel', 'docker-image-upload-dialog-panel'],
+      autoFocus: 'input',
+      data: {},
+    });
+    dialogRef.afterClosed().subscribe((result) => {
+      if (!result || !this.controller) return;
+      this.dockerLoad.start(this.controller, 'local', result.file, result.uploadType, result.imageName);
+    });
   }
 
   /** Ask for an image reference and pull it onto the local compute. */

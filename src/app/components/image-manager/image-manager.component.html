@@ -43,19 +43,12 @@
           <mat-icon [class.image-manager__button-icon--spinning]="dockerPull.isPulling()">cloud_download</mat-icon>
           {{ dockerPull.isPulling() ? 'Pulling…' : 'Pull Docker image' }}
         </button>
-        <input
-          #dockerLoadInput
-          type="file"
-          class="image-manager__docker-load-input"
-          accept=".tar,.tar.gz,.tgz"
-          (change)="onDockerLoadFileSelected($event)"
-        />
         <button
           mat-raised-button
           class="image-manager__button"
           color="primary"
           [disabled]="dockerLoad.isBusy() || !controller"
-          (click)="dockerLoadInput.click()"
+          (click)="openDockerUploadDialog()"
           *appHasPrivilege="'Compute.Modify'"
         >
           <mat-icon>upload_file</mat-icon>
@@ -115,7 +108,7 @@
             dockerLoad.loadFileName()
           }}</span>
           <span class="image-manager__docker-job-status">
-            {{ dockerLoad.loadState() === 'uploading' ? dockerLoad.loadProgress() + '%' : 'Loading into Docker…' }}
+            {{ dockerLoad.progressLabel() }}
           </span>
           <button
             mat-icon-button

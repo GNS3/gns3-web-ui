@@ -16,10 +16,6 @@ button.docker-image-load__button {
   min-inline-size: 180px;
 }
 
-.docker-image-load__input {
-  display: none;
-}
-
 /* Two-phase feedback: byte progress while uploading, indeterminate while the
    compute's Docker daemon loads the streamed archive. The panel has a fixed
    footprint so long archive names cannot stretch the toolbar. */
