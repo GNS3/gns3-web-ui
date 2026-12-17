@@ -226,6 +226,19 @@ describe('Node configuration tab', () => {
     expect(component.content()).toBe('hostname fetched\n');
     expect(component.saved().enabled).toBe(true);
   });
+  it('asks before Fetch replaces the saved configuration even without unsaved edits', () => {
+    expect(component.dirty()).toBe(false);
+    const captured = initial();
+    captured.sets[0].nodes[nodeId].content = 'hostname fetched\n';
+    service.captureNode.mockReturnValue(of(captured));
+    dialog.open.mockReturnValue({ afterClosed: () => of(false) });
+    component.fetch();
+    expect(dialog.open.mock.calls[0][1].data.title).toBe('Replace saved configuration?');
+    expect(service.captureNode).not.toHaveBeenCalled();
+    dialog.open.mockReturnValue({ afterClosed: () => of(true) });
+    component.fetch();
+    expect(component.content()).toBe('hostname fetched\n');
+  });
   it('protects edits when switching sets is cancelled', () => {
     component.content.set('hostname unsaved\n');
     // The select shows the requested set while the confirmation is open, then reverts by data

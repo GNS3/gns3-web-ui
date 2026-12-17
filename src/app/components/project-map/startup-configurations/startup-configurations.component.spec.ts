@@ -348,6 +348,7 @@ describe('Startup configurations', () => {
       it('stores an upload under the node recipe and enables it when the saved entry had another device type', async () => {
         component.currentSet().nodes[nodeId] = { device_type: 'cisco_nxos', content: 'old\n', enabled: false };
         component.readDraft();
+        answerDialog(true);
         await component.upload({ target: fileInput(async () => 'hostname new\n') } as unknown as Event);
         const entry = service.save.mock.calls[0][2].sets[0].nodes[nodeId];
         expect(entry).toEqual({ device_type: 'cisco_asa', content: 'hostname new\n', enabled: true });
@@ -363,6 +364,18 @@ describe('Startup configurations', () => {
         expect(fixture.nativeElement.querySelector('.upload-config').disabled).toBe(true);
         await component.upload({ target: fileInput(async () => 'hostname x\n') } as unknown as Event);
         expect(service.save).not.toHaveBeenCalled();
+      });
+
+      it('keeps the saved text and resets the input when the replacement is declined', async () => {
+        component.draft.update((draft) => ({ ...draft, content: 'hostname saved\n' }));
+        const input = fileInput(async () => 'hostname uploaded\n');
+        answerDialog(false);
+        await component.upload({ target: input } as unknown as Event);
+        expect(nameDialog.open.mock.calls[0][1].data.title).toBe('Replace saved configuration?');
+        expect(service.save).not.toHaveBeenCalled();
+        expect(component.draft().content).toBe('hostname saved\n');
+        expect(component.busy()).toBe(false);
+        expect(input.value).toBe('');
       });
 
       it('rejects a binary file client-side without saving and resets the input', async () => {
@@ -382,6 +395,7 @@ describe('Startup configurations', () => {
         const before = structuredClone(component.document());
         service.save.mockReturnValue(throwError(() => ({ error: { message: 'startup_configurations_changed' } })));
         const input = fileInput(async () => 'hostname uploaded\n');
+        answerDialog(true);
         await component.upload({ target: input } as unknown as Event);
         expect(component.draft().content).toBe('hostname before\n');
         expect(component.document()).toEqual(before);
@@ -417,12 +431,31 @@ describe('Startup configurations', () => {
       expect(component.dirty()).toBe(false);
     });
 
+    it('asks before applying a set over other choices or disabling enabled entries, and saves nothing when declined', () => {
+      const document = initial();
+      document.sets[0].nodes[nodeId] = { device_type: 'cisco_asa', content: 'hostname default\n', enabled: true };
+      document.selections = { [nodeId]: { kind: 'none' }, [otherId]: { kind: 'set', set_id: 'elsewhere' } };
+      service.get.mockReturnValue(of(document));
+      component.load();
+      answerDialog(false);
+      component.setStartupForAll(true);
+      const apply = nameDialog.open.mock.calls[0][1].data;
+      expect(apply.title).toBe('Apply this set to all nodes?');
+      expect(apply.message).toContain('replaces the individual startup choice of 2 nodes');
+      component.setStartupForAll(false);
+      const disable = nameDialog.open.mock.calls[1][1].data;
+      expect(disable.title).toBe('Disable all saved configurations?');
+      expect(disable.message).toContain('switched off for 1 node');
+      expect(service.save).not.toHaveBeenCalled();
+    });
+
     it('resets startup globally while preserving configurations and other sets', () => {
       component.draft.update((draft) => ({ ...draft, content: 'hostname ASA1\n' }));
       component.draft.update((draft) => ({ ...draft, enabled: true }));
       component.changed();
       component.addSet(true, 'Recovery');
       const content = component.draft().content;
+      answerDialog(true);
       component.setStartupForAll(false);
       expect(service.save).toHaveBeenCalledOnce();
       expect(component.document().selected).toBe(component.viewing());
@@ -668,6 +701,7 @@ describe('Startup configurations', () => {
       };
       service.get.mockReturnValue(of(document));
       component.load();
+      answerDialog(true);
       component.setStartupForAll(true);
       const saved = service.save.mock.calls[0][2];
       expect(saved.selections[nodeId]).toEqual({ kind: 'set', set_id: setId });
@@ -678,6 +712,17 @@ describe('Startup configurations', () => {
   });
 
   describe('capture and restore jobs', () => {
+    it('asks before a fetch replaces saved text even without unsaved edits', () => {
+      component.draft.update((draft) => ({ ...draft, content: 'hostname saved\n' }));
+      answerDialog(false);
+      component.capture();
+      expect(nameDialog.open.mock.calls[0][1].data.title).toBe('Replace saved configuration?');
+      expect(service.capture).not.toHaveBeenCalled();
+      answerDialog(true);
+      component.capture();
+      expect(service.capture).toHaveBeenCalledTimes(1);
+    });
+
     it('fetches without asking when the draft has no unsaved edits', () => {
       component.capture();
       expect(nameDialog.open).not.toHaveBeenCalled();
