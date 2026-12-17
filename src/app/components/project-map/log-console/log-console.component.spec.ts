@@ -492,6 +492,12 @@ describe('LogConsoleComponent', () => {
       expect(mockLogEventsDataSource.getItems().some((e) => e.type === 'info')).toBe(true);
     });
 
+    it('should release the console resize subscription on destroy', () => {
+      expect(consoleResizeSubject.observed).toBe(true);
+      fixture.destroy();
+      expect(consoleResizeSubject.observed).toBe(false);
+    });
+
     it('should add controller request event when requestsNotificationEmitter emits', () => {
       mockHttpService.requestsNotificationEmitter.emit('GET /api/nodes');
       expect(mockLogEventsDataSource.getItems().some((e) => e.type === 'controller request')).toBe(true);

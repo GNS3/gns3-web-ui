@@ -79,6 +79,7 @@ export class LogConsoleComponent implements OnInit, AfterViewInit, OnDestroy {
   private errorSubscription: Subscription;
   private warningSubscription: Subscription;
   private infoSubscription: Subscription;
+  private resizeSubscription: Subscription;
 
   readonly command = model('');
   public filters: string[] = ['all', 'errors', 'warnings', 'info', 'map updates', 'controller requests'];
@@ -100,7 +101,7 @@ export class LogConsoleComponent implements OnInit, AfterViewInit, OnDestroy {
   constructor() {}
 
   ngOnInit() {
-    this.nodeConsoleService.consoleResized.subscribe((ev) => {
+    this.resizeSubscription = this.nodeConsoleService.consoleResized.subscribe((ev) => {
       this.style = { width: `${ev.width}px`, height: `${ev.height - 70}px` };
       this.cd.detectChanges();
     });
@@ -180,6 +181,7 @@ export class LogConsoleComponent implements OnInit, AfterViewInit, OnDestroy {
     this.errorSubscription.unsubscribe();
     this.warningSubscription.unsubscribe();
     this.infoSubscription.unsubscribe();
+    this.resizeSubscription.unsubscribe();
   }
 
   applyFilter(filter: string) {
