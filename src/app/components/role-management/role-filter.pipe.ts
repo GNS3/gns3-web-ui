@@ -20,6 +20,8 @@ import { MatTableDataSource } from '@angular/material/table';
 })
 export class RoleFilterPipe implements PipeTransform {
   transform(roles: MatTableDataSource<Role>, searchText: string): MatTableDataSource<Role> {
+    // match the role name only; the default predicate also searches timestamps and IDs
+    roles.filterPredicate = (role, filter) => role.name.toLowerCase().includes(filter);
     roles.filter = (searchText || '').trim().toLowerCase();
     return roles;
   }

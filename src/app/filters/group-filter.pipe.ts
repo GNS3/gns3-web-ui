@@ -20,6 +20,8 @@ import { MatTableDataSource } from '@angular/material/table';
 })
 export class GroupFilterPipe implements PipeTransform {
   transform(groups: MatTableDataSource<Group>, searchText: string): MatTableDataSource<Group> {
+    // match the group name only; the default predicate also searches timestamps and IDs
+    groups.filterPredicate = (group, filter) => group.name.toLowerCase().includes(filter);
     groups.filter = (searchText || '').trim().toLowerCase();
     return groups;
   }
