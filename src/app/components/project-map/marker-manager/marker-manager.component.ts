@@ -18,7 +18,7 @@ import {
   DestroyRef,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { AbstractControl, ReactiveFormsModule, UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
+import { AbstractControl, FormGroupDirective, ReactiveFormsModule, UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatTabsModule } from '@angular/material/tabs';
@@ -403,6 +403,7 @@ export class MarkerManagerComponent implements OnInit, OnDestroy {
   private dialog = inject(MatDialog);
 
   readonly windowWrapper = viewChild<ElementRef>('windowWrapper');
+  private readonly definitionFormDirective = viewChild<FormGroupDirective>('markerDefinitionForm');
 
   constructor() {
     effect(() => {
@@ -848,7 +849,11 @@ export class MarkerManagerComponent implements OnInit, OnDestroy {
 
   cancelEditDefinition() {
     this.editingDefinition.set(null);
-    this.definitionForm.reset();
+    // resetForm() also clears the directive's submitted flag, so the emptied form
+    // does not show its required errors right after a successful save
+    const directive = this.definitionFormDirective();
+    if (directive) directive.resetForm();
+    else this.definitionForm.reset();
     this.definitionForm.get('name')?.enable();
     this.defError.set(null);
     this.cdr.markForCheck();

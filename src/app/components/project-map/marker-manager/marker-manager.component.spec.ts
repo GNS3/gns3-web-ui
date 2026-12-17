@@ -219,6 +219,18 @@ describe('MarkerManagerComponent', () => {
       expect(component.editingDefinition()).toBeNull();
     });
 
+    it('shows no validation errors on the emptied form after a successful create', () => {
+      markerService.createDefinition.mockReturnValue(of({}));
+      component.definitionForm.patchValue({ name: 'icmp', bpf: 'icmp' });
+      const form: HTMLFormElement = fixture.nativeElement.querySelector('form');
+
+      form.dispatchEvent(new Event('submit'));
+      fixture.detectChanges();
+
+      expect(markerService.createDefinition).toHaveBeenCalled();
+      expect(fixture.nativeElement.querySelectorAll('mat-error').length).toBe(0);
+    });
+
     it('sends DLT_EN10MB when a definition is set back to Ethernet only', () => {
       markerService.updateDefinition.mockReturnValue(of({}));
       vi.spyOn(component['dialog'], 'open').mockReturnValue({ afterClosed: () => of(true) } as any);
