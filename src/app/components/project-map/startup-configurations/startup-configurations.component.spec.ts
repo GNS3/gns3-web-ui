@@ -678,6 +678,30 @@ describe('Startup configurations', () => {
   });
 
   describe('capture and restore jobs', () => {
+    it('fetches without asking when the draft has no unsaved edits', () => {
+      component.capture();
+      expect(nameDialog.open).not.toHaveBeenCalled();
+      expect(service.capture).toHaveBeenCalledTimes(1);
+    });
+
+    it('asks before a fetch replaces unsaved edits and does nothing when declined', () => {
+      component.dirty.set(true);
+      answerDialog(false);
+      component.capture();
+      expect(nameDialog.open).toHaveBeenCalledTimes(1);
+      expect(nameDialog.open.mock.calls[0][1].data.title).toBe('Discard configuration edits?');
+      expect(service.save).not.toHaveBeenCalled();
+      expect(service.capture).not.toHaveBeenCalled();
+      expect(component.busy()).toBe(false);
+    });
+
+    it('fetches after the replacement of unsaved edits is confirmed', () => {
+      component.dirty.set(true);
+      answerDialog(true);
+      component.capture();
+      expect(service.capture).toHaveBeenCalledTimes(1);
+    });
+
     it('reports background export failures only through one notification and re-enables the dialog', () => {
       component.capture();
       expect(component.running()).toBe(true);
@@ -763,6 +787,7 @@ describe('Startup configurations', () => {
       service.save.mockReturnValue(throwError(() => new Error('startup_configurations_changed')));
       component.draft.update((draft) => ({ ...draft, content: 'local draft' }));
       component.changed();
+      answerDialog(true);
       component.capture();
       expect(service.capture).not.toHaveBeenCalled();
       expect(component.draft().content).toBe('local draft');
