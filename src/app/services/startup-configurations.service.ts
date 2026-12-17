@@ -113,10 +113,12 @@ export class StartupConfigurationsService {
       revision,
     });
   }
-  capture(controller: Controller, projectId: string, setId: string, nodeIds: string[]) {
+  /** `replace` tells the server the user agreed to replace saved text; without it the server refuses (409). */
+  capture(controller: Controller, projectId: string, setId: string, nodeIds: string[], replace = false) {
     return this.http.post<ConfigurationJob>(controller, `${this.path(projectId)}/capture`, {
       set_id: setId,
       node_ids: nodeIds,
+      ...(replace ? { replace } : {}),
     });
   }
   status(controller: Controller, projectId: string) {
@@ -151,8 +153,8 @@ export class StartupConfigurationsService {
       ),
     );
   }
-  captureNode(controller: Controller, node: Node, setId: string) {
-    return this.capture(controller, node.project_id, setId, [node.node_id]).pipe(
+  captureNode(controller: Controller, node: Node, setId: string, replace = false) {
+    return this.capture(controller, node.project_id, setId, [node.node_id], replace).pipe(
       switchMap((job) => this.waitForJob(controller, node.project_id, job)),
       switchMap((job) =>
         job.nodes[node.node_id] === 'captured'

@@ -721,6 +721,7 @@ describe('Startup configurations', () => {
       answerDialog(true);
       component.capture();
       expect(service.capture).toHaveBeenCalledTimes(1);
+      expect(service.capture).toHaveBeenCalledWith({}, 'project', setId, [nodeId], true);
     });
 
     it('fetches without asking when the draft has no unsaved edits', () => {
@@ -812,7 +813,7 @@ describe('Startup configurations', () => {
       service.capture.mockReturnValue(capture);
       component.capture();
       expect(service.save).toHaveBeenCalled();
-      expect(service.capture).toHaveBeenCalledWith({}, 'project', setId, [nodeId]);
+      expect(service.capture).toHaveBeenCalledWith({}, 'project', setId, [nodeId], false);
       expect(component.busy()).toBe(true);
       component.capture();
       expect(service.capture).toHaveBeenCalledTimes(1);
@@ -926,7 +927,7 @@ describe('Startup configurations', () => {
       expect(fetch.parentElement.getAttribute('matTooltip')).toBe('Fetch from device and save to this set');
       expect(fetch.querySelector('mat-icon').textContent.trim()).toBe('sync');
       component.capture();
-      expect(service.capture).toHaveBeenCalledWith({}, 'project', setId, [id]);
+      expect(service.capture).toHaveBeenCalledWith({}, 'project', setId, [id], false);
     });
   });
 

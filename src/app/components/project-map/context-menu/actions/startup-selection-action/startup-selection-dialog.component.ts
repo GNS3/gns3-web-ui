@@ -134,7 +134,7 @@ export class StartupSelectionDialogComponent implements OnInit {
           .pipe(map((created) => created.set));
     return target.pipe(
       switchMap((set) =>
-        this.service.capture(controller, projectId, set.id, this.nodeIds()).pipe(
+        this.service.capture(controller, projectId, set.id, this.nodeIds(), this.replacedCount() > 0).pipe(
           switchMap((job) => this.service.waitForJob(controller, projectId, job, CAPTURE_DEADLINE_MS)),
           map((job) => {
             const captured = Object.values(job.nodes).filter((result) => result === 'captured').length;

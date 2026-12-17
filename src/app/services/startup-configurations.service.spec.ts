@@ -280,6 +280,23 @@ describe('StartupConfigurationsService', () => {
     });
   });
 
+  describe('capture', () => {
+    it('sends replace only when the user agreed to replace saved text', () => {
+      http.post.mockReturnValue(of({ id: 'j', status: 'running', nodes: {} }));
+      service.capture(controller, 'project-1', setA, ['node-1']).subscribe();
+      expect(http.post).toHaveBeenLastCalledWith(controller, '/projects/project-1/startup-configurations/capture', {
+        set_id: setA,
+        node_ids: ['node-1'],
+      });
+      service.capture(controller, 'project-1', setA, ['node-1'], true).subscribe();
+      expect(http.post).toHaveBeenLastCalledWith(controller, '/projects/project-1/startup-configurations/capture', {
+        set_id: setA,
+        node_ids: ['node-1'],
+        replace: true,
+      });
+    });
+  });
+
   describe('captureNode', () => {
     it('reloads the document when the node was captured, otherwise raises the reason code', () => {
       const document = { version: 1, revision: 5, selected: setA, sets: [] } as StartupDocument;

@@ -619,10 +619,14 @@ export class StartupConfigurationsComponent implements OnInit {
   private runCapture() {
     const setId = this.viewing();
     const nodeIds = [this.nodeId()];
+    // The user confirmed replacing this text (or there is none); the server refuses an unconfirmed replacement.
+    const replace = !!this.draft().content.trim();
     this.busy.set(true);
     this.persist()
       .pipe(
-        switchMap(() => this.service.capture(this.data.controller, this.data.project.project_id, setId, nodeIds)),
+        switchMap(() =>
+          this.service.capture(this.data.controller, this.data.project.project_id, setId, nodeIds, replace),
+        ),
         finalize(() => this.busy.set(false)),
         takeUntilDestroyed(this.destroyRef),
       )

@@ -333,7 +333,7 @@ export class NodeConfigurationComponent implements OnInit {
         this.busy.set(true);
         this.result.set('Fetching configuration…');
         this.service
-          .captureNode(this.controller(), this.node(), this.setId())
+          .captureNode(this.controller(), this.node(), this.setId(), !!this.saved()?.content?.trim())
           .pipe(
             finalize(() => this.busy.set(false)),
             takeUntilDestroyed(this.destroyRef),

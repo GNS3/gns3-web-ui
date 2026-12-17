@@ -222,7 +222,7 @@ describe('Node configuration tab', () => {
     captured.sets[0].nodes[nodeId].content = 'hostname fetched\n';
     service.captureNode.mockReturnValue(of(captured));
     component.fetch();
-    expect(service.captureNode).toHaveBeenCalledWith({}, expect.objectContaining({ node_id: nodeId }), setId);
+    expect(service.captureNode).toHaveBeenCalledWith({}, expect.objectContaining({ node_id: nodeId }), setId, true);
     expect(component.content()).toBe('hostname fetched\n');
     expect(component.saved().enabled).toBe(true);
   });

@@ -105,22 +105,30 @@ export class NodesMenuComponent {
               this.confirmReplacement(document, nodeIds).pipe(
                 switchMap((confirmed) =>
                   confirmed
-                    ? this.configurations.capture(controller, projectId, document.selected, nodeIds).pipe(
-                        // Project captures queue nodes on the backend; allow a bounded per-node budget.
-                        switchMap((job) =>
-                          this.configurations.waitForJob(
-                            controller,
-                            projectId,
-                            job,
-                            Math.max(90000, nodeIds.length * 45000),
+                    ? this.configurations
+                        .capture(
+                          controller,
+                          projectId,
+                          document.selected,
+                          nodeIds,
+                          this.replacedCount(document, nodeIds) > 0,
+                        )
+                        .pipe(
+                          // Project captures queue nodes on the backend; allow a bounded per-node budget.
+                          switchMap((job) =>
+                            this.configurations.waitForJob(
+                              controller,
+                              projectId,
+                              job,
+                              Math.max(90000, nodeIds.length * 45000),
+                            ),
                           ),
-                        ),
-                        map((job) => ({
-                          job,
-                          requiresStart,
-                          setName: document.sets?.find((set) => set.id === document.selected)?.name,
-                        })),
-                      )
+                          map((job) => ({
+                            job,
+                            requiresStart,
+                            setName: document.sets?.find((set) => set.id === document.selected)?.name,
+                          })),
+                        )
                     : EMPTY,
                 ),
               ),
@@ -172,9 +180,14 @@ export class NodesMenuComponent {
    * The export replaces the saved text of every node it captures in the selected set. Ask first when
    * some of those nodes already have saved text; an export into empty slots needs no confirmation.
    */
+  private replacedCount(document: StartupDocument, nodeIds: string[]): number {
+    const selected = document.sets?.find((set) => set.id === document.selected);
+    return nodeIds.filter((id) => selected?.nodes?.[id]?.content?.trim()).length;
+  }
+
   private confirmReplacement(document: StartupDocument, nodeIds: string[]): Observable<boolean> {
     const selected = document.sets?.find((set) => set.id === document.selected);
-    const replaced = nodeIds.filter((id) => selected?.nodes?.[id]?.content?.trim()).length;
+    const replaced = this.replacedCount(document, nodeIds);
     if (!replaced) return of(true);
     return this.dialog
       .open(ConfirmationDialogComponent, {

@@ -62,7 +62,7 @@ describe('StartupSelectionDialogComponent', () => {
     component.setId.set('core');
     component.apply();
     expect(service.createSet).not.toHaveBeenCalled();
-    expect(service.capture).toHaveBeenCalledWith({}, 'p', 'core', ['a', 'b']);
+    expect(service.capture).toHaveBeenCalledWith({}, 'p', 'core', ['a', 'b'], false);
     expect(toaster.success).toHaveBeenCalledWith('Captured 1 of 2 nodes into "Core". Startup ON/OFF is unchanged.');
     expect(toaster.warning.mock.calls[0][0]).toContain('R2:');
     expect(dialogRef.close).toHaveBeenCalled();
@@ -92,6 +92,10 @@ describe('StartupSelectionDialogComponent', () => {
     fixture.detectChanges();
     expect(component.replacedCount()).toBe(0);
     expect(fixture.nativeElement.querySelector('[role="note"]')).toBeNull();
+    // Capturing over the saved text tells the server that the replacement is intended.
+    component.setMode('capture');
+    component.apply();
+    expect(service.capture).toHaveBeenCalledWith({}, 'p', 'core', ['a', 'b'], true);
   });
 
   it('creates the named set first when a new set is chosen', () => {
@@ -101,7 +105,7 @@ describe('StartupSelectionDialogComponent', () => {
     component.newName.set('  Lab ');
     component.apply();
     expect(service.createSet).toHaveBeenCalledWith({}, 'p', 'Lab', 4);
-    expect(service.capture).toHaveBeenCalledWith({}, 'p', 'new-id', ['a', 'b']);
+    expect(service.capture).toHaveBeenCalledWith({}, 'p', 'new-id', ['a', 'b'], false);
   });
 
   it('assigns a set at the assignment revision and names the nodes without an enabled entry', () => {

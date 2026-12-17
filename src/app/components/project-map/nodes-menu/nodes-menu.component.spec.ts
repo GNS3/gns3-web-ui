@@ -169,6 +169,7 @@ describe('NodesMenuComponent', () => {
       'proj-123',
       'active-set',
       ['node-1'],
+      false,
     );
     expect(mockDialog.open).not.toHaveBeenCalled();
     expect(mockToasterService.success).toHaveBeenCalledWith(
@@ -201,10 +202,13 @@ describe('NodesMenuComponent', () => {
 
     mockDialog.open.mockReturnValue({ afterClosed: () => of(true) });
     fixture.componentInstance.exportAllConfigurations();
-    expect(service.capture).toHaveBeenCalledWith(fixture.componentInstance.controller(), 'proj-123', 'active-set', [
-      'node-1',
-      'node-2',
-    ]);
+    expect(service.capture).toHaveBeenCalledWith(
+      fixture.componentInstance.controller(),
+      'proj-123',
+      'active-set',
+      ['node-1', 'node-2'],
+      true,
+    );
   });
 
   it('stays busy and prevents duplicate exports until the job is done', () => {
@@ -242,7 +246,7 @@ describe('NodesMenuComponent', () => {
     fixture.componentRef.setInput('project', { ...createMockProject(), project_id: 'other-project' });
     mockNodesDataSource.getItems.mockReturnValue([]);
     destination.next({ selected: 'active-set' });
-    expect(service.capture).toHaveBeenCalledWith(controller, 'proj-123', 'active-set', ['original-node']);
+    expect(service.capture).toHaveBeenCalledWith(controller, 'proj-123', 'active-set', ['original-node'], false);
     destination.complete();
   });
 
@@ -291,6 +295,7 @@ describe('NodesMenuComponent', () => {
       'proj-123',
       'active-set',
       ['pc', 'term'],
+      false,
     );
     expect(mockToasterService.success).not.toHaveBeenCalled();
     expect(mockToasterService.error).not.toHaveBeenCalled();
@@ -401,6 +406,7 @@ describe('NodesMenuComponent', () => {
       'proj-123',
       'active-set',
       ['running-iou'],
+      false,
     );
     expect(mockToasterService.success).toHaveBeenCalledWith(expect.stringContaining('Start or resume 1 node'));
   });
