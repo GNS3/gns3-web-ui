@@ -78,16 +78,20 @@
                 @if (!newImageSelected) {
                 <mat-form-field appearance="outline" subscriptSizing="dynamic" class="docker-add__field">
                   <mat-label>Image list</mat-label>
-                  <mat-select
+                  <input
+                    matInput
                     required
+                    type="text"
                     placeholder="Image list"
-                    [value]="selectedImage"
-                    (selectionChange)="selectedImage = $event.value"
-                  >
-                    @for (image of dockerImages; track image.image) {
-                    <mat-option [value]="image">{{ image.image }}</mat-option>
+                    [matAutocomplete]="imageAuto"
+                    (input)="onImageSearchInput($event)"
+                    (blur)="onImageSearchBlur($event)"
+                  />
+                  <mat-autocomplete #imageAuto="matAutocomplete" (optionSelected)="onImageSelected($event.option.value)">
+                    @for (image of filteredImages(); track image.image) {
+                    <mat-option [value]="image.image">{{ image.image }}</mat-option>
                     }
-                  </mat-select>
+                  </mat-autocomplete>
                 </mat-form-field>
                 } @if (newImageSelected) {
                 <div class="docker-add__image-row">
