@@ -72,8 +72,8 @@ export class LinkWidget implements Widget, OnDestroy {
     // mid-flash strips the arrows until the state changes or expires.
     link_body.selectAll('g.marker-arrow-tx, g.marker-arrow-rx').remove();
 
-    link_body.select('.capture-icon').remove();
-    link_body
+    link_body_merge.select('.capture-icon').remove();
+    link_body_merge
       .filter((l) => {
         return (
           l.capturing &&
@@ -103,8 +103,8 @@ export class LinkWidget implements Widget, OnDestroy {
       .append<SVGImageElement>('image')
       .attr('xlink:href', 'assets/resources/images/inspect.svg');
 
-    link_body.select('.filter-capture-icon').remove();
-    link_body
+    link_body_merge.select('.filter-capture-icon').remove();
+    link_body_merge
       .filter((l) => {
         return (
           l.show_filters_icon !== false &&
@@ -135,8 +135,8 @@ export class LinkWidget implements Widget, OnDestroy {
       .append<SVGImageElement>('image')
       .attr('xlink:href', 'assets/resources/images/filter-capture.svg');
 
-    link_body.select('.filter-icon').remove();
-    link_body
+    link_body_merge.select('.filter-icon').remove();
+    link_body_merge
       .filter((l) => {
         return (
           l.show_filters_icon !== false &&
@@ -171,8 +171,8 @@ export class LinkWidget implements Widget, OnDestroy {
       .attr('height', '48px')
       .attr('xlink:href', 'assets/resources/images/filter.svg');
 
-    link_body.select('.pause-icon').remove();
-    link_body
+    link_body_merge.select('.pause-icon').remove();
+    link_body_merge
       .filter((l) => {
         return l.suspend;
       })
