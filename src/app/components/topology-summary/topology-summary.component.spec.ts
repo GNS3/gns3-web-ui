@@ -17,6 +17,7 @@ import { Project } from '@models/project';
 import { TopologySummaryComponent } from './topology-summary.component';
 import { ResizeEvent } from 'angular-resizable-element';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { ProjectPermissionService } from '@services/project-permission.service';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 
 describe('TopologySummaryComponent', () => {
@@ -30,6 +31,7 @@ describe('TopologySummaryComponent', () => {
   let mockChangeDetectorRef: any;
   let mockNodeConsoleService: any;
   let mockMapSettingsService: any;
+  let permissions: { has: ReturnType<typeof vi.fn> };
   let nodesSubject: Subject<Node[]>;
   let mockController: Controller;
 
@@ -242,6 +244,8 @@ describe('TopologySummaryComponent', () => {
       tokenExpired: false,
     } as Controller;
 
+    permissions = { has: vi.fn().mockReturnValue(true) };
+
     TestBed.resetTestingModule();
 
     await TestBed.configureTestingModule({
@@ -255,6 +259,7 @@ describe('TopologySummaryComponent', () => {
         { provide: ChangeDetectorRef, useValue: mockChangeDetectorRef },
         { provide: NodeConsoleService, useValue: mockNodeConsoleService },
         { provide: MapSettingsService, useValue: mockMapSettingsService },
+        { provide: ProjectPermissionService, useValue: permissions },
         MarkerRegistryService,
       ],
     }).compileComponents();
@@ -1091,6 +1096,20 @@ describe('TopologySummaryComponent', () => {
 
       expect(visibilitySpy).toHaveBeenCalledWith(true);
       expect(mockNodeConsoleService.openConsoleForNode).toHaveBeenCalledWith(node);
+    });
+
+    it('should not open a console, and say why, without the Node.Console privilege', () => {
+      permissions.has.mockReturnValue(false);
+      const node = { ...mockNode, status: 'started', console_type: 'telnet', console: 5000 };
+
+      expect(component.canOpenConsole(node)).toBe(false);
+      component.openConsole(node);
+
+      expect(mockToasterService.error).toHaveBeenCalledWith(
+        'You do not have permission to open a console in this project',
+      );
+      expect(mockNodeConsoleService.openConsoleForNode).not.toHaveBeenCalled();
+      expect(permissions.has).toHaveBeenCalledWith('Node.Console');
     });
 
     it('should reject console opening for a stopped node', () => {
