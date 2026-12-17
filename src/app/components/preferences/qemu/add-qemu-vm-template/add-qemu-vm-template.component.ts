@@ -76,7 +76,6 @@ export class AddQemuVmTemplateComponent implements OnInit, OnDestroy {
   readonly controller = signal<Controller | undefined>(undefined);
   readonly selectPlatform = signal<string[]>([]);
   readonly consoleTypes = signal<string[]>([]);
-  readonly auxConsoleTypes = signal<string[]>([]);
   readonly newImageSelected = signal<boolean>(false);
   readonly qemuImages = signal<QemuImage[]>([]);
   readonly selectedImage = signal<QemuImage | undefined>(undefined);
@@ -95,14 +94,12 @@ export class AddQemuVmTemplateComponent implements OnInit, OnDestroy {
   fileName = model('');
   selectedPlatform = model('');
   consoleType = model('');
-  auxConsoleType = model('');
   netmikoDeviceType = model('');
 
   // Step completion computed signals
   nameStepCompleted = computed(() => !!this.templateName().trim());
   platformStepCompleted = computed(() => !!this.ramMemory() && !!this.selectedPlatform());
   consoleStepCompleted = computed(() => !!this.consoleType());
-  auxConsoleStepCompleted = computed(() => !!this.auxConsoleType());
   diskStepCompleted = computed(() =>
     this.newImageSelected() ? !!this.chosenImage() && !!this.fileName().trim() : !!this.selectedImage()
   );
@@ -114,7 +111,6 @@ export class AddQemuVmTemplateComponent implements OnInit, OnDestroy {
       this.ramMemory() > 0 &&
       !!this.selectedPlatform() &&
       !!this.consoleType() &&
-      !!this.auxConsoleType() &&
       this.diskStepCompleted()
   );
   canAdvance = computed(() => {
@@ -126,11 +122,9 @@ export class AddQemuVmTemplateComponent implements OnInit, OnDestroy {
       case 2:
         return this.platformStepCompleted();
       case 3:
-        return this.consoleStepCompleted();
-      case 4:
-        return this.auxConsoleStepCompleted();
-      case 5:
         return this.diskStepCompleted();
+      case 4:
+        return this.consoleStepCompleted();
       default:
         return this.canCreateTemplate();
     }
@@ -197,7 +191,6 @@ export class AddQemuVmTemplateComponent implements OnInit, OnDestroy {
         this.selectPlatform.set(this.configurationService.getPlatform());
         this.selectedPlatform.set(this.selectPlatform()[0]);
         this.consoleTypes.set(this.configurationService.getConsoleTypes());
-        this.auxConsoleTypes.set(this.configurationService.getAuxConsoleTypes());
       },
       (err) => {
         const message = err.error?.message || err.message || 'Failed to load controller';
@@ -296,7 +289,6 @@ export class AddQemuVmTemplateComponent implements OnInit, OnDestroy {
       template.symbol = this.symbol();
       template.compute_id = 'local';
       template.console_type = this.consoleType();
-      template.aux_type = this.auxConsoleType();
       template.netmiko_device_type = this.netmikoDeviceType().trim() || null;
 
       this.qemuService.addTemplate(this.controller(), template).subscribe({
