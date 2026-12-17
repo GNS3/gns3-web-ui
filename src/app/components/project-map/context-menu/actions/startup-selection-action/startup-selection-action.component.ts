@@ -17,7 +17,7 @@ import { StartupSelectionDialogComponent } from './startup-selection-dialog.comp
   template: `@if (supported().length > 1) {
     <button mat-menu-item (click)="open()">
       <mat-icon>settings_backup_restore</mat-icon>
-      <span>Configuration sets ({{ supported().length }} nodes)</span>
+      <span>Save to configuration set</span>
     </button>
   }`,
   changeDetection: ChangeDetectionStrategy.OnPush,

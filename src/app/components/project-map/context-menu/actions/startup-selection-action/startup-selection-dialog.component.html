@@ -1,4 +1,4 @@
-<h2 mat-dialog-title>Configuration sets for {{ data.nodes.length }} nodes</h2>
+<h2 mat-dialog-title>Save to configuration set</h2>
 
 <mat-dialog-content>
   <div class="startup-selection">
@@ -15,9 +15,9 @@
       [value]="mode()"
       (change)="setMode($event.value)"
     >
-      <mat-radio-button value="capture">Capture selected nodes configurations into a set</mat-radio-button>
-      <mat-radio-button value="assign">Start selected nodes from a configuration set</mat-radio-button>
-      <mat-radio-button value="clear">Clear startup configuration of selected nodes</mat-radio-button>
+      <mat-radio-button value="capture">Save the current configurations of the nodes into the set</mat-radio-button>
+      <mat-radio-button value="assign">Save the set as the startup configuration of the nodes</mat-radio-button>
+      <mat-radio-button value="clear">Save the nodes with no startup configuration</mat-radio-button>
     </mat-radio-group>
     @if (mode() === 'capture') {
       <p class="startup-selection__hint">
@@ -38,6 +38,15 @@
           }
         </mat-select>
       </mat-form-field>
+    }
+    @if (replacedCount()) {
+      <p class="startup-selection__warning" role="note">
+        <mat-icon aria-hidden="true">warning</mat-icon>
+        <span>
+          Capturing replaces the saved configuration of <strong>{{ replacedCount() }}</strong> of these nodes in
+          <strong>"{{ setName() }}"</strong>.
+        </span>
+      </p>
     }
     @if (mode() === 'capture' && setId() === newSet) {
       <mat-form-field appearance="outline" subscriptSizing="dynamic">

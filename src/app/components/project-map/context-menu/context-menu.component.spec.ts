@@ -843,7 +843,7 @@ describe('ContextMenuComponent configuration actions', () => {
     const vpcs = { ...node('vpcs'), node_id: 'v2' };
     openSelection(qemu, { ...node('ethernet_switch'), node_id: 'switch-1' }, vpcs);
     const button = startupAction()?.querySelector('button');
-    expect(button?.textContent).toContain('Configuration sets (2 nodes)');
+    expect(button?.textContent).toContain('Save to configuration set');
     button!.click();
     expect(openDialog).toHaveBeenCalledExactlyOnceWith(
       StartupSelectionDialogComponent,
