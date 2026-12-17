@@ -546,9 +546,31 @@ export class StartupConfigurationsComponent implements OnInit {
   }
   capture() {
     if (this.readOnly || this.blocked() || !this.currentSet() || !this.canCapture()) return;
+    if (!this.nodeId()) return;
+    if (!this.dirty()) {
+      this.runCapture();
+      return;
+    }
+    // Same confirmation as the node tab: the fetched text replaces the edited draft.
+    this.dialog
+      .open(ConfirmationDialogComponent, {
+        panelClass: ['base-confirmation-dialog-panel', 'confirmation-warning-panel', 'dialog-small-panel'],
+        data: {
+          title: 'Discard configuration edits?',
+          message: 'Your unsaved configuration edits will be replaced.',
+          confirmButtonText: 'Discard edits',
+          tone: 'warning',
+        },
+      })
+      .afterClosed()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((confirmed) => {
+        if (confirmed === true) this.runCapture();
+      });
+  }
+  private runCapture() {
     const setId = this.viewing();
     const nodeIds = [this.nodeId()];
-    if (!nodeIds[0]) return;
     this.busy.set(true);
     this.persist()
       .pipe(
