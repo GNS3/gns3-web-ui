@@ -23,9 +23,10 @@ import { NodeConsoleService } from '@services/nodeConsole.service';
 import { ProjectService } from '@services/project.service';
 import { ToasterService } from '@services/toaster.service';
 import { StartupConfigurationsService } from '@services/startup-configurations.service';
+import { StartupDocument } from '@models/startup-configuration';
 import { nodeConfigCapabilities } from '@services/configuration-capabilities';
 import { captureFailureMessages, configurationErrorMessage } from '@services/configuration-messages';
-import { EMPTY, finalize, map, switchMap } from 'rxjs';
+import { EMPTY, finalize, map, Observable, of, switchMap } from 'rxjs';
 import { ConfirmationDialogComponent } from '@components/dialogs/confirmation-dialog/confirmation-dialog.component';
 import { HasProjectPrivilegeDirective } from '@directives/has-project-privilege.directive';
 
@@ -101,16 +102,27 @@ export class NodesMenuComponent {
           }
           return this.configurations.get(controller, projectId).pipe(
             switchMap((document) =>
-              this.configurations.capture(controller, projectId, document.selected, nodeIds).pipe(
-                // Project captures queue nodes on the backend; allow a bounded per-node budget.
-                switchMap((job) =>
-                  this.configurations.waitForJob(controller, projectId, job, Math.max(90000, nodeIds.length * 45000)),
+              this.confirmReplacement(document, nodeIds).pipe(
+                switchMap((confirmed) =>
+                  confirmed
+                    ? this.configurations.capture(controller, projectId, document.selected, nodeIds).pipe(
+                        // Project captures queue nodes on the backend; allow a bounded per-node budget.
+                        switchMap((job) =>
+                          this.configurations.waitForJob(
+                            controller,
+                            projectId,
+                            job,
+                            Math.max(90000, nodeIds.length * 45000),
+                          ),
+                        ),
+                        map((job) => ({
+                          job,
+                          requiresStart,
+                          setName: document.sets?.find((set) => set.id === document.selected)?.name,
+                        })),
+                      )
+                    : EMPTY,
                 ),
-                map((job) => ({
-                  job,
-                  requiresStart,
-                  setName: document.sets?.find((set) => set.id === document.selected)?.name,
-                })),
               ),
             ),
           );
@@ -154,6 +166,29 @@ export class NodesMenuComponent {
         },
         error: (error) => this.toasterService.error(configurationErrorMessage(error, 'capture')),
       });
+  }
+
+  /**
+   * The export replaces the saved text of every node it captures in the selected set. Ask first when
+   * some of those nodes already have saved text; an export into empty slots needs no confirmation.
+   */
+  private confirmReplacement(document: StartupDocument, nodeIds: string[]): Observable<boolean> {
+    const selected = document.sets?.find((set) => set.id === document.selected);
+    const replaced = nodeIds.filter((id) => selected?.nodes?.[id]?.content?.trim()).length;
+    if (!replaced) return of(true);
+    return this.dialog
+      .open(ConfirmationDialogComponent, {
+        panelClass: ['base-confirmation-dialog-panel', 'confirmation-warning-panel', 'dialog-small-panel'],
+        autoFocus: '.cancel-button',
+        data: {
+          title: 'Replace saved configurations?',
+          message: `Exporting will replace the saved configuration of ${plural(replaced, 'node')} in the set "${selected.name}" with what the devices are running now.`,
+          confirmButtonText: 'Replace and export',
+          tone: 'warning',
+        },
+      })
+      .afterClosed()
+      .pipe(map((confirmed) => confirmed === true));
   }
 
   wipeAllNodes() {
