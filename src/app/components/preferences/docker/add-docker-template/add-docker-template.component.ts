@@ -62,7 +62,6 @@ export class AddDockerTemplateComponent implements OnInit {
   controller?: Controller;
   dockerTemplate?: DockerTemplate;
   consoleTypes: string[] = [];
-  auxConsoleTypes: string[] = [];
   dockerImages: DockerImage[] = [];
   selectedImage?: DockerImage;
   newImageSelected: boolean = false;
@@ -77,7 +76,6 @@ export class AddDockerTemplateComponent implements OnInit {
   adapters = model(1);
   startCommand = model('');
   consoleType = model('telnet');
-  auxConsoleType = model('');
   environment = model('');
   netmikoDeviceType = model('');
   usage = model('');
@@ -91,7 +89,6 @@ export class AddDockerTemplateComponent implements OnInit {
         this.cd.markForCheck();
 
         this.consoleTypes = this.configurationService.getConsoleTypes();
-        this.auxConsoleTypes = this.configurationService.getAuxConsoleTypes();
 
         this.templateMocksService.getDockerTemplate().subscribe({
           next: (dockerTemplate: DockerTemplate) => {
@@ -260,7 +257,6 @@ export class AddDockerTemplateComponent implements OnInit {
     template.compute_id = 'local';
     template.start_command = this.startCommand();
     template.console_type = this.consoleType() || 'none';
-    template.aux_type = this.auxConsoleType() || 'none';
     template.environment = this.environment();
     template.netmiko_device_type = this.netmikoDeviceType().trim() || null;
     template.usage = this.usage();

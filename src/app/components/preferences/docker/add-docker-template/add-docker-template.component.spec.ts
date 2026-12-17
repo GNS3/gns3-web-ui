@@ -60,7 +60,6 @@ describe('AddDockerTemplateComponent', () => {
   });
 
   const consoleTypes = ['telnet', 'vnc', 'http'];
-  const auxConsoleTypes = ['none', 'telnet', 'http'];
 
   beforeEach(async () => {
     mockController = {
@@ -117,7 +116,6 @@ describe('AddDockerTemplateComponent', () => {
 
     mockConfigurationService = {
       getConsoleTypes: vi.fn().mockReturnValue(consoleTypes),
-      getAuxConsoleTypes: vi.fn().mockReturnValue(auxConsoleTypes),
     };
 
     await TestBed.configureTestingModule({
@@ -180,10 +178,6 @@ describe('AddDockerTemplateComponent', () => {
       expect(component.consoleType()).toBe('telnet');
     });
 
-    it('should have empty auxConsoleType model', () => {
-      expect(component.auxConsoleType()).toBe('');
-    });
-
     it('should have empty environment model', () => {
       expect(component.environment()).toBe('');
     });
@@ -208,10 +202,6 @@ describe('AddDockerTemplateComponent', () => {
 
     it('should set consoleTypes from configurationService', () => {
       expect(mockConfigurationService.getConsoleTypes).toHaveBeenCalled();
-    });
-
-    it('should set auxConsoleTypes from configurationService', () => {
-      expect(mockConfigurationService.getAuxConsoleTypes).toHaveBeenCalled();
     });
   });
 
@@ -566,12 +556,11 @@ describe('AddDockerTemplateComponent', () => {
       expect(capturedTemplate?.console_type).toBe('vnc');
     });
 
-    it('should set aux_type from auxConsoleType model', async () => {
+    it('should keep the default aux_type since the wizard no longer asks for it', async () => {
       component.newImageSelected = false;
       component.selectedImage = mockDockerImages[0];
       component.templateName.set('Test Template');
       component.adapters.set(1);
-      component.auxConsoleType.set('telnet');
       fixture.detectChanges();
 
       let capturedTemplate: DockerTemplate | undefined;
@@ -583,7 +572,7 @@ describe('AddDockerTemplateComponent', () => {
       component.addTemplate();
       await fixture.whenStable();
 
-      expect(capturedTemplate?.aux_type).toBe('telnet');
+      expect(capturedTemplate?.aux_type).toBe('none');
     });
 
     it('should set environment from environment model', async () => {
