@@ -6,6 +6,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatRadioModule } from '@angular/material/radio';
+import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
@@ -37,6 +38,7 @@ import { TemplateInfoFieldsComponent } from '../../common/template-info-fields/t
     MatButtonModule,
     MatProgressSpinnerModule,
     MatRadioModule,
+    MatAutocompleteModule,
     MatFormFieldModule,
     MatInputModule,
     MatSelectModule,
@@ -67,6 +69,7 @@ export class AddDockerTemplateComponent implements OnInit {
   isLocalComputerChosen: boolean = true;
   readonly selectedStepIndex = signal(0);
   readonly isPulling = signal(false);
+  readonly imageSearch = signal('');
 
   // Model signals for form fields
   filename = model('');
@@ -130,6 +133,44 @@ export class AddDockerTemplateComponent implements OnInit {
 
   setDiskImage(value: string) {
     this.newImageSelected = value === 'newImage';
+  }
+
+  /** Images shown in the autocomplete panel, narrowed by the typed text. */
+  filteredImages(): DockerImage[] {
+    const filterValue = this.imageSearch().trim().toLowerCase();
+    if (!filterValue) {
+      return this.dockerImages;
+    }
+    return this.dockerImages.filter((image) => image.image.toLowerCase().includes(filterValue));
+  }
+
+  onImageSearchInput(event: Event) {
+    this.imageSearch.set((event.target as HTMLInputElement).value);
+    // Typing free text invalidates any previously picked image so we never
+    // save a stale image. A valid selection is only restored via onImageSelected.
+    this.selectedImage = undefined;
+  }
+
+  onImageSelected(imageRef: string) {
+    this.imageSearch.set(imageRef);
+    this.selectedImage = this.dockerImages.find((image) => image.image === imageRef);
+    this.cd.markForCheck();
+  }
+
+  onImageSearchBlur(event: Event) {
+    const typedValue = (event.target as HTMLInputElement).value.trim();
+    if (!typedValue || this.selectedImage) {
+      return;
+    }
+    // Auto-match when the typed text is exactly an existing image name, so a
+    // user who types the full name without clicking an option is not blocked.
+    const match = this.dockerImages.find((image) => image.image.toLowerCase() === typedValue.toLowerCase());
+    if (match) {
+      this.selectedImage = match;
+      (event.target as HTMLInputElement).value = match.image;
+      this.imageSearch.set(match.image);
+      this.cd.markForCheck();
+    }
   }
 
   /**
