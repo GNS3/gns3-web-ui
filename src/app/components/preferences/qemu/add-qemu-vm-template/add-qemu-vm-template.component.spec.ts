@@ -116,7 +116,6 @@ describe('AddQemuVmTemplateComponent', () => {
     mockQemuConfigurationService = {
       getPlatform: vi.fn().mockReturnValue(['x86_64', 'aarch64', 'i386']),
       getConsoleTypes: vi.fn().mockReturnValue(['telnet', 'vnc', 'spice']),
-      getAuxConsoleTypes: vi.fn().mockReturnValue(['telnet', 'none']),
     };
 
     mockControllerService = {
@@ -211,11 +210,6 @@ describe('AddQemuVmTemplateComponent', () => {
     expect(component.consoleTypes()).toEqual(['telnet', 'vnc', 'spice']);
   });
 
-  it('should load aux console types from configuration service', () => {
-    expect(mockQemuConfigurationService.getAuxConsoleTypes).toHaveBeenCalled();
-    expect(component.auxConsoleTypes()).toEqual(['telnet', 'none']);
-  });
-
   it('should set selected platform to first platform option', () => {
     expect(component.selectedPlatform()).toBe('x86_64');
   });
@@ -266,7 +260,6 @@ describe('AddQemuVmTemplateComponent', () => {
     component.ramMemory.set(256);
     component.selectedPlatform.set('x86_64');
     component.consoleType.set('vnc');
-    component.auxConsoleType.set('telnet');
     component.selectedImage.set(mockQemuImages[0]);
 
     component.addTemplate();
@@ -280,7 +273,6 @@ describe('AddQemuVmTemplateComponent', () => {
     component.ramMemory.set(0); // Set to 0 to simulate missing RAM
     component.selectedPlatform.set('x86_64');
     component.consoleType.set('vnc');
-    component.auxConsoleType.set('telnet');
     component.selectedImage.set(mockQemuImages[0]);
 
     component.addTemplate();
@@ -294,7 +286,6 @@ describe('AddQemuVmTemplateComponent', () => {
     component.ramMemory.set(256);
     component.selectedPlatform.set('x86_64');
     component.consoleType.set('vnc');
-    component.auxConsoleType.set('telnet');
 
     component.addTemplate();
 
@@ -309,7 +300,6 @@ describe('AddQemuVmTemplateComponent', () => {
     component.ramMemory.set(512);
     component.selectedPlatform.set('x86_64');
     component.consoleType.set('vnc');
-    component.auxConsoleType.set('telnet');
     component.selectedImage.set(mockQemuImages[0]);
 
     mockQemuService.addTemplate.mockReturnValue(of(mockQemuTemplate));
@@ -324,7 +314,7 @@ describe('AddQemuVmTemplateComponent', () => {
     expect(calledTemplate.ram).toBe(512);
     expect(calledTemplate.platform).toBe('x86_64');
     expect(calledTemplate.console_type).toBe('vnc');
-    expect(calledTemplate.aux_type).toBe('telnet');
+    expect(calledTemplate.aux_type).toBe('none');
     expect(calledTemplate.hda_disk_image).toBe(mockQemuImages[0].path);
     expect(calledTemplate.template_id).toBeTruthy();
     expect(mockRouter.navigate).toHaveBeenCalled();
@@ -335,7 +325,6 @@ describe('AddQemuVmTemplateComponent', () => {
     component.ramMemory.set(512);
     component.selectedPlatform.set('x86_64');
     component.consoleType.set('vnc');
-    component.auxConsoleType.set('telnet');
     component.newImageSelected.set(true);
     component.fileName.set('new-image.qcow2');
     component.chosenImage.set('new-image.qcow2');
@@ -382,12 +371,6 @@ describe('AddQemuVmTemplateComponent', () => {
     expect(component.consoleStepCompleted()).toBe(true);
   });
 
-  it('should update auxConsoleStepCompleted computed signal based on auxConsoleType', () => {
-    expect(component.auxConsoleStepCompleted()).toBe(false);
-    component.auxConsoleType.set('telnet');
-    expect(component.auxConsoleStepCompleted()).toBe(true);
-  });
-
   it('should only enable creation when every required wizard step is complete', () => {
     expect(component.canCreateTemplate()).toBe(false);
 
@@ -395,7 +378,6 @@ describe('AddQemuVmTemplateComponent', () => {
     component.ramMemory.set(512);
     component.selectedPlatform.set('x86_64');
     component.consoleType.set('telnet');
-    component.auxConsoleType.set('none');
     component.selectedImage.set(mockQemuImages[0]);
 
     expect(component.diskStepCompleted()).toBe(true);
@@ -420,11 +402,6 @@ describe('AddQemuVmTemplateComponent', () => {
   it('should update consoleType model signal when selection changes', () => {
     component.consoleType.set('spice');
     expect(component.consoleType()).toBe('spice');
-  });
-
-  it('should update auxConsoleType model signal when selection changes', () => {
-    component.auxConsoleType.set('none');
-    expect(component.auxConsoleType()).toBe('none');
   });
 
   it('should update qemuImages signal when images are loaded', () => {
@@ -475,11 +452,19 @@ describe('AddQemuVmTemplateComponent', () => {
     const compiled = fixture.nativeElement as HTMLElement;
 
     expect(compiled.querySelector('mat-horizontal-stepper')).toBeTruthy();
-    expect(compiled.querySelectorAll('.template-wizard__step-label')).toHaveLength(8);
-    expect(compiled.querySelectorAll('.template-wizard__step-label-description')).toHaveLength(8);
+    expect(compiled.querySelectorAll('.template-wizard__step-label')).toHaveLength(7);
+    expect(compiled.querySelectorAll('.template-wizard__step-label-description')).toHaveLength(7);
     expect(compiled.textContent).toContain('Controller type');
     expect(compiled.textContent).toContain('Run this QEMU VM locally');
     expect(compiled.querySelector('.template-wizard__notice')).toBeNull();
+  });
+
+  it('should render a review summary that covers every wizard input', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+    const summaryLabels = Array.from(compiled.querySelectorAll('.qemu-add__summary dt')).map((item) => item.textContent);
+
+    expect(summaryLabels).toEqual(['Name', 'Usage', 'Platform', 'Memory', 'Console', 'Disk image', 'Netmiko device type']);
+    expect(summaryLabels).not.toContain('Auxiliary console');
   });
 
   it('should identify mandatory fields with native required state', () => {
