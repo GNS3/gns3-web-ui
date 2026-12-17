@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { DatePipe } from '@angular/common';
 import { of, ReplaySubject, throwError } from 'rxjs';
 import { ResourcePoolDetailsComponent } from './resource-pool-details.component';
 import { ResourcePool } from '@models/resourcePools/ResourcePool';
@@ -124,6 +125,19 @@ describe('ResourcePoolDetailsComponent', () => {
   describe('Creation', () => {
     it('should create the component', () => {
       expect(component).toBeTruthy();
+    });
+  });
+
+  describe('dates', () => {
+    it('should format the server timestamps as UTC, like the pool list', () => {
+      const transform = vi.spyOn(DatePipe.prototype, 'transform');
+      const pool = { ...createMockPool(), created_at: '2024-01-01T12:00:00', updated_at: '2024-01-02T12:00:00' };
+
+      component.pool.set(pool);
+      fixture.detectChanges();
+
+      expect(transform).toHaveBeenCalledWith('2024-01-01T12:00:00Z', 'medium');
+      expect(transform).toHaveBeenCalledWith('2024-01-02T12:00:00Z', 'medium');
     });
   });
 
