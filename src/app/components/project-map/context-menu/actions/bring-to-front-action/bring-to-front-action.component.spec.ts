@@ -20,8 +20,8 @@ describe('BringToFrontActionComponent', () => {
   let fixture: ComponentFixture<BringToFrontActionComponent>;
   let mockNodeService: { update: ReturnType<typeof vi.fn> };
   let mockDrawingService: { update: ReturnType<typeof vi.fn> };
-  let mockNodesDataSource: { update: ReturnType<typeof vi.fn> };
-  let mockDrawingsDataSource: { update: ReturnType<typeof vi.fn> };
+  let mockNodesDataSource: { update: ReturnType<typeof vi.fn>; getItems: ReturnType<typeof vi.fn> };
+  let mockDrawingsDataSource: { update: ReturnType<typeof vi.fn>; getItems: ReturnType<typeof vi.fn> };
   let mockToasterService: { success: ReturnType<typeof vi.fn>; error: ReturnType<typeof vi.fn> };
   let mockCdr: { markForCheck: ReturnType<typeof vi.fn> };
 
@@ -85,8 +85,8 @@ describe('BringToFrontActionComponent', () => {
   beforeEach(async () => {
     mockNodeService = { update: vi.fn().mockReturnValue(of({})) };
     mockDrawingService = { update: vi.fn().mockReturnValue(of({})) };
-    mockNodesDataSource = { update: vi.fn() };
-    mockDrawingsDataSource = { update: vi.fn() };
+    mockNodesDataSource = { update: vi.fn(), getItems: vi.fn().mockReturnValue([createMockNode(50)]) };
+    mockDrawingsDataSource = { update: vi.fn(), getItems: vi.fn().mockReturnValue([]) };
     mockToasterService = { success: vi.fn(), error: vi.fn() };
     mockCdr = { markForCheck: vi.fn() };
 
@@ -113,60 +113,65 @@ describe('BringToFrontActionComponent', () => {
   });
 
   describe('bringToFront', () => {
-    it('should set all nodes z value to max z among nodes and drawings', () => {
-      const nodes = [createMockNode(0), createMockNode(1)];
-      const drawings = [createMockDrawing(5)];
+    // Selected items are given with the other items of the project, which are kept in the data sources.
+    const select = (nodes: Node[], drawings: Drawing[], otherNodes: Node[] = [], otherDrawings: Drawing[] = []) => {
+      mockNodesDataSource.getItems.mockReturnValue([...nodes, ...otherNodes]);
+      mockDrawingsDataSource.getItems.mockReturnValue([...drawings, ...otherDrawings]);
       fixture.componentRef.setInput('nodes', nodes);
       fixture.componentRef.setInput('drawings', drawings);
       fixture.componentRef.setInput('controller', mockController);
       fixture.detectChanges();
+    };
+
+    it('should move a drawing above a higher drawing that is not selected', () => {
+      const lower = createMockDrawing(1);
+      select([], [lower], [], [createMockDrawing(5)]);
 
       component.bringToFront();
 
-      // max z is 5 (from drawings), but since 5 < 100, it increments to 6
-      expect(nodes[0].z).toBe(6);
-      expect(nodes[1].z).toBe(6);
+      expect(lower.z).toBe(6);
     });
 
-    it('should set all drawings z value to max z among nodes and drawings', () => {
-      const nodes = [createMockNode(10)];
-      const drawings = [createMockDrawing(2), createMockDrawing(3)];
-      fixture.componentRef.setInput('nodes', nodes);
-      fixture.componentRef.setInput('drawings', drawings);
-      fixture.componentRef.setInput('controller', mockController);
-      fixture.detectChanges();
+    it('should compare against nodes as well as drawings', () => {
+      const drawing = createMockDrawing(2);
+      select([], [drawing], [createMockNode(10)]);
 
       component.bringToFront();
 
-      // max z is 10 (from nodes), but since 10 < 100, it increments to 11
-      expect(drawings[0].z).toBe(11);
-      expect(drawings[1].z).toBe(11);
+      expect(drawing.z).toBe(11);
     });
 
-    it('should increment max z by 1 when max z is less than 100', () => {
-      const nodes = [createMockNode(5)];
+    it('should not cap the layer at 100', () => {
+      const node = createMockNode(1);
+      select([node], [], [createMockNode(150)]);
+
+      component.bringToFront();
+
+      expect(node.z).toBe(151);
+    });
+
+    it('should send no requests when the selection is already above everything else', () => {
+      const node = createMockNode(8);
+      select([node], [], [createMockNode(2)], [createMockDrawing(5)]);
+
+      component.bringToFront();
+
+      expect(node.z).toBe(8);
+      expect(mockNodeService.update).not.toHaveBeenCalled();
+      expect(mockDrawingService.update).not.toHaveBeenCalled();
+      expect(mockNodesDataSource.update).not.toHaveBeenCalled();
+    });
+
+    it('should keep the relative order of several selected items', () => {
+      const nodes = [createMockNode(2), createMockNode(4)];
       const drawings = [createMockDrawing(3)];
-      fixture.componentRef.setInput('nodes', nodes);
-      fixture.componentRef.setInput('drawings', drawings);
-      fixture.componentRef.setInput('controller', mockController);
-      fixture.detectChanges();
+      select(nodes, drawings, [createMockNode(9)]);
 
       component.bringToFront();
 
-      expect(nodes[0].z).toBe(6);
-    });
-
-    it('should not increment max z when max z is already 100 or greater', () => {
-      const nodes = [createMockNode(100)];
-      const drawings: Drawing[] = [];
-      fixture.componentRef.setInput('nodes', nodes);
-      fixture.componentRef.setInput('drawings', drawings);
-      fixture.componentRef.setInput('controller', mockController);
-      fixture.detectChanges();
-
-      component.bringToFront();
-
-      expect(nodes[0].z).toBe(100);
+      expect(nodes[0].z).toBe(10);
+      expect(drawings[0].z).toBe(11);
+      expect(nodes[1].z).toBe(12);
     });
 
     it('should call nodesDataSource.update for each node', () => {
