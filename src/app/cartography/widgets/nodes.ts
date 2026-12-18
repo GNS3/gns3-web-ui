@@ -15,10 +15,6 @@ export class NodesWidget implements Widget {
 
   constructor(private nodeWidget: NodeWidget, private mapSettings: MapSettingsManager) {}
 
-  public redrawNode(view: SVGSelection, node: MapNode) {
-    this.nodeWidget.draw(this.selectNode(view, node));
-  }
-
   public updateNodePosition(view: SVGSelection, node: MapNode) {
     this.selectNode(view, node)
       .select<SVGGElement>('g.node_body')

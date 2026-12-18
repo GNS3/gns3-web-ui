@@ -153,8 +153,4 @@ export class DialogConfigService {
     }
     return baseConfig;
   }
-
-  registerConfig(name: string, config: DialogConfig): void {
-    this.configs.set(name, config);
-  }
 }

@@ -206,46 +206,6 @@ export class IosValidationService {
   }
 
   /**
-   * Validates disk size
-   * Non-negative integer
-   * Optional field - empty string passes validation
-   */
-  validateDisk(diskValue: string, fieldName: string): ValidationResult {
-    if (!diskValue || diskValue.trim() === '') {
-      return { isValid: true };
-    }
-
-    const num = parseInt(diskValue, 10);
-    if (isNaN(num) || num < 0 || num !== parseFloat(diskValue)) {
-      return {
-        isValid: false,
-        errorMessage: `${fieldName} must be a non-negative integer`,
-      };
-    }
-    return { isValid: true };
-  }
-
-  /**
-   * Validates idlemax/idlesleep/exec_area
-   * Non-negative integer
-   * Optional field - empty string passes validation
-   */
-  validateNonNegative(value: string, fieldName: string): ValidationResult {
-    if (!value || value.trim() === '') {
-      return { isValid: true };
-    }
-
-    const num = parseInt(value, 10);
-    if (isNaN(num) || num < 0 || num !== parseFloat(value)) {
-      return {
-        isValid: false,
-        errorMessage: `${fieldName} must be a non-negative integer`,
-      };
-    }
-    return { isValid: true };
-  }
-
-  /**
    * Validates netmiko device type (optional automation field)
    */
   validateNetmikoDeviceType(value: string): ValidationResult {

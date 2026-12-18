@@ -40,18 +40,6 @@ export class IosConfigurationService {
     };
   }
 
-  getDefaultNvRamSettings() {
-    return {
-      c1700: 128,
-      c2600: 128,
-      c2691: 256,
-      c3600: 256,
-      c3725: 256,
-      c3745: 256,
-      c7200: 512,
-    };
-  }
-
   getAvailablePlatforms() {
     return ['c1700', 'c2600', 'c2691', 'c3725', 'c3745', 'c3600', 'c7200'];
   }
@@ -175,10 +163,6 @@ export class IosConfigurationService {
     wic_matrix['c3725'] = { 0: this.c3700_wics, 1: this.c3700_wics, 2: this.c3700_wics };
     wic_matrix['c3745'] = { 0: this.c3700_wics, 1: this.c3700_wics, 2: this.c3700_wics };
     return wic_matrix;
-  }
-
-  getIdlepcRegex() {
-    return /^(0x[0-9a-fA-F]+)?$|^$/;
   }
 
   getMacAddrRegex() {

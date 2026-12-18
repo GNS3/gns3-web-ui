@@ -34,10 +34,6 @@ export class ControllerDatabase {
     return this.data.find((controller) => controller.name === controllerName);
   }
 
-  public findById(controllerId: number) {
-    return this.data.find((controller) => controller.id === controllerId);
-  }
-
   public findIndex(controllerName: string) {
     return this.data.findIndex((controller) => controller.name === controllerName);
   }

@@ -33,7 +33,6 @@ export class DockerValidationService {
   private base = inject(ValidationService);
 
   private readonly macRegex = /^([0-9a-fA-F]{2}[:]){5}([0-9a-fA-F]{2})$/;
-  private readonly resolutionRegex = /^[0-9]+x[0-9]+$/;
 
   /**
    * Validates node/template name
@@ -157,26 +156,6 @@ export class DockerValidationService {
   }
 
   /**
-   * Validates console resolution format
-   * Format: "WIDTHxHEIGHT" (e.g. "1024x768")
-   * Optional field - empty string passes validation
-   */
-  validateConsoleResolution(resolutionValue: string): ValidationResult {
-    if (!resolutionValue || resolutionValue.trim() === '') {
-      return { isValid: true }; // Optional field
-    }
-
-    if (!this.resolutionRegex.test(resolutionValue)) {
-      return {
-        isValid: false,
-        errorMessage: 'Invalid resolution format (expected WIDTHxHEIGHT, e.g. 1024x768)',
-      };
-    }
-
-    return { isValid: true };
-  }
-
-  /**
    * Validates environment variable format
    * Each line must be KEY=VALUE format with uppercase key names
    * Optional field - empty string passes validation
@@ -265,19 +244,6 @@ export class DockerValidationService {
     }
 
     return { isValid: true };
-  }
-
-  /**
-   * Validates console or aux port
-   * Must be in range 1-65535
-   * Optional field - empty string passes validation
-   */
-  validateConsolePort(portValue: string): ValidationResult {
-    if (!portValue || portValue.trim() === '') {
-      return { isValid: true }; // Optional field
-    }
-
-    return this.base.validatePortRange(portValue, 1, 65535);
   }
 
   /**

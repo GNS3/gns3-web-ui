@@ -30,16 +30,6 @@ describe('ControllerManagementService', () => {
     });
   });
 
-  describe('statusChannel', () => {
-    it('should return correct status channel name', () => {
-      expect(service.statusChannel).toBe('local-controller-status-events');
-    });
-
-    it('should return string type', () => {
-      expect(typeof service.statusChannel).toBe('string');
-    });
-  });
-
   describe('controllerStatusChanged', () => {
     it('should be defined', () => {
       expect(service.controllerStatusChanged).toBeDefined();

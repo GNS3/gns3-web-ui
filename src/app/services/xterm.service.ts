@@ -324,26 +324,4 @@ export class XtermService {
     }
     cdr?.markForCheck();
   }
-
-  calculateTerminalDimensions(
-    term: Terminal,
-    containerWidth: number,
-    containerHeight: number
-  ): { cols: number; rows: number } {
-    const core = (term as any)._core;
-    if (core) {
-      const charMeasure = core._charMeasure;
-      if (charMeasure && charMeasure.width && charMeasure.height) {
-        return {
-          cols: Math.floor(containerWidth / charMeasure.width),
-          rows: Math.floor(containerHeight / charMeasure.height),
-        };
-      }
-    }
-    // Approximate fallback for 14px ui-monospace
-    return {
-      cols: Math.floor(containerWidth / 8.4),
-      rows: Math.floor(containerHeight / 17),
-    };
-  }
 }

@@ -47,13 +47,6 @@ export class ConnectionManagerService {
   }
 
   /**
-   * Get the currently connected controller
-   */
-  getCurrentController(): Controller {
-    return this.currentController;
-  }
-
-  /**
    * Check if connected to a specific controller
    */
   isConnectedTo(controller: Controller): boolean {

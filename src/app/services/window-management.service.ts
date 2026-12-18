@@ -52,18 +52,4 @@ export class WindowManagementService {
       this.minimizeWindow(id, type, linkId);
     }
   }
-
-  /**
-   * Get minimized windows by type
-   */
-  getMinimizedByType(type: 'console' | 'wireshark' | 'filemgr' | 'marker' | 'replay'): MinimizedWindow[] {
-    return this.minimizedWindowsSignal().filter(w => w.type === type);
-  }
-
-  /**
-   * Clear all minimized windows
-   */
-  clearAll(): void {
-    this.minimizedWindowsSignal.set([]);
-  }
 }

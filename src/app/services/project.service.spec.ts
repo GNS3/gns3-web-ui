@@ -104,18 +104,6 @@ describe('ProjectService', () => {
     });
   });
 
-  describe('projectListUpdated', () => {
-    it('should emit true on projectListSubject', async () => {
-      const promise = new Promise<boolean>((resolve) => {
-        service.projectListSubject.subscribe((value) => resolve(value));
-      });
-
-      service.projectListUpdated();
-
-      await expect(promise).resolves.toBe(true);
-    });
-  });
-
   describe('projectUpdateLockIcon', () => {
     it('should emit true on projectLockIconSubject', async () => {
       const promise = new Promise<boolean>((resolve) => {

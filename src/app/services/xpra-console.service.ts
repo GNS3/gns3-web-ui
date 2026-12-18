@@ -124,47 +124,4 @@ export class XpraConsoleService {
     const protocol = controller.protocol === 'https:' ? 'wss' : 'ws';
     return `${protocol}://${controller.host}:${controller.port}/v3/projects/${link.project_id}/links/${link.link_id}/capture/web-wireshark?token=${controller.authToken}`;
   }
-
-  /**
-   * Open Xpra console in a new browser window/tab
-   *
-   * @param controller GNS3 controller
-   * @param node Node with Xpra console type
-   * @param inNewTab If true, open in new tab; if false, open in popup window with specified size
-   */
-  openXpraConsole(controller: Controller, node: Node, inNewTab: boolean = false) {
-    // Validate node status
-    if (node.status !== 'started') {
-      this.toasterService.error('Node must be started before opening console');
-      return;
-    }
-
-    try {
-      // Build URL
-      const pageUrl = this.buildXpraConsolePageUrlFromNode(controller, node);
-
-      // Default window size for Xpra (larger than VNC)
-      const windowPadding = 10;
-      const windowWidth = 1280 + windowPadding;
-      const windowHeight = 720 + windowPadding;
-
-      // Open window
-      let newWindow;
-      if (inNewTab) {
-        // Open in new tab
-        newWindow = window.open(pageUrl, '_blank');
-      } else {
-        // Open in popup window with specified size
-        const windowName = `Xpra-${node.name}`;
-        newWindow = window.open(pageUrl, windowName, `width=${windowWidth},height=${windowHeight}`);
-      }
-
-      // Detect if popup was blocked
-      if (!newWindow || newWindow.closed || typeof newWindow.closed === 'undefined') {
-        this.toasterService.error('Popup was blocked. Please allow popups for this site.');
-      }
-    } catch (error) {
-      this.toasterService.error(`Failed to open Xpra console: ${error.message}`);
-    }
-  }
 }

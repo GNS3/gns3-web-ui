@@ -78,31 +78,6 @@ describe('DialogConfigService', () => {
     });
   });
 
-  describe('registerConfig', () => {
-    it('should register new config', () => {
-      const newConfig: DialogConfig = {
-        panelClass: ['custom-dialog-panel'],
-        width: '300px',
-      };
-
-      service.registerConfig('customDialog', newConfig);
-
-      const config = service.getConfig('customDialog');
-      expect(config.panelClass).toContain('custom-dialog-panel');
-    });
-
-    it('should overwrite existing config', () => {
-      const newConfig: DialogConfig = {
-        panelClass: ['overwritten-panel'],
-      };
-
-      service.registerConfig('confirmation', newConfig);
-
-      const config = service.getConfig('confirmation');
-      expect(config.panelClass).toContain('overwritten-panel');
-    });
-  });
-
   describe('Predefined Dialogs', () => {
     it('should have changeSymbol config', () => {
       const config = service.getConfig('changeSymbol');

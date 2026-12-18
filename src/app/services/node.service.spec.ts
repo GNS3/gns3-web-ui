@@ -897,14 +897,6 @@ describe('NodeService', () => {
     });
   });
 
-  describe('getDefaultCommand', () => {
-    it('should return correct putty command string', () => {
-      const result = service.getDefaultCommand();
-
-      expect(result).toBe('putty.exe -telnet %h %p -wt "%d" -gns3 5 -skin 4');
-    });
-  });
-
   describe('getNetworkConfiguration', () => {
     it('should call httpController.get with correct endpoint', async () => {
       mockHttpController.get.mockReturnValue(of('config data'));

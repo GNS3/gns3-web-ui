@@ -129,35 +129,6 @@ describe('NodeConsoleService', () => {
     });
   });
 
-  describe('resizeTerminal', () => {
-    it('should emit event on consoleResized', () => {
-      const event = { width: 800, height: 600 };
-      const emittedEvent: any[] = [];
-      const subscription = service.consoleResized.subscribe((e) => {
-        emittedEvent.push(e);
-      });
-
-      service.resizeTerminal(event);
-
-      expect(emittedEvent[0]).toEqual(event);
-      subscription.unsubscribe();
-    });
-  });
-
-  describe('getLineWidth', () => {
-    it('should calculate line width correctly', () => {
-      const expectedWidth = 720 / 80;
-      expect(service.getLineWidth()).toBe(expectedWidth);
-    });
-  });
-
-  describe('getLineHeight', () => {
-    it('should calculate line height correctly', () => {
-      const expectedHeight = 408 / 24;
-      expect(service.getLineHeight()).toBe(expectedHeight);
-    });
-  });
-
   describe('getUrl', () => {
     it('should return ws URL for http protocol', () => {
       const url = service.getUrl(mockController, mockNode);

@@ -127,40 +127,4 @@ describe('WindowManagementService', () => {
       expect(service.isMinimized('wireshark-1')).toBe(false);
     });
   });
-
-  describe('getMinimizedByType', () => {
-    beforeEach(() => {
-      service.minimizeWindow('console-1', 'console');
-      service.minimizeWindow('wireshark-1', 'wireshark');
-      service.minimizeWindow('wireshark-2', 'wireshark');
-    });
-
-    it('should return only console windows', () => {
-      const consoles = service.getMinimizedByType('console');
-
-      expect(consoles).toHaveLength(1);
-      expect(consoles[0].type).toBe('console');
-    });
-
-    it('should return only wireshark windows', () => {
-      const wiresharks = service.getMinimizedByType('wireshark');
-
-      expect(wiresharks).toHaveLength(2);
-      wiresharks.forEach(w => expect(w.type).toBe('wireshark'));
-    });
-  });
-
-  describe('clearAll', () => {
-    it('should remove all minimized windows', () => {
-      service.minimizeWindow('window-1', 'console');
-      service.minimizeWindow('window-2', 'wireshark');
-      service.clearAll();
-
-      expect(service.minimizedWindows()).toHaveLength(0);
-    });
-
-    it('should handle clearing when no windows are minimized', () => {
-      expect(() => service.clearAll()).not.toThrow();
-    });
-  });
 });

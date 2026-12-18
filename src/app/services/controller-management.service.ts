@@ -16,10 +16,6 @@ export class ControllerManagementService {
     // Web application - no local controller support
   }
 
-  get statusChannel() {
-    return 'local-controller-status-events';
-  }
-
   async start(controller: Controller) {
     // Web application - controller management is handled by the server
     var startingEvent: ControllerStateEvent = {

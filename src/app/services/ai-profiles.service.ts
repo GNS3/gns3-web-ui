@@ -115,36 +115,6 @@ export class AiProfilesService {
   }
 
   /**
-   * Get user's own configurations only (no inheritance)
-   * GET /v3/access/users/{user_id}/llm-model-configs/own
-   */
-  getOwnConfigs(controller: Controller, userId: string): Observable<LLMModelConfigListResponse> {
-    return this.httpController
-      .get<LLMModelConfigListResponse>(controller, `/access/users/${userId}/llm-model-configs/own`)
-      .pipe(
-        catchError((error) => {
-          console.error('Failed to get user own configs:', error);
-          return throwError(() => error);
-        })
-      );
-  }
-
-  /**
-   * Get user's default configuration
-   * GET /v3/access/users/{user_id}/llm-model-configs/default
-   */
-  getDefaultConfig(controller: Controller, userId: string): Observable<LLMModelConfigResponse> {
-    return this.httpController
-      .get<LLMModelConfigResponse>(controller, `/access/users/${userId}/llm-model-configs/default`)
-      .pipe(
-        catchError((error) => {
-          console.error('Failed to get default config:', error);
-          return throwError(() => error);
-        })
-      );
-  }
-
-  /**
    * Create a new user configuration
    * POST /v3/access/users/{user_id}/llm-model-configs
    */
@@ -240,21 +210,6 @@ export class AiProfilesService {
       .pipe(
         catchError((error) => {
           console.error('Failed to get group configs:', error);
-          return throwError(() => error);
-        })
-      );
-  }
-
-  /**
-   * Get group's default configuration
-   * GET /v3/access/groups/{group_id}/llm-model-configs/default
-   */
-  getDefaultGroupConfig(controller: Controller, groupId: string): Observable<LLMModelConfigResponse> {
-    return this.httpController
-      .get<LLMModelConfigResponse>(controller, `/access/groups/${groupId}/llm-model-configs/default`)
-      .pipe(
-        catchError((error) => {
-          console.error('Failed to get default group config:', error);
           return throwError(() => error);
         })
       );

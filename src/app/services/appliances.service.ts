@@ -17,12 +17,6 @@ export class ApplianceService {
     );
   }
 
-  getAppliance(controller: Controller, url): Observable<Appliance> {
-    return (this.httpController.get<Appliance>(controller, url) as Observable<Appliance>).pipe(
-      map((appliance) => normalizeAppliance(appliance))
-    );
-  }
-
   getUploadPath(controller: Controller, filename: string) {
     return `${controller.protocol}//${controller.host}:${controller.port}/${environment.current_version}/images/upload/${filename}`;
   }

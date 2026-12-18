@@ -58,29 +58,6 @@ describe('AiProfilesService', () => {
     });
   });
 
-  describe('getOwnConfigs', () => {
-    it('should call httpController.get with /own endpoint', () => {
-      mockHttpController.get.mockReturnValue(of([]));
-
-      service.getOwnConfigs(mockController, 'user-1');
-
-      expect(mockHttpController.get).toHaveBeenCalledWith(mockController, '/access/users/user-1/llm-model-configs/own');
-    });
-  });
-
-  describe('getDefaultConfig', () => {
-    it('should call httpController.get with /default endpoint', () => {
-      mockHttpController.get.mockReturnValue(of({}));
-
-      service.getDefaultConfig(mockController, 'user-1');
-
-      expect(mockHttpController.get).toHaveBeenCalledWith(
-        mockController,
-        '/access/users/user-1/llm-model-configs/default'
-      );
-    });
-  });
-
   describe('createConfig', () => {
     it('should call httpController.post with config', () => {
       mockHttpController.post.mockReturnValue(of({}));
@@ -165,19 +142,6 @@ describe('AiProfilesService', () => {
       service.getGroupConfigs(mockController, 'group-1');
 
       expect(mockHttpController.get).toHaveBeenCalledWith(mockController, '/access/groups/group-1/llm-model-configs');
-    });
-  });
-
-  describe('getDefaultGroupConfig', () => {
-    it('should call httpController.get with group default endpoint', () => {
-      mockHttpController.get.mockReturnValue(of({}));
-
-      service.getDefaultGroupConfig(mockController, 'group-1');
-
-      expect(mockHttpController.get).toHaveBeenCalledWith(
-        mockController,
-        '/access/groups/group-1/llm-model-configs/default'
-      );
     });
   });
 

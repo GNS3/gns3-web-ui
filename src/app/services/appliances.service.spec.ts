@@ -65,24 +65,6 @@ describe('ApplianceService', () => {
     });
   });
 
-  describe('getAppliance', () => {
-    it('should call httpController.get with provided URL', () => {
-      mockHttpController.get.mockReturnValue(of({}));
-
-      service.getAppliance(mockController, '/appliances/test');
-
-      expect(mockHttpController.get).toHaveBeenCalledWith(mockController, '/appliances/test');
-    });
-
-    it('should return Observable of Appliance', () => {
-      mockHttpController.get.mockReturnValue(of({}));
-
-      const result = service.getAppliance(mockController, '/appliances/test');
-
-      expect(result).toBeInstanceOf(Observable);
-    });
-  });
-
   describe('getUploadPath', () => {
     it('should return correct URL for upload', () => {
       const result = service.getUploadPath(mockController, 'appliance.img');
