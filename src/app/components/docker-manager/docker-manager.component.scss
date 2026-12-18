@@ -1,0 +1,596 @@
+@use '../../../styles/page-layout' as page;
+@use '../../../styles/buttons' as buttons;
+@use '../../../styles/toolbar' as toolbar;
+
+:host {
+  display: block;
+  width: 100%;
+  background: transparent;
+}
+
+.docker-manager__content {
+  animation: none;
+}
+
+/* Header */
+.docker-manager__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--gns3-density-space-4);
+  max-width: var(--gns3-page-max-width);
+  margin: 0 auto;
+  padding: var(--gns3-density-space-5) var(--gns3-density-space-4) var(--gns3-density-space-4);
+}
+
+.docker-manager__heading,
+.docker-manager__buttons-bar {
+  display: flex;
+  align-items: center;
+}
+
+.docker-manager__heading {
+  min-width: 0;
+  gap: var(--gns3-density-space-3);
+}
+
+.docker-manager__title {
+  @include page.page-title;
+  white-space: nowrap;
+}
+
+.docker-manager__buttons-bar {
+  flex-wrap: wrap;
+  gap: var(--gns3-density-space-3);
+  margin-left: auto;
+}
+
+/* Docker pull/load progress: its own column under the actions bar, aligned
+   with the buttons. The width is bounded so long image names cannot stretch
+   the surrounding layout. */
+.docker-manager__docker-jobs {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--gns3-density-space-2);
+  max-width: var(--gns3-page-max-width);
+  margin: 0 auto;
+  padding: 0 var(--gns3-density-space-4) var(--gns3-density-space-3);
+}
+
+.docker-manager__docker-job {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gns3-density-space-1);
+  inline-size: clamp(260px, 32vw, 420px);
+}
+
+.docker-manager__docker-job-head {
+  display: flex;
+  align-items: center;
+  gap: var(--gns3-density-space-2);
+  min-inline-size: 0;
+}
+
+.docker-manager__docker-job-icon {
+  flex: 0 0 auto;
+  font-size: var(--gns3-icon-size-md);
+  width: var(--gns3-icon-size-md);
+  height: var(--gns3-icon-size-md);
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.docker-manager__docker-job-name {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--gns3-font-size-sm);
+  color: var(--mat-sys-on-surface);
+}
+
+.docker-manager__docker-job-status {
+  flex: 0 0 auto;
+  font-size: var(--gns3-font-size-xs);
+  color: var(--mat-sys-on-surface-variant);
+  white-space: nowrap;
+}
+
+.docker-manager__docker-job-message {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--gns3-font-size-xs);
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.docker-manager__docker-job-cancel {
+  flex: 0 0 auto;
+}
+
+button.docker-manager__button {
+  @include buttons.geometry;
+  white-space: nowrap;
+}
+
+/* Pull in progress: spin the icon in place instead of swapping in a spinner,
+   so the icon stays in Material's icon slot and the label keeps centring. */
+.docker-manager__button-icon--spinning {
+  animation: docker-manager-button-spin 1.2s linear infinite;
+}
+
+@keyframes docker-manager-button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .docker-manager__button-icon--spinning {
+    animation: none;
+  }
+}
+
+/* Toolbar */
+.docker-manager__toolbar {
+  @include toolbar.layout(
+    '.docker-manager__search-form',
+    '.docker-manager__toolbar-actions',
+    '.docker-manager__filter, .docker-manager__sort-by'
+  );
+  max-width: var(--gns3-page-max-width);
+  margin: 0 auto;
+  padding: 0 var(--gns3-density-space-4) var(--gns3-density-space-2);
+}
+
+.docker-manager__search-form {
+  margin: 0;
+}
+
+.docker-manager__search {
+  width: 100%;
+}
+
+/* Shared main layout */
+.docker-manager__main {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--gns3-density-space-4);
+  max-width: var(--gns3-page-max-width);
+  margin: 0 auto;
+  padding: 0 var(--gns3-density-space-4) var(--gns3-density-space-4);
+}
+
+/* List view */
+.docker-manager__table-container {
+  flex: 1;
+  min-width: 0;
+  border-radius: var(--gns3-density-radius-2xl);
+  background: var(--mat-sys-surface);
+  @include page.surface;
+  overflow-x: auto;
+}
+
+mat-table {
+  width: 100%;
+  min-width: 820px;
+}
+
+.mat-mdc-row,
+.mat-row {
+  height: var(--mat-table-row-item-container-height);
+  min-height: var(--mat-table-row-item-container-height);
+}
+
+.mat-header-row,
+.mat-mdc-header-row {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: color-mix(in srgb, var(--mat-sys-primary-container) 72%, var(--mat-sys-surface));
+  --mat-sort-arrow-color: var(--mat-sys-on-primary-container);
+
+  mat-header-cell {
+    color: var(--mat-sys-on-primary-container);
+    font-size: var(--gns3-font-size-sm);
+    font-weight: 650;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+}
+
+mat-row {
+  cursor: pointer;
+  transition: background-color var(--gns3-motion-duration-standard) ease;
+
+  &:nth-child(even) {
+    background: color-mix(in srgb, var(--mat-sys-on-surface) 1%, transparent);
+  }
+
+  &:hover {
+    background: color-mix(in srgb, var(--mat-sys-primary) 5%, transparent);
+  }
+}
+
+mat-row.docker-manager__row--selected {
+  background: color-mix(in srgb, var(--mat-sys-primary-container) 35%, transparent);
+}
+
+mat-cell,
+mat-header-cell {
+  display: flex;
+  align-items: center;
+  min-height: inherit;
+  color: var(--mat-sys-on-surface);
+}
+
+.mat-column-select {
+  flex: 0 0 60px;
+  min-width: 60px;
+  justify-content: center;
+  padding-left: var(--gns3-density-space-2);
+}
+
+.mat-column-filename {
+  flex: 4;
+  min-width: 240px;
+  justify-content: flex-start;
+}
+
+.mat-column-image_size {
+  flex: 1;
+  min-width: 110px;
+  justify-content: flex-end;
+}
+
+.mat-column-created_at {
+  flex: 1.3;
+  min-width: 150px;
+  justify-content: center;
+}
+
+.mat-column-actions {
+  flex: 0 0 112px;
+  min-width: 112px;
+  justify-content: center;
+  gap: var(--gns3-density-space-1);
+  padding-right: var(--gns3-density-space-2);
+}
+
+.docker-manager__row-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--gns3-density-space-1);
+  width: 100%;
+  min-width: 0;
+}
+
+.docker-manager__filename {
+  overflow: hidden;
+  color: var(--mat-sys-on-surface);
+  font-weight: 550;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* "In use" chip: secondary tint, same shape as the image manager's. */
+.docker-manager__usage-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--gns3-density-space-1) var(--gns3-density-space-2);
+  border-radius: var(--gns3-radius-pill);
+  color: var(--mat-sys-secondary);
+  background: color-mix(in srgb, var(--mat-sys-secondary) 12%, transparent);
+  font-size: var(--gns3-font-size-xs);
+  font-weight: 600;
+  cursor: default;
+}
+
+.docker-manager__usage-badge--unused {
+  color: var(--mat-sys-on-surface-variant);
+  background: color-mix(in srgb, var(--mat-sys-on-surface-variant) 8%, transparent);
+}
+
+/* Computes and servers that predate the usage counts do not report usage. */
+.docker-manager__usage-empty {
+  color: var(--mat-sys-outline);
+}
+
+.docker-manager__table-footer {
+  min-height: var(--mat-table-footer-container-height);
+  display: flex;
+  align-items: center;
+  padding: 0 var(--gns3-density-space-3);
+  border-top: 1px solid var(--mat-sys-outline-variant);
+  background: color-mix(in srgb, var(--mat-sys-primary-container) 20%, var(--mat-sys-surface-container));
+
+  mat-paginator {
+    width: 100%;
+    --mat-paginator-container-background-color: transparent;
+    --mat-paginator-container-size: var(--mat-table-footer-container-height);
+  }
+}
+
+/* Semantic actions shared by the table and the details pane */
+.docker-manager__actions-cell {
+  display: flex;
+  align-items: center;
+  gap: var(--gns3-density-space-1);
+}
+
+button.docker-manager__action-button {
+  --image-action-color: var(--mat-sys-on-surface-variant);
+  @include buttons.action-icon(var(--gns3-density-control-height-sm));
+  color: var(--image-action-color);
+  --mat-icon-button-state-layer-color: var(--image-action-color);
+
+  &:not(:disabled) mat-icon {
+    color: var(--image-action-color);
+  }
+
+  &:disabled mat-icon {
+    color: var(--gns3-button-disabled-label-color);
+  }
+}
+
+button.docker-manager__action-button--details {
+  --image-action-color: var(--mat-sys-secondary);
+}
+
+button.docker-manager__action-button--delete {
+  --image-action-color: var(--mat-sys-error);
+}
+
+/* Empty state */
+.docker-manager__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;
+  padding: var(--gns3-density-space-6);
+  color: var(--mat-sys-on-surface-variant);
+  text-align: center;
+
+  p {
+    margin: var(--gns3-density-space-2) 0 0;
+    font-size: var(--gns3-font-size-md);
+  }
+}
+
+.docker-manager__empty-icon {
+  width: 48px;
+  height: 48px;
+  font-size: 48px;
+  opacity: 0.55;
+}
+
+/* Details pane */
+.docker-manager__details {
+  position: sticky;
+  top: 16px;
+  flex: 0 0 clamp(380px, 30vw, 460px);
+  display: flex;
+  flex-direction: column;
+  min-height: 360px;
+  max-height: calc(100vh - 176px);
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--mat-sys-outline-variant) 60%, transparent);
+  border-radius: var(--gns3-density-radius-2xl);
+  background: var(--mat-sys-surface);
+  box-shadow: 0 8px 32px color-mix(in srgb, var(--mat-sys-shadow) 15%, transparent);
+  animation: slideInRight var(--gns3-motion-duration-standard) var(--gns3-motion-easing-standard);
+}
+
+.docker-manager__details-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gns3-density-space-3);
+  min-height: 56px;
+  box-sizing: border-box;
+  padding: var(--gns3-density-space-2) var(--gns3-density-space-3) var(--gns3-density-space-2) var(--gns3-density-space-4);
+  border-bottom: 1px solid var(--mat-sys-outline-variant);
+  background: color-mix(in srgb, var(--mat-sys-primary-container) 72%, var(--mat-sys-surface));
+}
+
+.docker-manager__details-title {
+  display: -webkit-box;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  margin: 0;
+  color: var(--mat-sys-on-primary-container);
+  font-size: var(--gns3-font-size-section);
+  font-weight: 650;
+  line-height: 24px;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.docker-manager__details-close {
+  flex: 0 0 auto;
+  color: var(--mat-sys-on-primary-container);
+}
+
+.docker-manager__details-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--gns3-density-space-3) var(--gns3-density-space-4);
+}
+
+.docker-manager__detail-item {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  box-sizing: border-box;
+  padding: var(--gns3-density-space-2) 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--mat-sys-outline-variant) 45%, transparent);
+}
+
+.docker-manager__detail-item--stacked {
+  align-items: flex-start;
+}
+
+.docker-manager__detail-icon {
+  display: flex;
+  flex: 0 0 22px;
+  align-items: center;
+  justify-content: center;
+  margin-right: var(--gns3-density-space-3);
+
+  mat-icon {
+    width: var(--gns3-icon-size-md);
+    height: var(--gns3-icon-size-md);
+    color: var(--mat-sys-primary);
+    font-size: var(--gns3-icon-size-md);
+    line-height: var(--gns3-icon-size-md);
+  }
+}
+
+.docker-manager__detail-label {
+  flex: 0 0 104px;
+  white-space: nowrap;
+  color: var(--mat-sys-on-surface-variant);
+  font-size: var(--gns3-font-size-xs);
+  font-weight: 650;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.docker-manager__detail-value {
+  flex: 1;
+  min-width: 0;
+  color: var(--mat-sys-on-surface);
+  font-size: var(--gns3-font-size-md);
+  font-weight: 500;
+  line-height: 1.45;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.docker-manager__detail-value--mono {
+  color: var(--mat-sys-on-surface-variant);
+  font-family: var(--gns3-font-code);
+  font-size: var(--gns3-font-size-xs);
+  word-break: break-all;
+}
+
+.docker-manager__details-actions {
+  display: flex;
+  padding: var(--gns3-density-space-3) var(--gns3-density-space-4) var(--gns3-density-space-4);
+  border-top: 1px solid var(--mat-sys-outline-variant);
+  background: color-mix(in srgb, var(--mat-sys-surface-container) 72%, transparent);
+}
+
+button.docker-manager__details-action {
+  @include buttons.geometry;
+  width: 100%;
+  color: var(--mat-sys-error);
+  border-color: color-mix(in srgb, var(--mat-sys-error) 50%, transparent);
+  font-weight: 500;
+}
+
+/* Compact density */
+:host-context([data-density='compact']) {
+  .docker-manager__details-header {
+    min-height: 48px;
+    padding-block: 4px;
+  }
+
+  .docker-manager__details-title {
+    font-size: var(--gns3-font-size-section);
+    line-height: 22px;
+  }
+
+  .docker-manager__details-body {
+    padding-block: var(--gns3-density-space-3);
+  }
+
+  .docker-manager__detail-item {
+    min-height: 36px;
+    padding-block: var(--gns3-density-space-2);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 1200px) {
+  .docker-manager__main {
+    flex-direction: column;
+  }
+
+  .docker-manager__table-container,
+  .docker-manager__details {
+    width: 100%;
+  }
+
+  .docker-manager__details {
+    position: static;
+    flex-basis: auto;
+    max-height: none;
+  }
+
+  .docker-manager__button {
+    mat-icon {
+      margin-right: 0;
+    }
+  }
+}
+
+@media (max-width: 980px) {
+  .docker-manager__header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .docker-manager__buttons-bar {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 640px) {
+  .docker-manager__header {
+    padding: 20px 16px 12px;
+  }
+
+  .docker-manager__docker-jobs {
+    padding: 0 16px 12px;
+  }
+
+  .docker-manager__docker-job {
+    inline-size: 100%;
+  }
+
+  .docker-manager__buttons-bar {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  button.docker-manager__button {
+    width: 100%;
+  }
+
+  .docker-manager__toolbar,
+  .docker-manager__main {
+    padding-inline: 16px;
+  }
+
+  .docker-manager__details {
+    min-width: 0;
+  }
+}

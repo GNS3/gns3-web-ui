@@ -26,28 +26,18 @@ import { MatTableModule } from '@angular/material/table';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ConfirmationDialogComponent } from '@components/dialogs/confirmation-dialog/confirmation-dialog.component';
-import { DockerImageLoadService } from '@components/common/docker-image-load/docker-image-load.service';
-import {
-  DockerImageUploadDialogComponent,
-  DockerImageUploadDialogData,
-  DockerImageUploadDialogResult,
-} from '@components/common/docker-image-load/docker-image-upload-dialog.component';
-import { DockerImagePullService } from '@services/docker-image-pull.service';
 import { Controller } from '@models/controller';
-import { DockerImage } from '@models/docker/docker-image';
-import { Image, ImageSyncJob } from '@models/images';
+import { Image, ImageSyncJob, ImagePrunePreview, ImagePruneResult } from '@models/images';
 import { ControllerService } from '@services/controller.service';
-import { DockerService } from '@services/docker.service';
 import { ImageManagerService } from '@services/image-manager.service';
-import { NotificationService } from '@services/notification.service';
 import { ImageUploadEvent, ImageUploadSessionService } from '@services/image-upload-session.service';
 import { ToasterService } from '@services/toaster.service';
 import { Observable, Subscription, timer, switchMap, exhaustMap, takeWhile, finalize } from 'rxjs';
 import { AddImageDialogComponent } from './add-image-dialog/add-image-dialog.component';
-import { DockerImagePullDialogComponent } from './docker-image-pull-dialog/docker-image-pull-dialog.component';
 import { DeleteAllImageFilesDialogComponent } from './deleteallfiles-dialog/deleteallfiles-dialog.component';
 import { ImageTableRow } from './image-database-file';
 import { HasPrivilegeDirective } from '@directives/has-privilege.directive';
+import { TooltipIfTruncatedDirective } from '@directives/tooltip-if-truncated.directive';
 
 type ImageViewMode = 'list' | 'grid';
 type ImageSortDirection = 'asc' | 'desc' | '';
@@ -73,8 +63,8 @@ type ImageSortDirection = 'asc' | 'desc' | '';
     MatTooltipModule,
     MatProgressSpinnerModule,
     HasPrivilegeDirective,
+    TooltipIfTruncatedDirective,
   ],
-  providers: [DockerImageLoadService, DockerImagePullService],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ImageManagerComponent implements OnInit, OnDestroy {
@@ -84,26 +74,19 @@ export class ImageManagerComponent implements OnInit, OnDestroy {
   readonly viewMode = signal<ImageViewMode>('list');
   readonly selectedImage = signal<ImageTableRow | null>(null);
   readonly filterType = signal('all');
+  /** Usage view: string sentinels, never null (mat-select clears null values). */
+  readonly filterUsage = signal<'all' | 'used' | 'unused'>('all');
   readonly sortActive = signal('filename');
   readonly sortDirection = signal<ImageSortDirection>('asc');
   readonly pageIndex = signal(0);
   readonly pageSize = signal(25);
   readonly rows = signal<ImageTableRow[]>([]);
   readonly syncing = signal(false);
+  /** True while the prune preview or the confirmed deletion is in flight. */
+  readonly pruning = signal(false);
 
-  // Docker images live on the compute's Docker daemon, not in the image
-  // directory, but they are merged into the same table as file images so
-  // search, the type filter and bulk selection work across all types.
-  readonly dockerImages = signal<DockerImage[]>([]);
-  /** Registry pull progress, fed by the global `docker.image.pull` stream. */
-  readonly dockerPull = inject(DockerImagePullService);
-  /** Tar upload state; the progress row lives under the toolbar row. */
-  readonly dockerLoad = inject(DockerImageLoadService);
-  private dockerLoadSubscription?: Subscription;
-  private dockerPullSubscription?: Subscription;
-  private dockerDeletedSubscription?: Subscription;
   readonly pageSizeOptions = [5, 10, 25, 50, 100];
-  readonly displayedColumns = ['select', 'filename', 'status', 'image_type', 'image_size', 'created_at', 'actions'];
+  readonly displayedColumns = ['select', 'filename', 'status', 'usage', 'image_type', 'image_size', 'created_at', 'actions'];
   readonly dateTimeFormatShort = 'yyyy-MM-dd HH:mm';
   readonly dateTimeFormatFull = 'yyyy-MM-dd HH:mm:ss';
 
@@ -132,6 +115,14 @@ export class ImageManagerComponent implements OnInit, OnDestroy {
 
     if (type !== 'all') {
       rows = rows.filter((row) => row.image_type === type);
+    }
+
+    const usage = this.filterUsage();
+    if (usage !== 'all') {
+      // Only file-image rows carry usage data; Docker and in-flight upload
+      // rows drop out of the used/unused views (Docker images are never
+      // pruned, so flagging them would only mislead).
+      rows = rows.filter((row) => (usage === 'used' ? this.isImageInUse(row) : this.isImageUnused(row)));
     }
 
     const active = this.sortActive();
@@ -177,8 +168,6 @@ export class ImageManagerComponent implements OnInit, OnDestroy {
   private destroyed = false;
 
   private imageService = inject(ImageManagerService);
-  private dockerService = inject(DockerService);
-  private notificationService = inject(NotificationService);
   private route = inject(ActivatedRoute);
   private controllerService = inject(ControllerService);
   private dialog = inject(MatDialog);
@@ -201,26 +190,12 @@ export class ImageManagerComponent implements OnInit, OnDestroy {
       }
     });
 
-    // Refresh the table when a tar archive finished loading on the compute.
-    this.dockerLoadSubscription = this.dockerLoad.imageLoaded.subscribe(() => this.getDockerImages());
-    // Refresh after a registry pull completes.
-    this.dockerPullSubscription = this.dockerPull.completed.subscribe(() => this.getDockerImages());
-    // Another client (or session) may delete an image; the server announces
-    // it on the global stream so every open Image Manager stays in sync.
-    this.dockerDeletedSubscription = this.notificationService.dockerImageDeletedEmitter.subscribe((notification) => {
-      const computeId = notification?.event?.compute_id;
-      if (!computeId || computeId === 'local') {
-        this.getDockerImages();
-      }
-    });
-
     this.controllerService.get(this.controllerId).then(
       (controller: Controller) => {
         if (this.destroyed) return;
         this.controller = controller;
         if (controller.authToken) {
           this.getImages();
-          this.getDockerImages();
           const pendingJob = this.pendingSyncJob();
           if (pendingJob) this.followSync(this.pollSyncJob(pendingJob));
         }
@@ -239,158 +214,12 @@ export class ImageManagerComponent implements OnInit, OnDestroy {
     this.syncSubscription?.unsubscribe();
     this.uploadEventsSubscription?.unsubscribe();
     this.queryParamsSubscription?.unsubscribe();
-    this.dockerLoadSubscription?.unsubscribe();
-    this.dockerPullSubscription?.unsubscribe();
-    this.dockerDeletedSubscription?.unsubscribe();
     if (this.refreshAfterUploadTimer) {
       clearTimeout(this.refreshAfterUploadTimer);
     }
     if (this.highlightTimer) {
       clearTimeout(this.highlightTimer);
     }
-  }
-
-  /** List the Docker images present on the local compute's Docker daemon. */
-  getDockerImages(): void {
-    if (!this.controller) return;
-    this.dockerService.getImagesForCompute(this.controller, 'local').subscribe({
-      next: (images) => {
-        this.dockerImages.set(images || []);
-        this.refreshTableRows();
-        this.cd.markForCheck();
-      },
-      error: () => {
-        // The image page stays usable when the compute has no Docker support.
-        this.dockerImages.set([]);
-        this.refreshTableRows();
-        this.cd.markForCheck();
-      },
-    });
-  }
-
-  /** Start a tar upload from the toolbar's hidden file input. */
-  /** Collect file, kind and (for a rootfs import) name in the shared upload dialog. */
-  openDockerUploadDialog(): void {
-    if (!this.controller) return;
-    const dialogRef = this.dialog.open<
-      DockerImageUploadDialogComponent,
-      DockerImageUploadDialogData,
-      DockerImageUploadDialogResult
-    >(DockerImageUploadDialogComponent, {
-      panelClass: ['base-dialog-panel', 'dialog-small-panel', 'docker-image-upload-dialog-panel'],
-      autoFocus: 'input',
-      data: {},
-    });
-    dialogRef.afterClosed().subscribe((result) => {
-      if (!result || !this.controller) return;
-      this.dockerLoad.start(this.controller, 'local', result.file, result.uploadType, result.imageName);
-    });
-  }
-
-  /** Ask for an image reference and pull it onto the local compute. */
-  openPullDockerImageDialog(): void {
-    const dialogRef = this.dialog.open(DockerImagePullDialogComponent, {
-      panelClass: ['base-dialog-panel', 'dialog-small-panel', 'docker-image-pull-dialog-panel'],
-      autoFocus: 'input',
-    });
-    dialogRef.afterClosed().subscribe((image: string | undefined) => {
-      const name = image?.trim();
-      if (!name || !this.controller) return;
-      this.dockerPull.start(this.controller, name, 'local');
-    });
-  }
-
-  /** Remove a Docker image from the local daemon, offering force on a 409. */
-  deleteDockerImage(row: ImageTableRow): void {
-    const image = row?.dockerImage;
-    if (!image || !this.controller) return;
-
-    const dialogRef = this.dialog.open(ConfirmationDialogComponent, {
-      panelClass: ['base-confirmation-dialog-panel', 'confirmation-danger-panel', 'dialog-small-panel'],
-      autoFocus: '.cancel-button',
-      data: {
-        title: 'Delete Docker image?',
-        message: `"${image}" will be removed from the local server.`,
-        note: 'Containers using this image are not deleted.',
-        confirmButtonText: 'Delete image',
-        tone: 'danger',
-      },
-    });
-
-    dialogRef.afterClosed().subscribe((result: boolean) => {
-      if (!result) {
-        return;
-      }
-      this.removeDockerImage(image, false);
-    });
-  }
-
-  /**
-   * Delete a Docker image. A 409 carries a structured `code` identifying the
-   * conflict; each code is confirmed at most once, so forcing past template
-   * references can still surface the running-container conflict, but a code
-   * repeating after its confirmation is reported instead of looping.
-   */
-  private removeDockerImage(image: string, force: boolean, confirmedCode?: string): void {
-    this.dockerService.deleteImage(this.controller, 'local', image, force).subscribe({
-      next: () => {
-        if (this.selectedImage()?.dockerImage === image) {
-          this.closeDetails();
-        }
-        this.getDockerImages();
-        this.toasterService.success(`Docker image '${image}' deleted`);
-        this.cd.markForCheck();
-      },
-      error: (err) => {
-        // HttpController rewrites failures to ControllerError; the parsed
-        // response body ({message, code, details}) stays on
-        // `originalError.error`.
-        const body = err?.originalError?.error ?? err?.error;
-        const status = err?.originalError?.status ?? err?.status;
-        const code = body?.code;
-        if (status === 409 && code && code !== confirmedCode) {
-          this.confirmForceRemoveDockerImage(image, code, body, err?.message);
-          return;
-        }
-        const message = err?.message || body?.message || `Failed to delete Docker image '${image}'`;
-        this.toasterService.error(message);
-        this.cd.markForCheck();
-      },
-    });
-  }
-
-  private confirmForceRemoveDockerImage(image: string, code: string, body: any, fallbackMessage?: string): void {
-    const isTemplateConflict = code === 'image_referenced_by_templates';
-    const dialogRef = this.dialog.open(ConfirmationDialogComponent, {
-      panelClass: ['base-confirmation-dialog-panel', 'confirmation-warning-panel', 'dialog-small-panel'],
-      autoFocus: '.cancel-button',
-      data: isTemplateConflict
-        ? {
-            title: 'Image is used by templates',
-            message: `"${image}" is referenced by templates. Nodes created from these templates cannot start once the image is deleted.`,
-            details: body?.details?.referenced_by_templates?.length
-              ? body.details.referenced_by_templates
-              : undefined,
-            note: 'Deleting the image does not delete the templates.',
-            confirmButtonText: 'Delete anyway',
-            tone: 'warning',
-          }
-        : {
-            title: 'Image is in use',
-            // compute_conflict messages are already human readable (node + project).
-            message: body?.message || fallbackMessage || `"${image}" is still in use.`,
-            note: 'Force removal may break the node that uses this image.',
-            confirmButtonText: 'Force remove',
-            tone: 'warning',
-          },
-    });
-
-    dialogRef.afterClosed().subscribe((result: boolean) => {
-      if (!result) {
-        return;
-      }
-      this.removeDockerImage(image, true, code);
-    });
   }
 
   getImages(): void {
@@ -513,6 +342,53 @@ export class ImageManagerComponent implements OnInit, OnDestroy {
     this.resetPage();
   }
 
+  onUsageFilterChange(value: string): void {
+    this.filterUsage.set(value as 'all' | 'used' | 'unused');
+    this.unChecked();
+    this.resetPage();
+  }
+
+  /**
+   * Usage fields exist only on servers that report them (3.1+). Absent fields
+   * mean usage is unknown: such rows must never look prunable, so they match
+   * neither the "in use" badge nor the "unused" filter.
+   */
+  hasUsageData(row: ImageTableRow): boolean {
+    return row.rowType === 'image' && (row.templates_count != null || row.used_by_projects != null);
+  }
+
+  isImageInUse(row: ImageTableRow): boolean {
+    return this.hasUsageData(row) && ((row.templates_count || 0) > 0 || row.used_by_projects === true);
+  }
+
+  isImageUnused(row: ImageTableRow): boolean {
+    return this.hasUsageData(row) && !(row.templates_count || 0) && row.used_by_projects !== true;
+  }
+
+  /** One-line usage summary for the row tooltip and the details panel. */
+  usageSummary(row: ImageTableRow): string {
+    const templates = row.templates_count || 0;
+    if (!templates && row.used_by_projects !== true) {
+      return 'Not used by any template or project';
+    }
+    const parts = [`Used by ${templates} ${templates === 1 ? 'template' : 'templates'}`];
+    if (row.used_by_projects) {
+      parts.push('referenced by projects');
+    }
+    return parts.join(' · ');
+  }
+
+  /** Short cell/card label; "—" when the server does not report usage. */
+  usageLabel(row: ImageTableRow): string {
+    if (this.isImageInUse(row)) {
+      return 'In use';
+    }
+    if (this.isImageUnused(row)) {
+      return 'Unused';
+    }
+    return '—';
+  }
+
   onSortByChange(value: string): void {
     this.sortActive.set(value);
     if (!this.sortDirection()) {
@@ -547,13 +423,9 @@ export class ImageManagerComponent implements OnInit, OnDestroy {
     return row?.rowType === 'image';
   }
 
-  isDockerRow(row: ImageTableRow): boolean {
-    return row?.rowType === 'docker';
-  }
-
-  /** Checkbox-selectable rows: file images and Docker images (not uploads). */
+  /** Checkbox-selectable rows: catalog file images (not in-flight uploads). */
   isSelectableRow(row: ImageTableRow): boolean {
-    return row?.rowType === 'image' || row?.rowType === 'docker';
+    return row?.rowType === 'image';
   }
 
   hasUploadState(row: ImageTableRow): boolean {
@@ -561,8 +433,8 @@ export class ImageManagerComponent implements OnInit, OnDestroy {
   }
 
   formatImageSize(row: ImageTableRow): string {
-    // Pre-3.1 computes do not report Docker image sizes, so "unknown" must not
-    // be rendered as a real 0 MB.
+    // In-flight uploads may not know their size yet, so "unknown" must not be
+    // rendered as a real 0 MB.
     if (row.image_size == null) {
       return '—';
     }
@@ -575,7 +447,6 @@ export class ImageManagerComponent implements OnInit, OnDestroy {
 
   imageTypeIcon(row: ImageTableRow): string {
     const type = (row.image_type || '').toLowerCase();
-    if (type.includes('docker')) return 'deployed_code';
     if (type.includes('qemu') || type.includes('disk')) return 'hard_drive';
     if (type.includes('iou') || type.includes('ios')) return 'router';
     return 'memory';
@@ -583,7 +454,7 @@ export class ImageManagerComponent implements OnInit, OnDestroy {
 
   imageTypeBadgeClass(row: ImageTableRow): string {
     const type = (row.image_type || '').toLowerCase();
-    return ['qemu', 'docker', 'iou', 'ios'].includes(type) ? `image-manager__type-badge--${type}` : '';
+    return ['qemu', 'iou', 'ios'].includes(type) ? `image-manager__type-badge--${type}` : '';
   }
 
   imageStatusLabel(row: ImageTableRow): string {
@@ -667,16 +538,11 @@ export class ImageManagerComponent implements OnInit, OnDestroy {
   trackByRow(index: number, row: ImageTableRow): string {
     // MatTable calls the trackBy function detached from the component, so this
     // method must not rely on `this`. Inline the row key here.
-    return (
-      row?.tempId ||
-      row?.path ||
-      (row?.dockerImage ? `docker:${row.dockerImage}` : '') ||
-      `${row?.filename}-${index}`
-    );
+    return row?.tempId || row?.path || `${row?.filename}-${index}`;
   }
 
   private rowKey(row: ImageTableRow): string {
-    return row.tempId || row.path || (row.dockerImage ? `docker:${row.dockerImage}` : '');
+    return row.tempId || row.path || '';
   }
 
   isAllSelected(): boolean {
@@ -756,40 +622,122 @@ export class ImageManagerComponent implements OnInit, OnDestroy {
     });
   }
 
+  /**
+   * Pruning is a two-step, confirmation-gated API: the preview returns the
+   * exact candidate list plus a single-use token, and the deletion requires
+   * that token. The list is only shown to the user — never deleted blind.
+   */
   pruneImages(): void {
+    if (this.pruning() || !this.controller) {
+      return;
+    }
+    this.startPrune();
+  }
+
+  private startPrune(): void {
+    this.pruning.set(true);
+    this.cd.markForCheck();
+    this.imageService.previewPrune(this.controller).subscribe({
+      next: (preview) => {
+        if (!preview?.images?.length) {
+          this.pruning.set(false);
+          this.cd.markForCheck();
+          this.toasterService.info('No unused images to prune');
+          return;
+        }
+        // The flag stays true while the confirmation dialog and the deletion
+        // are in flight, so the button cannot start a second prune.
+        this.confirmPrune(preview);
+      },
+      error: (err) => {
+        this.pruning.set(false);
+        const status = err?.originalError?.status ?? err?.status;
+        if (status === 404) {
+          this.toasterService.error('Image pruning is not supported by this server version');
+        } else {
+          this.toasterService.error(err?.message || 'Failed to list the images to prune');
+        }
+        this.cd.markForCheck();
+      },
+    });
+  }
+
+  private confirmPrune(preview: ImagePrunePreview): void {
+    const totalBytes = preview.images.reduce((sum, image) => sum + (Number(image.image_size) || 0), 0);
     const dialogRef = this.dialog.open(ConfirmationDialogComponent, {
       panelClass: ['base-confirmation-dialog-panel', 'confirmation-danger-panel', 'dialog-small-panel'],
-      autoFocus: '.cancel-button',
+      autoFocus: '.type-to-confirm-input',
       data: {
         title: 'Prune unused images?',
         message:
-          'All image files that are not used by a template will be permanently deleted. ' +
+          `${preview.images.length} unused ${preview.images.length === 1 ? 'image' : 'images'} ` +
+          `(total ${this.formatBytes(totalBytes)}) will be permanently deleted. ` +
+          'Only files that are not used by a template or referenced by a project are listed. ' +
           'Docker images are not affected, because they are managed separately by the Docker daemon.',
-        note: 'This action cannot be undone.',
+        details: preview.images.map((image) => `${image.filename} — ${this.formatBytes(image.image_size)}`),
+        // Typing the count proves the dialog was actually read; the expected
+        // number is visible in the message and as the input placeholder.
+        typeToConfirm: { value: String(preview.images.length), label: 'Type the number of images to confirm' },
+        note: 'The list is valid for five minutes. If it changes or expires, you are asked to confirm a fresh list.',
         confirmButtonText: 'Prune images',
         tone: 'danger',
       },
     });
 
-    dialogRef.afterClosed().subscribe((result: boolean) => {
-      if (result) {
-        this.imageService.pruneImages(this.controller).subscribe({
-          next: () => {
-            this.getImages();
-            this.unChecked();
-            this.toasterService.success('Images pruned');
-            this.cd.markForCheck();
-          },
-          error: (err) => {
-            const message = err.error?.message || err.message || 'Failed to prune images';
-            this.toasterService.error(message);
-            this.getImages();
-            this.unChecked();
-            this.cd.markForCheck();
-          },
-        });
+    dialogRef.afterClosed().subscribe((confirmed: boolean) => {
+      if (!confirmed) {
+        this.pruning.set(false);
+        this.cd.markForCheck();
+        return;
       }
+      this.imageService.pruneImages(this.controller, preview.prune_token).subscribe({
+        next: (result: ImagePruneResult) => {
+          this.pruning.set(false);
+          this.getImages();
+          this.unChecked();
+          const deleted = result?.deleted?.length || 0;
+          const message = `${deleted} ${deleted === 1 ? 'image' : 'images'} pruned, ${this.formatBytes(result?.bytes_freed)} freed`;
+          if (result?.skipped?.length) {
+            const skipped = result.skipped.length;
+            this.toasterService.warning(
+              `${message}. ${skipped} ${skipped === 1 ? 'image was' : 'images were'} skipped because ` +
+                'they are used again since the preview.'
+            );
+          } else {
+            this.toasterService.success(message);
+          }
+          this.cd.markForCheck();
+        },
+        error: (err) => {
+          const status = err?.originalError?.status ?? err?.status;
+          if (status === 409) {
+            // The token expired, was already used, or the candidate list
+            // changed. Start over with a fresh preview and confirmation.
+            this.toasterService.warning('The list of images to prune changed or expired. Please confirm again.');
+            this.startPrune();
+            return;
+          }
+          this.pruning.set(false);
+          const message = err?.message || 'Failed to prune images';
+          this.toasterService.error(message);
+          this.getImages();
+          this.unChecked();
+          this.cd.markForCheck();
+        },
+      });
     });
+  }
+
+  /** Human-readable size for prune totals; consistent with formatImageSize. */
+  private formatBytes(bytes: number): string {
+    const size = Number(bytes || 0);
+    if (!size) {
+      return '0 MB';
+    }
+    if (size >= 1_000_000_000) {
+      return `${(size / 1_000_000_000).toFixed(2)} GB`;
+    }
+    return `${(size / 1_000_000).toFixed(2)} MB`;
   }
 
   addImageDialog(): void {
@@ -849,8 +797,6 @@ export class ImageManagerComponent implements OnInit, OnDestroy {
     dialogRef.afterClosed().subscribe((allFilesDeleted: boolean) => {
       this.unChecked();
       this.getImages();
-      // Selected rows may include Docker images, which live on the daemon.
-      this.getDockerImages();
       if (allFilesDeleted) {
         this.toasterService.success('All files deleted');
       }
@@ -933,21 +879,9 @@ export class ImageManagerComponent implements OnInit, OnDestroy {
       ...image,
       rowType: 'image' as const,
     }));
-    // Docker images are not files on disk, but they belong in the same table so
-    // search, the type filter and sorting work across every image type.
-    const dockerRows: ImageTableRow[] = this.dockerImages().map((image) => ({
-      rowType: 'docker' as const,
-      filename: image.image,
-      image_type: 'docker',
-      image_size: image.size,
-      created_at: image.created != null ? new Date(Number(image.created) * 1000).toISOString() : undefined,
-      availability: 'available',
-      dockerImage: image.image,
-      dockerId: image.id,
-    }));
     const uploadingRows = Array.from(this.uploadRows.values());
-    const rows = [...uploadingRows, ...persistedRows, ...dockerRows];
-    this.removeInvalidSelections([...persistedRows, ...dockerRows]);
+    const rows = [...uploadingRows, ...persistedRows];
+    this.removeInvalidSelections(persistedRows);
     this.rows.set(rows);
 
     const selected = this.selectedImage();
@@ -1033,8 +967,6 @@ export class ImageManagerComponent implements OnInit, OnDestroy {
   /** Whether this row is the one currently shown in the details panel. */
   isDetailsRow(row: ImageTableRow): boolean {
     const selected = this.selectedImage();
-    // Docker rows have no path, so comparing paths would match every docker
-    // row at once (`undefined === undefined`); compare unified row keys.
     return !!selected && this.rowKey(selected) === this.rowKey(row);
   }
 

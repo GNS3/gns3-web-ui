@@ -38,4 +38,14 @@ export class DockerImage {
   size?: number;
   /** Created time as a unix timestamp (seconds). Absent when the compute predates 3.1. */
   created?: number | string;
+  /**
+   * Docker templates referencing this image, matched through the canonical
+   * image name (3.1+, computed at read time).
+   */
+  templates_count?: number;
+  /**
+   * Containers on this compute (running or stopped) created from this image
+   * (3.1+, computed at read time).
+   */
+  containers_count?: number;
 }

@@ -2,7 +2,14 @@ import { Injectable } from '@angular/core';
 import { Controller } from '@models/controller';
 import { HttpController } from './http-controller.service';
 import { Observable } from 'rxjs';
-import { Image, ImageSyncJob, ImageCompatibility, ImageCompatibilityCatalog } from '@models/images';
+import {
+  Image,
+  ImageSyncJob,
+  ImageCompatibility,
+  ImageCompatibilityCatalog,
+  ImagePrunePreview,
+  ImagePruneResult,
+} from '@models/images';
 import { environment } from 'environments/environment';
 
 @Injectable({
@@ -56,8 +63,23 @@ export class ImageManagerService {
     return this.httpController.delete<Image[]>(controller, `/images/${this.encodePath(image_path)}`) as Observable<Image[]>;
   }
 
-  pruneImages(controller: Controller) {
-    return this.httpController.delete(controller, '/images/prune');
+  /**
+   * Step 1 of the two-step prune: mint the candidate list and the single-use
+   * token that bound to it. Required before any deletion can happen.
+   */
+  previewPrune(controller: Controller): Observable<ImagePrunePreview> {
+    return this.httpController.post<ImagePrunePreview>(controller, '/images/prune/preview', {});
+  }
+
+  /**
+   * Step 2: execute the prune with the token from `previewPrune`. A 409 means
+   * the token expired, was already used or the candidate list changed; the
+   * caller must preview again.
+   */
+  pruneImages(controller: Controller, pruneToken: string): Observable<ImagePruneResult> {
+    return this.httpController.delete<ImagePruneResult>(controller, '/images/prune', undefined, {
+      prune_token: pruneToken,
+    });
   }
 
   installImages(controller: Controller) {
