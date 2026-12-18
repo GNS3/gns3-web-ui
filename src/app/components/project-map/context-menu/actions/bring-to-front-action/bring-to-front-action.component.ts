@@ -34,16 +34,28 @@ export class BringToFrontActionComponent {
     const operationCount = this.nodes().length + this.drawings().length;
     if (operationCount === 0) return;
 
-    let maxZValueForNodes = Math.max(...this.nodes().map((n) => n.z));
-    let maxZValueForDrawings = Math.max(...this.drawings().map((n) => n.z));
-    let maxZValue = Math.max(maxZValueForNodes, maxZValueForDrawings);
-    if (maxZValue < 100) maxZValue++;
+    // Nodes and drawings share layers, so compare against everything in the project.
+    const selected = new Set<string>([
+      ...this.nodes().map((n) => n.node_id),
+      ...this.drawings().map((d) => d.drawing_id),
+    ]);
+    const others = [
+      ...this.nodesDataSource.getItems().filter((n) => !selected.has(n.node_id)),
+      ...this.drawingsDataSource.getItems().filter((d) => !selected.has(d.drawing_id)),
+    ];
+    const lowestSelectedZ = Math.min(...this.nodes().map((n) => n.z), ...this.drawings().map((d) => d.z));
+    const topZ = Math.max(...others.map((o) => o.z), ...this.nodes().map((n) => n.z), ...this.drawings().map((d) => d.z));
+    const alreadyOnTop = others.every((o) => o.z < lowestSelectedZ);
+    if (alreadyOnTop) return;
+
+    // Keep the order among the selected items.
+    const newZ = (z: number) => topZ + 1 + (z - lowestSelectedZ);
     const completion = createActionCompletion(operationCount, (count) => {
       if (count > 0) this.toasterService.success('Selection brought to front.', { showToast: false });
     });
 
     this.nodes().forEach((node) => {
-      node.z = maxZValue;
+      node.z = newZ(node.z);
       this.nodesDataSource.update(node);
 
       this.nodeService.update(this.controller(), node).subscribe({
@@ -61,7 +73,7 @@ export class BringToFrontActionComponent {
     });
 
     this.drawings().forEach((drawing) => {
-      drawing.z = maxZValue;
+      drawing.z = newZ(drawing.z);
       this.drawingsDataSource.update(drawing);
 
       this.drawingService.update(this.controller(), drawing).subscribe({
