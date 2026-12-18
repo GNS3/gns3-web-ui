@@ -224,6 +224,13 @@ export class ContextMenuComponent implements OnInit {
     return nodeType === 'cloud' || nodeType === 'ethernet_switch' || nodeType === 'ethernet_hub' || nodeType === 'nat';
   }
 
+  /** Whether the console actions are offered: only the Ethernet switch has a console among the cloud-like nodes, and only a telnet one. */
+  offersConsole(node: Node): boolean {
+    return (
+      !this.isCloudLikeNode(node.node_type) || (node.node_type === 'ethernet_switch' && node.console_type === 'telnet')
+    );
+  }
+
   /** The project is a frozen distributed template: edits are refused server-side. */
   canIsolate(node: Node): boolean {
     return this.attachedLinks(node).some((link) => !link.suspend);
