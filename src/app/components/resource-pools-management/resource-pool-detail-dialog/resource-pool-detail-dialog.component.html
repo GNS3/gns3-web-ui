@@ -1,0 +1,126 @@
+<h2 mat-dialog-title>Resource pool {{ pool().name }}</h2>
+
+<mat-dialog-content>
+  <div class="resource-pool-detail-dialog__content">
+    <!-- Details Section -->
+    <section class="resource-pool-detail-dialog__section">
+      <h3 class="resource-pool-detail-dialog__section-title">Details</h3>
+
+      <!-- Editable Info Card -->
+      <mat-card class="resource-pool-detail-dialog__card">
+        <mat-card-content>
+          <form [formGroup]="editPoolForm" class="resource-pool-detail-dialog__form">
+            <mat-form-field appearance="outline" class="resource-pool-detail-dialog__field">
+              <mat-label>Resource pool name</mat-label>
+              <input matInput type="text" formControlName="poolname" />
+            </mat-form-field>
+          </form>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Read-only Info Card -->
+      <mat-card class="resource-pool-detail-dialog__card resource-pool-detail-dialog__card--muted">
+        <mat-card-header>
+          <mat-card-title>Resource Pool Information</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="resource-pool-detail-dialog__info-grid">
+            <div class="resource-pool-detail-dialog__info-item">
+              <span class="resource-pool-detail-dialog__info-label">Creation date</span>
+              <span class="resource-pool-detail-dialog__info-value">{{
+                pool().created_at ? (pool().created_at + 'Z' | date : 'medium') : '—'
+              }}</span>
+            </div>
+            <div class="resource-pool-detail-dialog__info-item">
+              <span class="resource-pool-detail-dialog__info-label">Last update</span>
+              <span class="resource-pool-detail-dialog__info-value">{{
+                pool().updated_at ? (pool().updated_at + 'Z' | date : 'medium') : '—'
+              }}</span>
+            </div>
+            <div class="resource-pool-detail-dialog__info-item resource-pool-detail-dialog__info-item--full">
+              <span class="resource-pool-detail-dialog__info-label">UUID</span>
+              <span class="resource-pool-detail-dialog__info-value resource-pool-detail-dialog__info-value--mono">{{
+                pool().resource_pool_id
+              }}</span>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </section>
+
+    <!-- Resources Section -->
+    <section class="resource-pool-detail-dialog__section">
+      <h3 class="resource-pool-detail-dialog__section-title">Resources</h3>
+
+      <mat-card class="resource-pool-detail-dialog__card">
+        <mat-card-content>
+          <div class="resource-pool-detail-dialog__add-form">
+            <mat-form-field class="resource-pool-detail-dialog__add-input" appearance="outline">
+              <mat-label>Add project to resource pool</mat-label>
+              <input
+                matInput
+                type="text"
+                placeholder="Search project…"
+                [formControl]="addResourceFormControl"
+                [matAutocomplete]="auto"
+              />
+              <mat-autocomplete autoActiveFirstOption #auto="matAutocomplete">
+                @for (option of addResourceFilteredOptions | async; track option) {
+                <mat-option [value]="option">
+                  {{ option }}
+                </mat-option>
+                }
+              </mat-autocomplete>
+            </mat-form-field>
+            <button
+              class="resource-pool-detail-dialog__add-button"
+              mat-icon-button
+              color="primary"
+              type="button"
+              (click)="addResource()"
+              matTooltip="Add project"
+              *appHasPrivilege="'Pool.Modify'"
+            >
+              <mat-icon>add</mat-icon>
+            </button>
+          </div>
+
+          <div class="resource-pool-detail-dialog__list">
+            @for (resource of pool().resources; track resource.name) {
+            <div class="resource-pool-detail-dialog__item">
+              <span class="resource-pool-detail-dialog__item-name">{{ resource.name }}</span>
+              <button
+                mat-icon-button
+                class="destructive-icon-button"
+                type="button"
+                (click)="deleteResource(resource)"
+                matTooltip="Delete resource"
+                *appHasPrivilege="'Pool.Modify'"
+              >
+                <mat-icon>delete</mat-icon>
+              </button>
+            </div>
+            } @empty {
+            <p class="resource-pool-detail-dialog__empty-message">No resources in this pool</p>
+            }
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </section>
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions>
+  <button mat-button type="button" (click)="onClose()">Cancel</button>
+  <!-- Pool writes (PUT/DELETE /pools/{id}[...]) = Pool.Modify; the dialog itself stays readable with Pool.Audit. -->
+  <button
+    mat-raised-button
+    color="primary"
+    type="button"
+    (click)="onUpdate()"
+    [disabled]="!editPoolForm.get('poolname')?.value"
+    *appHasPrivilege="'Pool.Modify'"
+  >
+    Save changes
+  </button>
+</mat-dialog-actions>

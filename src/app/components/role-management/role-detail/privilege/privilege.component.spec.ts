@@ -58,6 +58,18 @@ describe('PrivilegeComponent', () => {
       expect(component.collapsed).toBe(false);
     });
 
+    it('should collapse again when the toggle button is clicked on an expanded section', () => {
+      const click = () => {
+        fixture.nativeElement.querySelector('.privileges__actions button').click();
+        fixture.detectChanges();
+      };
+      click();
+      expect(component.collapsed).toBe(false);
+
+      click();
+      expect(component.collapsed).toBe(true);
+    });
+
     it('should collapse when toggleCollapsed is called twice', () => {
       component.toggleCollapsed();
       component.toggleCollapsed();

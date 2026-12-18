@@ -1,0 +1,82 @@
+<h2 mat-dialog-title>Role {{ ($role | async)?.name }}</h2>
+
+<mat-dialog-content>
+  <div class="role-detail-dialog__content">
+    <!-- Details Section -->
+    <section class="role-detail-dialog__section">
+      <h3 class="role-detail-dialog__section-title">Details</h3>
+
+      <!-- Editable Info Card -->
+      <mat-card class="role-detail-dialog__card">
+        <mat-card-content>
+          <form [formGroup]="editRoleForm" class="role-detail-dialog__form">
+            <mat-form-field appearance="outline" class="role-detail-dialog__field">
+              <mat-label>Role name</mat-label>
+              <input matInput type="text" formControlName="rolename" [readonly]="($role | async)?.is_builtin" />
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="role-detail-dialog__field">
+              <mat-label>Description</mat-label>
+              <input matInput type="text" formControlName="description" [readonly]="($role | async)?.is_builtin" />
+            </mat-form-field>
+          </form>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Read-only Info Card -->
+      <mat-card class="role-detail-dialog__card role-detail-dialog__card--muted">
+        <mat-card-header>
+          <mat-card-title>Role Information</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="role-detail-dialog__info-grid">
+            <div class="role-detail-dialog__info-item">
+              <span class="role-detail-dialog__info-label">Creation date</span>
+              <span class="role-detail-dialog__info-value">{{ ($role | async)?.created_at }}</span>
+            </div>
+            <div class="role-detail-dialog__info-item">
+              <span class="role-detail-dialog__info-label">Last update</span>
+              <span class="role-detail-dialog__info-value">{{ ($role | async)?.updated_at }}</span>
+            </div>
+            <div class="role-detail-dialog__info-item role-detail-dialog__info-item--full">
+              <span class="role-detail-dialog__info-label">UUID</span>
+              <span class="role-detail-dialog__info-value role-detail-dialog__info-value--mono">{{
+                ($role | async)?.role_id
+              }}</span>
+            </div>
+            <div class="role-detail-dialog__info-item">
+              <span class="role-detail-dialog__info-label">Built-in</span>
+              <span class="role-detail-dialog__info-value">{{ ($role | async)?.is_builtin ? 'YES' : 'NO' }}</span>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </section>
+
+    <!-- Privileges Section -->
+    <section class="role-detail-dialog__section">
+      <app-privilege
+        [disable]="($role | async)?.is_builtin || !canEditRole"
+        [ownedPrivilege]="$ownedPrivilegesId | async"
+        [privileges]="privileges | async"
+        (update)="onPrivilegesUpdate($event)"
+      ></app-privilege>
+    </section>
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions>
+  <button mat-button type="button" (click)="onClose()">Cancel</button>
+  <!-- Role writes (PUT /access/roles/{id} and its privileges) = Role.Modify; the dialog itself stays readable
+       with Role.Audit. Built-in roles cannot be changed. -->
+  <button
+    mat-raised-button
+    color="primary"
+    type="button"
+    (click)="onUpdate()"
+    [disabled]="!editRoleForm.valid || ($role | async)?.is_builtin"
+    *appHasPrivilege="'Role.Modify'"
+  >
+    Save changes
+  </button>
+</mat-dialog-actions>

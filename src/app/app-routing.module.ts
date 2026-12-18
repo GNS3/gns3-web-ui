@@ -43,13 +43,9 @@ import { ImageManagerComponent } from '@components/image-manager/image-manager.c
 import { ManagementComponent } from '@components/management/management.component';
 import { GroupManagementComponent } from '@components/group-management/group-management.component';
 import { RoleManagementComponent } from '@components/role-management/role-management.component';
-import { RoleDetailComponent } from '@components/role-management/role-detail/role-detail.component';
-import { RoleDetailResolver } from '@resolvers/role-detail.resolver';
 import { AclManagementComponent } from '@components/acl-management/acl-management.component';
 import { DirectoryManagementComponent } from '@components/directory-management/directory-management.component';
 import { ResourcePoolsManagementComponent } from '@components/resource-pools-management/resource-pools-management.component';
-import { ResourcePoolDetailsComponent } from '@components/resource-pool-details/resource-pool-details.component';
-import { ResourcePoolsResolver } from '@resolvers/resource-pools.resolver';
 
 const routes: Routes = [
   // Routes without DefaultLayout (clean pages)
@@ -107,16 +103,6 @@ const routes: Routes = [
         canActivate: [LoginGuard, PrivilegeGuard],
         canDeactivate: [(component: ServerSettingsComponent) => component.canDeactivate()],
         data: { privileges: ['Server.Audit'] },
-      },
-      {
-        path: 'controller/:controller_id/management/pools/:pool_id',
-        component: ResourcePoolDetailsComponent,
-        canActivate: [LoginGuard, PrivilegeGuard],
-        data: { privileges: ['Pool.Audit'] },
-        resolve: {
-          pool: ResourcePoolsResolver,
-          controller: ControllerResolve,
-        },
       },
       {
         path: 'controller/:controller_id/systemstatus',
@@ -314,16 +300,6 @@ const routes: Routes = [
         path: 'controller/:controller_id/management/ACL',
         redirectTo: 'controller/:controller_id/management/acl',
         pathMatch: 'full',
-      },
-      {
-        path: 'controller/:controller_id/management/roles/:role_id',
-        component: RoleDetailComponent,
-        canActivate: [LoginGuard, PrivilegeGuard],
-        data: { privileges: ['Role.Audit'] },
-        resolve: {
-          role: RoleDetailResolver,
-          controller: ControllerResolve,
-        },
       },
     ],
   },

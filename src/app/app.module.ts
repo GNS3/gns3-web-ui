@@ -238,7 +238,6 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 import { RoleManagementComponent } from '@components/role-management/role-management.component';
 import { RoleFilterPipe } from '@components/role-management/role-filter.pipe';
 import { AddRoleDialogComponent } from '@components/role-management/add-role-dialog/add-role-dialog.component';
-import { RoleDetailComponent } from '@components/role-management/role-detail/role-detail.component';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { MarkdownModule } from 'ngx-markdown';
@@ -263,7 +262,6 @@ import { GroupPrivilegesPipe } from '@components/role-management/role-detail/pri
 import { ResourcePoolsManagementComponent } from '@components/resource-pools-management/resource-pools-management.component';
 import { AddResourcePoolDialogComponent } from '@components/resource-pools-management/add-resource-pool-dialog/add-resource-pool-dialog.component';
 import { ResourcePoolsFilterPipe } from '@components/resource-pools-management/resource-pools-filter.pipe';
-import { ResourcePoolDetailsComponent } from '@components/resource-pool-details/resource-pool-details.component';
 import { AiProfileTabComponent } from '@components/user-management/user-detail/ai-profile-tab/ai-profile-tab.component';
 import { AiProfileDialogComponent } from '@components/user-management/user-detail/ai-profile-tab/ai-profile-dialog/ai-profile-dialog.component';
 import { GroupAiProfileTabComponent } from '@components/group-details/group-ai-profile-tab/group-ai-profile-tab.component';
@@ -299,11 +297,9 @@ import { GlobalUploadIndicatorComponent } from '@components/global-upload-indica
     // GroupDetailsComponent,
     // UserDetailComponent,
     // RoleManagementComponent,
-    // RoleDetailComponent,
     // ImageManagerComponent,
     // ExportPortableProjectComponent,
     // AclManagementComponent,
-    // ResourcePoolDetailsComponent,
     // AiProfileTabComponent,
     // AiProfileDialogComponent,
     // GroupAiProfileTabComponent,
@@ -322,7 +318,6 @@ import { GlobalUploadIndicatorComponent } from '@components/global-upload-indica
     TemplateComponent,
     ContextMenuComponent,
     ResourcePoolsManagementComponent,
-    ResourcePoolDetailsComponent,
     LinkStyleEditorDialogComponent,
     EditLinkStyleActionComponent,
     EditStyleActionComponent,
@@ -463,7 +458,6 @@ import { GlobalUploadIndicatorComponent } from '@components/global-upload-indica
     AddGroupDialogComponent,
     AddUserDialogComponent,
     AddRoleDialogComponent,
-    RoleDetailComponent,
     DeleteAllImageFilesDialogComponent,
     AddUserToGroupDialogComponent,
     AddAceDialogComponent,
