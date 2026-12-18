@@ -23,7 +23,6 @@ import { ProgressDialogComponent } from './common/progress-dialog/progress-dialo
 import { ProgressDialogService } from './common/progress-dialog/progress-dialog.service';
 import { ProgressComponent } from './common/progress/progress.component';
 import { ProgressService } from './common/progress/progress.service';
-import { AdbutlerComponent } from '@components/adbutler/adbutler.component';
 import { BundledControllerFinderComponent } from '@components/bundled-controller-finder/bundled-controller-finder.component';
 import { DirectLinkComponent } from '@components/direct-link/direct-link.component';
 import { DrawingAddedComponent } from '@components/drawings-listeners/drawing-added/drawing-added.component';
@@ -36,8 +35,6 @@ import { NodeLabelDraggedComponent } from '@components/drawings-listeners/node-l
 import { TextAddedComponent } from '@components/drawings-listeners/text-added/text-added.component';
 import { TextEditedComponent } from '@components/drawings-listeners/text-edited/text-edited.component';
 import { HelpComponent } from '@components/help/help.component';
-import { InstallSoftwareComponent } from '@components/installed-software/install-software/install-software.component';
-import { InstalledSoftwareComponent } from '@components/installed-software/installed-software.component';
 import { PageNotFoundComponent } from '@components/page-not-found/page-not-found.component';
 import { CloudNodesAddTemplateComponent } from '@components/preferences/built-in/cloud-nodes/cloud-nodes-add-template/cloud-nodes-add-template.component';
 import { CloudNodesTemplateDetailsComponent } from '@components/preferences/built-in/cloud-nodes/cloud-nodes-template-details/cloud-nodes-template-details.component';
@@ -158,7 +155,6 @@ import { ProjectsComponent } from '@components/projects/projects.component';
 import { SaveProjectDialogComponent } from '@components/projects/save-project-dialog/save-project-dialog.component';
 import { AddControllerDialogComponent } from '@components/controllers/add-controller-dialog/add-controller-dialog.component';
 import { ControllersComponent } from '@components/controllers/controllers.component';
-import { ConsoleComponent } from '@components/settings/console/console.component';
 import { SettingsComponent } from '@components/settings/settings.component';
 import { CreateSnapshotDialogComponent } from '@components/snapshots/create-snapshot-dialog/create-snapshot-dialog.component';
 import { SnapshotMenuItemComponent } from '@components/snapshots/snapshot-menu-item/snapshot-menu-item.component';
@@ -182,11 +178,9 @@ import { ComputeService } from '@services/compute.service';
 import { DockerConfigurationService } from '@services/docker-configuration.service';
 import { DockerService } from '@services/docker.service';
 import { DrawingService } from '@services/drawing.service';
-import { ExternalSoftwareDefinitionService } from '@services/external-software-definition.service';
 import { GoogleAnalyticsService } from '@services/google-analytics.service';
 import { HttpController, ControllerErrorHandler } from '@services/http-controller.service';
 import { InfoService } from '@services/info.service';
-import { InstalledSoftwareService } from '@services/installed-software.service';
 import { IosConfigurationService } from '@services/ios-configuration.service';
 import { IosService } from '@services/ios.service';
 import { IouConfigurationService } from '@services/iou-configuration.service';
@@ -286,8 +280,6 @@ import { GlobalUploadIndicatorComponent } from '@components/global-upload-indica
     // EditLinkStyleActionComponent,
     // EditTextActionComponent,
     // DrawLinkToolComponent,
-    // InstalledSoftwareComponent,
-    // InstallSoftwareComponent,
     // StyleEditorDialogComponent,
     // TextEditorDialogComponent,
     // PacketFiltersDialogComponent,
@@ -354,8 +346,6 @@ import { GlobalUploadIndicatorComponent } from '@components/global-upload-indica
     ImageManagerComponent,
     ProjectsComponent,
     ExportPortableProjectComponent,
-    InstalledSoftwareComponent,
-    InstallSoftwareComponent,
     DrawLinkToolComponent,
     StartCaptureDialogComponent,
     QemuImageCreatorComponent,
@@ -372,7 +362,6 @@ import { GlobalUploadIndicatorComponent } from '@components/global-upload-indica
     ProgressComponent,
     PrivilegeComponent,
     SystemStatusComponent,
-    ConsoleComponent,
     DrawingAddedComponent,
     DrawingDraggedComponent,
     DrawingResizedComponent,
@@ -432,7 +421,6 @@ import { GlobalUploadIndicatorComponent } from '@components/global-upload-indica
     CreateSnapshotDialogComponent,
     ApplianceInfoDialogComponent,
     BundledControllerFinderComponent,
-    AdbutlerComponent,
     HelpComponent,
     HelpDialogComponent,
     ConfirmationDeleteAllProjectsComponent,
@@ -554,8 +542,6 @@ import { GlobalUploadIndicatorComponent } from '@components/global-upload-indica
     TemplateMocksService,
     BuiltInTemplatesService,
     IosService,
-    InstalledSoftwareService,
-    ExternalSoftwareDefinitionService,
     PlatformService,
     IosConfigurationService,
     QemuConfigurationService,

@@ -4,7 +4,6 @@ import { BundledControllerFinderComponent } from '@components/bundled-controller
 import { ComputesComponent } from '@components/computes/computes.component';
 import { DirectLinkComponent } from '@components/direct-link/direct-link.component';
 import { HelpComponent } from '@components/help/help.component';
-import { InstalledSoftwareComponent } from '@components/installed-software/installed-software.component';
 import { LoginComponent } from '@components/login/login.component';
 import { PageNotFoundComponent } from '@components/page-not-found/page-not-found.component';
 import { CloudNodesAddTemplateComponent } from '@components/preferences/built-in/cloud-nodes/cloud-nodes-add-template/cloud-nodes-add-template.component';
@@ -29,7 +28,6 @@ import { ProjectMapComponent } from '@components/project-map/project-map.compone
 import { ProjectsComponent } from '@components/projects/projects.component';
 import { DiscardedProjectsComponent } from '@components/projects/discarded-projects/discarded-projects.component';
 import { ControllersComponent } from '@components/controllers/controllers.component';
-import { ConsoleComponent } from '@components/settings/console/console.component';
 import { SettingsComponent } from '@components/settings/settings.component';
 import { ServerSettingsComponent } from '@components/server-settings/server-settings.component';
 import { SystemStatusComponent } from '@components/system-status/system-status.component';
@@ -103,7 +101,6 @@ const routes: Routes = [
         component: SettingsComponent,
         canDeactivate: [(component: SettingsComponent) => component.canDeactivate()],
       },
-      { path: 'controller/:controller_id/settings/console', component: ConsoleComponent },
       {
         path: 'controller/:controller_id/server-settings',
         component: ServerSettingsComponent,
@@ -121,7 +118,6 @@ const routes: Routes = [
           controller: ControllerResolve,
         },
       },
-      { path: 'installed-software', component: InstalledSoftwareComponent },
       {
         path: 'controller/:controller_id/systemstatus',
         component: SystemStatusComponent,
