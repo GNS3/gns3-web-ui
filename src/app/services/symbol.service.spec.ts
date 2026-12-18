@@ -1,11 +1,9 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { SymbolService } from './symbol.service';
-import { HttpController } from './http-controller.service';
 import { Observable, of, BehaviorSubject, throwError } from 'rxjs';
 import { firstValueFrom } from 'rxjs';
 import { Controller } from '@models/controller';
 import { Symbol } from '@models/symbol';
-import { Template } from '@models/template';
 import { Node } from '../cartography/models/node';
 
 // Mock environment

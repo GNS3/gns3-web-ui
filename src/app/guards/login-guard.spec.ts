@@ -1,8 +1,6 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { ActivatedRouteSnapshot, RouterStateSnapshot } from '@angular/router';
 import { LoginGuard } from './login-guard';
-import { ControllerService } from '@services/controller.service';
-import { LoginService } from '@services/login.service';
 import { Controller } from '@models/controller';
 
 describe('LoginGuard', () => {

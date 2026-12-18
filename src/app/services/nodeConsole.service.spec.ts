@@ -1,8 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { NodeConsoleService } from './nodeConsole.service';
-import { Router } from '@angular/router';
-import { ToasterService } from './toaster.service';
-import { MapSettingsService } from './mapsettings.service';
 import { Node } from '../cartography/models/node';
 import { Controller } from '@models/controller';
 

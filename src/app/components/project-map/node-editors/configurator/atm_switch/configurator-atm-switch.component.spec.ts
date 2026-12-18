@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MatDialogRef } from '@angular/material/dialog';
-import { ConfiguratorDialogAtmSwitchComponent, NodeMapping } from './configurator-atm-switch.component';
+import { ConfiguratorDialogAtmSwitchComponent } from './configurator-atm-switch.component';
 import { NodeService } from '@services/node.service';
 import { ToasterService } from '@services/toaster.service';
 import { AtmSwitchValidationService } from '@services/validation';

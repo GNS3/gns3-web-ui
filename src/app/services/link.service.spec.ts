@@ -812,10 +812,6 @@ describe('LinkService', () => {
 
   describe('Edge Cases', () => {
     it('should handle special characters in project_id', () => {
-      const mockLink: Link = {
-        link_id: 'link-1',
-        project_id: 'project-with-dash',
-      } as unknown as Link;
 
       mockHttpController.get.mockReturnValue(of({}));
 
@@ -825,10 +821,6 @@ describe('LinkService', () => {
     });
 
     it('should handle special characters in link_id', () => {
-      const mockLink: Link = {
-        link_id: 'link-with_underscore',
-        project_id: 'project-1',
-      } as unknown as Link;
 
       mockHttpController.get.mockReturnValue(of({}));
 

@@ -16,7 +16,6 @@ describe('ImportProjectDialogComponent', () => {
   let fixture: ComponentFixture<ImportProjectDialogComponent>;
   let component: ImportProjectDialogComponent;
   let mockDialogRef: any;
-  let mockMatSnackBar: any;
   let mockProjectService: any;
   let mockToasterService: any;
   let mockUploadServiceService: any;
@@ -76,11 +75,6 @@ describe('ImportProjectDialogComponent', () => {
 
   beforeEach(async () => {
     mockDialogRef = { close: vi.fn() };
-
-    mockMatSnackBar = {
-      openFromComponent: vi.fn().mockReturnValue({ dismiss: vi.fn() }),
-      open: vi.fn().mockReturnValue({ dismiss: vi.fn() }),
-    };
 
     mockProjectService = {
       list: vi.fn().mockReturnValue(of([])),

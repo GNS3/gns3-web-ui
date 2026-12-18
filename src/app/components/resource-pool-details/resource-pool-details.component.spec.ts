@@ -211,7 +211,6 @@ describe('ResourcePoolDetailsComponent', () => {
     });
 
     it('should clear form control after successful add', () => {
-      createMockProject('Project A');
       mockResourcePoolsService.addResource.mockReturnValue(of(undefined));
 
       component.addResourceFormControl.setValue('Project A');
@@ -289,7 +288,6 @@ describe('ResourcePoolDetailsComponent', () => {
     });
 
     it('should show error toaster when addResource fails', async () => {
-      const mockProject = createMockProject('Project A');
       mockResourcePoolsService.addResource.mockReturnValue(
         throwError(() => ({ error: { message: 'Add failed' } }))
       );
@@ -301,7 +299,6 @@ describe('ResourcePoolDetailsComponent', () => {
     });
 
     it('should use fallback message when addResource error has no message', async () => {
-      const mockProject = createMockProject('Project A');
       mockResourcePoolsService.addResource.mockReturnValue(throwError(() => ({})));
 
       component.addResourceFormControl.setValue('Project A');

@@ -1,6 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { ApplianceService } from './appliances.service';
-import { HttpController } from './http-controller.service';
 import { Observable, of } from 'rxjs';
 import { Controller } from '@models/controller';
 import { Appliance } from '@models/appliance';

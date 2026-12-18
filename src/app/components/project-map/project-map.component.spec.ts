@@ -31,7 +31,7 @@
  * - Consider refactoring to reduce deep dependency chains
  */
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ChangeDetectorRef, input, signal, ViewContainerRef, NO_ERRORS_SCHEMA } from '@angular/core';
+import { ChangeDetectorRef, signal, NO_ERRORS_SCHEMA } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
@@ -137,7 +137,6 @@ import { LinksWidget } from '../../cartography/widgets/links';
 import { LayersWidget } from '../../cartography/widgets/layers';
 import { InterfaceStatusWidget } from '../../cartography/widgets/interface-status';
 import { NodesWidget } from '../../cartography/widgets/nodes';
-import { Symbol } from '@models/symbol';
 import { Controller } from '@models/controller';
 import { Project } from '@models/project';
 import { Node } from '../../cartography/models/node';
@@ -149,26 +148,7 @@ import { DrawingContextMenu } from '../../cartography/events/event-source';
 import { MapLabel } from '../../cartography/models/map/map-label';
 import { LabelContextMenu } from '../../cartography/events/event-source';
 import { D3MapComponent } from '../../cartography/components/d3-map/d3-map.component';
-import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-
-// Stub D3MapComponent to avoid complex child component initialization
-@Component({
-  selector: 'app-d3-map',
-  standalone: true,
-  template: '<svg></svg>',
-})
-class StubD3MapComponent {
-  nodes: Node[] = [];
-  links: any[] = [];
-  drawings: any[] = [];
-  symbols: Symbol[] = [];
-  project?: Project;
-  controller?: Controller;
-  width = 1500;
-  height = 600;
-  ngOnDestroy() {}
-}
 
 describe('ProjectMapComponent', () => {
   let component: ProjectMapComponent;
@@ -268,7 +248,6 @@ describe('ProjectMapComponent', () => {
   let mockLinksWidget: any;
   let mockLayersWidget: any;
   let mockInterfaceStatusWidget: any;
-  let mockLabel: any;
   let mockNodesWidget: any;
   let mockMarkerFlashService: any;
   let mockMarkerRegistryService: any;
@@ -404,23 +383,23 @@ describe('ProjectMapComponent', () => {
     };
 
     mockMapNodeToNode = {
-      convert: vi.fn().mockImplementation((item) => ({} as Node)),
+      convert: vi.fn().mockImplementation(() => ({} as Node)),
     };
 
     mockMapDrawingToDrawing = {
-      convert: vi.fn().mockImplementation((item) => ({})),
+      convert: vi.fn().mockImplementation(() => ({})),
     };
 
     mockMapLabelToLabel = {
-      convert: vi.fn().mockImplementation((item) => ({ rotation: 0, style: '', text: '', x: 0, y: 0 })),
+      convert: vi.fn().mockImplementation(() => ({ rotation: 0, style: '', text: '', x: 0, y: 0 })),
     };
 
     mockMapLinkToLink = {
-      convert: vi.fn().mockImplementation((item) => ({ link_id: 'link1' })),
+      convert: vi.fn().mockImplementation(() => ({ link_id: 'link1' })),
     };
 
     mockMapLinkNodeToLinkNode = {
-      convert: vi.fn().mockImplementation((item) => ({})),
+      convert: vi.fn().mockImplementation(() => ({})),
     };
 
     mockNodesDataSource = {
@@ -709,7 +688,6 @@ describe('ProjectMapComponent', () => {
     mockLinksWidget = { };
     mockLayersWidget = { };
     mockInterfaceStatusWidget = { };
-    mockLabel = { };
     mockNodesWidget = { };
     mockMarkerFlashService = { reset: () => {} };
     mockMarkerRegistryService = { reset: () => {} };

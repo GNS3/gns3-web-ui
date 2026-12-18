@@ -1,6 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { TemplateService } from './template.service';
-import { HttpController } from './http-controller.service';
 import { Observable, of, Subject, throwError } from 'rxjs';
 import { Controller } from '@models/controller';
 import { Template } from '@models/template';

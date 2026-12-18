@@ -5,7 +5,6 @@ import { AtmSwitchValidationService } from './atm-switch-validation.service';
 
 describe('AtmSwitchValidationService', () => {
   let service: AtmSwitchValidationService;
-  let baseValidationService: ValidationService;
 
   beforeEach(() => {
     vi.clearAllMocks();
@@ -14,7 +13,6 @@ describe('AtmSwitchValidationService', () => {
       providers: [ValidationService, AtmSwitchValidationService],
     });
 
-    baseValidationService = TestBed.inject(ValidationService);
     service = TestBed.inject(AtmSwitchValidationService);
   });
 

@@ -11,7 +11,7 @@ import { ToasterService } from '@services/toaster.service';
 import { Group } from '@models/groups/group';
 import { User } from '@models/users/user';
 import { Controller } from '@models/controller';
-import { ACE, ACEDetailed } from '@models/api/ACE';
+import { ACE } from '@models/api/ACE';
 import { Role } from '@models/api/role';
 import { Endpoint } from '@models/api/endpoint';
 import { AddUserToGroupDialogComponent } from '@components/group-details/add-user-to-group-dialog/add-user-to-group-dialog.component';

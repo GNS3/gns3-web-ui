@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { MatDialog, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
+import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { AiChatService } from '@services/ai-chat.service';
 import { ToasterService } from '@services/toaster.service';
 import { ChatSessionListComponent } from './chat-session-list.component';

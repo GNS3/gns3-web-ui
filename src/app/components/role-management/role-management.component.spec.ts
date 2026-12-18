@@ -11,7 +11,7 @@
  * Author: Sylvain MATHIEU, Elise LEBEAU
  */
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { MatDialogModule } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ChangeDetectorRef } from '@angular/core';
 import { Controller } from '@models/controller';

@@ -293,7 +293,7 @@ describe('SymbolsManagerDialogComponent', () => {
 
     it('should handle SVG file upload', () => {
       mockSymbolService.add.mockReturnValue(of({}));
-      const fileReaderSpy = vi.spyOn(FileReader.prototype, 'readAsText');
+      vi.spyOn(FileReader.prototype, 'readAsText');
 
       component.uploadSymbolFile(mockEvent);
 

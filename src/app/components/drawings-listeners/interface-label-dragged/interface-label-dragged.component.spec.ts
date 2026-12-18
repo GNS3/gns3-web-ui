@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ChangeDetectorRef } from '@angular/core';
-import { of, Subject, Subscription, throwError } from 'rxjs';
+import { of, Subject, throwError } from 'rxjs';
 import { InterfaceLabelDraggedComponent } from './interface-label-dragged.component';
 import { LinksDataSource } from '../../../cartography/datasources/links-datasource';
 import { LinksEventSource } from '../../../cartography/events/links-event-source';

@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
-import { MatDialog, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
-import { of, Subject, throwError } from 'rxjs';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { of, throwError } from 'rxjs';
 import { VpcsTemplateDetailsComponent } from './vpcs-template-details.component';
 import { ControllerService } from '@services/controller.service';
 import { VpcsService } from '@services/vpcs.service';

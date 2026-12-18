@@ -1,7 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { ProjectService } from './project.service';
-import { HttpController } from './http-controller.service';
-import { RecentlyOpenedProjectService } from './recentlyOpenedProject.service';
 import { Observable, of, throwError, firstValueFrom } from 'rxjs';
 import { Controller } from '@models/controller';
 import { Project } from '@models/project';

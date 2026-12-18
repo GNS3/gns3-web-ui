@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest';
-import { DialogConfigService, DialogConfig } from './dialog-config.service';
+import { DialogConfigService } from './dialog-config.service';
 
 describe('DialogConfigService', () => {
   let service: DialogConfigService;

@@ -1,6 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { AclService } from './acl.service';
-import { HttpController } from './http-controller.service';
 import { Observable, of } from 'rxjs';
 import { Controller } from '@models/controller';
 import { ACE } from '@models/api/ACE';

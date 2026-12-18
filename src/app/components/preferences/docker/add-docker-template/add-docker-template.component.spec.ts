@@ -409,7 +409,7 @@ describe('AddDockerTemplateComponent', () => {
       fixture.detectChanges();
 
       let capturedTemplate: DockerTemplate | undefined;
-      mockDockerService.addTemplate = vi.fn().mockImplementation((controller, template) => {
+      mockDockerService.addTemplate = vi.fn().mockImplementation((_controller, template) => {
         capturedTemplate = template;
         return of(mockDockerTemplate);
       });
@@ -429,7 +429,7 @@ describe('AddDockerTemplateComponent', () => {
       fixture.detectChanges();
 
       let capturedTemplate: DockerTemplate | undefined;
-      mockDockerService.addTemplate = vi.fn().mockImplementation((controller, template) => {
+      mockDockerService.addTemplate = vi.fn().mockImplementation((_controller, template) => {
         capturedTemplate = template;
         return of(mockDockerTemplate);
       });
@@ -448,7 +448,7 @@ describe('AddDockerTemplateComponent', () => {
       fixture.detectChanges();
 
       let capturedTemplate: DockerTemplate | undefined;
-      mockDockerService.addTemplate = vi.fn().mockImplementation((controller, template) => {
+      mockDockerService.addTemplate = vi.fn().mockImplementation((_controller, template) => {
         capturedTemplate = template;
         return of(mockDockerTemplate);
       });
@@ -467,7 +467,7 @@ describe('AddDockerTemplateComponent', () => {
       fixture.detectChanges();
 
       let capturedTemplate: DockerTemplate | undefined;
-      mockDockerService.addTemplate = vi.fn().mockImplementation((controller, template) => {
+      mockDockerService.addTemplate = vi.fn().mockImplementation((_controller, template) => {
         capturedTemplate = template;
         return of(mockDockerTemplate);
       });
@@ -486,7 +486,7 @@ describe('AddDockerTemplateComponent', () => {
       fixture.detectChanges();
 
       let capturedTemplate: DockerTemplate | undefined;
-      mockDockerService.addTemplate = vi.fn().mockImplementation((controller, template) => {
+      mockDockerService.addTemplate = vi.fn().mockImplementation((_controller, template) => {
         capturedTemplate = template;
         return of(mockDockerTemplate);
       });
@@ -505,7 +505,7 @@ describe('AddDockerTemplateComponent', () => {
       fixture.detectChanges();
 
       let capturedTemplate: DockerTemplate | undefined;
-      mockDockerService.addTemplate = vi.fn().mockImplementation((controller, template) => {
+      mockDockerService.addTemplate = vi.fn().mockImplementation((_controller, template) => {
         capturedTemplate = template;
         return of(mockDockerTemplate);
       });
@@ -525,7 +525,7 @@ describe('AddDockerTemplateComponent', () => {
       fixture.detectChanges();
 
       let capturedTemplate: DockerTemplate | undefined;
-      mockDockerService.addTemplate = vi.fn().mockImplementation((controller, template) => {
+      mockDockerService.addTemplate = vi.fn().mockImplementation((_controller, template) => {
         capturedTemplate = template;
         return of(mockDockerTemplate);
       });
@@ -545,7 +545,7 @@ describe('AddDockerTemplateComponent', () => {
       fixture.detectChanges();
 
       let capturedTemplate: DockerTemplate | undefined;
-      mockDockerService.addTemplate = vi.fn().mockImplementation((controller, template) => {
+      mockDockerService.addTemplate = vi.fn().mockImplementation((_controller, template) => {
         capturedTemplate = template;
         return of(mockDockerTemplate);
       });
@@ -564,7 +564,7 @@ describe('AddDockerTemplateComponent', () => {
       fixture.detectChanges();
 
       let capturedTemplate: DockerTemplate | undefined;
-      mockDockerService.addTemplate = vi.fn().mockImplementation((controller, template) => {
+      mockDockerService.addTemplate = vi.fn().mockImplementation((_controller, template) => {
         capturedTemplate = template;
         return of(mockDockerTemplate);
       });
@@ -584,7 +584,7 @@ describe('AddDockerTemplateComponent', () => {
       fixture.detectChanges();
 
       let capturedTemplate: DockerTemplate | undefined;
-      mockDockerService.addTemplate = vi.fn().mockImplementation((controller, template) => {
+      mockDockerService.addTemplate = vi.fn().mockImplementation((_controller, template) => {
         capturedTemplate = template;
         return of(mockDockerTemplate);
       });

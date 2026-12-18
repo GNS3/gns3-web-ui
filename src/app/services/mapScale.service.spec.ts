@@ -148,7 +148,7 @@ describe('MapScaleService', () => {
       [0.1, 'minimum realistic scale'],
       [5, 'maximum realistic scale'],
       [-1, 'negative scale (zoom out)'],
-    ])('should handle %s', (scale, description) => {
+    ])('should handle %s', (scale) => {
       service.setScale(scale);
       expect(service.currentScale).toBe(scale);
     });

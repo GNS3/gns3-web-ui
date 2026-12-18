@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { WindowManagementService, MinimizedWindow } from './window-management.service';
+import { WindowManagementService } from './window-management.service';
 
 describe('WindowManagementService', () => {
   let service: WindowManagementService;

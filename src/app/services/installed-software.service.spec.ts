@@ -1,6 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { InstalledSoftwareService } from './installed-software.service';
-import { ExternalSoftwareDefinitionService } from './external-software-definition.service';
 
 describe('InstalledSoftwareService', () => {
   let service: InstalledSoftwareService;

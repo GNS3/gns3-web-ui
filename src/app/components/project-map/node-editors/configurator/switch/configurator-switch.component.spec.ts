@@ -1,5 +1,4 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ChangeDetectorRef } from '@angular/core';
 import { of } from 'rxjs';
 import { MatDialogRef } from '@angular/material/dialog';
 import { Node, Properties } from '../../../../../cartography/models/node';
@@ -7,7 +6,7 @@ import { Controller } from '@models/controller';
 import { NodeService } from '@services/node.service';
 import { ToasterService } from '@services/toaster.service';
 import { ValidationService } from '@services/validation';
-import { ConfiguratorDialogSwitchComponent, NodeMapping } from './configurator-switch.component';
+import { ConfiguratorDialogSwitchComponent } from './configurator-switch.component';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 
 describe('ConfiguratorDialogSwitchComponent', () => {

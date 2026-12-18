@@ -1,10 +1,8 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { RoleDetailResolver } from './role-detail.resolver';
-import { ControllerService } from '@services/controller.service';
-import { RoleService } from '@services/role.service';
 import { Controller } from '@models/controller';
 import { Role } from '@models/api/role';
-import { of, Observable, throwError } from 'rxjs';
+import { of, Observable } from 'rxjs';
 import { ActivatedRouteSnapshot } from '@angular/router';
 
 /**

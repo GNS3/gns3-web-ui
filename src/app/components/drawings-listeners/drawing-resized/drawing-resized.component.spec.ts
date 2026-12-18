@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ChangeDetectorRef } from '@angular/core';
 import { MapChangeDetectorRef } from '../../../cartography/services/map-change-detector-ref';
-import { Observable, of, Subject, throwError } from 'rxjs';
+import { of, Subject, throwError } from 'rxjs';
 import { DrawingResizedComponent } from './drawing-resized.component';
 import { DrawingService } from '@services/drawing.service';
 import { DrawingsDataSource } from '../../../cartography/datasources/drawings-datasource';
@@ -12,7 +12,6 @@ import { ResizedDataEvent } from '../../../cartography/events/event-source';
 import { MapDrawing } from '../../../cartography/models/map/map-drawing';
 import { Drawing } from '../../../cartography/models/drawing';
 import { Controller } from '@models/controller';
-import { Project } from '@models/project';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 
 describe('DrawingResizedComponent', () => {
@@ -26,7 +25,6 @@ describe('DrawingResizedComponent', () => {
   let mockChangeDetectorRef: any;
   let resizedSubject: Subject<ResizedDataEvent<MapDrawing>>;
   let mockController: Controller;
-  let mockProject: Project;
 
   const createMockMapDrawing = (id: string): MapDrawing => ({
     id,
@@ -84,25 +82,6 @@ describe('DrawingResizedComponent', () => {
       tokenExpired: false,
     } as Controller;
 
-    mockProject = {
-      project_id: 'proj1',
-      name: 'Test Project',
-      filename: 'test.gns3',
-      snap_to_grid: false,
-      drawing_grid_size: 50,
-      status: 'opened',
-      created_by: '',
-      auto_close: true,
-      auto_open: false,
-      auto_start: false,
-      scene_width: 2000,
-      scene_height: 1000,
-      zoom: 100,
-      show_grid: false,
-      show_interface_labels: true,
-      show_layers: false,
-      grid_size: 75,
-    } as unknown as Project;
 
     mockDrawingService = {
       updateSizeAndPosition: vi.fn().mockReturnValue(of(createMockDrawing('d1'))),

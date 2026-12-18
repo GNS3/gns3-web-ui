@@ -1,6 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { ExternalSoftwareDefinitionService } from './external-software-definition.service';
-import { PlatformService } from './platform.service';
 
 vi.mock('environments/environment', () => ({
   environment: {

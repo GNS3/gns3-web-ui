@@ -1,7 +1,6 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { of, throwError } from 'rxjs';
 import { MarkerService } from './marker.service';
-import { HttpController } from './http-controller.service';
 import { Controller } from '@models/controller';
 
 describe('MarkerService', () => {

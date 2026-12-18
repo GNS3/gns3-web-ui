@@ -456,10 +456,8 @@ describe('HttpController', () => {
       (mockHttp.get as any).mockReturnValue(throwError(() => errorResponse));
       (mockErrorHandler.handleError as any).mockReturnValue(throwError(() => errorResponse));
 
-      let errorCaught: any;
       service.get(mockController, '/test').subscribe({
-        error: (err) => {
-          errorCaught = err;
+        error: () => {
         },
       });
 

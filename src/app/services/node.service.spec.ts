@@ -1,7 +1,6 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { firstValueFrom, of, throwError } from 'rxjs';
 import { NodeService } from './node.service';
-import { HttpController } from './http-controller.service';
 import { Controller } from '@models/controller';
 import { Node } from '../cartography/models/node';
 import { Project } from '@models/project';

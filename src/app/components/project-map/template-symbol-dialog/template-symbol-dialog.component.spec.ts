@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MatDialogRef, MatDialogModule, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { Component, EventEmitter, output, input } from '@angular/core';
+import { Component, EventEmitter, input } from '@angular/core';
 import { TemplateSymbolDialogComponent, TemplateSymbolDialogData } from './template-symbol-dialog.component';
 import { Controller } from '@models/controller';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';

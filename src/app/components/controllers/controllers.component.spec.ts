@@ -1,9 +1,9 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { ControllerDataSource } from './controllers.component';
-import { MatSort, Sort } from '@angular/material/sort';
+import { MatSort } from '@angular/material/sort';
 import { ControllerDatabase } from '@services/controller.database';
 import { Controller } from '@models/controller';
-import { BehaviorSubject, Subject } from 'rxjs';
+import { Subject } from 'rxjs';
 
 describe('ControllerDataSource', () => {
   let dataSource: ControllerDataSource;

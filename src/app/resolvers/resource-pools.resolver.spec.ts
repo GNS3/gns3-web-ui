@@ -1,7 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { ResourcePoolsResolver } from './resource-pools.resolver';
-import { ControllerService } from '@services/controller.service';
-import { ResourcePoolsService } from '@services/resource-pools.service';
 import { Controller } from '@models/controller';
 import { ResourcePool } from '@models/resourcePools/ResourcePool';
 import { of, Observable } from 'rxjs';

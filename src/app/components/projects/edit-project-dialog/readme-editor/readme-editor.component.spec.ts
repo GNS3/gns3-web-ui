@@ -1,7 +1,6 @@
-import { ChangeDetectorRef, signal } from '@angular/core';
+import { signal } from '@angular/core';
 import { of, throwError, Subject } from 'rxjs';
 import { ReadmeEditorComponent } from './readme-editor.component';
-import { ProjectService } from '@services/project.service';
 import { Controller } from '@models/controller';
 import { Project } from '@models/project';
 import { describe, it, expect, beforeEach, vi, afterEach } from 'vitest';

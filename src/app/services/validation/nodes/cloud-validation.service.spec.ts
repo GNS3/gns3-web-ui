@@ -5,7 +5,6 @@ import { CloudValidationService } from './cloud-validation.service';
 
 describe('CloudValidationService', () => {
   let service: CloudValidationService;
-  let baseValidationService: ValidationService;
 
   beforeEach(() => {
     vi.clearAllMocks();
@@ -14,7 +13,6 @@ describe('CloudValidationService', () => {
       providers: [ValidationService, CloudValidationService],
     });
 
-    baseValidationService = TestBed.inject(ValidationService);
     service = TestBed.inject(CloudValidationService);
   });
 

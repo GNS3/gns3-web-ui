@@ -1,6 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { ControllerService } from './controller.service';
-import { HttpController } from './http-controller.service';
 import { Controller, ControllerProtocol, controllerStorageJson } from '@models/controller';
 import { of } from 'rxjs';
 
@@ -73,7 +72,6 @@ describe('ControllerService', () => {
     });
 
     it('should emit serviceInitialized event on construction', () => {
-      let initializedValue: boolean | undefined;
 
       // Subscribe before creating service to catch the event
       mockHttpController = {
@@ -82,8 +80,7 @@ describe('ControllerService', () => {
 
       const testService = new ControllerService(mockHttpController);
 
-      testService.serviceInitialized.subscribe((value) => {
-        initializedValue = value;
+      testService.serviceInitialized.subscribe(() => {
       });
 
       // The event is emitted synchronously in constructor
@@ -400,7 +397,7 @@ describe('ControllerService', () => {
 
       controller.name = 'Updated Name';
 
-      const result = await service.update(controller);
+      await service.update(controller);
 
       const saved = localStorage.getItem('controller-1');
       const parsed = JSON.parse(saved);

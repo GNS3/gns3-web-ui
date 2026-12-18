@@ -12,7 +12,6 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { IouTemplate } from '@models/templates/iou-template';
 import { IouImage } from '@models/iou/iou-image';
 import { Controller } from '@models/controller';
-import { FileUploader } from 'ng2-file-upload';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 
 describe('AddIouTemplateComponent', () => {
@@ -487,7 +486,7 @@ describe('AddIouTemplateComponent', () => {
       fixture.detectChanges();
 
       let capturedTemplate: IouTemplate | undefined;
-      mockIouService.addTemplate = vi.fn().mockImplementation((controller, template) => {
+      mockIouService.addTemplate = vi.fn().mockImplementation((_controller, template) => {
         capturedTemplate = template;
         return of(mockIouTemplate);
       });
@@ -507,7 +506,7 @@ describe('AddIouTemplateComponent', () => {
       fixture.detectChanges();
 
       let capturedTemplate: IouTemplate | undefined;
-      mockIouService.addTemplate = vi.fn().mockImplementation((controller, template) => {
+      mockIouService.addTemplate = vi.fn().mockImplementation((_controller, template) => {
         capturedTemplate = template;
         return of(mockIouTemplate);
       });
@@ -526,7 +525,7 @@ describe('AddIouTemplateComponent', () => {
       fixture.detectChanges();
 
       let capturedTemplate: IouTemplate | undefined;
-      mockIouService.addTemplate = vi.fn().mockImplementation((controller, template) => {
+      mockIouService.addTemplate = vi.fn().mockImplementation((_controller, template) => {
         capturedTemplate = template;
         return of(mockIouTemplate);
       });
@@ -545,7 +544,7 @@ describe('AddIouTemplateComponent', () => {
       fixture.detectChanges();
 
       let capturedTemplate: IouTemplate | undefined;
-      mockIouService.addTemplate = vi.fn().mockImplementation((controller, template) => {
+      mockIouService.addTemplate = vi.fn().mockImplementation((_controller, template) => {
         capturedTemplate = template;
         return of(mockIouTemplate);
       });
@@ -563,7 +562,7 @@ describe('AddIouTemplateComponent', () => {
       fixture.detectChanges();
 
       let capturedTemplate: IouTemplate | undefined;
-      mockIouService.addTemplate = vi.fn().mockImplementation((controller, template) => {
+      mockIouService.addTemplate = vi.fn().mockImplementation((_controller, template) => {
         capturedTemplate = template;
         return of(mockIouTemplate);
       });
@@ -581,7 +580,7 @@ describe('AddIouTemplateComponent', () => {
       fixture.detectChanges();
 
       let capturedTemplate: IouTemplate | undefined;
-      mockIouService.addTemplate = vi.fn().mockImplementation((controller, template) => {
+      mockIouService.addTemplate = vi.fn().mockImplementation((_controller, template) => {
         capturedTemplate = template;
         return of(mockIouTemplate);
       });

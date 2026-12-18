@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { describe, it, expect, beforeEach } from 'vitest';
 import { ControllerManagementService, ControllerStateEvent } from './controller-management.service';
 import { Controller } from '@models/controller';
 
