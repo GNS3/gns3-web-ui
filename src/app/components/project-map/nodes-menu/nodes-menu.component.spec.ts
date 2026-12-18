@@ -169,12 +169,46 @@ describe('NodesMenuComponent', () => {
       'proj-123',
       'active-set',
       ['node-1'],
+      false,
     );
     expect(mockDialog.open).not.toHaveBeenCalled();
     expect(mockToasterService.success).toHaveBeenCalledWith(
       'Exported 1 configuration to the startup configuration set "Active".',
     );
     expect(fixture.componentInstance.configurationBusy()).toBe(false);
+  });
+
+  it('asks before an export replaces saved text and exports only when confirmed', () => {
+    mockNodesDataSource.getItems.mockReturnValue([
+      { node_id: 'node-1', node_type: 'iou', status: 'started' },
+      { node_id: 'node-2', node_type: 'iou', status: 'started' },
+    ]);
+    const service = TestBed.inject(StartupConfigurationsService);
+    const entry = (content: string) => ({ device_type: 'cisco_ios_telnet', content, enabled: true });
+    vi.mocked(service.get).mockReturnValue(
+      of({
+        selected: 'active-set',
+        sets: [{ id: 'active-set', name: 'Active', nodes: { 'node-1': entry('hostname R1'), 'node-2': entry('  ') } }],
+      } as any),
+    );
+
+    mockDialog.open.mockReturnValue({ afterClosed: () => of(false) });
+    fixture.componentInstance.exportAllConfigurations();
+    const { title, message } = mockDialog.open.mock.calls[0][1].data;
+    expect(title).toBe('Replace saved configurations?');
+    expect(message).toContain('1 node in the set "Active"');
+    expect(service.capture).not.toHaveBeenCalled();
+    expect(fixture.componentInstance.configurationBusy()).toBe(false);
+
+    mockDialog.open.mockReturnValue({ afterClosed: () => of(true) });
+    fixture.componentInstance.exportAllConfigurations();
+    expect(service.capture).toHaveBeenCalledWith(
+      fixture.componentInstance.controller(),
+      'proj-123',
+      'active-set',
+      ['node-1', 'node-2'],
+      true,
+    );
   });
 
   it('stays busy and prevents duplicate exports until the job is done', () => {
@@ -212,7 +246,7 @@ describe('NodesMenuComponent', () => {
     fixture.componentRef.setInput('project', { ...createMockProject(), project_id: 'other-project' });
     mockNodesDataSource.getItems.mockReturnValue([]);
     destination.next({ selected: 'active-set' });
-    expect(service.capture).toHaveBeenCalledWith(controller, 'proj-123', 'active-set', ['original-node']);
+    expect(service.capture).toHaveBeenCalledWith(controller, 'proj-123', 'active-set', ['original-node'], false);
     destination.complete();
   });
 
@@ -261,6 +295,7 @@ describe('NodesMenuComponent', () => {
       'proj-123',
       'active-set',
       ['pc', 'term'],
+      false,
     );
     expect(mockToasterService.success).not.toHaveBeenCalled();
     expect(mockToasterService.error).not.toHaveBeenCalled();
@@ -371,6 +406,7 @@ describe('NodesMenuComponent', () => {
       'proj-123',
       'active-set',
       ['running-iou'],
+      false,
     );
     expect(mockToasterService.success).toHaveBeenCalledWith(expect.stringContaining('Start or resume 1 node'));
   });

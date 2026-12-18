@@ -2216,6 +2216,24 @@ html[data-density='compact'] .node-configurator-dialog-panel {
     margin: 0;
     color: var(--mat-sys-on-surface-variant);
   }
+
+  // A capture into a set that already holds text: stands out from the hint above it.
+  .startup-selection__warning {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--gns3-density-space-3);
+    margin: 0;
+    padding: var(--gns3-density-space-3);
+    border-left: 4px solid var(--custom-mat-sys-warning);
+    border-radius: var(--gns3-density-radius-sm);
+    background-color: var(--custom-mat-sys-warning-container);
+    color: var(--custom-mat-sys-on-warning-container);
+
+    mat-icon {
+      flex: 0 0 auto;
+      color: var(--custom-mat-sys-warning);
+    }
+  }
 }
 
 // Static topology preview: 70% of the viewport in both axes. Width flows

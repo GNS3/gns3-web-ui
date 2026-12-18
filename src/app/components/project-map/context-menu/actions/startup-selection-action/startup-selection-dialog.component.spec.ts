@@ -62,10 +62,40 @@ describe('StartupSelectionDialogComponent', () => {
     component.setId.set('core');
     component.apply();
     expect(service.createSet).not.toHaveBeenCalled();
-    expect(service.capture).toHaveBeenCalledWith({}, 'p', 'core', ['a', 'b']);
+    expect(service.capture).toHaveBeenCalledWith({}, 'p', 'core', ['a', 'b'], false);
     expect(toaster.success).toHaveBeenCalledWith('Captured 1 of 2 nodes into "Core". Startup ON/OFF is unchanged.');
     expect(toaster.warning.mock.calls[0][0]).toContain('R2:');
     expect(dialogRef.close).toHaveBeenCalled();
+  });
+
+  it('warns which saved configurations a capture into an existing set replaces', () => {
+    const entry = (content: string) => ({ device_type: 'cisco_ios_telnet', content, enabled: true });
+    service.get.mockReturnValue(
+      of({
+        ...structuredClone(document),
+        sets: [{ id: 'core', name: 'Core', nodes: { a: entry('hostname R1'), b: entry(' ') } }],
+      }),
+    );
+    const fixture = TestBed.createComponent(StartupSelectionDialogComponent);
+    fixture.detectChanges();
+    const component = fixture.componentInstance;
+    component.setId.set('core');
+    fixture.detectChanges();
+    expect(component.replacedCount()).toBe(1);
+    expect(fixture.nativeElement.textContent).toContain(
+      'replaces the saved configuration of 1 of these nodes in "Core"',
+    );
+    component.setId.set(NEW_SET);
+    expect(component.replacedCount()).toBe(0);
+    component.setId.set('core');
+    component.setMode('assign');
+    fixture.detectChanges();
+    expect(component.replacedCount()).toBe(0);
+    expect(fixture.nativeElement.querySelector('[role="note"]')).toBeNull();
+    // Capturing over the saved text tells the server that the replacement is intended.
+    component.setMode('capture');
+    component.apply();
+    expect(service.capture).toHaveBeenCalledWith({}, 'p', 'core', ['a', 'b'], true);
   });
 
   it('creates the named set first when a new set is chosen', () => {
@@ -75,7 +105,7 @@ describe('StartupSelectionDialogComponent', () => {
     component.newName.set('  Lab ');
     component.apply();
     expect(service.createSet).toHaveBeenCalledWith({}, 'p', 'Lab', 4);
-    expect(service.capture).toHaveBeenCalledWith({}, 'p', 'new-id', ['a', 'b']);
+    expect(service.capture).toHaveBeenCalledWith({}, 'p', 'new-id', ['a', 'b'], false);
   });
 
   it('assigns a set at the assignment revision and names the nodes without an enabled entry', () => {
@@ -101,7 +131,7 @@ describe('StartupSelectionDialogComponent', () => {
     const fixture = TestBed.createComponent(StartupSelectionDialogComponent);
     fixture.detectChanges();
     const text = fixture.nativeElement.textContent;
-    expect(text).toContain('Capture selected nodes configurations into a set');
+    expect(text).toContain('Save the current configurations of the nodes into the set');
     expect(text).toContain('VPCS and Docker nodes read config from their saved files');
     fixture.componentInstance.setMode('assign');
     fixture.detectChanges();

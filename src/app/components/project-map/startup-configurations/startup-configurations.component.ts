@@ -57,8 +57,11 @@ import {
   exhaustMap,
   filter,
   finalize,
+  firstValueFrom,
   forkJoin,
+  map,
   Observable,
+  of,
   switchMap,
   tap,
   throwError,
@@ -236,6 +239,36 @@ export class StartupConfigurationsComponent implements OnInit {
   }
   setStartupForAll(enabled: boolean) {
     if (this.readOnly || this.blocked() || !this.currentSet() || (enabled && !this.canApplySet())) return;
+    const set = this.currentSet();
+    const selections = this.document()?.selections ?? {};
+    const nodeIds = [...this.nodesById().keys()];
+    // Applying replaces other startup choices; disabling switches off every enabled entry.
+    const replaced = enabled
+      ? nodeIds.filter((id) => {
+          const choice = selections[id];
+          return !!choice && !(choice.kind === 'set' && choice.set_id === set.id);
+        }).length
+      : Object.values(set.nodes).filter((entry) => entry.enabled).length;
+    const noun = replaced === 1 ? 'node' : 'nodes';
+    this.confirmReplace(
+      !replaced
+        ? null
+        : enabled
+          ? {
+              title: 'Apply this set to all nodes?',
+              message: `"${set.name}" replaces the individual startup choice of ${replaced} ${noun}.`,
+              confirmButtonText: 'Apply to all',
+            }
+          : {
+              title: 'Disable all saved configurations?',
+              message: `Startup is switched off for ${replaced} ${noun} in "${set.name}". Their saved text is kept.`,
+              confirmButtonText: 'Disable all',
+            },
+    ).subscribe((confirmed) => {
+      if (confirmed) this.runStartupForAll(enabled);
+    });
+  }
+  private runStartupForAll(enabled: boolean) {
     this.busy.set(true);
     this.saveSetChange(() => {
       const nodes = this.nodesById();
@@ -547,34 +580,53 @@ export class StartupConfigurationsComponent implements OnInit {
   capture() {
     if (this.readOnly || this.blocked() || !this.currentSet() || !this.canCapture()) return;
     if (!this.nodeId()) return;
-    if (!this.dirty()) {
-      this.runCapture();
-      return;
-    }
-    // Same confirmation as the node tab: the fetched text replaces the edited draft.
-    this.dialog
+    // Same confirmation as the node tab: the fetched text replaces the edited or saved draft.
+    this.confirmReplace(
+      this.dirty()
+        ? {
+            title: 'Discard configuration edits?',
+            message: 'Your unsaved configuration edits will be replaced.',
+            confirmButtonText: 'Discard edits',
+          }
+        : this.draft().content.trim()
+          ? {
+              title: 'Replace saved configuration?',
+              message: `Fetching replaces the saved configuration of ${this.currentNode()?.name ?? 'this node'} in this set.`,
+              confirmButtonText: 'Replace',
+            }
+          : null,
+    ).subscribe((confirmed) => {
+      if (confirmed) this.runCapture();
+    });
+  }
+  /** Asks before saved or edited text is replaced; `null` means nothing is lost, so it answers yes at once. */
+  private confirmReplace(
+    data: { title: string; message: string; confirmButtonText: string } | null,
+  ): Observable<boolean> {
+    if (!data) return of(true);
+    return this.dialog
       .open(ConfirmationDialogComponent, {
         panelClass: ['base-confirmation-dialog-panel', 'confirmation-warning-panel', 'dialog-small-panel'],
-        data: {
-          title: 'Discard configuration edits?',
-          message: 'Your unsaved configuration edits will be replaced.',
-          confirmButtonText: 'Discard edits',
-          tone: 'warning',
-        },
+        autoFocus: '.cancel-button',
+        data: { ...data, tone: 'warning' },
       })
       .afterClosed()
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe((confirmed) => {
-        if (confirmed === true) this.runCapture();
-      });
+      .pipe(
+        map((confirmed) => confirmed === true),
+        takeUntilDestroyed(this.destroyRef),
+      );
   }
   private runCapture() {
     const setId = this.viewing();
     const nodeIds = [this.nodeId()];
+    // The user confirmed replacing this text (or there is none); the server refuses an unconfirmed replacement.
+    const replace = !!this.draft().content.trim();
     this.busy.set(true);
     this.persist()
       .pipe(
-        switchMap(() => this.service.capture(this.data.controller, this.data.project.project_id, setId, nodeIds)),
+        switchMap(() =>
+          this.service.capture(this.data.controller, this.data.project.project_id, setId, nodeIds, replace),
+        ),
         finalize(() => this.busy.set(false)),
         takeUntilDestroyed(this.destroyRef),
       )
@@ -603,6 +655,20 @@ export class StartupConfigurationsComponent implements OnInit {
         this.busy.set(false);
         this.error(error);
         return;
+      }
+      if (this.draft().content.trim()) {
+        const replace = await firstValueFrom(
+          this.confirmReplace({
+            title: 'Replace saved configuration?',
+            message: `Uploading replaces the configuration of ${this.currentNode()?.name ?? 'this node'} in this set.`,
+            confirmButtonText: 'Replace',
+          }),
+          { defaultValue: false },
+        );
+        if (!replace) {
+          this.busy.set(false);
+          return;
+        }
       }
       // Same rollback as every other set change: a failed save restores the
       // document and the editor instead of showing the upload as if it was saved.

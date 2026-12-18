@@ -3,6 +3,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatRadioModule } from '@angular/material/radio';
@@ -35,6 +36,7 @@ const CAPTURE_DEADLINE_MS = 600000;
     MatDialogModule,
     MatButtonModule,
     MatFormFieldModule,
+    MatIconModule,
     MatInputModule,
     MatProgressBarModule,
     MatRadioModule,
@@ -64,6 +66,15 @@ export class StartupSelectionDialogComponent implements OnInit {
     if (this.setId() === NEW_SET) return this.mode() === 'capture' && !!this.newName().trim();
     return !!this.setId();
   });
+
+  /** The chosen nodes whose saved text in the chosen set a capture would replace. */
+  readonly replacedCount = computed(() => {
+    if (this.mode() !== 'capture' || this.setId() === NEW_SET) return 0;
+    const set = this.document()?.sets.find((item) => item.id === this.setId());
+    return this.data.nodes.filter((node) => set?.nodes?.[node.node_id]?.content?.trim()).length;
+  });
+
+  readonly setName = computed(() => this.document()?.sets.find((item) => item.id === this.setId())?.name ?? '');
 
   ngOnInit() {
     this.service
@@ -123,7 +134,7 @@ export class StartupSelectionDialogComponent implements OnInit {
           .pipe(map((created) => created.set));
     return target.pipe(
       switchMap((set) =>
-        this.service.capture(controller, projectId, set.id, this.nodeIds()).pipe(
+        this.service.capture(controller, projectId, set.id, this.nodeIds(), this.replacedCount() > 0).pipe(
           switchMap((job) => this.service.waitForJob(controller, projectId, job, CAPTURE_DEADLINE_MS)),
           map((job) => {
             const captured = Object.values(job.nodes).filter((result) => result === 'captured').length;

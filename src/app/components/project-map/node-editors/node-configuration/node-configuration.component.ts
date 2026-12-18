@@ -293,12 +293,13 @@ export class NodeConfigurationComponent implements OnInit {
   discard() {
     if (!this.busy()) this.content.set(this.saved()?.content || '');
   }
-  private confirmDiscard(action: () => void, declined: () => void = () => undefined) {
+  private confirmDiscard(action: () => void, declined: () => void = () => undefined, replacingSaved = false) {
     if (this.unavailable()) {
       declined();
       return;
     }
-    if (!this.dirty()) {
+    const replacesSaved = replacingSaved && !!this.saved()?.content?.trim();
+    if (!this.dirty() && !replacesSaved) {
       action();
       return;
     }
@@ -306,9 +307,11 @@ export class NodeConfigurationComponent implements OnInit {
       .open(ConfirmationDialogComponent, {
         panelClass: ['base-confirmation-dialog-panel', 'confirmation-warning-panel', 'dialog-small-panel'],
         data: {
-          title: 'Discard configuration edits?',
-          message: 'Your unsaved configuration edits will be replaced.',
-          confirmButtonText: 'Discard edits',
+          title: this.dirty() ? 'Discard configuration edits?' : 'Replace saved configuration?',
+          message: this.dirty()
+            ? 'Your unsaved configuration edits will be replaced.'
+            : 'Fetching replaces the configuration saved for this node in this set.',
+          confirmButtonText: this.dirty() ? 'Discard edits' : 'Replace',
           tone: 'warning',
         },
       })
@@ -325,23 +328,27 @@ export class NodeConfigurationComponent implements OnInit {
       this.toaster.warning(MISSING_DEVICE_TYPE_MESSAGE);
       return;
     }
-    this.confirmDiscard(() => {
-      this.busy.set(true);
-      this.result.set('Fetching configuration…');
-      this.service
-        .captureNode(this.controller(), this.node(), this.setId())
-        .pipe(
-          finalize(() => this.busy.set(false)),
-          takeUntilDestroyed(this.destroyRef),
-        )
-        .subscribe({
-          next: (document) => {
-            this.accept(document);
-            this.result.set('Fetched and saved to this set.');
-          },
-          error: (error) => this.error(error),
-        });
-    });
+    this.confirmDiscard(
+      () => {
+        this.busy.set(true);
+        this.result.set('Fetching configuration…');
+        this.service
+          .captureNode(this.controller(), this.node(), this.setId(), !!this.saved()?.content?.trim())
+          .pipe(
+            finalize(() => this.busy.set(false)),
+            takeUntilDestroyed(this.destroyRef),
+          )
+          .subscribe({
+            next: (document) => {
+              this.accept(document);
+              this.result.set('Fetched and saved to this set.');
+            },
+            error: (error) => this.error(error),
+          });
+      },
+      undefined,
+      true,
+    );
   }
   toggleStartup() {
     if (!this.canToggleStartup()) return;

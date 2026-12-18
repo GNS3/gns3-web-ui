@@ -88,6 +88,8 @@ const BASE: Record<string, string> = {
     'A configuration capture or live apply is already running in this project. Wait for it to finish, then retry.',
   startup_configurations_changed:
     'The saved configurations changed in another session. Your edits are retained; copy them before discarding and reloading.',
+  configuration_replace_unconfirmed:
+    'A saved configuration would be replaced, and it changed since this page loaded. Reload the set and try again.',
   project_closed: 'The project is closed. Open it before changing configurations.',
   node_locked: 'The node is locked. Unlock it before changing its configuration.',
   configuration_node_not_found: 'The node no longer exists in this project.',
