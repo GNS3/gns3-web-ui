@@ -153,6 +153,11 @@ export class ContextMenuComponent implements OnInit {
     this.changeDetector.detectChanges();
   }
 
+  /** True when the single selected drawing is a text note, which has no style to edit. */
+  get isTextNoteSelected(): boolean {
+    return this.drawings.length === 1 && this.drawings[0].element instanceof TextElement;
+  }
+
   public openMenuForDrawing(drawing: Drawing, top: number, left: number) {
     this.resetCapabilities();
     this.hasTextCapabilities = drawing.element instanceof TextElement;
