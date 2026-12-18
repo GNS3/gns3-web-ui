@@ -123,11 +123,9 @@ import { LabelToMapLabelConverter } from '../../cartography/converters/map/label
 import { LinkNodeToMapLinkNodeConverter } from '../../cartography/converters/map/link-node-to-map-link-node-converter';
 import { LinkToMapLinkConverter } from '../../cartography/converters/map/link-to-map-link-converter';
 import { MapPortToPortConverter } from '../../cartography/converters/map/map-port-to-port-converter';
-import { MapSymbolToSymbolConverter } from '../../cartography/converters/map/map-symbol-to-symbol-converter';
 import { NodeToMapNodeConverter } from '../../cartography/converters/map/node-to-map-node-converter';
 import { PortToMapPortConverter } from '../../cartography/converters/map/port-to-map-port-converter';
 import { SymbolToMapSymbolConverter } from '../../cartography/converters/map/symbol-to-map-symbol-converter';
-import { StylesToFontConverter } from '../../cartography/converters/styles-to-font-converter';
 import { DrawingWidget } from '../../cartography/widgets/drawing';
 import { DrawingLineWidget } from '../../cartography/widgets/drawing-line';
 import { EllipseDrawingWidget } from '../../cartography/widgets/drawings/ellipse-drawing';
@@ -257,11 +255,9 @@ describe('ProjectMapComponent', () => {
   let mockLinkNodeToMapLinkNodeConverter: any;
   let mockLinkToMapLinkConverter: any;
   let mockMapPortToPortConverter: any;
-  let mockMapSymbolToSymbolConverter: any;
   let mockNodeToMapNodeConverter: any;
   let mockPortToMapPortConverter: any;
   let mockSymbolToMapSymbolConverter: any;
-  let mockStylesToFontConverter: any;
   let mockDrawingWidget: any;
   let mockDrawingLineWidget: any;
   let mockEllipseDrawingWidget: any;
@@ -700,11 +696,9 @@ describe('ProjectMapComponent', () => {
     mockLinkNodeToMapLinkNodeConverter = { convert: vi.fn() };
     mockLinkToMapLinkConverter = { convert: vi.fn() };
     mockMapPortToPortConverter = { convert: vi.fn() };
-    mockMapSymbolToSymbolConverter = { convert: vi.fn() };
     mockNodeToMapNodeConverter = { convert: vi.fn() };
     mockPortToMapPortConverter = { convert: vi.fn() };
     mockSymbolToMapSymbolConverter = { convert: vi.fn() };
-    mockStylesToFontConverter = { convert: vi.fn() };
     mockDrawingWidget = { };
     mockDrawingLineWidget = { };
     mockEllipseDrawingWidget = { };
@@ -833,11 +827,9 @@ describe('ProjectMapComponent', () => {
         { provide: LinkNodeToMapLinkNodeConverter, useValue: mockLinkNodeToMapLinkNodeConverter },
         { provide: LinkToMapLinkConverter, useValue: mockLinkToMapLinkConverter },
         { provide: MapPortToPortConverter, useValue: mockMapPortToPortConverter },
-        { provide: MapSymbolToSymbolConverter, useValue: mockMapSymbolToSymbolConverter },
         { provide: NodeToMapNodeConverter, useValue: mockNodeToMapNodeConverter },
         { provide: PortToMapPortConverter, useValue: mockPortToMapPortConverter },
         { provide: SymbolToMapSymbolConverter, useValue: mockSymbolToMapSymbolConverter },
-        { provide: StylesToFontConverter, useValue: mockStylesToFontConverter },
         { provide: DrawingWidget, useValue: mockDrawingWidget },
         { provide: DrawingLineWidget, useValue: mockDrawingLineWidget },
         { provide: EllipseDrawingWidget, useValue: mockEllipseDrawingWidget },

@@ -15,11 +15,9 @@ import { MapLinkNodeToLinkNodeConverter } from './converters/map/map-link-node-t
 import { MapLinkToLinkConverter } from './converters/map/map-link-to-link-converter';
 import { MapNodeToNodeConverter } from './converters/map/map-node-to-node-converter';
 import { MapPortToPortConverter } from './converters/map/map-port-to-port-converter';
-import { MapSymbolToSymbolConverter } from './converters/map/map-symbol-to-symbol-converter';
 import { NodeToMapNodeConverter } from './converters/map/node-to-map-node-converter';
 import { PortToMapPortConverter } from './converters/map/port-to-map-port-converter';
 import { SymbolToMapSymbolConverter } from './converters/map/symbol-to-map-symbol-converter';
-import { StylesToFontConverter } from './converters/styles-to-font-converter';
 import { D3_MAP_IMPORTS } from './d3-map.imports';
 import {
   MapDrawingsDataSource,
@@ -88,7 +86,6 @@ import { SerialLinkWidget } from './widgets/links/serial-link';
     MapLinkToLinkConverter,
     MapNodeToNodeConverter,
     MapPortToPortConverter,
-    MapSymbolToSymbolConverter,
     NodeToMapNodeConverter,
     PortToMapPortConverter,
     SymbolToMapSymbolConverter,
@@ -100,7 +97,6 @@ import { SerialLinkWidget } from './widgets/links/serial-link';
     SelectionEventSource,
     MapSettingsManager,
     FontBBoxCalculator,
-    StylesToFontConverter,
     GridAnchorService,
     EthernetLinkWidget,
     SerialLinkWidget,
