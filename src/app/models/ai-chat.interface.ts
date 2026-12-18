@@ -161,29 +161,10 @@ export interface ChatRequest {
 }
 
 /**
- * Session list response
- */
-export interface SessionsListResponse {
-  sessions: ChatSession[]; // Session list
-  total: number; // Total count
-}
-
-/**
  * Rename session request
  */
 export interface RenameSessionRequest {
   title: string; // New title (1-255 characters)
-}
-
-/**
- * Statistics information
- */
-export interface ChatStatistics {
-  message_count: number; // Message count
-  llm_calls_count: number; // LLM call count
-  input_tokens: number; // Input token count
-  output_tokens: number; // Output token count
-  total_tokens: number; // Total token count
 }
 
 /**
@@ -222,15 +203,6 @@ export interface ToolCallUIState extends ToolCall {
   isExecuting?: boolean; // Whether executing
   isExpanded?: boolean; // Whether expanded for details
   error?: string; // Error message
-}
-
-/**
- * Message UI state
- */
-export interface MessageUIState extends ChatMessage {
-  isStreaming?: boolean; // Whether streaming output
-  isComplete?: boolean; // Whether completed
-  displayContent?: string; // Display content (for streaming accumulation)
 }
 
 /**
