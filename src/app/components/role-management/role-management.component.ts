@@ -37,11 +37,15 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatDialogModule, MatDialog } from '@angular/material/dialog';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { ActivatedRoute, RouterModule } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { ProgressService } from '../../common/progress/progress.service';
 import { ControllerService } from '@services/controller.service';
 import { ToasterService } from '@services/toaster.service';
 import { Role } from '@models/api/role';
+import {
+  RoleDetailDialogComponent,
+  RoleDetailDialogData,
+} from '@components/role-management/role-detail/role-detail-dialog.component';
 import { RoleService } from '@services/role.service';
 import { AddRoleDialogComponent } from '@components/role-management/add-role-dialog/add-role-dialog.component';
 import { ConfirmationDialogComponent } from '@components/dialogs/confirmation-dialog/confirmation-dialog.component';
@@ -56,7 +60,6 @@ import { forkJoin } from 'rxjs';
   imports: [
     CommonModule,
     FormsModule,
-    RouterModule,
     MatTableModule,
     MatPaginator,
     MatSortModule,
@@ -175,6 +178,21 @@ export class RoleManagementComponent implements OnInit, AfterViewInit {
   masterToggle() {
     const rows = this.dataSource.filteredData;
     this.isAllSelected() ? this.selection.deselect(...rows) : this.selection.select(...rows);
+  }
+
+  openRoleDetailDialog(role: Role) {
+    this.dialog
+      .open(RoleDetailDialogComponent, {
+        panelClass: ['base-dialog-panel', 'configurator-dialog-panel', 'dialog-large-panel'],
+        data: { role, controller: this.controller } as RoleDetailDialogData,
+        maxWidth: '90vw',
+      })
+      .afterClosed()
+      .subscribe((updated: boolean) => {
+        if (updated) {
+          this.refresh();
+        }
+      });
   }
 
   onDelete(rolesToDelete: Role[]) {

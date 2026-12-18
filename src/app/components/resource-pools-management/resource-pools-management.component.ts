@@ -25,13 +25,17 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatDialogModule, MatDialog } from '@angular/material/dialog';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { ActivatedRoute, RouterModule } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { ControllerService } from '@services/controller.service';
 import { ToasterService } from '@services/toaster.service';
 import { forkJoin } from 'rxjs';
 import { ResourcePool } from '@models/resourcePools/ResourcePool';
 import { AddResourcePoolDialogComponent } from '@components/resource-pools-management/add-resource-pool-dialog/add-resource-pool-dialog.component';
 import { ConfirmationDialogComponent } from '@components/dialogs/confirmation-dialog/confirmation-dialog.component';
+import {
+  ResourcePoolDetailDialogComponent,
+  ResourcePoolDetailDialogData,
+} from '@components/resource-pools-management/resource-pool-detail-dialog/resource-pool-detail-dialog.component';
 import { ResourcePoolsService } from '@services/resource-pools.service';
 import { ResourcePoolsFilterPipe } from './resource-pools-filter.pipe';
 import { HasPrivilegeDirective } from '@directives/has-privilege.directive';
@@ -43,7 +47,6 @@ import { HasPrivilegeDirective } from '@directives/has-privilege.directive';
   imports: [
     CommonModule,
     FormsModule,
-    RouterModule,
     MatTableModule,
     MatPaginator,
     MatSortModule,
@@ -154,6 +157,21 @@ export class ResourcePoolsManagementComponent implements OnInit, AfterViewInit {
         this.cd.markForCheck();
       },
     });
+  }
+
+  openPoolDetailDialog(pool: ResourcePool) {
+    this.dialog
+      .open(ResourcePoolDetailDialogComponent, {
+        panelClass: ['base-dialog-panel', 'configurator-dialog-panel', 'dialog-large-panel'],
+        data: { pool, controller: this.controller } as ResourcePoolDetailDialogData,
+        maxWidth: '90vw',
+      })
+      .afterClosed()
+      .subscribe((changed: boolean) => {
+        if (changed) {
+          this.refresh();
+        }
+      });
   }
 
   onDelete(resourcePoolToDelete: ResourcePool[]) {

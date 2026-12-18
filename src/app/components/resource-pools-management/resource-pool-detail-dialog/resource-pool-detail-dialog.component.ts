@@ -1,18 +1,16 @@
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule, FormControl, FormGroup } from '@angular/forms';
-import { RouterModule } from '@angular/router';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
-import { MatDividerModule } from '@angular/material/divider';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
-import { MatDialogModule, MatDialog } from '@angular/material/dialog';
+import { MatDialogModule, MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatCardModule } from '@angular/material/card';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { Controller } from '@models/controller';
 import { ToasterService } from '@services/toaster.service';
-import { ActivatedRoute } from '@angular/router';
 import { ResourcePool } from '@models/resourcePools/ResourcePool';
 import { ResourcePoolsService } from '@services/resource-pools.service';
 import { map, startWith } from 'rxjs/operators';
@@ -22,35 +20,41 @@ import { Resource } from '@models/resourcePools/Resource';
 import { ConfirmationDialogComponent } from '@components/dialogs/confirmation-dialog/confirmation-dialog.component';
 import { HasPrivilegeDirective } from '@directives/has-privilege.directive';
 
+export interface ResourcePoolDetailDialogData {
+  pool: ResourcePool;
+  controller: Controller;
+}
+
 @Component({
-  selector: 'app-resource-pool-details',
-  templateUrl: './resource-pool-details.component.html',
-  styleUrl: './resource-pool-details.component.scss',
+  selector: 'app-resource-pool-detail-dialog',
+  templateUrl: './resource-pool-detail-dialog.component.html',
+  styleUrl: './resource-pool-detail-dialog.component.scss',
   imports: [
     CommonModule,
     FormsModule,
     ReactiveFormsModule,
-    RouterModule,
     MatFormFieldModule,
     MatInputModule,
     MatButtonModule,
     MatIconModule,
-    MatDividerModule,
     MatAutocompleteModule,
     MatDialogModule,
+    MatCardModule,
     MatTooltipModule,
     HasPrivilegeDirective,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ResourcePoolDetailsComponent implements OnInit {
+export class ResourcePoolDetailDialogComponent implements OnInit {
   private toastService = inject(ToasterService);
-  private route = inject(ActivatedRoute);
+  private dialogRef = inject(MatDialogRef<ResourcePoolDetailDialogComponent>);
+  private data = inject<ResourcePoolDetailDialogData>(MAT_DIALOG_DATA);
   private resourcePoolsService = inject(ResourcePoolsService);
   private dialog = inject(MatDialog);
   private cd = inject(ChangeDetectorRef);
 
   controller: Controller;
+  private resourcesChanged = false;
   pool = signal<ResourcePool | undefined>(undefined);
   addResourceFormControl = new FormControl('');
   addResourceFilteredOptions: Observable<string[]>;
@@ -61,12 +65,10 @@ export class ResourcePoolDetailsComponent implements OnInit {
   });
 
   ngOnInit(): void {
-    this.route.data.subscribe((d: { controller: Controller; pool: ResourcePool }) => {
-      this.controller = d.controller;
-      this.pool.set(d.pool);
-      this.editPoolForm.patchValue({ poolname: d.pool.name });
-      this.refresh();
-    });
+    this.controller = this.data.controller;
+    this.pool.set(this.data.pool);
+    this.editPoolForm.patchValue({ poolname: this.data.pool.name });
+    this.refresh();
   }
 
   onUpdate(): void {
@@ -76,6 +78,7 @@ export class ResourcePoolDetailsComponent implements OnInit {
       this.resourcePoolsService.update(this.controller, this.pool()).subscribe({
         next: (pool: ResourcePool) => {
           this.toastService.success(`Pool ${pool.name} updated`);
+          this.dialogRef.close(true);
         },
         error: (err) => {
           const message = err.error?.message || err.message || 'Failed to update pool';
@@ -84,6 +87,11 @@ export class ResourcePoolDetailsComponent implements OnInit {
         },
       });
     }
+  }
+
+  /** Resources are added and removed immediately, so the list behind the dialog needs a refresh. */
+  onClose(): void {
+    this.dialogRef.close(this.resourcesChanged);
   }
 
   addResource(): void {
@@ -103,6 +111,7 @@ export class ResourcePoolDetailsComponent implements OnInit {
       this.resourcePoolsService.addResource(this.controller, this.pool(), project[0]).subscribe({
         next: () => {
           this.toastService.success(`Project ${project[0].name} added to pool: ${this.pool().name}`);
+          this.resourcesChanged = true;
           this.refresh();
           this.addResourceFormControl.setValue('');
         },
@@ -140,6 +149,7 @@ export class ResourcePoolDetailsComponent implements OnInit {
         if (confirmed) {
           this.resourcePoolsService.deleteResource(this.controller, resource, this.pool()).subscribe({
             next: () => {
+              this.resourcesChanged = true;
               this.refresh();
               this.toastService.success(`Resource ${resource.name} deleted from pool ${this.pool().name}`);
             },

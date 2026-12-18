@@ -1,8 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ActivatedRoute } from '@angular/router';
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { ReactiveFormsModule } from '@angular/forms';
 import { of, BehaviorSubject, throwError } from 'rxjs';
-import { RoleDetailComponent } from './role-detail.component';
+import { RoleDetailDialogComponent } from './role-detail-dialog.component';
 import { RoleService } from '@services/role.service';
 import { PrivilegeService } from '@services/privilege.service';
 import { ToasterService } from '@services/toaster.service';
@@ -14,15 +14,15 @@ import { PrivilegeComponent } from '@components/role-management/role-detail/priv
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { PermissionService } from '@services/permission.service';
 
-describe('RoleDetailComponent', () => {
-  let component: RoleDetailComponent;
-  let fixture: ComponentFixture<RoleDetailComponent>;
+describe('RoleDetailDialogComponent', () => {
+  let component: RoleDetailDialogComponent;
+  let fixture: ComponentFixture<RoleDetailDialogComponent>;
 
   let mockRoleService: Record<string, ReturnType<typeof vi.fn>>;
   let mockPrivilegeService: Record<string, ReturnType<typeof vi.fn>>;
   let mockToastService: Record<string, ReturnType<typeof vi.fn>>;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  let mockActivatedRoute: Record<string, any>;
+  let mockDialogRef: { close: ReturnType<typeof vi.fn> };
 
   let roleSubject: BehaviorSubject<Role>;
 
@@ -98,17 +98,10 @@ describe('RoleDetailComponent', () => {
       error: vi.fn(),
     };
 
-    mockActivatedRoute = {
-      get data() {
-        return of({
-          controller: mockController,
-          role: mockRole,
-        });
-      },
-    };
+    mockDialogRef = { close: vi.fn() };
 
     await TestBed.configureTestingModule({
-      imports: [ReactiveFormsModule, RoleDetailComponent, PrivilegeComponent],
+      imports: [ReactiveFormsModule, RoleDetailDialogComponent, PrivilegeComponent],
       providers: [
         {
           provide: PermissionService,
@@ -122,11 +115,12 @@ describe('RoleDetailComponent', () => {
         { provide: RoleService, useValue: mockRoleService },
         { provide: PrivilegeService, useValue: mockPrivilegeService },
         { provide: ToasterService, useValue: mockToastService },
-        { provide: ActivatedRoute, useValue: mockActivatedRoute },
+        { provide: MatDialogRef, useValue: mockDialogRef },
+        { provide: MAT_DIALOG_DATA, useValue: { controller: mockController, role: mockRole } },
       ],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(RoleDetailComponent);
+    fixture = TestBed.createComponent(RoleDetailDialogComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
@@ -140,7 +134,7 @@ describe('RoleDetailComponent', () => {
       expect(component).toBeTruthy();
     });
 
-    it('should initialize with role from route data', () => {
+    it('should initialize with the role from the dialog data', () => {
       expect(component.controller).toEqual(mockController);
       expect(mockRoleService.getById).toHaveBeenCalledWith(mockController, mockRole.role_id);
     });
@@ -157,7 +151,7 @@ describe('RoleDetailComponent', () => {
   });
 
   describe('ngOnInit', () => {
-    it('should subscribe to route data and load role', () => {
+    it('should load the role', () => {
       const newRole: Role = { ...mockRole, name: 'Updated Admin' };
       roleSubject.next(newRole);
       fixture.detectChanges();
@@ -165,12 +159,11 @@ describe('RoleDetailComponent', () => {
       expect(mockRoleService.getById).toHaveBeenCalledWith(mockController, mockRole.role_id);
     });
 
-    it('should reload role after onUpdate success', () => {
+    it('should close the dialog with true after onUpdate success', () => {
       component.onUpdate();
-      fixture.detectChanges();
 
       expect(mockRoleService.update).toHaveBeenCalled();
-      expect(mockRoleService.getById).toHaveBeenCalledTimes(2);
+      expect(mockDialogRef.close).toHaveBeenCalledWith(true);
     });
   });
 
@@ -203,13 +196,6 @@ describe('RoleDetailComponent', () => {
       component.onUpdate();
 
       expect(mockToastService.success).toHaveBeenCalledWith(`Role ${mockRole.name} was updated`);
-    });
-
-    it('should reload role after successful update', () => {
-      component.onUpdate();
-      fixture.detectChanges();
-
-      expect(mockRoleService.getById).toHaveBeenCalledTimes(2);
     });
 
     it('should show error toast on update failure', () => {
@@ -312,7 +298,7 @@ describe('RoleDetailComponent', () => {
         throwError(() => ({ error: { message: 'Load failed' } }))
       );
 
-      const newFixture = TestBed.createComponent(RoleDetailComponent);
+      const newFixture = TestBed.createComponent(RoleDetailDialogComponent);
       newFixture.detectChanges();
 
       expect(mockToastService.error).toHaveBeenCalledWith('Load failed');
@@ -321,7 +307,7 @@ describe('RoleDetailComponent', () => {
     it('should use fallback message when getById error has no message', async () => {
       mockRoleService.getById.mockReturnValue(throwError(() => ({})));
 
-      const newFixture = TestBed.createComponent(RoleDetailComponent);
+      const newFixture = TestBed.createComponent(RoleDetailDialogComponent);
       newFixture.detectChanges();
 
       expect(mockToastService.error).toHaveBeenCalledWith('Failed to load role');

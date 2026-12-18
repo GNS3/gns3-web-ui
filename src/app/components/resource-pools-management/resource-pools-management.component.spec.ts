@@ -240,6 +240,21 @@ describe('ResourcePoolsManagementComponent', () => {
   // Note: dialog.open() tests are skipped because Angular Material's dialog
   // requires Overlay infrastructure that isn't properly set up in unit tests.
   // These methods (addResourcePool, onDelete) are tested through integration tests.
+  describe('openPoolDetailDialog', () => {
+    it('should refresh the list only when the dialog reports a change', () => {
+      const refresh = vi.spyOn(component, 'refresh').mockImplementation(() => undefined);
+      const open = vi.spyOn(component.dialog, 'open');
+
+      open.mockReturnValue({ afterClosed: () => of(false) } as any);
+      component.openPoolDetailDialog({ resource_pool_id: 'p1', name: 'Pool' } as any);
+      expect(refresh).not.toHaveBeenCalled();
+
+      open.mockReturnValue({ afterClosed: () => of(true) } as any);
+      component.openPoolDetailDialog({ resource_pool_id: 'p1', name: 'Pool' } as any);
+      expect(refresh).toHaveBeenCalledTimes(1);
+    });
+  });
+
   describe('addResourcePool', () => {
     it('should be defined', () => {
       expect(typeof component.addResourcePool).toBe('function');
