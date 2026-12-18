@@ -538,5 +538,5 @@ describe('NodesMenuComponent', () => {
   // The confirmControlsActions tests fail with "Cannot read properties of undefined (reading 'push')"
   // because Angular Material's real dialog code runs instead of the mock.
   // This appears to be a specific issue with how inject(MatDialog) works with TestBed mocking.
-  // See: src/app/components/resource-pool-details/resource-pool-details.component.spec.ts
+  // See: src/app/components/resource-pools-management/resource-pool-detail-dialog/resource-pool-detail-dialog.component.spec.ts
 });

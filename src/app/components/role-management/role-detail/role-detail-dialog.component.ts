@@ -13,15 +13,13 @@
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup } from '@angular/forms';
-import { RouterModule } from '@angular/router';
+import { MatDialogModule, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
-import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { RoleService } from '@services/role.service';
-import { ActivatedRoute } from '@angular/router';
 import { Controller } from '@models/controller';
 import { Role } from '@models/api/role';
 import { ToasterService } from '@services/toaster.service';
@@ -34,29 +32,34 @@ import { PrivilegeComponent } from '@components/role-management/role-detail/priv
 import { PermissionService } from '@services/permission.service';
 import { HasPrivilegeDirective } from '@directives/has-privilege.directive';
 
+export interface RoleDetailDialogData {
+  role: Role;
+  controller: Controller;
+}
+
 @Component({
-  selector: 'app-role-detail',
-  templateUrl: './role-detail.component.html',
-  styleUrl: './role-detail.component.scss',
+  selector: 'app-role-detail-dialog',
+  templateUrl: './role-detail-dialog.component.html',
+  styleUrl: './role-detail-dialog.component.scss',
   imports: [
     CommonModule,
     ReactiveFormsModule,
-    RouterModule,
+    MatDialogModule,
     MatCardModule,
     MatFormFieldModule,
     MatInputModule,
     MatButtonModule,
-    MatIconModule,
     MatTooltipModule,
     PrivilegeComponent,
     HasPrivilegeDirective,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class RoleDetailComponent implements OnInit {
+export class RoleDetailDialogComponent implements OnInit {
   private roleService = inject(RoleService);
   private toastService = inject(ToasterService);
-  private route = inject(ActivatedRoute);
+  private dialogRef = inject(MatDialogRef<RoleDetailDialogComponent>);
+  private data = inject<RoleDetailDialogData>(MAT_DIALOG_DATA);
   private privilegeService = inject(PrivilegeService);
   private permissionService = inject(PermissionService);
   private fb = inject(FormBuilder);
@@ -93,26 +96,21 @@ export class RoleDetailComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.route.data.subscribe({
-      next: (d: { controller: Controller; role: Role }) => {
-        this.controller = d.controller;
-        this.roleId = d.role.role_id;
-        this.privileges = this.privilegeService.get(this.controller);
-        this.roleService.getById(this.controller, this.roleId).subscribe({
-          next: (role: Role) => this.$role.next(role),
-          error: (err) => {
-            const message = err.error?.message || err.message || 'Failed to load role';
-            this.toastService.error(message);
-            this.cd.markForCheck();
-          },
-        });
-      },
+    this.controller = this.data.controller;
+    this.roleId = this.data.role.role_id;
+    this.privileges = this.privilegeService.get(this.controller);
+    this.roleService.getById(this.controller, this.roleId).subscribe({
+      next: (role: Role) => this.$role.next(role),
       error: (err) => {
-        const message = err.error?.message || err.message || 'Failed to load route data';
+        const message = err.error?.message || err.message || 'Failed to load role';
         this.toastService.error(message);
         this.cd.markForCheck();
       },
     });
+  }
+
+  onClose(): void {
+    this.dialogRef.close();
   }
 
   onUpdate(): void {
@@ -122,14 +120,7 @@ export class RoleDetailComponent implements OnInit {
     this.roleService.update(this.controller, role).subscribe({
       next: () => {
         this.toastService.success(`Role ${role.name} was updated`);
-        this.roleService.getById(this.controller, this.roleId).subscribe({
-          next: (updatedRole: Role) => this.$role.next(updatedRole),
-          error: (err) => {
-            const message = err.error?.message || err.message || 'Failed to load role after update';
-            this.toastService.error(message);
-            this.cd.markForCheck();
-          },
-        });
+        this.dialogRef.close(true);
       },
       error: (err) => {
         const message = err.error?.message || err.message || 'Failed to update role';

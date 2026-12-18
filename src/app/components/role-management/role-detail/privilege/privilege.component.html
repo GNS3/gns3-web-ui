@@ -6,7 +6,11 @@
   >
     <h3 class="privileges__title">Privileges</h3>
     <div class="privileges__actions">
-      <button mat-icon-button (click)="toggleCollapsed()" [matTooltip]="collapsed ? 'Expand' : 'Collapse'">
+      <button
+        mat-icon-button
+        (click)="toggleCollapsed(); $event.stopPropagation()"
+        [matTooltip]="collapsed ? 'Expand' : 'Collapse'"
+      >
         <mat-icon>{{ collapsed ? 'expand_more' : 'expand_less' }}</mat-icon>
       </button>
       @if (!disable()) { @if (!editMode) {

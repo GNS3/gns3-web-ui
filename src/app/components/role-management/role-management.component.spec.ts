@@ -226,6 +226,21 @@ describe('RoleManagementComponent', () => {
     });
   });
 
+  describe('openRoleDetailDialog', () => {
+    it('should refresh the list only when the dialog reports a change', () => {
+      const refresh = vi.spyOn(component, 'refresh').mockImplementation(() => undefined);
+      const open = vi.spyOn(component.dialog, 'open');
+
+      open.mockReturnValue({ afterClosed: () => of(false) } as any);
+      component.openRoleDetailDialog({ role_id: 'r1', name: 'Role' } as any);
+      expect(refresh).not.toHaveBeenCalled();
+
+      open.mockReturnValue({ afterClosed: () => of(true) } as any);
+      component.openRoleDetailDialog({ role_id: 'r1', name: 'Role' } as any);
+      expect(refresh).toHaveBeenCalledTimes(1);
+    });
+  });
+
   describe('addRole', () => {
     it('should open add role dialog', () => {
       vi.spyOn(component.dialog, 'open').mockReturnValue(mockDialogRef as any);

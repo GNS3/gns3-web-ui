@@ -25,13 +25,11 @@ app-privilege {
 
     &--clickable {
       cursor: pointer;
+      // Only the colour changes on hover: changing margin or padding moves the layout
+      // under the pointer and makes the header flicker.
       &:hover {
         background: var(--mat-sys-surface-container-low);
-        margin: -16px;
-        margin-bottom: 0;
-        padding: var(--gns3-density-space-4);
-        padding-bottom: var(--gns3-density-space-4);
-        border-radius: 12px 12px 0 0;
+        border-radius: var(--gns3-density-radius-sm);
       }
     }
   }
@@ -52,6 +50,9 @@ app-privilege {
     display: flex;
     flex-direction: column;
     gap: var(--gns3-density-space-3);
+    // Long lists scroll inside the section so the header and the dialog stay in view.
+    max-height: min(50vh, 420px);
+    overflow-y: auto;
   }
 
   &__group {

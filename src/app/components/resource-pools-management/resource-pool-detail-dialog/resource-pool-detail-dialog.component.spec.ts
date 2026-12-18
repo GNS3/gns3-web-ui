@@ -1,22 +1,22 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { DatePipe } from '@angular/common';
-import { of, ReplaySubject, throwError } from 'rxjs';
-import { ResourcePoolDetailsComponent } from './resource-pool-details.component';
+import { of, throwError } from 'rxjs';
+import { ResourcePoolDetailDialogComponent } from './resource-pool-detail-dialog.component';
 import { ResourcePool } from '@models/resourcePools/ResourcePool';
 import { Controller } from '@models/controller';
 import { Project } from '@models/project';
 import { ResourcePoolsService } from '@services/resource-pools.service';
 import { ToasterService } from '@services/toaster.service';
-import { ActivatedRoute } from '@angular/router';
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { PermissionService } from '@services/permission.service';
 
-describe('ResourcePoolDetailsComponent', () => {
-  let component: ResourcePoolDetailsComponent;
-  let fixture: ComponentFixture<ResourcePoolDetailsComponent>;
+describe('ResourcePoolDetailDialogComponent', () => {
+  let component: ResourcePoolDetailDialogComponent;
+  let fixture: ComponentFixture<ResourcePoolDetailDialogComponent>;
   let mockResourcePoolsService: any;
   let mockToasterService: any;
-  let routeDataSubject: ReplaySubject<{ controller: Controller; pool: ResourcePool }>;
+  let mockDialogRef: { close: ReturnType<typeof vi.fn> };
 
   const mockController: Controller = {
     id: 1,
@@ -68,8 +68,7 @@ describe('ResourcePoolDetailsComponent', () => {
     } as Project);
 
   beforeEach(async () => {
-    // ReplaySubject replays values to new subscribers
-    routeDataSubject = new ReplaySubject<{ controller: Controller; pool: ResourcePool }>(1);
+    mockDialogRef = { close: vi.fn() };
 
     const mockPool = createMockPool();
     const mockProjects = [createMockProject('Project A'), createMockProject('Project B')];
@@ -87,12 +86,8 @@ describe('ResourcePoolDetailsComponent', () => {
       error: vi.fn(),
     };
 
-    const mockActivatedRoute = {
-      data: routeDataSubject.asObservable(),
-    };
-
     await TestBed.configureTestingModule({
-      imports: [ResourcePoolDetailsComponent],
+      imports: [ResourcePoolDetailDialogComponent],
       providers: [
         {
           provide: PermissionService,
@@ -105,16 +100,14 @@ describe('ResourcePoolDetailsComponent', () => {
         },
         { provide: ResourcePoolsService, useValue: mockResourcePoolsService },
         { provide: ToasterService, useValue: mockToasterService },
-        { provide: ActivatedRoute, useValue: mockActivatedRoute },
+        { provide: MatDialogRef, useValue: mockDialogRef },
+        { provide: MAT_DIALOG_DATA, useValue: { controller: mockController, pool: mockPool } },
       ],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(ResourcePoolDetailsComponent);
+    fixture = TestBed.createComponent(ResourcePoolDetailDialogComponent);
     component = fixture.componentInstance;
 
-    // Emit route data BEFORE detectChanges so ReplaySubject can replay it
-    routeDataSubject.next({ controller: mockController, pool: mockPool });
-    // Trigger ngOnInit to subscribe to route.data - will immediately get replayed value
     fixture.detectChanges();
   });
 
@@ -142,7 +135,7 @@ describe('ResourcePoolDetailsComponent', () => {
   });
 
   describe('ngOnInit', () => {
-    it('should set controller and pool from route data', () => {
+    it('should set controller and pool from the dialog data', () => {
       expect(component.controller).toBe(mockController);
       expect(component.pool()).toBeDefined();
       expect(component.pool().name).toBe('Test Pool');
@@ -184,6 +177,23 @@ describe('ResourcePoolDetailsComponent', () => {
       component.onUpdate();
 
       expect(mockToasterService.success).toHaveBeenCalledWith('Pool Updated Pool updated');
+      expect(mockDialogRef.close).toHaveBeenCalledWith(true);
+    });
+  });
+
+  describe('onClose', () => {
+    it('should close without asking for a refresh when no resource changed', () => {
+      component.onClose();
+
+      expect(mockDialogRef.close).toHaveBeenCalledWith(false);
+    });
+
+    it('should ask for a refresh after a resource was added', () => {
+      component.addResourceFormControl.setValue('Project A');
+      component.addResource();
+      component.onClose();
+
+      expect(mockDialogRef.close).toHaveBeenCalledWith(true);
     });
   });
 
@@ -315,8 +325,7 @@ describe('ResourcePoolDetailsComponent', () => {
         throwError(() => ({ error: { message: 'Get failed' } }))
       );
 
-      const newFixture = TestBed.createComponent(ResourcePoolDetailsComponent);
-      routeDataSubject.next({ controller: mockController, pool: createMockPool() });
+      const newFixture = TestBed.createComponent(ResourcePoolDetailDialogComponent);
       newFixture.detectChanges();
 
       expect(mockToasterService.error).toHaveBeenCalledWith('Get failed');
@@ -325,8 +334,7 @@ describe('ResourcePoolDetailsComponent', () => {
     it('should use fallback message when get pool error has no message during ngOnInit', async () => {
       mockResourcePoolsService.get.mockReturnValue(throwError(() => ({})));
 
-      const newFixture = TestBed.createComponent(ResourcePoolDetailsComponent);
-      routeDataSubject.next({ controller: mockController, pool: createMockPool() });
+      const newFixture = TestBed.createComponent(ResourcePoolDetailDialogComponent);
       newFixture.detectChanges();
 
       expect(mockToasterService.error).toHaveBeenCalledWith('Failed to load pool');
@@ -337,8 +345,7 @@ describe('ResourcePoolDetailsComponent', () => {
         throwError(() => ({ error: { message: 'Resources failed' } }))
       );
 
-      const newFixture = TestBed.createComponent(ResourcePoolDetailsComponent);
-      routeDataSubject.next({ controller: mockController, pool: createMockPool() });
+      const newFixture = TestBed.createComponent(ResourcePoolDetailDialogComponent);
       newFixture.detectChanges();
 
       expect(mockToasterService.error).toHaveBeenCalledWith('Resources failed');
@@ -347,8 +354,7 @@ describe('ResourcePoolDetailsComponent', () => {
     it('should use fallback message when getFreeResources error has no message during ngOnInit', async () => {
       mockResourcePoolsService.getFreeResources.mockReturnValue(throwError(() => ({})));
 
-      const newFixture = TestBed.createComponent(ResourcePoolDetailsComponent);
-      routeDataSubject.next({ controller: mockController, pool: createMockPool() });
+      const newFixture = TestBed.createComponent(ResourcePoolDetailDialogComponent);
       newFixture.detectChanges();
 
       expect(mockToasterService.error).toHaveBeenCalledWith('Failed to load free resources');

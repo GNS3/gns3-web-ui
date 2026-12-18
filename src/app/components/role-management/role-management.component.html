@@ -86,14 +86,14 @@
     <ng-container matColumnDef="actions">
       <mat-header-cell *matHeaderCellDef>ACTIONS</mat-header-cell>
       <mat-cell *matCellDef="let row" class="role-management__actions-cell">
-        <a
+        <button
           mat-icon-button
           class="role-management__action role-management__action--edit"
-          [routerLink]="['/controller', controller.id, 'management', 'roles', row.role_id]"
+          (click)="openRoleDetailDialog(row)"
           matTooltip="Edit role"
         >
           <mat-icon>edit</mat-icon>
-        </a>
+        </button>
         <button
           mat-icon-button
           class="role-management__action role-management__action--delete"
