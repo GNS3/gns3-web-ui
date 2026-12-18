@@ -23,8 +23,6 @@ export interface ImageSyncJob {
   errors: { path: string; reason: string }[];
 }
 
-export class ImageData {}
-
 export interface ImageTemplateResult {
   status: 'created' | 'skipped';
   name?: string;

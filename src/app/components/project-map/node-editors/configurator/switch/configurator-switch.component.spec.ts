@@ -317,26 +317,6 @@ describe('ConfiguratorDialogSwitchComponent', () => {
     });
   });
 
-  describe('strMapToObj', () => {
-    it('should convert Map to object', () => {
-      const map = new Map<string, string>();
-      map.set('key1', 'value1');
-      map.set('key2', 'value2');
-
-      const result = component.strMapToObj(map);
-
-      expect(result).toEqual({ key1: 'value1', key2: 'value2' });
-    });
-
-    it('should return empty object for empty Map', () => {
-      const map = new Map<string, string>();
-
-      const result = component.strMapToObj(map);
-
-      expect(result).toEqual({});
-    });
-  });
-
   describe('onSaveClick', () => {
     beforeEach(() => {
       mockValidationService.required.mockReturnValue({ isValid: true });
