@@ -339,11 +339,4 @@ describe('ChatSessionListComponent', () => {
       expect(result).not.toBe('Invalid Date');
     });
   });
-
-  describe('trackBySessionId', () => {
-    it('should return thread_id as track identifier', () => {
-      const session = createMockSession({ thread_id: 'track-id' });
-      expect(component.trackBySessionId(0, session)).toBe('track-id');
-    });
-  });
 });

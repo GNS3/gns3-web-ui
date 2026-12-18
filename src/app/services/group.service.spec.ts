@@ -5,7 +5,6 @@ import { Observable, of } from 'rxjs';
 import { Controller } from '@models/controller';
 import { Group } from '@models/groups/group';
 import { User } from '@models/users/user';
-import { Role } from '@models/api/role';
 
 describe('GroupService', () => {
   let service: GroupService;
@@ -381,160 +380,6 @@ describe('GroupService', () => {
     });
   });
 
-  describe('getGroupRole', () => {
-    it('should call httpController.get with correct endpoint', () => {
-      const mockRoles: Role[] = [
-        { role_id: 'role-1', name: 'Admin' } as Role,
-        { role_id: 'role-2', name: 'User' } as Role,
-      ];
-
-      mockHttpController.get.mockReturnValue(of(mockRoles));
-
-      service.getGroupRole(mockController, 'group-123');
-
-      expect(mockHttpController.get).toHaveBeenCalledWith(mockController, '/access/groups/group-123/roles');
-    });
-
-    it('should return Observable of Role array', () => {
-      const mockRoles: Role[] = [{ role_id: 'role-1', name: 'Admin' } as Role];
-
-      mockHttpController.get.mockReturnValue(of(mockRoles));
-
-      const result = service.getGroupRole(mockController, 'group-456');
-
-      expect(result).toBeInstanceOf(Observable);
-    });
-
-    it('should handle empty roles list', () => {
-      mockHttpController.get.mockReturnValue(of([]));
-
-      const result = service.getGroupRole(mockController, 'group-empty');
-
-      expect(result).toBeInstanceOf(Observable);
-      expect(mockHttpController.get).toHaveBeenCalledWith(mockController, '/access/groups/group-empty/roles');
-    });
-  });
-
-  describe('removeRole', () => {
-    it('should call httpController.delete with correct endpoint', () => {
-      const mockGroup: Group = {
-        user_group_id: 'group-123',
-        name: 'Test Group',
-      } as Group;
-
-      const mockRole: Role = {
-        role_id: 'role-456',
-        name: 'Test Role',
-      } as Role;
-
-      mockHttpController.delete.mockReturnValue(of({}));
-
-      service.removeRole(mockController, mockGroup, mockRole);
-
-      expect(mockHttpController.delete).toHaveBeenCalledWith(mockController, '/access/groups/group-123/roles/role-456');
-    });
-
-    it('should return Observable from httpController', () => {
-      const mockGroup: Group = {
-        user_group_id: 'group-abc',
-        name: 'Group',
-      } as Group;
-
-      const mockRole: Role = {
-        role_id: 'role-xyz',
-        name: 'Role',
-      } as Role;
-
-      mockHttpController.delete.mockReturnValue(of({}));
-
-      const result = service.removeRole(mockController, mockGroup, mockRole);
-
-      expect(result).toBeInstanceOf(Observable);
-    });
-
-    it('should construct correct URL with group and role IDs', () => {
-      const mockGroup: Group = {
-        user_group_id: 'group-del',
-        name: 'Delete Group',
-      } as Group;
-
-      const mockRole: Role = {
-        role_id: 'role-remove',
-        name: 'Remove Role',
-      } as Role;
-
-      mockHttpController.delete.mockReturnValue(of({}));
-
-      service.removeRole(mockController, mockGroup, mockRole);
-
-      expect(mockHttpController.delete).toHaveBeenCalledWith(
-        mockController,
-        '/access/groups/group-del/roles/role-remove'
-      );
-    });
-  });
-
-  describe('addRoleToGroup', () => {
-    it('should call httpController.put with correct endpoint', () => {
-      const mockGroup: Group = {
-        user_group_id: 'group-123',
-        name: 'Test Group',
-      } as Group;
-
-      const mockRole: Role = {
-        role_id: 'role-456',
-        name: 'Test Role',
-      } as Role;
-
-      mockHttpController.put.mockReturnValue(of({}));
-
-      service.addRoleToGroup(mockController, mockGroup, mockRole);
-
-      expect(mockHttpController.put).toHaveBeenCalledWith(
-        mockController,
-        '/access/groups/group-123/roles/role-456',
-        {}
-      );
-    });
-
-    it('should return Observable from httpController', () => {
-      const mockGroup: Group = {
-        user_group_id: 'group-abc',
-        name: 'Group',
-      } as Group;
-
-      const mockRole: Role = {
-        role_id: 'role-xyz',
-        name: 'Role',
-      } as Role;
-
-      mockHttpController.put.mockReturnValue(of({}));
-
-      const result = service.addRoleToGroup(mockController, mockGroup, mockRole);
-
-      expect(result).toBeInstanceOf(Observable);
-    });
-
-    it('should include empty body in put request', () => {
-      const mockGroup: Group = {
-        user_group_id: 'group-1',
-        name: 'G1',
-      } as Group;
-
-      const mockRole: Role = {
-        role_id: 'role-1',
-        name: 'R1',
-      } as Role;
-
-      mockHttpController.put.mockReturnValue(of({}));
-
-      service.addRoleToGroup(mockController, mockGroup, mockRole);
-
-      const putCall = mockHttpController.put.mock.calls[0];
-      expect(putCall[2]).toEqual({});
-    });
-  });
-
   describe('URL Construction', () => {
     it('should construct correct URL for different group IDs', () => {
       mockHttpController.get.mockReturnValue(of([]));
@@ -568,27 +413,6 @@ describe('GroupService', () => {
 
       expect(mockHttpController.put).toHaveBeenCalledWith(mockController, '/access/groups/group-1/members/user-1', {});
       expect(mockHttpController.delete).toHaveBeenCalledWith(mockController, '/access/groups/group-1/members/user-1');
-    });
-
-    it('should construct correct URL for role operations', () => {
-      const mockGroup: Group = {
-        user_group_id: 'group-1',
-        name: 'G1',
-      } as Group;
-
-      const mockRole: Role = {
-        role_id: 'role-1',
-        name: 'R1',
-      } as Role;
-
-      mockHttpController.put.mockReturnValue(of({}));
-      mockHttpController.delete.mockReturnValue(of({}));
-
-      service.addRoleToGroup(mockController, mockGroup, mockRole);
-      service.removeRole(mockController, mockGroup, mockRole);
-
-      expect(mockHttpController.put).toHaveBeenCalledWith(mockController, '/access/groups/group-1/roles/role-1', {});
-      expect(mockHttpController.delete).toHaveBeenCalledWith(mockController, '/access/groups/group-1/roles/role-1');
     });
   });
 

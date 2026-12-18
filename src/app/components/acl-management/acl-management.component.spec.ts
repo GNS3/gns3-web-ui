@@ -616,17 +616,4 @@ describe('AclManagementComponent', () => {
       expect(result).toBe('');
     });
   });
-
-  describe('track functions', () => {
-    it('should track groups by key', () => {
-      seedAces();
-      const group = component.aceGroups()[0];
-
-      expect(component.trackGroup(0, group)).toBe(group.key);
-    });
-
-    it('should track aces by ace_id', () => {
-      expect(component.trackAce(0, mockAces[0])).toBe('ace1');
-    });
-  });
 });

@@ -120,13 +120,6 @@ describe('ChatMessageListComponent', () => {
     });
   });
 
-  describe('trackByMessageId', () => {
-    it('should return message id', () => {
-      const message = createMockMessage({ id: 'msg-123' });
-      expect(component.trackByMessageId(0, message)).toBe('msg-123');
-    });
-  });
-
   describe('isToolCallExecuting', () => {
     it('should return false (placeholder implementation)', () => {
       expect(component.isToolCallExecuting()).toBe(false);

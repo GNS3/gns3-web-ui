@@ -16,7 +16,6 @@ import { Controller } from '@models/controller';
 import { Group } from '@models/groups/group';
 import { User } from '@models/users/user';
 import { Observable } from 'rxjs';
-import { Role } from '@models/api/role';
 import { GroupMcpToolsResponse } from '@models/groups/group-mcp-tools';
 
 @Injectable({
@@ -55,18 +54,6 @@ export class GroupService {
 
   update(controller: Controller, group: Group, payload: Partial<Group>) {
     return this.httpController.put(controller, `/access/groups/${group.user_group_id}`, payload);
-  }
-
-  getGroupRole(controller: Controller, groupId: string) {
-    return this.httpController.get<Role[]>(controller, `/access/groups/${groupId}/roles`);
-  }
-
-  removeRole(controller: Controller, group: Group, role: Role) {
-    return this.httpController.delete(controller, `/access/groups/${group.user_group_id}/roles/${role.role_id}`);
-  }
-
-  addRoleToGroup(controller: Controller, group: Group, role: Role) {
-    return this.httpController.put(controller, `/access/groups/${group.user_group_id}/roles/${role.role_id}`, {});
   }
 
   getMcpTools(controller: Controller, groupId: string): Observable<GroupMcpToolsResponse> {
