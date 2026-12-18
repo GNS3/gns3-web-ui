@@ -219,6 +219,15 @@ describe('ConfiguratorDialogEthernetSwitchComponent', () => {
       expect(mockNodeService.updateNode).toHaveBeenCalledWith(mockController, component.node);
     });
 
+    it('should send the spanning tree setting and keep the other properties', () => {
+      component.node = { ...mockNode, properties: { ports_mapping: [] } } as unknown as Node;
+      component.stp.set(true);
+
+      component.onSaveClick();
+
+      expect(component.node.properties).toEqual({ ports_mapping: [], stp: true });
+    });
+
     it('should show success toast and close dialog on successful update', () => {
       component.node = { ...mockNode } as Node;
       component.nodeName.set('Switch-Updated');

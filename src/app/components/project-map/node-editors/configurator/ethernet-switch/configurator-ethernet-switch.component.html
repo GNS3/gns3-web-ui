@@ -77,6 +77,10 @@
               }
             </mat-select>
           </mat-form-field>
+
+          <mat-checkbox [checked]="stp()" (change)="stp.set($event.checked)">
+            Spanning tree protocol (STP), blocks the loops between switches
+          </mat-checkbox>
         </div>
         @if (node.properties) {
         <app-ports

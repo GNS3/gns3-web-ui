@@ -4,6 +4,7 @@ import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
+import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatButtonModule } from '@angular/material/button';
 import { MatChipsModule, MatChipInputEvent } from '@angular/material/chips';
 import { MatIconModule } from '@angular/material/icon';
@@ -29,6 +30,7 @@ import { ValidationService } from '@services/validation';
     MatFormFieldModule,
     MatInputModule,
     MatSelectModule,
+    MatCheckboxModule,
     MatButtonModule,
     MatChipsModule,
     MatIconModule,
@@ -53,6 +55,7 @@ export class ConfiguratorDialogEthernetSwitchComponent implements OnInit {
   // Model signals
   readonly nodeName = model('');
   readonly consoleType = model('');
+  readonly stp = model(false);
 
   // Apply button loading state
   readonly isApplying = signal(false);
@@ -69,6 +72,7 @@ export class ConfiguratorDialogEthernetSwitchComponent implements OnInit {
         // Update model signals with node data
         this.nodeName.set(node.name || '');
         this.consoleType.set(node.console_type || '');
+        this.stp.set(!!node.properties?.stp);
 
         this.getConfiguration();
         if (!this.node.tags) {
@@ -105,6 +109,7 @@ export class ConfiguratorDialogEthernetSwitchComponent implements OnInit {
     // Merge signal values back into node
     this.node.name = this.nodeName();
     this.node.console_type = this.consoleType();
+    this.node.properties = { ...this.node.properties, stp: this.stp() };
 
     this.isApplying.set(true);
     this.dialogRef.disableClose = true;
