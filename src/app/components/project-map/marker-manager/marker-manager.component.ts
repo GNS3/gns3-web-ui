@@ -338,7 +338,7 @@ export class MarkerManagerComponent implements OnInit, OnDestroy {
       nonNullable: true,
       validators: [Validators.required, Validators.min(1)],
     }),
-    direction: new UntypedFormControl('both'),
+    direction: new UntypedFormControl('both', { nonNullable: true }),
     // `null` ⇒ Ethernet-only definition (serial links skipped). A WAN value makes the
     // definition also cover serial links of that encapsulation; Ethernet stays EN10MB.
     data_link_type: new UntypedFormControl(null),
@@ -353,7 +353,7 @@ export class MarkerManagerComponent implements OnInit, OnDestroy {
       nonNullable: true,
       validators: [Validators.required, Validators.min(1)],
     }),
-    direction: new UntypedFormControl('both'),
+    direction: new UntypedFormControl('both', { nonNullable: true }),
     // `null` on Ethernet (picker hidden, backend defaults to DLT_EN10MB); seeded with the
     // first WAN encapsulation when the form opens on a serial link (see toggleAddMarker).
     data_link_type: new UntypedFormControl(null),
@@ -371,7 +371,7 @@ export class MarkerManagerComponent implements OnInit, OnDestroy {
       nonNullable: true,
       validators: [Validators.required, Validators.min(1)],
     }),
-    direction: new UntypedFormControl('both'),
+    direction: new UntypedFormControl('both', { nonNullable: true }),
     // Create-only on per-link markers — disabled in edit (recreate to switch encapsulation).
     data_link_type: new UntypedFormControl({ value: 'DLT_EN10MB', disabled: true }),
     capture_node_id: new UntypedFormControl({ value: MARKER_CAPTURE_AUTO, disabled: true }),

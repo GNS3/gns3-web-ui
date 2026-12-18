@@ -323,6 +323,13 @@ describe('MarkerManagerComponent', () => {
       expect(markerService.aggregateList).toHaveBeenCalled();
     });
 
+    it('restores Both as the Direction of the add form after a reset', () => {
+      component.markerForm.get('direction')!.setValue('tx');
+      component.markerForm.reset();
+
+      expect(component.markerForm.get('direction')!.value).toBe('both');
+    });
+
     it('sends tag null when a private marker tag is cleared on edit', () => {
       markerService.update.mockReturnValue(of({}));
       linkService.getLink.mockReturnValue(of({ link_id: 'l1', markers: {} }));
