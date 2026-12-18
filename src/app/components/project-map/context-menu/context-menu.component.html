@@ -128,7 +128,7 @@
       [nodes]="nodes"
       [drawings]="drawings"
     ></app-duplicate-action>
-    } @if (!projectService.isReadOnly(project) && drawings.length === 1 && !hasTextCapabilities) {
+    } @if (!projectService.isReadOnly(project) && drawings.length === 1 && !isTextNoteSelected) {
     <app-edit-style-action
       *appHasProjectPrivilege="'Drawing.Modify'"
       [controller]="controller"

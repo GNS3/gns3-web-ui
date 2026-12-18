@@ -525,6 +525,14 @@ describe('ContextMenuComponent', () => {
       expect(component.links.length).toBe(1);
     });
 
+    it('should treat a text note as a text note when it is selected together with a node', () => {
+      component.openMenuForListOfElements([createTextElementDrawing()], [createMockNode()], [], [], 0, 0);
+      expect(component.isTextNoteSelected).toBe(true);
+
+      component.openMenuForListOfElements([createMockDrawing({ element: null })], [createMockNode()], [], [], 0, 0);
+      expect(component.isTextNoteSelected).toBe(false);
+    });
+
     it('should set all element collections', () => {
       const drawings = [createMockDrawing({ drawing_id: 'd1' }), createMockDrawing({ drawing_id: 'd2' })];
       const nodes = [createMockNode({ node_id: 'n1' }), createMockNode({ node_id: 'n2' })];
