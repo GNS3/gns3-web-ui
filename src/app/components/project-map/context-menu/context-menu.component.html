@@ -46,7 +46,7 @@
       [controller]="controller"
       [nodes]="nodes"
     ></app-reload-node-action>
-    } @if (!projectService.isReadOnly(project) && nodes.length > 0 && !isCloudLikeNode(nodes[0].node_type)) {
+    } @if (!projectService.isReadOnly(project) && nodes.length > 0 && offersConsole(nodes[0])) {
     <app-http-console-action
       *appHasProjectPrivilege="'Node.Console'"
       [controller]="controller"
@@ -54,13 +54,13 @@
       [nodes]="nodes"
       (openWebConsoleInline)="onOpenWebConsoleInline($event)"
     ></app-http-console-action>
-    } @if (!projectService.isReadOnly(project) && nodes.length > 0 && !isCloudLikeNode(nodes[0].node_type)) {
+    } @if (!projectService.isReadOnly(project) && nodes.length > 0 && offersConsole(nodes[0])) {
     <app-http-console-new-tab-action
       *appHasProjectPrivilege="'Node.Console'"
       [controller]="controller"
       [nodes]="nodes"
     ></app-http-console-new-tab-action>
-    } @if (!projectService.isReadOnly(project) && nodes.length === 1 && !isCloudLikeNode(nodes[0].node_type)) {
+    } @if (!projectService.isReadOnly(project) && nodes.length === 1 && offersConsole(nodes[0])) {
     <app-console-device-action-browser
       *appHasProjectPrivilege="'Node.Console'"
       [controller]="controller"

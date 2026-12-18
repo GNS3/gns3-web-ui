@@ -49,6 +49,7 @@ export class Properties {
   use_any_adapter: boolean;
   vmname: string;
   ports_mapping: PortsMapping[];
+  stp?: boolean;
   interfaces?: NetworkInterface[];
   mappings: any;
   bios_image: string;
