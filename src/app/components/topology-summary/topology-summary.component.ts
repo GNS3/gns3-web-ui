@@ -36,6 +36,7 @@ import { ToasterService } from '@services/toaster.service';
 import { NodeConsoleService } from '@services/nodeConsole.service';
 import { MapSettingsService } from '@services/mapsettings.service';
 import { UserPreferencesService } from '@services/user-preferences.service';
+import { ProjectPermissionService } from '@services/project-permission.service';
 import { MarkerLegendComponent } from '../project-map/marker-legend/marker-legend.component';
 
 @Component({
@@ -72,6 +73,7 @@ export class TopologySummaryComponent implements OnInit, OnDestroy {
   private nodeConsoleService = inject(NodeConsoleService);
   private mapSettingsService = inject(MapSettingsService);
   private userPreferences = inject(UserPreferencesService);
+  private projectPermissions = inject(ProjectPermissionService);
   private cd = inject(ChangeDetectorRef);
   private document = inject(DOCUMENT);
 
@@ -471,7 +473,8 @@ export class TopologySummaryComponent implements OnInit, OnDestroy {
   }
 
   canOpenConsole(node: Node | null): boolean {
-    if (!node || node.status !== 'started') {
+    // The server refuses a console without Node.Console, so the menu follows the same privilege.
+    if (!node || node.status !== 'started' || !this.projectPermissions.has('Node.Console')) {
       return false;
     }
     return (
@@ -484,6 +487,10 @@ export class TopologySummaryComponent implements OnInit, OnDestroy {
 
   openConsole(node: Node | null = this.selectedNode): void {
     if (!node) return;
+    if (!this.projectPermissions.has('Node.Console')) {
+      this.toasterService.error('You do not have permission to open a console in this project');
+      return;
+    }
     if (node.status !== 'started') {
       this.toasterService.error('To open console please start the node');
       return;
