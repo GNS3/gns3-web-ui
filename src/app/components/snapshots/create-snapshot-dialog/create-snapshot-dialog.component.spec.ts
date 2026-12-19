@@ -184,7 +184,7 @@ describe('CreateSnapshotDialogComponent', () => {
         ],
       }).compileComponents();
 
-      const component = createComponent();
+      createComponent();
       // No detectChanges needed since list is not called
 
       expect(mockSnapshotService.list).not.toHaveBeenCalled();
@@ -201,7 +201,7 @@ describe('CreateSnapshotDialogComponent', () => {
         throwError(() => ({ error: { message: 'List failed' } }))
       );
 
-      const component = createComponent();
+      createComponent();
       fixture.detectChanges();
       await fixture.whenStable();
 
@@ -211,7 +211,7 @@ describe('CreateSnapshotDialogComponent', () => {
     it('should use fallback message when list error has no message', async () => {
       mockSnapshotService.list.mockReturnValue(throwError(() => ({})));
 
-      const component = createComponent();
+      createComponent();
       fixture.detectChanges();
       await fixture.whenStable();
 
@@ -358,7 +358,7 @@ describe('CreateSnapshotDialogComponent', () => {
 
   describe('Template Rendering', () => {
     it('should display Cancel button that closes dialog', () => {
-      const component = createComponent();
+      createComponent();
       fixture.detectChanges();
 
       const cancelButton = fixture.nativeElement.querySelector('button[mat-dialog-close]');
@@ -366,7 +366,7 @@ describe('CreateSnapshotDialogComponent', () => {
     });
 
     it('should display Add button', () => {
-      const component = createComponent();
+      createComponent();
       fixture.detectChanges();
 
       const addButton = fixture.nativeElement.querySelector('button[mat-raised-button]');
@@ -375,7 +375,7 @@ describe('CreateSnapshotDialogComponent', () => {
     });
 
     it('should have snapshotName input field', () => {
-      const component = createComponent();
+      createComponent();
       fixture.detectChanges();
 
       const input = fixture.nativeElement.querySelector('input[formControlName="snapshotName"]');
@@ -383,7 +383,7 @@ describe('CreateSnapshotDialogComponent', () => {
     });
 
     it('should have a description textarea', () => {
-      const component = createComponent();
+      createComponent();
       fixture.detectChanges();
 
       const textarea = fixture.nativeElement.querySelector('textarea[formControlName="snapshotDescription"]');
@@ -391,7 +391,7 @@ describe('CreateSnapshotDialogComponent', () => {
     });
 
     it('should warn that snapshot creation cannot be cancelled once started', () => {
-      const component = createComponent();
+      createComponent();
       fixture.detectChanges();
 
       const note = fixture.nativeElement.querySelector('.info-note');

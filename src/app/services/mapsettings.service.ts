@@ -279,14 +279,6 @@ export class MapSettingsService {
     this.isMapLocked.next(value);
   }
 
-  setConsoleContextMenuAction(action: string) {
-    this.userPreferences.setItem('consoleContextMenu', action);
-  }
-
-  getConsoleContextMenuAction(): string {
-    return localStorage.getItem('consoleContextMenu');
-  }
-
   toggleTopologySummary(value: boolean) {
     this.isTopologySummaryVisible = value;
   }

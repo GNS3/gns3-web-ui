@@ -25,10 +25,6 @@ export class SvgToDrawingConverter {
     };
   }
 
-  supportedTags() {
-    return Object.keys(this.elementParsers);
-  }
-
   convert(svg: string): DrawingElement {
     const svgDom = this.parser.parseFromString(svg, 'text/xml');
     const roots = svgDom.getElementsByTagName('svg');

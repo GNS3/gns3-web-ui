@@ -72,6 +72,17 @@
           <mat-icon matListItemIcon>image</mat-icon>
           <span matListItemTitle>Image manager</span>
         </a>
+        } @if (canManageDocker()) {
+        <a
+          mat-list-item
+          class="sidebar__nav-item"
+          routerLinkActive="active"
+          [routerLink]="['/controller', controllerId, 'docker-manager']"
+          (click)="isSmallScreen() && sidenav.close()"
+        >
+          <mat-icon matListItemIcon>deployed_code</mat-icon>
+          <span matListItemTitle>Docker manager</span>
+        </a>
         } @if (canManageTemplates()) {
         <a
           mat-list-item

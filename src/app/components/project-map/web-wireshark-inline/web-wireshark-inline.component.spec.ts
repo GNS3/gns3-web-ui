@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Component, NO_ERRORS_SCHEMA } from '@angular/core';
+import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { WebWiresharkInlineComponent } from './web-wireshark-inline.component';
 import { WindowBoundaryService, WindowStyle } from '@services/window-boundary.service';
 import { XpraConsoleService } from '@services/xpra-console.service';
@@ -11,7 +11,6 @@ import { ResizeEvent } from 'angular-resizable-element';
 import { Link } from '@models/link';
 import { Project } from '@models/project';
 import { Controller } from '@models/controller';
-import { ChangeDetectorRef } from '@angular/core';
 import { of } from 'rxjs';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 

@@ -1,6 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { AiProfilesService } from './ai-profiles.service';
-import { HttpController } from './http-controller.service';
 import { Observable, of } from 'rxjs';
 import { Controller } from '@models/controller';
 
@@ -55,29 +54,6 @@ describe('AiProfilesService', () => {
       const result = service.getConfigs(mockController, 'user-1');
 
       expect(result).toBeInstanceOf(Observable);
-    });
-  });
-
-  describe('getOwnConfigs', () => {
-    it('should call httpController.get with /own endpoint', () => {
-      mockHttpController.get.mockReturnValue(of([]));
-
-      service.getOwnConfigs(mockController, 'user-1');
-
-      expect(mockHttpController.get).toHaveBeenCalledWith(mockController, '/access/users/user-1/llm-model-configs/own');
-    });
-  });
-
-  describe('getDefaultConfig', () => {
-    it('should call httpController.get with /default endpoint', () => {
-      mockHttpController.get.mockReturnValue(of({}));
-
-      service.getDefaultConfig(mockController, 'user-1');
-
-      expect(mockHttpController.get).toHaveBeenCalledWith(
-        mockController,
-        '/access/users/user-1/llm-model-configs/default'
-      );
     });
   });
 
@@ -165,19 +141,6 @@ describe('AiProfilesService', () => {
       service.getGroupConfigs(mockController, 'group-1');
 
       expect(mockHttpController.get).toHaveBeenCalledWith(mockController, '/access/groups/group-1/llm-model-configs');
-    });
-  });
-
-  describe('getDefaultGroupConfig', () => {
-    it('should call httpController.get with group default endpoint', () => {
-      mockHttpController.get.mockReturnValue(of({}));
-
-      service.getDefaultGroupConfig(mockController, 'group-1');
-
-      expect(mockHttpController.get).toHaveBeenCalledWith(
-        mockController,
-        '/access/groups/group-1/llm-model-configs/default'
-      );
     });
   });
 

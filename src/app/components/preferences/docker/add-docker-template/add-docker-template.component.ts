@@ -79,7 +79,7 @@ export class AddDockerTemplateComponent implements OnInit {
   environment = model('');
   netmikoDeviceType = model('');
   usage = model('');
-  symbol = model('docker_guest');
+  symbol = model(':/symbols/docker.svg');
 
   ngOnInit() {
     const controller_id = this.route.snapshot.paramMap.get('controller_id');
@@ -118,7 +118,7 @@ export class AddDockerTemplateComponent implements OnInit {
         const message = err.error?.message || err.message || 'Failed to load controller';
         this.toasterService.error(message);
         this.cd.markForCheck();
-      }
+      },
     );
   }
 
@@ -188,7 +188,7 @@ export class AddDockerTemplateComponent implements OnInit {
         finalize(() => {
           this.isPulling.set(false);
           this.cd.markForCheck();
-        })
+        }),
       )
       .subscribe({
         next: () => {

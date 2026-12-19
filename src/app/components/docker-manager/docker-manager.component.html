@@ -1,0 +1,329 @@
+<div class="docker-manager">
+  <div class="docker-manager__content" [class.docker-manager__content--with-details]="selectedImage()">
+    <header class="docker-manager__header">
+      <div class="docker-manager__heading">
+        <h1 class="docker-manager__title">Docker manager</h1>
+      </div>
+
+      <div class="docker-manager__buttons-bar">
+        <!-- Docker daemon operations on a compute need Compute.Modify. -->
+        <button
+          mat-raised-button
+          class="docker-manager__button"
+          color="primary"
+          (click)="openPullDockerImageDialog()"
+          [disabled]="dockerPull.isPulling() || !controller"
+          *appHasPrivilege="'Compute.Modify'"
+        >
+          <!-- Keep mat-icon as a direct child: Material projects it into its own
+               icon slot. Inside @if it falls into the label and the text drops
+               to the button's bottom edge. -->
+          <mat-icon [class.docker-manager__button-icon--spinning]="dockerPull.isPulling()">cloud_download</mat-icon>
+          {{ dockerPull.isPulling() ? 'Pulling…' : 'Pull Docker image' }}
+        </button>
+        <button
+          mat-raised-button
+          class="docker-manager__button"
+          color="primary"
+          [disabled]="dockerLoad.isBusy() || !controller"
+          (click)="openDockerUploadDialog()"
+          *appHasPrivilege="'Compute.Modify'"
+        >
+          <mat-icon>upload_file</mat-icon>
+          {{ dockerLoad.buttonLabel() }}
+        </button>
+      </div>
+    </header>
+
+    @if (dockerPull.isPulling() || dockerLoad.isBusy()) {
+    <!-- Progress gets its own row under the actions so long image names cannot
+         stretch the button row. Registry pulls report per-layer progress, tar
+         uploads report byte progress followed by the daemon's load phase. -->
+    <div class="docker-manager__docker-jobs">
+      @if (dockerPull.isPulling()) {
+      <div class="docker-manager__docker-job" role="status">
+        <div class="docker-manager__docker-job-head">
+          <mat-icon class="docker-manager__docker-job-icon">cloud_download</mat-icon>
+          <span class="docker-manager__docker-job-name" [title]="dockerPull.imageName()">{{
+            dockerPull.imageName()
+          }}</span>
+          <span class="docker-manager__docker-job-status">{{ dockerPull.statusLabel() }}</span>
+        </div>
+        <mat-progress-bar
+          [mode]="dockerPull.progressPercent() === null ? 'indeterminate' : 'determinate'"
+          [value]="dockerPull.progressPercent() ?? 0"
+        />
+        @if (dockerPull.message()) {
+        <span class="docker-manager__docker-job-message" [title]="dockerPull.message()">{{
+          dockerPull.message()
+        }}</span>
+        }
+      </div>
+      } @if (dockerLoad.isBusy()) {
+      <div class="docker-manager__docker-job" role="status">
+        <div class="docker-manager__docker-job-head">
+          <mat-icon class="docker-manager__docker-job-icon">upload_file</mat-icon>
+          <span class="docker-manager__docker-job-name" [title]="dockerLoad.loadFileName()">{{
+            dockerLoad.loadFileName()
+          }}</span>
+          <span class="docker-manager__docker-job-status">
+            {{ dockerLoad.progressLabel() }}
+          </span>
+          <button
+            mat-icon-button
+            type="button"
+            class="docker-manager__docker-job-cancel"
+            aria-label="Cancel Docker image upload"
+            (click)="dockerLoad.cancel()"
+          >
+            <mat-icon>close</mat-icon>
+          </button>
+        </div>
+        <mat-progress-bar
+          [mode]="dockerLoad.loadState() === 'uploading' ? 'determinate' : 'indeterminate'"
+          [value]="dockerLoad.loadProgress()"
+        />
+      </div>
+      }
+    </div>
+    }
+
+    <div class="docker-manager__toolbar">
+      <form class="docker-manager__search-form">
+        <mat-form-field appearance="fill" class="docker-manager__search" subscriptSizing="dynamic">
+          <mat-icon matPrefix>search</mat-icon>
+          <input
+            matInput
+            placeholder="Search by image name or ID"
+            [value]="searchText()"
+            (input)="onSearchChange($event.target.value)"
+          />
+        </mat-form-field>
+      </form>
+
+      <div class="docker-manager__toolbar-actions">
+        <mat-form-field appearance="fill" class="docker-manager__filter" subscriptSizing="dynamic">
+          <mat-label>Usage</mat-label>
+          <mat-select [value]="filterUsage()" (valueChange)="onUsageFilterChange($event)">
+            <mat-option value="all">All usage</mat-option>
+            <mat-option value="used">In use</mat-option>
+            <mat-option value="unused">Unused</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="docker-manager__sort-by" subscriptSizing="dynamic">
+          <mat-label>Sort by</mat-label>
+          <mat-select [value]="sortActive()" (valueChange)="onSortByChange($event)">
+            <mat-option value="filename">Image name</mat-option>
+            <mat-option value="image_size">Image size</mat-option>
+            <mat-option value="created_at">Created</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </div>
+
+    <main class="docker-manager__main">
+      <div class="docker-manager__table-container">
+        <mat-table
+          [dataSource]="paginatedRows()"
+          [trackBy]="trackByRow"
+          matSort
+          [matSortActive]="sortActive()"
+          [matSortDirection]="sortDirection()"
+          (matSortChange)="onSortChange($event)"
+        >
+          <ng-container matColumnDef="select">
+            <mat-header-cell *matHeaderCellDef>
+              <mat-checkbox
+                (change)="selectAllImages()"
+                [checked]="hasSelection() && isAllSelected()"
+                [indeterminate]="hasSelection() && !isAllSelected()"
+                aria-label="Select all visible images"
+              />
+            </mat-header-cell>
+            <mat-cell *matCellDef="let row">
+              <mat-checkbox
+                (click)="onRowCheckboxClick($event, row)"
+                [checked]="isRowSelected(row)"
+                [attr.aria-label]="'Select ' + row.filename"
+              />
+            </mat-cell>
+          </ng-container>
+
+          <ng-container matColumnDef="filename">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>Image name</mat-header-cell>
+            <mat-cell *matCellDef="let row">
+              <div class="docker-manager__row-content">
+                <span
+                  class="docker-manager__filename"
+                  matTooltipPosition="above"
+                  [matTooltipPositionAtOrigin]="true"
+                  [matTooltipClass]="['custom-tooltip', 'custom-tooltip--single-line']"
+                  appTooltipIfTruncated
+                  [matTooltip]="row.filename"
+                  >{{ row.filename }}</span
+                >
+              </div>
+            </mat-cell>
+          </ng-container>
+
+          <ng-container matColumnDef="usage">
+            <mat-header-cell *matHeaderCellDef>Usage</mat-header-cell>
+            <mat-cell *matCellDef="let row">
+              @if (isImageInUse(row)) {
+              <span class="docker-manager__usage-badge" [matTooltip]="usageSummary(row)">In use</span>
+              } @else if (isImageUnused(row)) {
+              <span class="docker-manager__usage-badge docker-manager__usage-badge--unused" [matTooltip]="usageSummary(row)">
+                Unused
+              </span>
+              } @else {
+              <span class="docker-manager__usage-empty">—</span>
+              }
+            </mat-cell>
+          </ng-container>
+
+          <ng-container matColumnDef="image_size">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>Image Size</mat-header-cell>
+            <mat-cell *matCellDef="let row">{{ formatImageSize(row) }}</mat-cell>
+          </ng-container>
+
+          <ng-container matColumnDef="created_at">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>Created</mat-header-cell>
+            <mat-cell *matCellDef="let row">{{
+              row.created_at ? (row.created_at | date : dateTimeFormatShort) : '—'
+            }}</mat-cell>
+          </ng-container>
+
+          <ng-container matColumnDef="actions">
+            <mat-header-cell *matHeaderCellDef>
+              <span>Actions</span>
+              @if (selectedCount() > 1) {
+              <button
+                mat-icon-button
+                class="docker-manager__action-button docker-manager__action-button--delete"
+                (click)="$event.stopPropagation(); deleteAllFiles()"
+                matTooltip="Delete selected images"
+                aria-label="Delete selected images"
+                *appHasPrivilege="'Compute.Modify'"
+              >
+                <mat-icon>delete_sweep</mat-icon>
+              </button>
+              }
+            </mat-header-cell>
+            <mat-cell *matCellDef="let row">
+              <div class="docker-manager__actions-cell">
+                <button
+                  mat-icon-button
+                  class="docker-manager__action-button docker-manager__action-button--details"
+                  (click)="$event.stopPropagation(); selectImage(row)"
+                  matTooltip="View image details"
+                  [attr.aria-label]="'View details for ' + row.filename"
+                >
+                  <mat-icon>info</mat-icon>
+                </button>
+                <button
+                  mat-icon-button
+                  class="docker-manager__action-button docker-manager__action-button--delete"
+                  (click)="$event.stopPropagation(); deleteDockerImage(row)"
+                  matTooltip="Delete Docker image"
+                  [attr.aria-label]="'Delete Docker image ' + row.filename"
+                  *appHasPrivilege="'Compute.Modify'"
+                >
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </div>
+            </mat-cell>
+          </ng-container>
+
+          <mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></mat-header-row>
+          <mat-row
+            *matRowDef="let row; columns: displayedColumns"
+            class="docker-manager__row"
+            [class.docker-manager__row--selected]="isDetailsRow(row)"
+            (click)="selectImage(row)"
+          ></mat-row>
+        </mat-table>
+
+        @if (filteredRows().length > 0) {
+        <div class="docker-manager__table-footer">
+          <mat-paginator
+            [length]="filteredRows().length"
+            [pageIndex]="pageIndex()"
+            [pageSize]="pageSize()"
+            [pageSizeOptions]="pageSizeOptions"
+            (page)="onPageEvent($event)"
+            showFirstLastButtons
+          />
+        </div>
+        } @else {
+        <div class="docker-manager__empty">
+          <mat-icon class="docker-manager__empty-icon">deployed_code</mat-icon>
+          @if (listForbidden()) {
+          <p>You do not have permission to list Docker images on this compute. You can still pull or load images.</p>
+          } @else {
+          <p>No Docker images on this compute yet. Pull an image or load one from a tar file.</p>
+          }
+        </div>
+        }
+      </div>
+
+      @if (selectedImage(); as image) {
+      <aside class="docker-manager__details" aria-label="Docker image details">
+        <div class="docker-manager__details-header">
+          <h2 class="docker-manager__details-title" [matTooltip]="image.filename">{{ image.filename }}</h2>
+          <button
+            mat-icon-button
+            class="docker-manager__details-close"
+            (click)="closeDetails()"
+            matTooltip="Close details"
+            aria-label="Close image details"
+          >
+            <mat-icon>close</mat-icon>
+          </button>
+        </div>
+
+        <div class="docker-manager__details-body">
+          <div class="docker-manager__detail-item">
+            <span class="docker-manager__detail-icon"><mat-icon>data_usage</mat-icon></span>
+            <span class="docker-manager__detail-label">Size</span>
+            <span class="docker-manager__detail-value">{{ formatImageSize(image) }}</span>
+          </div>
+          <div class="docker-manager__detail-item">
+            <span class="docker-manager__detail-icon"><mat-icon>event</mat-icon></span>
+            <span class="docker-manager__detail-label">Created</span>
+            <span class="docker-manager__detail-value">{{
+              image.created_at ? (image.created_at | date : dateTimeFormatFull) : '—'
+            }}</span>
+          </div>
+          @if (hasUsageData(image)) {
+          <div class="docker-manager__detail-item">
+            <span class="docker-manager__detail-icon"><mat-icon>link</mat-icon></span>
+            <span class="docker-manager__detail-label">Usage</span>
+            <span class="docker-manager__detail-value">{{ usageSummary(image) }}</span>
+          </div>
+          }
+          @if (image.dockerId) {
+          <div class="docker-manager__detail-item docker-manager__detail-item--stacked">
+            <span class="docker-manager__detail-icon"><mat-icon>fingerprint</mat-icon></span>
+            <span class="docker-manager__detail-label">Image ID</span>
+            <span class="docker-manager__detail-value docker-manager__detail-value--mono">{{ image.dockerId }}</span>
+          </div>
+          }
+        </div>
+
+        <div class="docker-manager__details-actions">
+          <button
+            mat-stroked-button
+            class="docker-manager__details-action"
+            (click)="deleteDockerImage(image)"
+            *appHasPrivilege="'Compute.Modify'"
+          >
+            <mat-icon>delete</mat-icon>
+            Delete Docker image
+          </button>
+        </div>
+      </aside>
+      }
+    </main>
+  </div>
+</div>

@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { of, firstValueFrom, throwError } from 'rxjs';
+import { of, throwError } from 'rxjs';
 import { AddIosTemplateComponent } from './add-ios-template.component';
 import { ControllerService } from '@services/controller.service';
 import { IosService } from '@services/ios.service';
@@ -69,7 +69,7 @@ describe('AddIosTemplateComponent', () => {
     slot7: undefined,
     sparsemem: true,
     startup_config: '',
-    symbol: 'router',
+    symbol: ':/symbols/router.svg',
     system_id: '',
     template_id: '',
     template_type: 'iou',
@@ -715,7 +715,7 @@ describe('AddIosTemplateComponent', () => {
       expect(callArgs[1].compute_id).toBe('local');
     });
 
-    it('should set symbol and category to switch when isEtherSwitchRouter is true', () => {
+    it('should set the multilayer switch symbol and switch category when isEtherSwitchRouter is true', () => {
       component.imageName.set('c2600-image.bin');
       component.templateName.set('Test Switch');
       component.platform.set('c2600');
@@ -725,7 +725,7 @@ describe('AddIosTemplateComponent', () => {
       component.addTemplate();
 
       const callArgs = mockIosService.addTemplate.mock.calls[0];
-      expect(callArgs[1].symbol).toBe('multilayer_switch');
+      expect(callArgs[1].symbol).toBe(':/symbols/multilayer_switch.svg');
       expect(callArgs[1].category).toBe('switch');
     });
 

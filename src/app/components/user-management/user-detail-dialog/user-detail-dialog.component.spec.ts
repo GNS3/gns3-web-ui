@@ -16,7 +16,7 @@ import { ServerSettingsService } from '@services/server-settings.service';
 import { User } from '@models/users/user';
 import { Controller } from '@models/controller';
 import { Group } from '@models/groups/group';
-import { ACE, ACEDetailed } from '@models/api/ACE';
+import { ACE } from '@models/api/ACE';
 import { Endpoint } from '@models/api/endpoint';
 import { Role } from '@models/api/role';
 import { of, throwError } from 'rxjs';

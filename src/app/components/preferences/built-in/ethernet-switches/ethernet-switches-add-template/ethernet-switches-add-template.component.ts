@@ -52,7 +52,7 @@ export class EthernetSwitchesAddTemplateComponent implements OnInit {
   formGroup: UntypedFormGroup;
   isLocalComputerChosen: boolean = true;
   usage = model('');
-  symbol = model('ethernet_switch');
+  symbol = model(':/symbols/switch.svg');
 
   constructor() {
     this.formGroup = this.formBuilder.group({

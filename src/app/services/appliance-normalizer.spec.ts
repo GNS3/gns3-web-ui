@@ -354,15 +354,15 @@ describe('appliance-normalizer', () => {
 
   describe('getDefaultApplianceSymbol', () => {
     it('should return the guest symbols based on the template type', () => {
-      expect(getDefaultApplianceSymbol('guest', 'qemu')).toBe('qemu_guest');
-      expect(getDefaultApplianceSymbol('guest', 'docker')).toBe('docker_guest');
+      expect(getDefaultApplianceSymbol('guest', 'qemu')).toBe(':/symbols/client_vm.svg');
+      expect(getDefaultApplianceSymbol('guest', 'docker')).toBe(':/symbols/docker.svg');
     });
 
     it('should map the non-guest categories', () => {
-      expect(getDefaultApplianceSymbol('router', 'qemu')).toBe('router');
-      expect(getDefaultApplianceSymbol('switch', 'qemu')).toBe('switch');
-      expect(getDefaultApplianceSymbol('multilayer_switch', 'qemu')).toBe('multilayer_switch');
-      expect(getDefaultApplianceSymbol('firewall', 'qemu')).toBe('firewall');
+      expect(getDefaultApplianceSymbol('router', 'qemu')).toBe(':/symbols/router.svg');
+      expect(getDefaultApplianceSymbol('switch', 'qemu')).toBe(':/symbols/switch.svg');
+      expect(getDefaultApplianceSymbol('multilayer_switch', 'qemu')).toBe(':/symbols/multilayer_switch.svg');
+      expect(getDefaultApplianceSymbol('firewall', 'qemu')).toBe(':/symbols/firewall.svg');
     });
 
     it('should return undefined for a missing category', () => {

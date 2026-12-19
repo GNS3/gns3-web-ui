@@ -26,10 +26,6 @@ export class MarkerRegistryService {
   /** Read-only signal consumed by the legend (and any future marker UI). */
   readonly entries = this._entries.asReadonly();
 
-  getSnapshot(): MarkerEntry[] {
-    return this._entries();
-  }
-
   /** Full rebuild — call once after the project's links are loaded. */
   rebuildAll(links: Link[]) {
     const entries: MarkerEntry[] = [];

@@ -1,6 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { PrivilegeService } from './privilege.service';
-import { HttpController } from './http-controller.service';
 import { Observable, of, throwError } from 'rxjs';
 import { firstValueFrom } from 'rxjs';
 import { Controller } from '@models/controller';

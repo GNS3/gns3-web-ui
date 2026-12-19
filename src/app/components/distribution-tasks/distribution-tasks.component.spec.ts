@@ -8,7 +8,6 @@ import { ProjectDistribution } from '@models/project';
 
 describe('DistributionTasksComponent', () => {
   let fixture: ComponentFixture<DistributionTasksComponent>;
-  let component: DistributionTasksComponent;
   let mockTracked: ReturnType<typeof signal<TrackedDistribution[]>>;
   let mockDismiss: ReturnType<typeof vi.fn>;
 
@@ -56,7 +55,6 @@ describe('DistributionTasksComponent', () => {
     }).compileComponents();
 
     fixture = TestBed.createComponent(DistributionTasksComponent);
-    component = fixture.componentInstance;
     fixture.detectChanges();
   });
 

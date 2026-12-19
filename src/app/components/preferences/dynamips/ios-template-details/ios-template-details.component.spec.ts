@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, Router } from '@angular/router';
-import { MatDialog, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
-import { of, Subject, throwError } from 'rxjs';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { of, throwError } from 'rxjs';
 import { IosTemplateDetailsComponent } from './ios-template-details.component';
 import { IosService } from '@services/ios.service';
 import { IosConfigurationService } from '@services/ios-configuration.service';
@@ -63,7 +63,7 @@ describe('IosTemplateDetailsComponent', () => {
     slot1: 'PA-FE-TX',
     sparsemem: true,
     startup_config: 'startup-config.txt',
-    symbol: 'router',
+    symbol: ':/symbols/router.svg',
     system_id: '1',
     template_type: 'dynamips',
     usage: '',

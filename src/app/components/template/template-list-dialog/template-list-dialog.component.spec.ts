@@ -6,7 +6,6 @@ import { of, Subject, throwError } from 'rxjs';
 import {
   TemplateListDialogComponent,
   TemplateDatabase,
-  TemplateDataSource,
   NodeAddedEvent,
   COMPUTE_ASK_ON_DROP,
 } from './template-list-dialog.component';
@@ -291,7 +290,7 @@ describe('TemplateListDialogComponent', () => {
     const template = {
       template_id: 'template-1',
       name: 'Router',
-      symbol: 'router.svg',
+      symbol: ':/symbols/router.svg',
       template_type: 'qemu',
       compute_id: 'local',
     } as Template;
@@ -484,30 +483,6 @@ describe('TemplateListDialogComponent', () => {
 
     it('should have TemplateDatabase class', () => {
       expect(typeof TemplateDatabase).toBe('function');
-    });
-
-    it('should have TemplateDataSource class', () => {
-      expect(typeof TemplateDataSource).toBe('function');
-    });
-  });
-});
-
-describe('TemplateDataSource', () => {
-  describe('prototype methods', () => {
-    it('should have connect method', () => {
-      expect(typeof (TemplateDataSource.prototype as any).connect).toBe('function');
-    });
-
-    it('should have disconnect method', () => {
-      expect(typeof (TemplateDataSource.prototype as any).disconnect).toBe('function');
-    });
-
-    it('should have filter getter', () => {
-      expect(typeof Object.getOwnPropertyDescriptor(TemplateDataSource.prototype, 'filter')?.get).toBe('function');
-    });
-
-    it('should have filter setter', () => {
-      expect(typeof Object.getOwnPropertyDescriptor(TemplateDataSource.prototype, 'filter')?.set).toBe('function');
     });
   });
 });

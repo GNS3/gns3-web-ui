@@ -31,14 +31,6 @@ export class GraphLayout implements Widget {
     return this.nodesWidget;
   }
 
-  public getDrawingLineTool() {
-    return this.drawingLineTool;
-  }
-
-  public getSelectionTool() {
-    return this.selectionTool;
-  }
-
   connect(view: SVGSelection) {
     this.drawingLineTool.connect(view);
   }

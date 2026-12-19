@@ -81,16 +81,6 @@ describe('ConfirmationDeleteAllProjectsComponent', () => {
       });
     });
 
-    describe('deleteAll()', () => {
-      it('should set isDelete signal to true when called', () => {
-        mockProjectService.delete.mockReturnValue(of({}));
-        fixture.componentInstance.deleteAll();
-        fixture.detectChanges();
-
-        expect(fixture.componentInstance.isDelete()).toBeTruthy();
-      });
-    });
-
     describe('deleteFile()', () => {
       it('should call projectService.delete for each project', () => {
         mockProjectService.delete.mockReturnValue(of(null));

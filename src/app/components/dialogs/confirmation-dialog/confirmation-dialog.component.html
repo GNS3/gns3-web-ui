@@ -18,6 +18,18 @@
       <li>{{ detail }}</li>
       }
     </ul>
+    } @if (data.typeToConfirm; as typeToConfirm) {
+    <mat-form-field class="confirmation-dialog__type-to-confirm" appearance="outline" subscriptSizing="dynamic">
+      <mat-label>{{ typeToConfirmLabel }}</mat-label>
+      <input
+        matInput
+        class="type-to-confirm-input"
+        autocomplete="off"
+        [placeholder]="typeToConfirm.value"
+        [value]="confirmInput()"
+        (input)="confirmInput.set($any($event.target).value)"
+      />
+    </mat-form-field>
     } @if (data.checkbox; as checkbox) {
     <mat-checkbox
       class="confirmation-dialog__checkbox"
@@ -36,11 +48,17 @@
       {{ cancelButtonText }}
     </button>
     @if (!data.hideConfirm) { @if (tone === 'danger') {
-    <button mat-flat-button type="button" class="confirm-button destructive-button" (click)="onYesClick()">
+    <button
+      mat-flat-button
+      type="button"
+      class="confirm-button destructive-button"
+      [disabled]="!canConfirm"
+      (click)="onYesClick()"
+    >
       {{ confirmButtonText }}
     </button>
     } @else {
-    <button mat-flat-button type="button" class="confirm-button" (click)="onYesClick()">
+    <button mat-flat-button type="button" class="confirm-button" [disabled]="!canConfirm" (click)="onYesClick()">
       {{ confirmButtonText }}
     </button>
     } }

@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { describe, it, expect, beforeEach } from 'vitest';
 import { ControllerManagementService, ControllerStateEvent } from './controller-management.service';
 import { Controller } from '@models/controller';
 
@@ -27,16 +27,6 @@ describe('ControllerManagementService', () => {
 
     it('should be instance of ControllerManagementService', () => {
       expect(service).toBeInstanceOf(ControllerManagementService);
-    });
-  });
-
-  describe('statusChannel', () => {
-    it('should return correct status channel name', () => {
-      expect(service.statusChannel).toBe('local-controller-status-events');
-    });
-
-    it('should return string type', () => {
-      expect(typeof service.statusChannel).toBe('string');
     });
   });
 

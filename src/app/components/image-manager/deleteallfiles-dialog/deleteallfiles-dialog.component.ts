@@ -37,10 +37,6 @@ export class DeleteAllImageFilesDialogComponent implements OnInit {
     }
   }
 
-  async deleteAll() {
-    this.isDelete = true;
-    await this.deleteFile();
-  }
 
   deleteFile() {
     // each call resolves to null on success (204 No Content) or to an error object

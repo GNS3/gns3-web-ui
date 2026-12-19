@@ -9,7 +9,6 @@ import { HttpController } from '@services/http-controller.service';
 import { ToasterService } from '@services/toaster.service';
 import { LinksDataSource } from '../../../cartography/datasources/links-datasource';
 import { NodesDataSource } from '../../../cartography/datasources/nodes-datasource';
-import { Controller } from '@models/controller';
 import { ReplayFrame, ReplayFrameDetail } from '@models/marker-replay';
 
 describe('ReplayPeekWindowComponent (transient double-click detail window)', () => {
@@ -19,7 +18,6 @@ describe('ReplayPeekWindowComponent (transient double-click detail window)', () 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   let mockHttp: any;
 
-  const controller = { id: 1 } as Controller;
 
   const frames: ReplayFrame[] = [
     { ts: '1788196663.100000', len: 98, node_id: 'n1', link_id: 'l1', marker: 'global-arp', frame_number: 1 },

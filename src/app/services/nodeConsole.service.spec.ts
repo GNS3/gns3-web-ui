@@ -1,8 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { NodeConsoleService } from './nodeConsole.service';
-import { Router } from '@angular/router';
-import { ToasterService } from './toaster.service';
-import { MapSettingsService } from './mapsettings.service';
 import { Node } from '../cartography/models/node';
 import { Controller } from '@models/controller';
 
@@ -126,35 +123,6 @@ describe('NodeConsoleService', () => {
 
       expect(emittedNode[0]).toBe(mockNode);
       subscription.unsubscribe();
-    });
-  });
-
-  describe('resizeTerminal', () => {
-    it('should emit event on consoleResized', () => {
-      const event = { width: 800, height: 600 };
-      const emittedEvent: any[] = [];
-      const subscription = service.consoleResized.subscribe((e) => {
-        emittedEvent.push(e);
-      });
-
-      service.resizeTerminal(event);
-
-      expect(emittedEvent[0]).toEqual(event);
-      subscription.unsubscribe();
-    });
-  });
-
-  describe('getLineWidth', () => {
-    it('should calculate line width correctly', () => {
-      const expectedWidth = 720 / 80;
-      expect(service.getLineWidth()).toBe(expectedWidth);
-    });
-  });
-
-  describe('getLineHeight', () => {
-    it('should calculate line height correctly', () => {
-      const expectedHeight = 408 / 24;
-      expect(service.getLineHeight()).toBe(expectedHeight);
     });
   });
 

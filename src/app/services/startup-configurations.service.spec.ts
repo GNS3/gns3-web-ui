@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { Controller } from '@models/controller';
-import { of, Subject, throwError } from 'rxjs';
+import { of, throwError } from 'rxjs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { Node } from '../cartography/models/node';
 import { HttpController } from './http-controller.service';

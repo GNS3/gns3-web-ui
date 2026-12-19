@@ -4,7 +4,6 @@ import { Observable, of } from 'rxjs';
 import { CloudTemplate } from '@models/templates/cloud-template';
 import { DockerTemplate } from '@models/templates/docker-template';
 import { EthernetHubTemplate } from '@models/templates/ethernet-hub-template';
-import { EthernetSwitchTemplate } from '@models/templates/ethernet-switch-template';
 import { IosTemplate } from '@models/templates/ios-template';
 import { IouTemplate } from '@models/templates/iou-template';
 import { QemuTemplate } from '@models/templates/qemu-template';
@@ -54,7 +53,7 @@ export class TemplateMocksService {
       process_priority: 'normal',
       qemu_path: '',
       ram: 256,
-      symbol: 'qemu_guest',
+      symbol: ':/symbols/client_vm.svg',
       template_id: '',
       template_type: 'qemu',
       usage: '',
@@ -77,7 +76,7 @@ export class TemplateMocksService {
       console_type: 'telnet',
       default_name_format: 'PC{0}',
       name: '',
-      symbol: 'vpcs_guest',
+      symbol: ':/symbols/client.svg',
       template_id: '',
       template_type: 'vpcs',
       tags: [],
@@ -95,7 +94,7 @@ export class TemplateMocksService {
       name: '',
       ports_mapping: [],
       remote_console_type: 'none',
-      symbol: 'cloud',
+      symbol: ':/symbols/cloud.svg',
       template_id: '',
       template_type: 'cloud',
       tags: [],
@@ -112,27 +111,9 @@ export class TemplateMocksService {
       default_name_format: 'Hub{0}',
       name: '',
       ports_mapping: [],
-      symbol: 'hub',
+      symbol: ':/symbols/hub.svg',
       template_id: '',
       template_type: 'ethernet_hub',
-      tags: [],
-    };
-
-    return of(template);
-  }
-
-  getEthernetSwitchTemplate(): Observable<EthernetSwitchTemplate> {
-    let template: EthernetSwitchTemplate = {
-      builtin: false,
-      category: 'switch',
-      compute_id: 'local',
-      console_type: 'telnet',
-      default_name_format: 'Switch{0}',
-      name: '',
-      ports_mapping: [],
-      symbol: 'ethernet_switch',
-      template_id: '',
-      template_type: 'ethernet_switch',
       tags: [],
     };
 
@@ -165,7 +146,7 @@ export class TemplateMocksService {
       ram: 128,
       sparsemem: true,
       startup_config: 'ios_base_startup-config.txt',
-      symbol: 'router',
+      symbol: ':/symbols/router.svg',
       system_id: 'FTX0945W0MY',
       template_id: '',
       template_type: 'dynamips',
@@ -200,7 +181,7 @@ export class TemplateMocksService {
       cpus: 0,
       name: '',
       start_command: '',
-      symbol: 'docker_guest',
+      symbol: ':/symbols/docker.svg',
       template_id: '',
       template_type: 'docker',
       usage: '',
@@ -227,7 +208,7 @@ export class TemplateMocksService {
       ram: 256,
       serial_adapters: 0,
       startup_config: 'iou_l2_base_startup-config.txt',
-      symbol: 'multilayer_switch',
+      symbol: ':/symbols/multilayer_switch.svg',
       template_id: '',
       template_type: 'iou',
       usage: '',

@@ -1,7 +1,6 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { IosService } from './ios.service';
-import { HttpController } from './http-controller.service';
-import { Observable, of, throwError } from 'rxjs';
+import { of, throwError } from 'rxjs';
 import { firstValueFrom } from 'rxjs';
 import { Controller } from '@models/controller';
 import { IosTemplate } from '@models/templates/ios-template';

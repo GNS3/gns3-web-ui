@@ -268,7 +268,7 @@ export class AddIosTemplateComponent implements OnInit, OnDestroy {
       template.ram = +this.memory();
 
       if (this.isEtherSwitchRouter()) {
-        template.symbol = 'multilayer_switch';
+        template.symbol = ':/symbols/multilayer_switch.svg';
         template.category = 'switch';
       }
 

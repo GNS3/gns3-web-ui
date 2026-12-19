@@ -59,7 +59,6 @@ import { ThemeService } from '@services/theme.service';
 import { XtermContextMenuService } from '@services/xterm-context-menu.service';
 import { XtermService } from '@services/xterm.service';
 import { ToasterService } from '@services/toaster.service';
-import { throwError } from 'rxjs';
 
 describe('WebConsoleFullWindowComponent', () => {
   let fixture: ComponentFixture<WebConsoleFullWindowComponent>;

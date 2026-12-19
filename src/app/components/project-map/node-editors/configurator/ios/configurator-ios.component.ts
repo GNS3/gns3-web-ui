@@ -180,7 +180,6 @@ export class ConfiguratorDialogIosComponent implements OnInit {
           this.node.tags = [];
         }
         this.getConfiguration();
-        this.fillSlotsData();
         this.cd.markForCheck();
         this.isLoading.set(false);
         this.dialogRef.disableClose = false;
@@ -201,11 +200,6 @@ export class ConfiguratorDialogIosComponent implements OnInit {
     this.MidplaneTypes = this.configurationService.getMidplaneTypes();
     this.adapterMatrix = this.configurationService.getAdapterMatrix();
     this.wicMatrix = this.configurationService.getWicMatrix();
-  }
-
-  fillSlotsData() {
-    // Slots and WICs are now directly in the form, no need to load separately
-    // This method is kept for compatibility but does nothing
   }
 
   // Template helpers for dynamic slot/WIC access

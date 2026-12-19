@@ -47,91 +47,9 @@
   margin-left: auto;
 }
 
-/* Docker pull/load progress: its own column under the actions bar, aligned
-   with the buttons. The width is bounded so long image names cannot stretch
-   the surrounding layout. */
-.image-manager__docker-jobs {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: var(--gns3-density-space-2);
-  max-width: var(--gns3-page-max-width);
-  margin: 0 auto;
-  padding: 0 var(--gns3-density-space-4) var(--gns3-density-space-3);
-}
-
-.image-manager__docker-job {
-  display: flex;
-  flex-direction: column;
-  gap: var(--gns3-density-space-1);
-  inline-size: clamp(260px, 32vw, 420px);
-}
-
-.image-manager__docker-job-head {
-  display: flex;
-  align-items: center;
-  gap: var(--gns3-density-space-2);
-  min-inline-size: 0;
-}
-
-.image-manager__docker-job-icon {
-  flex: 0 0 auto;
-  font-size: var(--gns3-icon-size-md);
-  width: var(--gns3-icon-size-md);
-  height: var(--gns3-icon-size-md);
-  color: var(--mat-sys-on-surface-variant);
-}
-
-.image-manager__docker-job-name {
-  flex: 1 1 auto;
-  min-inline-size: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: var(--gns3-font-size-sm);
-  color: var(--mat-sys-on-surface);
-}
-
-.image-manager__docker-job-status {
-  flex: 0 0 auto;
-  font-size: var(--gns3-font-size-xs);
-  color: var(--mat-sys-on-surface-variant);
-  white-space: nowrap;
-}
-
-.image-manager__docker-job-message {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: var(--gns3-font-size-xs);
-  color: var(--mat-sys-on-surface-variant);
-}
-
-.image-manager__docker-job-cancel {
-  flex: 0 0 auto;
-}
-
 button.image-manager__button {
   @include buttons.geometry;
   white-space: nowrap;
-}
-
-/* Pull in progress: spin the icon in place instead of swapping in a spinner,
-   so the icon stays in Material's icon slot and the label keeps centring. */
-.image-manager__button-icon--spinning {
-  animation: image-manager-button-spin 1.2s linear infinite;
-}
-
-@keyframes image-manager-button-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .image-manager__button-icon--spinning {
-    animation: none;
-  }
 }
 
 button.image-manager__button--danger {
@@ -265,7 +183,7 @@ mat-header-cell {
 }
 
 .mat-column-filename {
-  flex: 2.5;
+  flex: 4;
   min-width: 240px;
   justify-content: flex-start;
 }
@@ -348,7 +266,6 @@ mat-header-cell {
   'image-manager__type-badge',
   (
     qemu: qemu,
-    docker: docker,
     iou: iou,
     ios: dynamips,
   )
@@ -519,6 +436,29 @@ button.image-manager__action-button--cancel {
 .image-manager__status-badge--error {
   color: var(--mat-sys-error);
   background: color-mix(in srgb, var(--mat-sys-error) 12%, transparent);
+}
+
+/* "In use" chip: secondary tint distinguishes it from the availability badge. */
+.image-manager__usage-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--gns3-density-space-1) var(--gns3-density-space-2);
+  border-radius: var(--gns3-radius-pill);
+  color: var(--mat-sys-secondary);
+  background: color-mix(in srgb, var(--mat-sys-secondary) 12%, transparent);
+  font-size: var(--gns3-font-size-xs);
+  font-weight: 600;
+  cursor: default;
+}
+
+.image-manager__usage-badge--unused {
+  color: var(--mat-sys-on-surface-variant);
+  background: color-mix(in srgb, var(--mat-sys-on-surface-variant) 8%, transparent);
+}
+
+/* Docker, in-flight uploads and pre-3.1 servers do not report usage. */
+.image-manager__usage-empty {
+  color: var(--mat-sys-outline);
 }
 
 .image-manager__status-dot {
@@ -831,14 +771,6 @@ button.image-manager__details-action {
 @media (max-width: 640px) {
   .image-manager__header {
     padding: 20px 16px 12px;
-  }
-
-  .image-manager__docker-jobs {
-    padding: 0 16px 12px;
-  }
-
-  .image-manager__docker-job {
-    inline-size: 100%;
   }
 
   .image-manager__buttons-bar {

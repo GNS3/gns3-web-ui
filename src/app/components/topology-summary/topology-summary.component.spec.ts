@@ -807,7 +807,6 @@ describe('TopologySummaryComponent', () => {
       });
 
       it('should apply filters after toggling', () => {
-        const initialFilteredNodes = component.filteredNodes.length;
 
         component.applyStatusFilter('started');
 
@@ -888,7 +887,6 @@ describe('TopologySummaryComponent', () => {
       });
 
       it('should apply filters after toggling', () => {
-        const initialFilteredNodes = component.filteredNodes.length;
 
         component.applyCaptureFilter('capture');
 

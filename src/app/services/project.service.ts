@@ -40,10 +40,6 @@ export class ProjectService {
     private recentlyOpenedProjectService: RecentlyOpenedProjectService,
   ) {}
 
-  projectListUpdated() {
-    this.projectListSubject.next(true);
-  }
-
   getReadmeFile(controller: Controller, project_id: string) {
     return this.httpController.getText(controller, `/projects/${project_id}/files/README.txt`);
   }

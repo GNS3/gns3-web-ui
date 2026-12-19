@@ -4,7 +4,6 @@ import { BundledControllerFinderComponent } from '@components/bundled-controller
 import { ComputesComponent } from '@components/computes/computes.component';
 import { DirectLinkComponent } from '@components/direct-link/direct-link.component';
 import { HelpComponent } from '@components/help/help.component';
-import { InstalledSoftwareComponent } from '@components/installed-software/installed-software.component';
 import { LoginComponent } from '@components/login/login.component';
 import { PageNotFoundComponent } from '@components/page-not-found/page-not-found.component';
 import { CloudNodesAddTemplateComponent } from '@components/preferences/built-in/cloud-nodes/cloud-nodes-add-template/cloud-nodes-add-template.component';
@@ -29,7 +28,6 @@ import { ProjectMapComponent } from '@components/project-map/project-map.compone
 import { ProjectsComponent } from '@components/projects/projects.component';
 import { DiscardedProjectsComponent } from '@components/projects/discarded-projects/discarded-projects.component';
 import { ControllersComponent } from '@components/controllers/controllers.component';
-import { ConsoleComponent } from '@components/settings/console/console.component';
 import { SettingsComponent } from '@components/settings/settings.component';
 import { ServerSettingsComponent } from '@components/server-settings/server-settings.component';
 import { SystemStatusComponent } from '@components/system-status/system-status.component';
@@ -42,6 +40,7 @@ import { DefaultLayoutComponent } from './layouts/default-layout/default-layout.
 import { ControllerResolve } from '@resolvers/controller-resolve';
 import { UserManagementComponent } from '@components/user-management/user-management.component';
 import { ImageManagerComponent } from '@components/image-manager/image-manager.component';
+import { DockerManagerComponent } from '@components/docker-manager/docker-manager.component';
 import { ManagementComponent } from '@components/management/management.component';
 import { GroupManagementComponent } from '@components/group-management/group-management.component';
 import { RoleManagementComponent } from '@components/role-management/role-management.component';
@@ -62,9 +61,10 @@ const routes: Routes = [
       { path: '', redirectTo: 'controllers', pathMatch: 'full' },
       { path: 'bundled', component: BundledControllerFinderComponent },
       {
-        // Management page: readable with Image.Audit, but it only exists to
-        // act on the library (Image.Allocate) or the Docker daemon
-        // (Compute.Modify). Read-only visitors don't see it at all.
+        // Management page for the image file library: readable with
+        // Image.Audit, but it only exists to act on the library
+        // (Image.Allocate). Read-only visitors don't see it at all. Docker
+        // daemon images have their own page below.
         path: 'controller/:controller_id/image-manager',
         component: ImageManagerComponent,
         // LoginGuard must run first: PrivilegeGuard fetches privileges with
@@ -73,7 +73,20 @@ const routes: Routes = [
         canActivate: [LoginGuard, PrivilegeGuard],
         data: {
           privileges: ['Image.Audit'],
-          privilegesAny: ['Image.Allocate', 'Compute.Modify'],
+          privilegesAny: ['Image.Allocate'],
+        },
+      },
+      {
+        // Management page for Docker daemon images on the local compute.
+        // Either privilege is enough to enter: Compute.Audit lists images
+        // (the server requires it for the list, actions stay hidden), while
+        // Compute.Modify may pull/load/delete but sees a permission note
+        // instead of the list (the server answers 403 without Audit).
+        path: 'controller/:controller_id/docker-manager',
+        component: DockerManagerComponent,
+        canActivate: [LoginGuard, PrivilegeGuard],
+        data: {
+          privilegesAny: ['Compute.Audit', 'Compute.Modify'],
         },
       },
       {
@@ -99,7 +112,6 @@ const routes: Routes = [
         component: SettingsComponent,
         canDeactivate: [(component: SettingsComponent) => component.canDeactivate()],
       },
-      { path: 'controller/:controller_id/settings/console', component: ConsoleComponent },
       {
         path: 'controller/:controller_id/server-settings',
         component: ServerSettingsComponent,
@@ -107,7 +119,6 @@ const routes: Routes = [
         canDeactivate: [(component: ServerSettingsComponent) => component.canDeactivate()],
         data: { privileges: ['Server.Audit'] },
       },
-      { path: 'installed-software', component: InstalledSoftwareComponent },
       {
         path: 'controller/:controller_id/systemstatus',
         component: SystemStatusComponent,

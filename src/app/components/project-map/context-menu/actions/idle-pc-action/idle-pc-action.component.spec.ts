@@ -121,13 +121,11 @@ describe('IdlePcActionComponent', () => {
   let fixture: ComponentFixture<IdlePcActionComponent>;
   let component: IdlePcActionComponent;
   let mockDialog: any;
-  let mockDialogRef: any;
   let mockDialogInstance: any;
   let mockNodeService: any;
 
   beforeEach(async () => {
     mockDialogInstance = {};
-    mockDialogRef = { close: vi.fn() };
     mockDialog = {
       open: vi.fn().mockReturnValue({
         componentInstance: mockDialogInstance,

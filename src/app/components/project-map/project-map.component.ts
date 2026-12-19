@@ -196,7 +196,6 @@ export class ProjectMapComponent implements OnInit, OnDestroy {
   public project: Project = {} as Project;
   public controller: Controller = {} as Controller;
   public projectws: WebSocket;
-  public ws: WebSocket;
   // Project WS auto-reconnect state. Reconnection is silent (no UI): the canvas
   // just pauses updates while down, and re-fetches topology on reconnect to
   // cover events the notification stream does not replay.
@@ -1041,10 +1040,6 @@ export class ProjectMapComponent implements OnInit, OnDestroy {
       clearInterval(this.markerLivenessTimer);
       this.markerLivenessTimer = null;
     }
-  }
-
-  setUpWS() {
-    this.ws = new WebSocket(this.notificationService.notificationsPath(this.controller));
   }
 
   setUpMapCallbacks() {
@@ -2217,10 +2212,6 @@ export class ProjectMapComponent implements OnInit, OnDestroy {
     this.stopMarkerLivenessCheck();
     if (this.markerWs) {
       if (this.markerWs.OPEN) this.markerWs.close();
-    }
-
-    if (this.ws) {
-      if (this.ws.OPEN) this.ws.close();
     }
     this.projectMapSubscription.unsubscribe();
     Mousetrap.reset();

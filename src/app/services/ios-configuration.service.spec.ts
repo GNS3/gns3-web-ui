@@ -89,31 +89,6 @@ describe('IosConfigurationService', () => {
     });
   });
 
-  describe('getDefaultNvRamSettings', () => {
-    it('should return NVRAM settings for all platforms', () => {
-      const result = service.getDefaultNvRamSettings();
-      expect(result.c1700).toBe(128);
-      expect(result.c2600).toBe(128);
-      expect(result.c7200).toBe(512);
-    });
-
-    it('should have 7 platform entries', () => {
-      expect(Object.keys(service.getDefaultNvRamSettings())).toHaveLength(7);
-    });
-
-    it.each([
-      ['c1700', 128],
-      ['c2600', 128],
-      ['c2691', 256],
-      ['c3600', 256],
-      ['c3725', 256],
-      ['c3745', 256],
-      ['c7200', 512],
-    ])('should have %s NVRAM of %i KB', (platform, expectedNvram) => {
-      expect(service.getDefaultNvRamSettings()[platform]).toBe(expectedNvram);
-    });
-  });
-
   describe('getAvailablePlatforms', () => {
     it('should return 7 platforms', () => {
       expect(service.getAvailablePlatforms()).toHaveLength(7);
@@ -304,30 +279,6 @@ describe('IosConfigurationService', () => {
           expect(Array.isArray(slot)).toBe(true);
         });
       });
-    });
-  });
-
-  describe('getIdlepcRegex', () => {
-    it('should return a RegExp', () => {
-      expect(service.getIdlepcRegex()).toBeInstanceOf(RegExp);
-    });
-
-    it('should match valid hex idlepc values', () => {
-      const regex = service.getIdlepcRegex();
-      expect(regex.test('0x1234abcd')).toBe(true);
-      expect(regex.test('0xABCD1234')).toBe(true);
-      expect(regex.test('0x0')).toBe(true);
-    });
-
-    it('should match empty string', () => {
-      const regex = service.getIdlepcRegex();
-      expect(regex.test('')).toBe(true);
-    });
-
-    it('should not match invalid hex values', () => {
-      const regex = service.getIdlepcRegex();
-      expect(regex.test('1234abcd')).toBe(false); // missing 0x prefix
-      expect(regex.test('0xGGGGGGGG')).toBe(false); // invalid hex
     });
   });
 

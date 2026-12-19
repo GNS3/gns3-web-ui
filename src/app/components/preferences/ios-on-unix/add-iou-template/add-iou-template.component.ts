@@ -83,7 +83,7 @@ export class AddIouTemplateComponent implements OnInit, OnDestroy {
   selectedType = model('');
   netmikoDeviceType = model('');
   usage = model('');
-  symbol = model('multilayer_switch');
+  symbol = model(':/symbols/multilayer_switch.svg');
 
   // Step completion computed signals
   nameStepCompleted = computed(() => !!this.templateName());

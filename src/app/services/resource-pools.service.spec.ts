@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { ResourcePoolsService } from './resource-pools.service';
 import { HttpController } from './http-controller.service';
 import { ProjectService } from './project.service';
-import { Observable, of, forkJoin, throwError, defer } from 'rxjs';
+import { of, throwError, defer } from 'rxjs';
 import { firstValueFrom, timeout } from 'rxjs';
 import { Controller } from '@models/controller';
 import { ResourcePool } from '@models/resourcePools/ResourcePool';

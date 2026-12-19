@@ -1,16 +1,14 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { MatSort } from '@angular/material/sort';
 import { MatDialog } from '@angular/material/dialog';
 import { MatTooltip } from '@angular/material/tooltip';
 import { Router, ActivatedRoute } from '@angular/router';
-import { BehaviorSubject, of, throwError, Subject } from 'rxjs';
+import { of, throwError, Subject } from 'rxjs';
 import { MarkdownModule } from 'ngx-markdown';
 import { ProjectsComponent } from './projects.component';
 import { TopologyPreviewComponent } from './topology-preview/topology-preview.component';
 import { TopologyPreviewDialogComponent } from './topology-preview/topology-preview-dialog.component';
-import { ConfirmationDialogComponent } from '@components/dialogs/confirmation-dialog/confirmation-dialog.component';
 import { DiscardProjectDialogComponent } from './discard-project-dialog/discard-project-dialog.component';
 import { DistributeProjectDialogComponent } from './distribute-project-dialog/distribute-project-dialog.component';
 import { DistributionHistoryDialogComponent } from './distribution-history-dialog/distribution-history-dialog.component';

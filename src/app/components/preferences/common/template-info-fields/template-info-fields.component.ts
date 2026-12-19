@@ -15,17 +15,16 @@ import { UsageMarkdownEditorComponent } from '../usage-markdown-editor/usage-mar
 })
 export class TemplateInfoFieldsComponent {
   readonly usage = model('');
-  readonly symbol = model('computer');
+  readonly symbol = model(':/symbols/client.svg');
 
   readonly symbolOptions = [
-    { value: 'computer', icon: 'computer', label: 'Computer' },
-    { value: 'vpcs_guest', icon: 'desktop_windows', label: 'VPCS' },
-    { value: 'qemu_guest', icon: 'desktop_windows', label: 'Virtual machine' },
-    { value: 'docker_guest', icon: 'deployed_code', label: 'Container' },
-    { value: 'router', icon: 'router', label: 'Router' },
-    { value: 'multilayer_switch', icon: 'hub', label: 'Switch' },
-    { value: 'ethernet_switch', icon: 'settings_ethernet', label: 'Ethernet switch' },
-    { value: 'hub', icon: 'device_hub', label: 'Hub' },
-    { value: 'cloud', icon: 'cloud', label: 'Cloud' },
+    { value: ':/symbols/client.svg', icon: 'computer', label: 'Computer' },
+    { value: ':/symbols/client_vm.svg', icon: 'desktop_windows', label: 'Virtual machine' },
+    { value: ':/symbols/docker.svg', icon: 'deployed_code', label: 'Container' },
+    { value: ':/symbols/router.svg', icon: 'router', label: 'Router' },
+    { value: ':/symbols/multilayer_switch.svg', icon: 'hub', label: 'Multilayer switch' },
+    { value: ':/symbols/switch.svg', icon: 'settings_ethernet', label: 'Switch' },
+    { value: ':/symbols/hub.svg', icon: 'device_hub', label: 'Hub' },
+    { value: ':/symbols/cloud.svg', icon: 'cloud', label: 'Cloud' },
   ];
 }

@@ -1,6 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { MatDialog, MatDialogModule } from '@angular/material/dialog';
-import { MatDialogRef } from '@angular/material/dialog';
+import { MatDialog } from '@angular/material/dialog';
 import { ChangeDetectorRef, EventEmitter } from '@angular/core';
 import { Subject, of } from 'rxjs';
 import { ProjectMapMenuComponent } from './project-map-menu.component';
@@ -18,7 +17,6 @@ import { Project } from '@models/project';
 import { Controller } from '@models/controller';
 import { Node } from '../../../cartography/models/node';
 import { Drawing } from '../../../cartography/models/drawing';
-import { ScreenshotDialogComponent } from '../screenshot-dialog/screenshot-dialog.component';
 import { DrawingsEventSource } from '../../../cartography/events/drawings-event-source';
 import { MapDrawingToSvgConverter } from '../../../cartography/converters/map/map-drawing-to-svg-converter';
 import { DefaultDrawingsFactory } from '../../../cartography/helpers/default-drawings-factory';
@@ -749,7 +747,7 @@ describe('ProjectMapMenuComponent', () => {
     });
 
     it('should resolve CSS variables in SVG attributes', () => {
-      const getComputedStyleSpy = vi.spyOn(window, 'getComputedStyle').mockReturnValue(mockComputedStyle as any);
+      vi.spyOn(window, 'getComputedStyle').mockReturnValue(mockComputedStyle as any);
 
       (component as any).resolveAllCssVariables(mockSvgClone, mockProjectMap);
 
@@ -765,7 +763,7 @@ describe('ProjectMapMenuComponent', () => {
       mockPath.setAttribute('stroke', '#ff0000');
       mockSvgClone.appendChild(mockPath);
 
-      const getComputedStyleSpy = vi.spyOn(window, 'getComputedStyle').mockReturnValue(mockComputedStyle as any);
+      vi.spyOn(window, 'getComputedStyle').mockReturnValue(mockComputedStyle as any);
 
       (component as any).resolveAllCssVariables(mockSvgClone, mockProjectMap);
 
@@ -821,7 +819,6 @@ describe('ProjectMapMenuComponent', () => {
     let mockSvgClone: SVGElement;
     let mockProjectMap: HTMLElement;
     let mockRevokeObjectURLSpy: any;
-    let mockCreateObjectURLSpy: any;
     let appendedLinks: HTMLElement[] = [];
 
     beforeEach(() => {
@@ -845,7 +842,7 @@ describe('ProjectMapMenuComponent', () => {
       document.body.appendChild(mockProjectMap);
 
       // Mock URL.createObjectURL and URL.revokeObjectURL
-      mockCreateObjectURLSpy = vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:mock-url');
+      vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:mock-url');
       mockRevokeObjectURLSpy = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {});
 
       // Mock document methods to track appended elements
@@ -965,7 +962,7 @@ describe('ProjectMapMenuComponent', () => {
       // Actually, looking at the code, linkAdded is set AFTER appendChild succeeds
       // So if appendChild throws, linkAdded remains false
       let appendChildCalled = false;
-      vi.spyOn(document.body, 'appendChild').mockImplementation((el: any) => {
+      vi.spyOn(document.body, 'appendChild').mockImplementation(() => {
         appendChildCalled = true;
         throw new Error('appendChild failed');
       });

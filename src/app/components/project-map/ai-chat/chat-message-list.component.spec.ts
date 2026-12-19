@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MatDialog, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
-import { MarkdownModule, MarkdownService } from 'ngx-markdown';
+import { MarkdownModule } from 'ngx-markdown';
 import { HttpClientModule } from '@angular/common/http';
 import { ChatMessageListComponent } from './chat-message-list.component';
 import { ChatMessage, ToolCall, ToolResult } from '@models/ai-chat.interface';
@@ -117,13 +117,6 @@ describe('ChatMessageListComponent', () => {
       fixture.detectChanges();
 
       expect(component.lastAssistantMessage).toBeUndefined();
-    });
-  });
-
-  describe('trackByMessageId', () => {
-    it('should return message id', () => {
-      const message = createMockMessage({ id: 'msg-123' });
-      expect(component.trackByMessageId(0, message)).toBe('msg-123');
     });
   });
 

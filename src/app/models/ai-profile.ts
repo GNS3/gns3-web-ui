@@ -125,14 +125,6 @@ export interface UpdateLLMModelConfigRequest {
 }
 
 /**
- * API Error response
- */
-export interface ApiError {
-  detail: string;
-  status?: number;
-}
-
-/**
  * Provider config field control type
  */
 export type ProviderFieldType = 'string' | 'int' | 'float' | 'bool' | 'secret' | 'select';

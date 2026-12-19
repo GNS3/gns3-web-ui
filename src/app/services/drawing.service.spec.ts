@@ -1,7 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { DrawingService } from './drawing.service';
-import { HttpController } from './http-controller.service';
-import { SvgToDrawingConverter } from '../cartography/helpers/svg-to-drawing-converter';
 import { Observable, of } from 'rxjs';
 import { Controller } from '@models/controller';
 import { Drawing } from '../cartography/models/drawing';

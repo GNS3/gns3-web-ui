@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { MatDialog, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { OverlayContainer } from '@angular/cdk/overlay';
 import { Subject, of, throwError } from 'rxjs';
 import { TemplateComponent } from './template.component';
@@ -44,7 +44,7 @@ describe('TemplateComponent', () => {
     default_name_format: '{name}-{0}',
     name,
     node_type: 'vpcs',
-    symbol: 'router',
+    symbol: ':/symbols/client.svg',
     template_type: templateType,
   });
 

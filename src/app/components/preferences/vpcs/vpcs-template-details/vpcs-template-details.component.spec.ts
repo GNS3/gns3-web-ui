@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
-import { MatDialog, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
-import { of, Subject, throwError } from 'rxjs';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { of, throwError } from 'rxjs';
 import { VpcsTemplateDetailsComponent } from './vpcs-template-details.component';
 import { ControllerService } from '@services/controller.service';
 import { VpcsService } from '@services/vpcs.service';
@@ -39,7 +39,7 @@ describe('VpcsTemplateDetailsComponent', () => {
     console_type: 'telnet',
     default_name_format: '{name}-{0}',
     name: 'Test VPCS',
-    symbol: 'computer',
+    symbol: ':/symbols/client.svg',
     template_id: 'template-123',
     template_type: 'vpcs',
     tags: ['tag1', 'tag2'],

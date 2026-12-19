@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
-import { MatDialog, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { of } from 'rxjs';
 import { EthernetSwitchesTemplateDetailsComponent } from './ethernet-switches-template-details.component';
 import { ControllerService } from '@services/controller.service';
@@ -43,7 +43,7 @@ describe('EthernetSwitchesTemplateDetailsComponent', () => {
       { name: 'Ethernet0', port_number: 0, vlan: 1, type: 'access', ethertype: '0x8100' },
       { name: 'Ethernet1', port_number: 1, vlan: 1, type: 'access', ethertype: '0x8100' },
     ],
-    symbol: 'switch',
+    symbol: ':/symbols/switch.svg',
     template_id: 'template-123',
     template_type: 'ethernet_switch',
     tags: ['tag1', 'tag2'],

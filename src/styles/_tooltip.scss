@@ -3,3 +3,12 @@
   white-space: pre-line;
   max-width: 260px;
 }
+
+// Single-line variant: keeps long values on one line (truncated filenames,
+// docker image names). Ellipsis degrades past the viewport-friendly cap.
+.mat-mdc-tooltip.custom-tooltip--single-line .mdc-tooltip__surface {
+  white-space: nowrap;
+  max-width: min(90vw, 960px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { TestBed } from '@angular/core/testing';
 import { EMPTY, of } from 'rxjs';
-import { HttpClient, HttpEventType, HttpResponse } from '@angular/common/http';
+import { HttpClient, HttpResponse } from '@angular/common/http';
 import { BackgroundUploadService } from './background-upload.service';
 import { ImageManagerService } from './image-manager.service';
 import { ImageUploadSessionService } from './image-upload-session.service';

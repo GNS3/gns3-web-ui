@@ -1,11 +1,11 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { of, throwError, Observable } from 'rxjs';
+import { of, throwError } from 'rxjs';
 import { MatDialogModule, MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { EditProjectDialogComponent } from './edit-project-dialog.component';
 import { ReadmeEditorComponent } from './readme-editor/readme-editor.component';
 import { ProjectService } from '@services/project.service';
 import { ToasterService } from '@services/toaster.service';
-import { Project, ProjectVariable } from '@models/project';
+import { Project } from '@models/project';
 import { Controller } from '@models/controller';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 
@@ -16,7 +16,6 @@ describe('EditProjectDialogComponent', () => {
   let mockProjectService: Record<string, ReturnType<typeof vi.fn>>;
   let mockToastService: Record<string, ReturnType<typeof vi.fn>>;
   let mockDialogRef: Record<string, ReturnType<typeof vi.fn>>;
-  let dialogOpenMock: ReturnType<typeof vi.fn>;
   let mockDialogInstance: { open: ReturnType<typeof vi.fn> };
 
   const mockController: Controller = {
@@ -72,7 +71,6 @@ describe('EditProjectDialogComponent', () => {
     mockDialogRef = { close: vi.fn() };
 
     mockDialogInstance = new MockMatDialog();
-    dialogOpenMock = mockDialogInstance.open;
 
     mockToastService = { success: vi.fn(), error: vi.fn() };
 

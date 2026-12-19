@@ -1,7 +1,6 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { firstValueFrom, of, throwError } from 'rxjs';
 import { SnapshotService } from './snapshot.service';
-import { HttpController } from './http-controller.service';
 import { Controller } from '@models/controller';
 import { Snapshot } from '@models/snapshot';
 

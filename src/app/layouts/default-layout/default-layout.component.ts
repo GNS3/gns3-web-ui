@@ -115,6 +115,9 @@ export class DefaultLayoutComponent implements OnInit, OnDestroy {
   readonly canManageImages = computed(() =>
     this.hasRoutePrivileges(this.layoutChildren.find((child) => child.path === 'controller/:controller_id/image-manager')?.data),
   );
+  readonly canManageDocker = computed(() =>
+    this.hasRoutePrivileges(this.layoutChildren.find((child) => child.path === 'controller/:controller_id/docker-manager')?.data),
+  );
   readonly canManageTemplates = computed(() =>
     this.hasRoutePrivileges(this.layoutChildren.find((child) => child.path === 'controller/:controller_id/preferences')?.data),
   );
