@@ -44,7 +44,7 @@ describe('TemplateMocksService', () => {
 
     it('should have default settings', () => {
       expect(template.name).toBe('');
-      expect(template.symbol).toBe('qemu_guest');
+      expect(template.symbol).toBe(':/symbols/client_vm.svg');
       expect(template.ram).toBe(256);
       expect(template.cpus).toBe(1);
       expect(template.adapters).toBe(4);
