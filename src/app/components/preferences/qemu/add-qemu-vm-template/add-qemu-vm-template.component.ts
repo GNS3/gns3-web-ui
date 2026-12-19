@@ -131,11 +131,11 @@ export class AddQemuVmTemplateComponent implements OnInit, OnDestroy {
   });
 
   readonly symbolOptions = [
-    { value: ':/symbols/client_vm.svg', icon: 'desktop_windows', label: 'Computer' },
-    { value: ':/symbols/client.svg', icon: 'computer', label: 'PC' },
+    { value: ':/symbols/client.svg', icon: 'desktop_windows', label: 'Computer' },
+    { value: ':/symbols/client_vm.svg', icon: 'desktop_windows', label: 'Virtual machine' },
     { value: ':/symbols/docker.svg', icon: 'deployed_code', label: 'Container' },
     { value: ':/symbols/router.svg', icon: 'router', label: 'Router' },
-    { value: ':/symbols/multilayer_switch.svg', icon: 'hub', label: 'Switch' },
+    { value: ':/symbols/multilayer_switch.svg', icon: 'hub', label: 'Multilayer switch' }
   ];
 
   ngOnInit() {
