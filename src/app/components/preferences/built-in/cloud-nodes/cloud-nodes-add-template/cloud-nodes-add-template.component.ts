@@ -55,7 +55,7 @@ export class CloudNodesAddTemplateComponent implements OnInit {
   formGroup: UntypedFormGroup;
   isLocalComputerChosen: boolean = true;
   usage = model('');
-  symbol = model('cloud');
+  symbol = model(':/symbols/cloud.svg');
 
   constructor() {
     this.formGroup = this.formBuilder.group({

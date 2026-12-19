@@ -33,7 +33,7 @@ describe('CloudNodesTemplateDetailsComponent', () => {
       remote_console_http_path: '/',
       remote_console_port: 23,
       remote_console_type: 'none',
-      symbol: 'cloud',
+      symbol: ':/symbols/cloud.svg',
       template_id: 'template-1',
       template_type: 'cloud',
       usage: '',

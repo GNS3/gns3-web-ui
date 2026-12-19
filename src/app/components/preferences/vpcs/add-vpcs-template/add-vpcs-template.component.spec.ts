@@ -33,7 +33,7 @@ describe('AddVpcsTemplateComponent', () => {
     console_type: 'telnet',
     default_name_format: 'PC{0}',
     name: '',
-    symbol: 'vpcs_guest',
+    symbol: ':/symbols/client.svg',
     template_id: '',
     template_type: 'vpcs',
     tags: [],

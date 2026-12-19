@@ -70,7 +70,7 @@ describe('DockerTemplateDetailsComponent', () => {
     extra_configs: [],
     name: 'Test Docker',
     start_command: '',
-    symbol: 'docker',
+    symbol: ':/symbols/docker.svg',
     template_type: 'docker',
     usage: '',
     tags: [],

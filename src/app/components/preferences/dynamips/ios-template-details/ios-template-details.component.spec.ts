@@ -63,7 +63,7 @@ describe('IosTemplateDetailsComponent', () => {
     slot1: 'PA-FE-TX',
     sparsemem: true,
     startup_config: 'startup-config.txt',
-    symbol: 'router',
+    symbol: ':/symbols/router.svg',
     system_id: '1',
     template_type: 'dynamips',
     usage: '',

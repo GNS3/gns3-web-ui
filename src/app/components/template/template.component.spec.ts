@@ -44,7 +44,7 @@ describe('TemplateComponent', () => {
     default_name_format: '{name}-{0}',
     name,
     node_type: 'vpcs',
-    symbol: 'router',
+    symbol: ':/symbols/client.svg',
     template_type: templateType,
   });
 

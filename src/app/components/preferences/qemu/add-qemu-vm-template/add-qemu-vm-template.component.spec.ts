@@ -90,7 +90,7 @@ describe('AddQemuVmTemplateComponent', () => {
       process_priority: 'normal',
       qemu_path: '',
       ram: 256,
-      symbol: 'qemu_guest',
+      symbol: ':/symbols/client_vm.svg',
       template_id: '',
       template_type: 'qemu',
       usage: '',

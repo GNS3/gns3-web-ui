@@ -30,7 +30,7 @@ describe('EthernetSwitchesAddTemplateComponent', () => {
     default_name_format: 'Switch{0}',
     name: '',
     ports_mapping: [],
-    symbol: 'ethernet_switch',
+    symbol: ':/symbols/switch.svg',
     template_id: '',
     template_type: 'ethernet_switch',
     tags: [],
@@ -316,7 +316,7 @@ describe('EthernetSwitchesAddTemplateComponent', () => {
       expect(addedTemplate?.compute_id).toBe('local');
     });
 
-    it('should create template with symbol as ethernet_switch', async () => {
+    it('should create template with the switch symbol', async () => {
       const templateName = 'Test Switch';
       component.formGroup.get('templateName').setValue(templateName);
       fixture.detectChanges();
@@ -329,7 +329,7 @@ describe('EthernetSwitchesAddTemplateComponent', () => {
       component.addTemplate();
       await fixture.whenStable();
 
-      expect(addedTemplate?.symbol).toBe('ethernet_switch');
+      expect(addedTemplate?.symbol).toBe(':/symbols/switch.svg');
     });
 
     it('should create template with default_name_format as Switch{0}', async () => {

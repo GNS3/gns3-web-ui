@@ -290,7 +290,7 @@ describe('TemplateListDialogComponent', () => {
     const template = {
       template_id: 'template-1',
       name: 'Router',
-      symbol: 'router.svg',
+      symbol: ':/symbols/router.svg',
       template_type: 'qemu',
       compute_id: 'local',
     } as Template;
