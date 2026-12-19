@@ -89,7 +89,7 @@ export class AddQemuVmTemplateComponent implements OnInit, OnDestroy {
   // Form field signals
   templateName = model('');
   usage = model('');
-  symbol = model('qemu_guest');
+  symbol = model(':/symbols/client_vm.svg');
   ramMemory = model(256);
   fileName = model('');
   selectedPlatform = model('');
@@ -101,7 +101,7 @@ export class AddQemuVmTemplateComponent implements OnInit, OnDestroy {
   platformStepCompleted = computed(() => !!this.ramMemory() && !!this.selectedPlatform());
   consoleStepCompleted = computed(() => !!this.consoleType());
   diskStepCompleted = computed(() =>
-    this.newImageSelected() ? !!this.chosenImage() && !!this.fileName().trim() : !!this.selectedImage()
+    this.newImageSelected() ? !!this.chosenImage() && !!this.fileName().trim() : !!this.selectedImage(),
   );
   canCreateTemplate = computed(
     () =>
@@ -111,7 +111,7 @@ export class AddQemuVmTemplateComponent implements OnInit, OnDestroy {
       this.ramMemory() > 0 &&
       !!this.selectedPlatform() &&
       !!this.consoleType() &&
-      this.diskStepCompleted()
+      this.diskStepCompleted(),
   );
   canAdvance = computed(() => {
     switch (this.selectedStepIndex()) {
@@ -131,11 +131,11 @@ export class AddQemuVmTemplateComponent implements OnInit, OnDestroy {
   });
 
   readonly symbolOptions = [
-    { value: 'qemu_guest', icon: 'desktop_windows', label: 'Computer' },
-    { value: 'computer', icon: 'computer', label: 'PC' },
-    { value: 'docker_guest', icon: 'deployed_code', label: 'Container' },
-    { value: 'router', icon: 'router', label: 'Router' },
-    { value: 'multilayer_switch', icon: 'hub', label: 'Switch' },
+    { value: ':/symbols/client_vm.svg', icon: 'desktop_windows', label: 'Computer' },
+    { value: ':/symbols/client.svg', icon: 'computer', label: 'PC' },
+    { value: ':/symbols/docker.svg', icon: 'deployed_code', label: 'Container' },
+    { value: ':/symbols/router.svg', icon: 'router', label: 'Router' },
+    { value: ':/symbols/multilayer_switch.svg', icon: 'hub', label: 'Switch' },
   ];
 
   ngOnInit() {
@@ -168,7 +168,7 @@ export class AddQemuVmTemplateComponent implements OnInit, OnDestroy {
           next: (qemuTemplate: QemuTemplate) => {
             this.qemuTemplate.set(qemuTemplate);
             this.usage.set(qemuTemplate.usage || '');
-            this.symbol.set(qemuTemplate.symbol || 'qemu_guest');
+            this.symbol.set(qemuTemplate.symbol || ':/symbols/client_vm.svg');
           },
           error: () => {
             this.toasterService.error('Failed to load QEMU template');
@@ -196,7 +196,7 @@ export class AddQemuVmTemplateComponent implements OnInit, OnDestroy {
         const message = err.error?.message || err.message || 'Failed to load controller';
         this.toasterService.error(message);
         this.cd.markForCheck();
-      }
+      },
     );
 
     this.subscription = this.uploadServiceService.currentCancelItemDetails.subscribe((isCancel) => {

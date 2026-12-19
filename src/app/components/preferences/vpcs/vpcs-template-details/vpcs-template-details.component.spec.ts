@@ -39,7 +39,7 @@ describe('VpcsTemplateDetailsComponent', () => {
     console_type: 'telnet',
     default_name_format: '{name}-{0}',
     name: 'Test VPCS',
-    symbol: 'computer',
+    symbol: ':/symbols/client.svg',
     template_id: 'template-123',
     template_type: 'vpcs',
     tags: ['tag1', 'tag2'],

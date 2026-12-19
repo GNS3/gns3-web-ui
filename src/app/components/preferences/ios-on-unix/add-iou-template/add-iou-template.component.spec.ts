@@ -48,7 +48,7 @@ describe('AddIouTemplateComponent', () => {
     ram: 256,
     serial_adapters: 0,
     startup_config: '',
-    symbol: 'router',
+    symbol: ':/symbols/multilayer_switch.svg',
     template_id: '',
     template_type: 'iou',
     usage: '',

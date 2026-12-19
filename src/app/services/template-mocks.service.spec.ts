@@ -93,7 +93,7 @@ describe('TemplateMocksService', () => {
     });
 
     it('should have correct symbol', () => {
-      expect(template.symbol).toBe('vpcs_guest');
+      expect(template.symbol).toBe(':/symbols/client.svg');
     });
 
     it('should have base_script_file', () => {
@@ -113,7 +113,7 @@ describe('TemplateMocksService', () => {
     });
 
     it('should have correct symbol', () => {
-      expect(template.symbol).toBe('cloud');
+      expect(template.symbol).toBe(':/symbols/cloud.svg');
     });
 
     it('should have default_name_format Cloud{0}', () => {
@@ -141,7 +141,7 @@ describe('TemplateMocksService', () => {
     });
 
     it('should have correct symbol', () => {
-      expect(template.symbol).toBe('hub');
+      expect(template.symbol).toBe(':/symbols/hub.svg');
     });
 
     it('should have default_name_format Hub{0}', () => {
@@ -165,7 +165,7 @@ describe('TemplateMocksService', () => {
     });
 
     it('should have correct symbol', () => {
-      expect(template.symbol).toBe('router');
+      expect(template.symbol).toBe(':/symbols/router.svg');
     });
 
     it('should have auto_delete_disks enabled', () => {
@@ -209,7 +209,7 @@ describe('TemplateMocksService', () => {
     });
 
     it('should have correct symbol', () => {
-      expect(template.symbol).toBe('docker_guest');
+      expect(template.symbol).toBe(':/symbols/docker.svg');
     });
 
     it('should have default console settings', () => {
@@ -239,7 +239,7 @@ describe('TemplateMocksService', () => {
     });
 
     it('should have correct symbol', () => {
-      expect(template.symbol).toBe('multilayer_switch');
+      expect(template.symbol).toBe(':/symbols/multilayer_switch.svg');
     });
 
     it('should have ethernet_adapters', () => {

@@ -35,7 +35,7 @@ describe('QemuService', () => {
     ram: 512,
     cpus: 1,
     hda_disk_image: 'test.img',
-    symbol: 'computer',
+    symbol: ':/symbols/client_vm.svg',
   } as QemuTemplate;
 
   const mockQemuTemplates: QemuTemplate[] = [

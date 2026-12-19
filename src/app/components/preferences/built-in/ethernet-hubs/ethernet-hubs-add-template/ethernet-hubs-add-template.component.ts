@@ -55,7 +55,7 @@ export class EthernetHubsAddTemplateComponent implements OnInit {
   formGroup: UntypedFormGroup;
   isLocalComputerChosen: boolean = true;
   usage = model('');
-  symbol = model('hub');
+  symbol = model(':/symbols/hub.svg');
 
   constructor() {
     this.formGroup = this.formBuilder.group({

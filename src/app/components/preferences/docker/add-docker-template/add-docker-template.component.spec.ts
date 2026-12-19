@@ -52,7 +52,7 @@ describe('AddDockerTemplateComponent', () => {
     extra_configs: [],
     name: '',
     start_command: '',
-    symbol: 'docker',
+    symbol: ':/symbols/docker.svg',
     template_id: '',
     template_type: 'docker',
     usage: '',
