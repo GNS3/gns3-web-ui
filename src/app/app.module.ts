@@ -246,6 +246,7 @@ import { ChangeUserPasswordComponent } from '@components/user-management/user-de
 import { MatMenuModule } from '@angular/material/menu';
 import { MatButtonToggleModule } from '@angular/material/button-toggle';
 import { ImageManagerComponent } from '@components/image-manager/image-manager.component';
+import { DockerManagerComponent } from '@components/docker-manager/docker-manager.component';
 import { AddImageDialogComponent } from '@components/image-manager/add-image-dialog/add-image-dialog.component';
 import { DeleteAllImageFilesDialogComponent } from '@components/image-manager/deleteallfiles-dialog/deleteallfiles-dialog.component';
 import { UploadingProcessbarComponent } from './common/uploading-processbar/uploading-processbar.component';
@@ -339,6 +340,7 @@ import { GlobalUploadIndicatorComponent } from '@components/global-upload-indica
     AiProfileDialogComponent,
     GroupAiProfileTabComponent,
     ImageManagerComponent,
+    DockerManagerComponent,
     ProjectsComponent,
     ExportPortableProjectComponent,
     DrawLinkToolComponent,

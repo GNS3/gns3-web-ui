@@ -299,15 +299,20 @@ export class HttpController {
     );
   }
 
-  delete<T>(controller: Controller, url: string, options?: JsonOptions): Observable<T> {
+  /**
+   * `body` trails `options` because every existing caller passes options as
+   * the third argument (or none at all). Only the prune endpoint needs it.
+   */
+  delete<T>(controller: Controller, url: string, options?: JsonOptions, body?: any): Observable<T> {
     options = this.getJsonOptions(options);
     const intercepted = this.getOptionsForController(controller, url, options);
     this.requestsNotificationEmitter.emit(`DELETE ${intercepted.url}`);
 
+    const requestOptions = body !== undefined ? { ...intercepted.options, body } : intercepted.options;
     return this.handleResponse<T>(
       controller,
-      this.http.delete<T>(intercepted.url, intercepted.options),
-      'DELETE', url, null, options
+      this.http.delete<T>(intercepted.url, requestOptions),
+      'DELETE', url, body ?? null, options
     );
   }
 

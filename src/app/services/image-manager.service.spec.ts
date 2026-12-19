@@ -168,19 +168,39 @@ describe('ImageManagerService', () => {
     });
   });
 
+  describe('previewPrune', () => {
+    it('should call httpController.post with /images/prune/preview endpoint', () => {
+      mockHttpController.post.mockReturnValue(of({}));
+
+      service.previewPrune(mockController);
+
+      expect(mockHttpController.post).toHaveBeenCalledWith(mockController, '/images/prune/preview', {});
+    });
+
+    it('should return Observable', () => {
+      mockHttpController.post.mockReturnValue(of({}));
+
+      const result = service.previewPrune(mockController);
+
+      expect(result).toBeInstanceOf(Observable);
+    });
+  });
+
   describe('pruneImages', () => {
-    it('should call httpController.delete with /images/prune endpoint', () => {
+    it('should call httpController.delete with /images/prune endpoint and the prune token', () => {
       mockHttpController.delete.mockReturnValue(of({}));
 
-      service.pruneImages(mockController);
+      service.pruneImages(mockController, 'gns3t_token');
 
-      expect(mockHttpController.delete).toHaveBeenCalledWith(mockController, '/images/prune');
+      expect(mockHttpController.delete).toHaveBeenCalledWith(mockController, '/images/prune', undefined, {
+        prune_token: 'gns3t_token',
+      });
     });
 
     it('should return Observable', () => {
       mockHttpController.delete.mockReturnValue(of({}));
 
-      const result = service.pruneImages(mockController);
+      const result = service.pruneImages(mockController, 'gns3t_token');
 
       expect(result).toBeInstanceOf(Observable);
     });

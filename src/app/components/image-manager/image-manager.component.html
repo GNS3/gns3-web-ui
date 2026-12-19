@@ -6,8 +6,8 @@
       </div>
 
       <div class="image-manager__buttons-bar">
-        <!-- Image library writes (sync/upload/install/prune) need Image.Allocate;
-             Docker daemon operations on a compute need Compute.Modify. -->
+        <!-- Image library writes (sync/upload/install/prune) need Image.Allocate.
+             Docker daemon operations live in the Docker manager (Compute.Modify). -->
         <button
           mat-raised-button
           class="image-manager__button"
@@ -33,31 +33,6 @@
           mat-raised-button
           class="image-manager__button"
           color="primary"
-          (click)="openPullDockerImageDialog()"
-          [disabled]="dockerPull.isPulling() || !controller"
-          *appHasPrivilege="'Compute.Modify'"
-        >
-          <!-- Keep mat-icon as a direct child: Material projects it into its own
-               icon slot. Inside @if it falls into the label and the text drops
-               to the button's bottom edge. -->
-          <mat-icon [class.image-manager__button-icon--spinning]="dockerPull.isPulling()">cloud_download</mat-icon>
-          {{ dockerPull.isPulling() ? 'Pulling…' : 'Pull Docker image' }}
-        </button>
-        <button
-          mat-raised-button
-          class="image-manager__button"
-          color="primary"
-          [disabled]="dockerLoad.isBusy() || !controller"
-          (click)="openDockerUploadDialog()"
-          *appHasPrivilege="'Compute.Modify'"
-        >
-          <mat-icon>upload_file</mat-icon>
-          {{ dockerLoad.buttonLabel() }}
-        </button>
-        <button
-          mat-raised-button
-          class="image-manager__button"
-          color="primary"
           (click)="installAllImages()"
           *appHasPrivilege="'Image.Allocate'"
         >
@@ -68,6 +43,7 @@
           mat-flat-button
           class="image-manager__button image-manager__button--danger"
           (click)="pruneImages()"
+          [disabled]="pruning() || !controller"
           *appHasPrivilege="'Image.Allocate'"
         >
           <mat-icon>delete_sweep</mat-icon>
@@ -75,59 +51,6 @@
         </button>
       </div>
     </header>
-
-    @if (dockerPull.isPulling() || dockerLoad.isBusy()) {
-    <!-- Progress gets its own row under the actions so long image names cannot
-         stretch the button row. Registry pulls report per-layer progress, tar
-         uploads report byte progress followed by the daemon's load phase. -->
-    <div class="image-manager__docker-jobs">
-      @if (dockerPull.isPulling()) {
-      <div class="image-manager__docker-job" role="status">
-        <div class="image-manager__docker-job-head">
-          <mat-icon class="image-manager__docker-job-icon">cloud_download</mat-icon>
-          <span class="image-manager__docker-job-name" [title]="dockerPull.imageName()">{{
-            dockerPull.imageName()
-          }}</span>
-          <span class="image-manager__docker-job-status">{{ dockerPull.statusLabel() }}</span>
-        </div>
-        <mat-progress-bar
-          [mode]="dockerPull.progressPercent() === null ? 'indeterminate' : 'determinate'"
-          [value]="dockerPull.progressPercent() ?? 0"
-        />
-        @if (dockerPull.message()) {
-        <span class="image-manager__docker-job-message" [title]="dockerPull.message()">{{
-          dockerPull.message()
-        }}</span>
-        }
-      </div>
-      } @if (dockerLoad.isBusy()) {
-      <div class="image-manager__docker-job" role="status">
-        <div class="image-manager__docker-job-head">
-          <mat-icon class="image-manager__docker-job-icon">upload_file</mat-icon>
-          <span class="image-manager__docker-job-name" [title]="dockerLoad.loadFileName()">{{
-            dockerLoad.loadFileName()
-          }}</span>
-          <span class="image-manager__docker-job-status">
-            {{ dockerLoad.progressLabel() }}
-          </span>
-          <button
-            mat-icon-button
-            type="button"
-            class="image-manager__docker-job-cancel"
-            aria-label="Cancel Docker image upload"
-            (click)="dockerLoad.cancel()"
-          >
-            <mat-icon>close</mat-icon>
-          </button>
-        </div>
-        <mat-progress-bar
-          [mode]="dockerLoad.loadState() === 'uploading' ? 'determinate' : 'indeterminate'"
-          [value]="dockerLoad.loadProgress()"
-        />
-      </div>
-      }
-    </div>
-    }
 
     <div class="image-manager__toolbar">
       <form class="image-manager__search-form">
@@ -150,6 +73,15 @@
             @for (type of imageTypes(); track type) {
             <mat-option [value]="type">{{ type }}</mat-option>
             }
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="image-manager__filter" subscriptSizing="dynamic">
+          <mat-label>Usage</mat-label>
+          <mat-select [value]="filterUsage()" (valueChange)="onUsageFilterChange($event)">
+            <mat-option value="all">All usage</mat-option>
+            <mat-option value="used">In use</mat-option>
+            <mat-option value="unused">Unused</mat-option>
           </mat-select>
         </mat-form-field>
 
@@ -222,7 +154,15 @@
             <mat-header-cell *matHeaderCellDef mat-sort-header>Filename</mat-header-cell>
             <mat-cell *matCellDef="let row">
               <div class="image-manager__row-content">
-                <span class="image-manager__filename">{{ row.filename }}</span>
+                <span
+                  class="image-manager__filename"
+                  matTooltipPosition="above"
+                  [matTooltipPositionAtOrigin]="true"
+                  [matTooltipClass]="['custom-tooltip', 'custom-tooltip--single-line']"
+                  appTooltipIfTruncated
+                  [matTooltip]="row.filename"
+                  >{{ row.filename }}</span
+                >
                 @if (hasUploadState(row)) {
                 <div class="image-manager__upload-status">
                   <mat-progress-bar mode="determinate" [value]="row.uploadProgress || 0" />
@@ -250,6 +190,21 @@
               >
                 {{ imageStatusLabel(row) | titlecase }}
               </span>
+            </mat-cell>
+          </ng-container>
+
+          <ng-container matColumnDef="usage">
+            <mat-header-cell *matHeaderCellDef>Usage</mat-header-cell>
+            <mat-cell *matCellDef="let row">
+              @if (isImageInUse(row)) {
+              <span class="image-manager__usage-badge" [matTooltip]="usageSummary(row)">In use</span>
+              } @else if (isImageUnused(row)) {
+              <span class="image-manager__usage-badge image-manager__usage-badge--unused" [matTooltip]="usageSummary(row)">
+                Unused
+              </span>
+              } @else {
+              <span class="image-manager__usage-empty">—</span>
+              }
             </mat-cell>
           </ng-container>
 
@@ -310,17 +265,6 @@
                   matTooltip="Delete image"
                   [attr.aria-label]="'Delete ' + row.filename"
                   *appHasPrivilege="'Image.Allocate'"
-                >
-                  <mat-icon>delete</mat-icon>
-                </button>
-                } @else if (isDockerRow(row)) {
-                <button
-                  mat-icon-button
-                  class="image-manager__action-button image-manager__action-button--delete"
-                  (click)="$event.stopPropagation(); deleteDockerImage(row)"
-                  matTooltip="Delete Docker image"
-                  [attr.aria-label]="'Delete Docker image ' + row.filename"
-                  *appHasPrivilege="'Compute.Modify'"
                 >
                   <mat-icon>delete</mat-icon>
                 </button>
@@ -399,6 +343,10 @@
               {{ imageStatusLabel(row) | titlecase }}
             </span>
             <dl class="image-manager__card-metadata">
+              <div [matTooltip]="hasUsageData(row) ? usageSummary(row) : ''">
+                <dt>Usage</dt>
+                <dd>{{ usageLabel(row) }}</dd>
+              </div>
               <div>
                 <dt>Type</dt>
                 <dd>{{ row.image_type || 'Unknown' }}</dd>
@@ -436,17 +384,6 @@
               matTooltip="Delete image"
               [attr.aria-label]="'Delete ' + row.filename"
               *appHasPrivilege="'Image.Allocate'"
-            >
-              <mat-icon>delete</mat-icon>
-            </button>
-            } @else if (isDockerRow(row)) {
-            <button
-              mat-icon-button
-              class="image-manager__action-button image-manager__action-button--delete"
-              (click)="$event.stopPropagation(); deleteDockerImage(row)"
-              matTooltip="Delete Docker image"
-              [attr.aria-label]="'Delete Docker image ' + row.filename"
-              *appHasPrivilege="'Compute.Modify'"
             >
               <mat-icon>delete</mat-icon>
             </button>
@@ -521,6 +458,13 @@
               </span>
             </span>
           </div>
+          @if (isImageInUse(image) || isImageUnused(image)) {
+          <div class="image-manager__detail-item">
+            <span class="image-manager__detail-icon"><mat-icon>link</mat-icon></span>
+            <span class="image-manager__detail-label">Usage</span>
+            <span class="image-manager__detail-value">{{ usageSummary(image) }}</span>
+          </div>
+          }
           @if (hasUploadState(image)) {
           <div class="image-manager__detail-upload">
             <mat-progress-bar mode="determinate" [value]="image.uploadProgress || 0" />
@@ -544,15 +488,6 @@
               image.created_at ? (image.created_at | date : dateTimeFormatFull) : '—'
             }}</span>
           </div>
-          @if (isDockerRow(image)) {
-          @if (image.dockerId) {
-          <div class="image-manager__detail-item image-manager__detail-item--stacked">
-            <span class="image-manager__detail-icon"><mat-icon>fingerprint</mat-icon></span>
-            <span class="image-manager__detail-label">Image ID</span>
-            <span class="image-manager__detail-value image-manager__detail-value--mono">{{ image.dockerId }}</span>
-          </div>
-          }
-          } @else {
           <div class="image-manager__detail-item">
             <span class="image-manager__detail-icon"><mat-icon>update</mat-icon></span>
             <span class="image-manager__detail-label">Updated</span>
@@ -579,7 +514,6 @@
               image.path || 'Not available while uploading'
             }}</span>
           </div>
-          }
         </div>
 
         <div class="image-manager__details-actions">
@@ -592,16 +526,6 @@
           >
             <mat-icon>delete</mat-icon>
             Delete image
-          </button>
-          } @else if (isDockerRow(image)) {
-          <button
-            mat-stroked-button
-            class="image-manager__details-action image-manager__details-action--delete"
-            (click)="deleteDockerImage(image)"
-            *appHasPrivilege="'Compute.Modify'"
-          >
-            <mat-icon>delete</mat-icon>
-            Delete Docker image
           </button>
           } @else if (image.uploadStatus === 'uploading' || image.uploadStatus === 'queued') {
           <button

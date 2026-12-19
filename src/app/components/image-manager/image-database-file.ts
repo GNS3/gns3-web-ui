@@ -16,4 +16,6 @@ export interface ImageTableRow extends Partial<Image> {
   dockerImage?: string;
   /** Daemon image id for docker rows, when the compute reports it (3.1+). */
   dockerId?: string;
+  /** Containers on the compute (running or stopped) created from this docker image (3.1+). */
+  containers_count?: number;
 }
