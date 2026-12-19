@@ -53,10 +53,6 @@ export class ConfirmationDeleteAllProjectsComponent implements OnInit {
     }
   }
 
-  async deleteAll() {
-    this.isDelete.set(true);
-    await this.deleteFile();
-  }
 
   deleteFile() {
     // Wrap each request to handle errors independently

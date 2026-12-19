@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest';
-import { DialogConfigService, DialogConfig } from './dialog-config.service';
+import { DialogConfigService } from './dialog-config.service';
 
 describe('DialogConfigService', () => {
   let service: DialogConfigService;
@@ -75,31 +75,6 @@ describe('DialogConfigService', () => {
       const config = service.openConfig('confirmation');
 
       expect(config.panelClass).toContain('confirmation-danger-panel');
-    });
-  });
-
-  describe('registerConfig', () => {
-    it('should register new config', () => {
-      const newConfig: DialogConfig = {
-        panelClass: ['custom-dialog-panel'],
-        width: '300px',
-      };
-
-      service.registerConfig('customDialog', newConfig);
-
-      const config = service.getConfig('customDialog');
-      expect(config.panelClass).toContain('custom-dialog-panel');
-    });
-
-    it('should overwrite existing config', () => {
-      const newConfig: DialogConfig = {
-        panelClass: ['overwritten-panel'],
-      };
-
-      service.registerConfig('confirmation', newConfig);
-
-      const config = service.getConfig('confirmation');
-      expect(config.panelClass).toContain('overwritten-panel');
     });
   });
 

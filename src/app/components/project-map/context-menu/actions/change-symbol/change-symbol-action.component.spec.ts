@@ -7,7 +7,6 @@ import { of } from 'rxjs';
 import { ChangeSymbolActionComponent } from './change-symbol-action.component';
 import { Node } from '../../../../../cartography/models/node';
 import { Controller } from '@models/controller';
-import { DialogConfigService } from '@services/dialog-config.service';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 
 describe('ChangeSymbolActionComponent', () => {

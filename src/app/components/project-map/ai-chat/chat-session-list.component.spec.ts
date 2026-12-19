@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { MatDialog, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
+import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { AiChatService } from '@services/ai-chat.service';
 import { ToasterService } from '@services/toaster.service';
 import { ChatSessionListComponent } from './chat-session-list.component';
@@ -337,13 +337,6 @@ describe('ChatSessionListComponent', () => {
       const result = component.formatTime(timestamp);
       expect(result).toBeDefined();
       expect(result).not.toBe('Invalid Date');
-    });
-  });
-
-  describe('trackBySessionId', () => {
-    it('should return thread_id as track identifier', () => {
-      const session = createMockSession({ thread_id: 'track-id' });
-      expect(component.trackBySessionId(0, session)).toBe('track-id');
     });
   });
 });

@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MAT_DIALOG_DATA, MatDialogRef, MatDialogModule } from '@angular/material/dialog';
-import { ReactiveFormsModule, UntypedFormBuilder, UntypedFormControl } from '@angular/forms';
-import { of, throwError, Observable } from 'rxjs';
+import { ReactiveFormsModule, UntypedFormBuilder } from '@angular/forms';
+import { of, throwError } from 'rxjs';
 import { AddGroupDialogComponent } from './add-group-dialog.component';
 import { GroupNameValidator } from './GroupNameValidator';
 import { GroupService } from '@services/group.service';

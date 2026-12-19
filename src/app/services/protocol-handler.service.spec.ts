@@ -1,7 +1,5 @@
-import { describe, it, expect, beforeEach, afterEach, afterAll, vi } from 'vitest';
+import { describe, it, expect, beforeEach, afterAll, vi } from 'vitest';
 import { ProtocolHandlerService } from './protocol-handler.service';
-import { DeviceDetectorService } from 'ngx-device-detector';
-import { ToasterService } from './toaster.service';
 
 describe('ProtocolHandlerService', () => {
   let service: ProtocolHandlerService;
@@ -94,7 +92,7 @@ describe('ProtocolHandlerService', () => {
         };
         if (tagName.toLowerCase() === 'iframe') {
           Object.defineProperty(element, 'contentWindow', {
-            value: { location: { set href(val: string) {} } },
+            value: { location: { set href(_val: string) {} } },
             configurable: true,
           });
         }
@@ -275,7 +273,7 @@ describe('ProtocolHandlerService', () => {
       ['empty string', ''],
       ['special characters', 'gns3://test?param=value&other=123'],
       ['very long URI', 'gns3://test?' + 'param=' + 'x'.repeat(1000)],
-    ])('should pass URI with %s to location.assign', async (desc, uri) => {
+    ])('should pass URI with %s to location.assign', async (_desc, uri) => {
       await service.open(uri);
       expect(location.assign).toHaveBeenCalledWith(uri);
     });

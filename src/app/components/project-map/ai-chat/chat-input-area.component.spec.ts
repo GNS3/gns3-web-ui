@@ -4,13 +4,13 @@ import { ChangeDetectorRef } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { MatRippleModule } from '@angular/material/core';
-import { MatMenuModule, MatMenuTrigger } from '@angular/material/menu';
+import { MatMenuModule } from '@angular/material/menu';
 import { MatDividerModule } from '@angular/material/divider';
 import { OverlayContainer } from '@angular/cdk/overlay';
 import { Subject } from 'rxjs';
 import { ChatInputAreaComponent } from './chat-input-area.component';
 import { ThemeService } from '@services/theme.service';
-import { LLMModelConfigWithSource, CopilotMode } from '@models/ai-profile';
+import { LLMModelConfigWithSource } from '@models/ai-profile';
 
 describe('ChatInputAreaComponent', () => {
   let fixture: ComponentFixture<ChatInputAreaComponent>;
@@ -23,10 +23,6 @@ describe('ChatInputAreaComponent', () => {
     getContainerElement: () => HTMLElement;
   };
   let mockCdr: { markForCheck: () => void };
-  let mockMenuTrigger: {
-    menuOpen: boolean;
-    closeMenu: () => void;
-  };
 
   const createMockModelConfig = (overrides: Partial<LLMModelConfigWithSource> = {}): LLMModelConfigWithSource =>
     ({
@@ -53,7 +49,6 @@ describe('ChatInputAreaComponent', () => {
 
   beforeEach(async () => {
     mockCdr = { markForCheck: vi.fn() };
-    mockMenuTrigger = { menuOpen: false, closeMenu: vi.fn() };
 
     const themeChangedSubject = new Subject<string>();
     mockThemeService = {
@@ -421,7 +416,6 @@ describe('ChatInputAreaComponent', () => {
       // Set input BEFORE initial detectChanges to properly initialize
       fixture.componentRef.setInput('disabled', true);
       fixture.detectChanges();
-      const textarea = fixture.nativeElement.querySelector('textarea');
       // Verify component's disabled signal is true
       expect(component.disabled()).toBe(true);
     });

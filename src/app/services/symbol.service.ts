@@ -1,12 +1,10 @@
 import { Injectable } from '@angular/core';
-import { Template } from '@models/template';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { map, shareReplay } from 'rxjs/operators';
 import { Node } from '../cartography/models/node';
 import { Controller } from '@models/controller';
 import { Symbol } from '@models/symbol';
 import { HttpController } from './http-controller.service';
-import { environment } from 'environments/environment';
 
 const CACHE_SIZE = 1;
 
@@ -18,8 +16,6 @@ export class SymbolService {
   public symbols: BehaviorSubject<Symbol[]> = new BehaviorSubject<Symbol[]>([]);
   private cache: Observable<Symbol[]>;
   private cachedControllerKey: string = '';
-  private builtinCache: Observable<Symbol[]>;
-  private builtinControllerKey: string = '';
   private dimensionsCache = new Map<string, Observable<SymbolDimension>>();
   private blobUrlCache = new Map<string, Observable<string>>();
   private maximumSymbolSize: number = 80;
@@ -67,10 +63,6 @@ export class SymbolService {
     };
   }
 
-  getByFilename(symbol_filename: string) {
-    return this.symbols.getValue().find((symbol: Symbol) => symbol.filename === symbol_filename);
-  }
-
   add(controller: Controller, symbolName: string, symbol: string) {
     // Only invalidate regular cache, builtin cache stays valid
     this.cache = null;
@@ -106,36 +98,9 @@ export class SymbolService {
     return this.cache;
   }
 
-  /**
-   * Get built-in symbols with permanent caching
-   * Built-in symbols don't change, so we cache them permanently
-   */
-  listBuiltinSymbols(controller: Controller): Observable<Symbol[]> {
-    const controllerKey = `${controller.host}:${controller.port}`;
-    if (!this.builtinCache || this.builtinControllerKey !== controllerKey) {
-      this.builtinControllerKey = controllerKey;
-      this.builtinCache = this.load(controller).pipe(
-        map((symbols) => symbols.filter((s) => s.builtin)),
-        shareReplay(1)
-      );
-    }
-    return this.builtinCache;
-  }
-
-  /**
-   * Get custom symbols (always fresh, no caching)
-   */
-  listCustomSymbols(controller: Controller): Observable<Symbol[]> {
-    return this.load(controller).pipe(map((symbols) => symbols.filter((s) => !s.builtin)));
-  }
-
   raw(controller: Controller, symbol_id: string) {
     const encoded_uri = encodeSymbolPath(symbol_id);
     return this.httpController.getText(controller, `/symbols/${encoded_uri}/raw`);
-  }
-
-  getSymbolFromTemplate(controller: Controller, template: Template) {
-    return `${controller.protocol}//${controller.host}:${controller.port}/${environment.current_version}/symbols/${template.symbol}/raw`;
   }
 }
 

@@ -1,7 +1,6 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { QemuService, QemuDiskImageOptions } from './qemu.service';
-import { HttpController } from './http-controller.service';
-import { Observable, of, throwError } from 'rxjs';
+import { of, throwError } from 'rxjs';
 import { Controller } from '@models/controller';
 import { QemuTemplate } from '@models/templates/qemu-template';
 

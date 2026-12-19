@@ -137,7 +137,7 @@ describe('XtermContextMenuService', () => {
 
     vi.stubGlobal('navigator', {
       clipboard: {
-        writeText: vi.fn((text: string) => Promise.resolve()),
+        writeText: vi.fn(() => Promise.resolve()),
         readText: vi.fn(() => Promise.resolve('test paste text')),
       },
     });

@@ -245,14 +245,6 @@ export class AclManagementComponent implements OnInit {
     }
   }
 
-  trackGroup(_index: number, group: AceGroup): string {
-    return group.key;
-  }
-
-  trackAce(_index: number, ace: ACE): string {
-    return ace.ace_id;
-  }
-
   refresh() {
     this.aclService.list(this.controller).subscribe({
       next: (aces: ACE[]) => {

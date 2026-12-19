@@ -155,16 +155,6 @@ export class ChatMessageListComponent implements OnChanges, AfterViewChecked, Af
   }
 
   /**
-   * Track message ID (for optimized list rendering)
-   * @param index Index
-   * @param message Message
-   * @returns Message ID
-   */
-  trackByMessageId(_index: number, message: ChatMessage): string {
-    return message.id;
-  }
-
-  /**
    * Open tool call dialog
    * @param eventOrToolCall Mouse event or ToolCall from tool-call-display
    * @param toolCall Optional tool call (when called from inline click)

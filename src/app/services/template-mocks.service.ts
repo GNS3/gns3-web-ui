@@ -4,7 +4,6 @@ import { Observable, of } from 'rxjs';
 import { CloudTemplate } from '@models/templates/cloud-template';
 import { DockerTemplate } from '@models/templates/docker-template';
 import { EthernetHubTemplate } from '@models/templates/ethernet-hub-template';
-import { EthernetSwitchTemplate } from '@models/templates/ethernet-switch-template';
 import { IosTemplate } from '@models/templates/ios-template';
 import { IouTemplate } from '@models/templates/iou-template';
 import { QemuTemplate } from '@models/templates/qemu-template';
@@ -115,24 +114,6 @@ export class TemplateMocksService {
       symbol: 'hub',
       template_id: '',
       template_type: 'ethernet_hub',
-      tags: [],
-    };
-
-    return of(template);
-  }
-
-  getEthernetSwitchTemplate(): Observable<EthernetSwitchTemplate> {
-    let template: EthernetSwitchTemplate = {
-      builtin: false,
-      category: 'switch',
-      compute_id: 'local',
-      console_type: 'telnet',
-      default_name_format: 'Switch{0}',
-      name: '',
-      ports_mapping: [],
-      symbol: 'ethernet_switch',
-      template_id: '',
-      template_type: 'ethernet_switch',
       tags: [],
     };
 

@@ -1,6 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { GoogleAnalyticsService } from './google-analytics.service';
-import { Router } from '@angular/router';
 import { SettingsService } from './settings.service';
 
 // Mock gtag global function

@@ -15,7 +15,7 @@ import { Group } from '@models/groups/group';
 import { User } from '@models/users/user';
 import { ChangeDetectorRef } from '@angular/core';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { Subject, forkJoin, of, throwError } from 'rxjs';
+import { Subject, of, throwError } from 'rxjs';
 
 describe('AddUserToGroupDialogComponent', () => {
   let fixture: ComponentFixture<AddUserToGroupDialogComponent>;

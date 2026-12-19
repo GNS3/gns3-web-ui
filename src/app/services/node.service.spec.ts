@@ -1,7 +1,6 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { firstValueFrom, of, throwError } from 'rxjs';
 import { NodeService } from './node.service';
-import { HttpController } from './http-controller.service';
 import { Controller } from '@models/controller';
 import { Node } from '../cartography/models/node';
 import { Project } from '@models/project';
@@ -894,14 +893,6 @@ describe('NodeService', () => {
       mockHttpController.get.mockReturnValue(throwError(() => error));
 
       await expect(firstValueFrom(service.getNode(mockController, mockNode))).rejects.toThrow('Get node failed');
-    });
-  });
-
-  describe('getDefaultCommand', () => {
-    it('should return correct putty command string', () => {
-      const result = service.getDefaultCommand();
-
-      expect(result).toBe('putty.exe -telnet %h %p -wt "%d" -gns3 5 -skin 4');
     });
   });
 

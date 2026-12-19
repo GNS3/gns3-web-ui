@@ -1,4 +1,3 @@
-import { DataSource } from '@angular/cdk/collections';
 import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
@@ -30,8 +29,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatIconModule } from '@angular/material/icon';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import { BehaviorSubject, merge, Observable } from 'rxjs';
-import { map } from 'rxjs/operators';
+import { BehaviorSubject } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Project } from '@models/project';
 import { Controller } from '@models/controller';
@@ -359,34 +357,4 @@ export class TemplateDatabase {
       },
     });
   }
-}
-
-export class TemplateDataSource extends DataSource<Template> {
-  filterChange = new BehaviorSubject('');
-
-  get filter(): string {
-    return this.filterChange.value;
-  }
-  set filter(filter: string) {
-    this.filterChange.next(filter);
-  }
-
-  constructor(private templateDatabase: TemplateDatabase) {
-    super();
-  }
-
-  connect(): Observable<Template[]> {
-    const displayDataChanges = [this.templateDatabase.dataChange, this.filterChange];
-
-    return merge(...displayDataChanges).pipe(
-      map(() => {
-        return this.templateDatabase.data.slice().filter((item: Template) => {
-          const searchStr = item.name.toLowerCase();
-          return searchStr.indexOf(this.filter.toLowerCase()) !== -1;
-        });
-      })
-    );
-  }
-
-  disconnect() {}
 }

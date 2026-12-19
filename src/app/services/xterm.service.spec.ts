@@ -198,13 +198,6 @@ describe('XtermService', () => {
     expect(installSpy).toHaveBeenCalled();
   });
 
-  it('uses 8.4x17 fallback when character metrics are unavailable', () => {
-    const dimensions = service.calculateTerminalDimensions({} as Terminal, 840, 170);
-
-    expect(dimensions.cols).toBe(100);
-    expect(dimensions.rows).toBe(10);
-  });
-
   it('returns an immutable copy from settings getter', () => {
     const settings = service.settings;
     settings.fontSize = 21;

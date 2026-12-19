@@ -5,7 +5,6 @@ import { AtmSwitchValidationService } from './atm-switch-validation.service';
 
 describe('AtmSwitchValidationService', () => {
   let service: AtmSwitchValidationService;
-  let baseValidationService: ValidationService;
 
   beforeEach(() => {
     vi.clearAllMocks();
@@ -14,7 +13,6 @@ describe('AtmSwitchValidationService', () => {
       providers: [ValidationService, AtmSwitchValidationService],
     });
 
-    baseValidationService = TestBed.inject(ValidationService);
     service = TestBed.inject(AtmSwitchValidationService);
   });
 
@@ -320,52 +318,6 @@ describe('AtmSwitchValidationService', () => {
 
       expect(result.isValid).toBe(false);
       expect(result.errorMessage).toBe('This mapping already exists');
-    });
-  });
-
-  describe('validateVcMapping', () => {
-    it('should pass validation for valid VC mapping format', () => {
-      const result = service.validateVcMapping('0:5:100');
-
-      expect(result.isValid).toBe(true);
-      expect(result.errorMessage).toBeUndefined();
-    });
-
-    it('should fail validation for invalid VC mapping format', () => {
-      const result = service.validateVcMapping('invalid-format');
-
-      expect(result.isValid).toBe(false);
-      expect(result.errorMessage).toBe('VC mapping must be in format: port:vpi:vci (e.g., 0:0:100)');
-    });
-
-    it('should fail validation for empty string', () => {
-      const result = service.validateVcMapping('');
-
-      expect(result.isValid).toBe(false);
-      expect(result.errorMessage).toBe('Mapping is required');
-    });
-  });
-
-  describe('validateVpMapping', () => {
-    it('should pass validation for valid VP mapping format', () => {
-      const result = service.validateVpMapping('0:32');
-
-      expect(result.isValid).toBe(true);
-      expect(result.errorMessage).toBeUndefined();
-    });
-
-    it('should fail validation for invalid VP mapping format', () => {
-      const result = service.validateVpMapping('invalid');
-
-      expect(result.isValid).toBe(false);
-      expect(result.errorMessage).toBe('VP mapping must be in format: port:vpi (e.g., 0:0)');
-    });
-
-    it('should fail validation for VC format (too many parts)', () => {
-      const result = service.validateVpMapping('0:5:100');
-
-      expect(result.isValid).toBe(false);
-      expect(result.errorMessage).toBe('VP mapping must be in format: port:vpi (e.g., 0:0)');
     });
   });
 });

@@ -15,10 +15,6 @@ export class QemuValidationService {
     return this.base.required(value, 'Name');
   }
 
-  validateRequiredRam(value: string): ValidationResult {
-    return this.base.required(value, 'RAM');
-  }
-
   validateCpus(value: string): ValidationResult {
     if (!value || value.trim() === '') return { isValid: true };
     const num = parseInt(value, 10);
@@ -33,15 +29,6 @@ export class QemuValidationService {
     const num = parseInt(value, 10);
     if (isNaN(num) || num < 0 || num > 275 || num !== parseFloat(value)) {
       return { isValid: false, errorMessage: 'Adapters must be an integer between 0 and 275' };
-    }
-    return { isValid: true };
-  }
-
-  validateCpuThrottling(value: string): ValidationResult {
-    if (!value || value.trim() === '') return { isValid: true };
-    const num = parseInt(value, 10);
-    if (isNaN(num) || num < 0 || num > 800 || num !== parseFloat(value)) {
-      return { isValid: false, errorMessage: 'CPU throttling must be between 0 and 800' };
     }
     return { isValid: true };
   }
@@ -87,15 +74,6 @@ export class QemuValidationService {
         isValid: false,
         errorMessage: 'Port name format must include at least one placeholder (e.g., Ethernet{0})',
       };
-    }
-    return { isValid: true };
-  }
-
-  validateMaxcpus(value: string): ValidationResult {
-    if (!value || value.trim() === '') return { isValid: true };
-    const num = parseInt(value, 10);
-    if (isNaN(num) || num < 1 || num > 255 || num !== parseFloat(value)) {
-      return { isValid: false, errorMessage: 'Max CPUs must be an integer between 1 and 255' };
     }
     return { isValid: true };
   }

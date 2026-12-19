@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach, afterAll, vi } from 'vitest';
 import { firstValueFrom, take, toArray } from 'rxjs';
-import { WindowBoundaryService, WindowStyle, BoundaryConfig } from './window-boundary.service';
+import { WindowBoundaryService, WindowStyle } from './window-boundary.service';
 
 describe('WindowBoundaryService', () => {
   const VIEWPORT_WIDTH = 1920;

@@ -16,9 +16,8 @@ import { Port } from '@models/port';
 import { Link } from '@models/link';
 import { Project } from '@models/project';
 import { Controller } from '@models/controller';
-import { of, Subject, throwError, Observable } from 'rxjs';
-import { queueScheduler } from 'rxjs';
-import { describe, it, expect, beforeEach, afterEach, beforeAll, afterAll, vi } from 'vitest';
+import { of, Subject, throwError } from 'rxjs';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 
 describe('LinkCreatedComponent', () => {
   let fixture: ComponentFixture<LinkCreatedComponent>;

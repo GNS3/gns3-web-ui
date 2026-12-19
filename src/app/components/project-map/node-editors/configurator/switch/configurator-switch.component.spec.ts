@@ -1,5 +1,4 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ChangeDetectorRef } from '@angular/core';
 import { of } from 'rxjs';
 import { MatDialogRef } from '@angular/material/dialog';
 import { Node, Properties } from '../../../../../cartography/models/node';
@@ -7,7 +6,7 @@ import { Controller } from '@models/controller';
 import { NodeService } from '@services/node.service';
 import { ToasterService } from '@services/toaster.service';
 import { ValidationService } from '@services/validation';
-import { ConfiguratorDialogSwitchComponent, NodeMapping } from './configurator-switch.component';
+import { ConfiguratorDialogSwitchComponent } from './configurator-switch.component';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 
 describe('ConfiguratorDialogSwitchComponent', () => {
@@ -314,26 +313,6 @@ describe('ConfiguratorDialogSwitchComponent', () => {
       expect(component.sourceDlci()).toBe('');
       expect(component.destinationPort()).toBe('');
       expect(component.destinationDlci()).toBe('');
-    });
-  });
-
-  describe('strMapToObj', () => {
-    it('should convert Map to object', () => {
-      const map = new Map<string, string>();
-      map.set('key1', 'value1');
-      map.set('key2', 'value2');
-
-      const result = component.strMapToObj(map);
-
-      expect(result).toEqual({ key1: 'value1', key2: 'value2' });
-    });
-
-    it('should return empty object for empty Map', () => {
-      const map = new Map<string, string>();
-
-      const result = component.strMapToObj(map);
-
-      expect(result).toEqual({});
     });
   });
 

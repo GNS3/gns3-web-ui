@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { describe, it, expect, beforeEach } from 'vitest';
 import { ImageUploadSessionService, ImageUploadEvent } from './image-upload-session.service';
 import { Observable } from 'rxjs';
 

@@ -124,7 +124,7 @@ describe('DockerImageLoadComponent', () => {
   it('should load a docker archive onto the local compute and track byte progress', () => {
     const events = new Subject<any>();
     mockDockerService.loadImage.mockReturnValue(events);
-    const file = closeDialog({ file: new File(['tar-bytes'], 'package.tar.gz'), uploadType: 'docker-archive' });
+    closeDialog({ file: new File(['tar-bytes'], 'package.tar.gz'), uploadType: 'docker-archive' });
 
     expect(mockDockerService.loadImage).toHaveBeenCalledWith(controller, 'local', expect.any(File));
     expect(component.loadState()).toBe('uploading');

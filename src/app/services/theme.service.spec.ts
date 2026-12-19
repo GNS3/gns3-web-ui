@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach, afterAll, vi } from 'vitest';
 import { TestBed } from '@angular/core/testing';
 import { firstValueFrom, skip } from 'rxjs';
-import { ThemeService, PrebuiltTheme, ThemeType, MapThemeType, DEFAULT_THEME_TOKEN } from './theme.service';
+import { ThemeService, PrebuiltTheme, DEFAULT_THEME_TOKEN } from './theme.service';
 import { DOCUMENT } from '@angular/common';
 
 describe('ThemeService', () => {
@@ -215,12 +215,10 @@ describe('ThemeService', () => {
 
   describe('toggleTheme', () => {
     it('should toggle between light and dark themes', () => {
-      const initialTheme = service.getCurrentTheme();
       const initialType = service.getThemeType();
 
       service.toggleTheme();
 
-      const newTheme = service.getCurrentTheme();
       const newType = service.getThemeType();
 
       expect(newType).not.toBe(initialType);

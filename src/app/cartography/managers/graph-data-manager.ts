@@ -82,8 +82,6 @@ export class GraphDataManager {
   public getNodes() { return this.mapNodesDataSource.getItems(); }
   public getLinks() { return this.mapLinksDataSource.getItems(); }
   public getDrawings() { return this.mapDrawingsDataSource.getItems(); }
-  public getSymbols() { return this.mapSymbolsDataSource.getItems(); }
-
   /**
    * Clear all singleton state. Called from D3MapComponent.createGraph: the
    * manager outlives the component, and a fresh mount that receives the SAME

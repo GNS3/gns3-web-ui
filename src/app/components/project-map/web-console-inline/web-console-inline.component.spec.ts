@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Component, NO_ERRORS_SCHEMA } from '@angular/core';
+import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { WebConsoleInlineComponent } from './web-console-inline.component';
 import { WindowBoundaryService, WindowStyle } from '../../../services/window-boundary.service';
 import { ToasterService } from '../../../services/toaster.service';
@@ -9,8 +9,6 @@ import { ResizeEvent } from 'angular-resizable-element';
 import { Node } from '../../../cartography/models/node';
 import { Project } from '@models/project';
 import { Controller } from '@models/controller';
-import { ChangeDetectorRef } from '@angular/core';
-import { of } from 'rxjs';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 
 // Mock the resizable directives

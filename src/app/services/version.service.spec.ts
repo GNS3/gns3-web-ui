@@ -1,6 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { VersionService } from './version.service';
-import { HttpController } from './http-controller.service';
 import { of, throwError } from 'rxjs';
 import { firstValueFrom } from 'rxjs';
 import { Controller } from '@models/controller';

@@ -153,30 +153,6 @@ describe('MapSettingsService', () => {
     });
   });
 
-  describe('setConsoleContextMenuAction', () => {
-    it('should store action in localStorage', () => {
-      service.setConsoleContextMenuAction('start');
-
-      expect(mockLocalStorage['consoleContextMenu']).toBe('start');
-    });
-  });
-
-  describe('getConsoleContextMenuAction', () => {
-    it('should return stored action', () => {
-      mockLocalStorage['consoleContextMenu'] = 'stop';
-
-      const result = service.getConsoleContextMenuAction();
-
-      expect(result).toBe('stop');
-    });
-
-    it('should return null when not set', () => {
-      const result = service.getConsoleContextMenuAction();
-
-      expect(result).toBeNull();
-    });
-  });
-
   describe('toggleTopologySummary', () => {
     it('should set isTopologySummaryVisible', () => {
       service.toggleTopologySummary(false);

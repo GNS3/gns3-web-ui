@@ -149,34 +149,6 @@ describe('TemplateMocksService', () => {
     });
   });
 
-  describe('getEthernetSwitchTemplate', () => {
-    let template: any;
-
-    beforeEach(async () => {
-      template = await firstValueFrom(service.getEthernetSwitchTemplate());
-    });
-
-    it('should have correct template_type', () => {
-      expect(template.template_type).toBe('ethernet_switch');
-    });
-
-    it('should have correct category', () => {
-      expect(template.category).toBe('switch');
-    });
-
-    it('should have correct symbol', () => {
-      expect(template.symbol).toBe('ethernet_switch');
-    });
-
-    it('should have default_name_format Switch{0}', () => {
-      expect(template.default_name_format).toBe('Switch{0}');
-    });
-
-    it('should have telnet console type', () => {
-      expect(template.console_type).toBe('telnet');
-    });
-  });
-
   describe('getIosTemplate', () => {
     let template: any;
 

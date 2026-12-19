@@ -185,8 +185,6 @@ describe('DrawLinkToolComponent', () => {
       const existingMapPort = createMapPort({ name: 'eth0' });
       const newMapNode = createMapNode({ id: 'node-2', x: 300, y: 400, width: 50, height: 30 });
       const newMapPort = createMapPort({ name: 'eth1' });
-      const existingNode = createNode({ node_id: 'node-1' });
-      const existingPort = createPort({ name: 'eth0' });
       const newNode = createNode({ node_id: 'node-2' });
       const newPort = createPort({ name: 'eth1' });
 

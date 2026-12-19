@@ -16,7 +16,6 @@ import { CartographyModule } from './cartography/cartography.module';
 import { DrawingsDataSource } from './cartography/datasources/drawings-datasource';
 import { LinksDataSource } from './cartography/datasources/links-datasource';
 import { NodesDataSource } from './cartography/datasources/nodes-datasource';
-import { SymbolsDataSource } from './cartography/datasources/symbols-datasource';
 import { InRectangleHelper } from './cartography/helpers/in-rectangle-helper';
 import { SelectionManager } from './cartography/managers/selection-manager';
 import { ToasterErrorHandler } from './common/error-handlers/toaster-error-handler';
@@ -24,7 +23,6 @@ import { ProgressDialogComponent } from './common/progress-dialog/progress-dialo
 import { ProgressDialogService } from './common/progress-dialog/progress-dialog.service';
 import { ProgressComponent } from './common/progress/progress.component';
 import { ProgressService } from './common/progress/progress.service';
-import { AdbutlerComponent } from '@components/adbutler/adbutler.component';
 import { BundledControllerFinderComponent } from '@components/bundled-controller-finder/bundled-controller-finder.component';
 import { DirectLinkComponent } from '@components/direct-link/direct-link.component';
 import { DrawingAddedComponent } from '@components/drawings-listeners/drawing-added/drawing-added.component';
@@ -37,8 +35,6 @@ import { NodeLabelDraggedComponent } from '@components/drawings-listeners/node-l
 import { TextAddedComponent } from '@components/drawings-listeners/text-added/text-added.component';
 import { TextEditedComponent } from '@components/drawings-listeners/text-edited/text-edited.component';
 import { HelpComponent } from '@components/help/help.component';
-import { InstallSoftwareComponent } from '@components/installed-software/install-software/install-software.component';
-import { InstalledSoftwareComponent } from '@components/installed-software/installed-software.component';
 import { PageNotFoundComponent } from '@components/page-not-found/page-not-found.component';
 import { CloudNodesAddTemplateComponent } from '@components/preferences/built-in/cloud-nodes/cloud-nodes-add-template/cloud-nodes-add-template.component';
 import { CloudNodesTemplateDetailsComponent } from '@components/preferences/built-in/cloud-nodes/cloud-nodes-template-details/cloud-nodes-template-details.component';
@@ -46,11 +42,9 @@ import { EthernetHubsAddTemplateComponent } from '@components/preferences/built-
 import { EthernetHubsTemplateDetailsComponent } from '@components/preferences/built-in/ethernet-hubs/ethernet-hubs-template-details/ethernet-hubs-template-details.component';
 import { EthernetSwitchesAddTemplateComponent } from '@components/preferences/built-in/ethernet-switches/ethernet-switches-add-template/ethernet-switches-add-template.component';
 import { EthernetSwitchesTemplateDetailsComponent } from '@components/preferences/built-in/ethernet-switches/ethernet-switches-template-details/ethernet-switches-template-details.component';
-import { CustomAdaptersTableComponent } from '@components/preferences/common/custom-adapters-table/custom-adapters-table.component';
 import { CustomAdaptersComponent } from '@components/preferences/common/custom-adapters/custom-adapters.component';
 import { DeleteTemplateComponent } from '@components/preferences/common/delete-template-component/delete-template.component';
 import { PortsComponent } from '@components/preferences/common/ports/ports.component';
-import { SymbolsMenuComponent } from '@components/preferences/common/symbols-menu/symbols-menu.component';
 import { SymbolsComponent } from '@components/preferences/common/symbols/symbols.component';
 import { UdpTunnelsComponent } from '@components/preferences/common/udp-tunnels/udp-tunnels.component';
 import { AddDockerTemplateComponent } from '@components/preferences/docker/add-docker-template/add-docker-template.component';
@@ -69,7 +63,6 @@ import { ChangeSymbolDialogComponent } from '@components/project-map/change-symb
 import { TemplateSymbolDialogComponent } from '@components/project-map/template-symbol-dialog/template-symbol-dialog.component';
 import { ConsoleWrapperComponent } from '@components/project-map/console-wrapper/console-wrapper.component';
 import { ConsoleDevicesPanelComponent } from '@components/project-map/console-wrapper/console-devices-panel.component';
-import { ContextConsoleMenuComponent } from '@components/project-map/context-console-menu/context-console-menu.component';
 import { AlignHorizontallyActionComponent } from '@components/project-map/context-menu/actions/align-horizontally/align-horizontally.component';
 import { AlignVerticallyActionComponent } from '@components/project-map/context-menu/actions/align_vertically/align-vertically.component';
 import { BringToFrontActionComponent } from '@components/project-map/context-menu/actions/bring-to-front-action/bring-to-front-action.component';
@@ -162,7 +155,6 @@ import { ProjectsComponent } from '@components/projects/projects.component';
 import { SaveProjectDialogComponent } from '@components/projects/save-project-dialog/save-project-dialog.component';
 import { AddControllerDialogComponent } from '@components/controllers/add-controller-dialog/add-controller-dialog.component';
 import { ControllersComponent } from '@components/controllers/controllers.component';
-import { ConsoleComponent } from '@components/settings/console/console.component';
 import { SettingsComponent } from '@components/settings/settings.component';
 import { CreateSnapshotDialogComponent } from '@components/snapshots/create-snapshot-dialog/create-snapshot-dialog.component';
 import { SnapshotMenuItemComponent } from '@components/snapshots/snapshot-menu-item/snapshot-menu-item.component';
@@ -170,11 +162,7 @@ import { SystemStatusComponent } from '@components/system-status/system-status.c
 import { TemplateListDialogComponent } from '@components/template/template-list-dialog/template-list-dialog.component';
 import { TemplateComponent } from '@components/template/template.component';
 import { WebConsoleFullWindowComponent } from '@components/web-console-full-window/web-console-full-window.component';
-import { DataSourceFilter } from '@filters/dataSourceFilter';
-import { AuthImageFilter } from '@filters/authImageFilter';
 import { DateFilter } from '@filters/dateFilter.pipe';
-import { NameFilter } from '@filters/nameFilter.pipe';
-import { TemplateFilter } from '@filters/templateFilter.pipe';
 import { ConsoleGuard } from './guards/console-guard';
 import { LoginGuard } from './guards/login-guard';
 import { PrivilegeGuard } from './guards/privilege-guard';
@@ -190,11 +178,9 @@ import { ComputeService } from '@services/compute.service';
 import { DockerConfigurationService } from '@services/docker-configuration.service';
 import { DockerService } from '@services/docker.service';
 import { DrawingService } from '@services/drawing.service';
-import { ExternalSoftwareDefinitionService } from '@services/external-software-definition.service';
 import { GoogleAnalyticsService } from '@services/google-analytics.service';
 import { HttpController, ControllerErrorHandler } from '@services/http-controller.service';
 import { InfoService } from '@services/info.service';
-import { InstalledSoftwareService } from '@services/installed-software.service';
 import { IosConfigurationService } from '@services/ios-configuration.service';
 import { IosService } from '@services/ios.service';
 import { IouConfigurationService } from '@services/iou-configuration.service';
@@ -243,7 +229,6 @@ import { LoginService } from '@services/login.service';
 import { UserManagementComponent } from '@components/user-management/user-management.component';
 import { UserService } from '@services/user.service';
 import { AddUserDialogComponent } from '@components/user-management/add-user-dialog/add-user-dialog.component';
-import { UserFilterPipe } from '@filters/user-filter.pipe';
 import { GroupManagementComponent } from '@components/group-management/group-management.component';
 import { GroupFilterPipe } from '@filters/group-filter.pipe';
 import { AddGroupDialogComponent } from '@components/group-management/add-group-dialog/add-group-dialog.component';
@@ -269,7 +254,6 @@ import { ConfirmationDeleteAllProjectsComponent } from '@components/projects/con
 import { AclManagementComponent } from '@components/acl-management/acl-management.component';
 import { DirectoryManagementComponent } from '@components/directory-management/directory-management.component';
 import { AddAceDialogComponent } from '@components/acl-management/add-ace-dialog/add-ace-dialog.component';
-import { AutocompleteComponent } from '@components/acl-management/add-ace-dialog/autocomplete/autocomplete.component';
 import { CdkAccordionModule } from '@angular/cdk/accordion';
 import { CdkTreeModule } from '@angular/cdk/tree';
 
@@ -290,13 +274,10 @@ import { GlobalUploadIndicatorComponent } from '@components/global-upload-indica
     // ProjectsComponent,
     // DefaultLayoutComponent,
     // ContextMenuComponent,
-    // ContextConsoleMenuComponent,
     // EditStyleActionComponent,
     // EditLinkStyleActionComponent,
     // EditTextActionComponent,
     // DrawLinkToolComponent,
-    // InstalledSoftwareComponent,
-    // InstallSoftwareComponent,
     // StyleEditorDialogComponent,
     // TextEditorDialogComponent,
     // PacketFiltersDialogComponent,
@@ -336,7 +317,6 @@ import { GlobalUploadIndicatorComponent } from '@components/global-upload-indica
     ControllersComponent,
     TemplateComponent,
     ContextMenuComponent,
-    ContextConsoleMenuComponent,
     ResourcePoolsManagementComponent,
     LinkStyleEditorDialogComponent,
     EditLinkStyleActionComponent,
@@ -361,8 +341,6 @@ import { GlobalUploadIndicatorComponent } from '@components/global-upload-indica
     ImageManagerComponent,
     ProjectsComponent,
     ExportPortableProjectComponent,
-    InstalledSoftwareComponent,
-    InstallSoftwareComponent,
     DrawLinkToolComponent,
     StartCaptureDialogComponent,
     QemuImageCreatorComponent,
@@ -371,18 +349,14 @@ import { GlobalUploadIndicatorComponent } from '@components/global-upload-indica
     FormsModule,
     ReactiveFormsModule,
     BrowserAnimationsModule,
-    NameFilter,
     DateFilter,
     GroupFilterPipe,
-    UserFilterPipe,
     RoleFilterPipe,
     ResourcePoolsFilterPipe,
-    TemplateFilter,
     GroupPrivilegesPipe,
     ProgressComponent,
     PrivilegeComponent,
     SystemStatusComponent,
-    ConsoleComponent,
     DrawingAddedComponent,
     DrawingDraggedComponent,
     DrawingResizedComponent,
@@ -442,7 +416,6 @@ import { GlobalUploadIndicatorComponent } from '@components/global-upload-indica
     CreateSnapshotDialogComponent,
     ApplianceInfoDialogComponent,
     BundledControllerFinderComponent,
-    AdbutlerComponent,
     HelpComponent,
     HelpDialogComponent,
     ConfirmationDeleteAllProjectsComponent,
@@ -452,8 +425,6 @@ import { GlobalUploadIndicatorComponent } from '@components/global-upload-indica
     TemplateSymbolDialogComponent,
     SymbolsComponent,
     UdpTunnelsComponent,
-    CustomAdaptersTableComponent,
-    SymbolsMenuComponent,
     ConfiguratorDialogSwitchComponent,
     ConfiguratorDialogNatComponent,
     ConfiguratorDialogAtmSwitchComponent,
@@ -482,8 +453,6 @@ import { GlobalUploadIndicatorComponent } from '@components/global-upload-indica
     DockerTemplateDetailsComponent,
     AddIouTemplateComponent,
     IouTemplateDetailsComponent,
-    DataSourceFilter,
-    AuthImageFilter,
     NodesMenuComponent,
     ProjectMapMenuComponent,
     AddGroupDialogComponent,
@@ -492,7 +461,6 @@ import { GlobalUploadIndicatorComponent } from '@components/global-upload-indica
     DeleteAllImageFilesDialogComponent,
     AddUserToGroupDialogComponent,
     AddAceDialogComponent,
-    AutocompleteComponent,
     SaveProjectDialogComponent,
     AddImageDialogComponent,
     AddBlankProjectDialogComponent,
@@ -554,7 +522,6 @@ import { GlobalUploadIndicatorComponent } from '@components/global-upload-indica
     ProjectWebServiceHandler,
     LinksDataSource,
     NodesDataSource,
-    SymbolsDataSource,
     LogEventsDataSource,
     SelectionManager,
     InRectangleHelper,
@@ -569,8 +536,6 @@ import { GlobalUploadIndicatorComponent } from '@components/global-upload-indica
     TemplateMocksService,
     BuiltInTemplatesService,
     IosService,
-    InstalledSoftwareService,
-    ExternalSoftwareDefinitionService,
     PlatformService,
     IosConfigurationService,
     QemuConfigurationService,

@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { of, firstValueFrom, throwError } from 'rxjs';
+import { of, throwError } from 'rxjs';
 import { AddIosTemplateComponent } from './add-ios-template.component';
 import { ControllerService } from '@services/controller.service';
 import { IosService } from '@services/ios.service';

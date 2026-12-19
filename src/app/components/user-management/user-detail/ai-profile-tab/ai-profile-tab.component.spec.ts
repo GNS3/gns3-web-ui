@@ -1,39 +1,12 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { of, throwError, BehaviorSubject } from 'rxjs';
+import { of, BehaviorSubject } from 'rxjs';
 
 import { AiProfileTabComponent } from './ai-profile-tab.component';
 import { AiProfilesService } from '../../../../services/ai-profiles.service';
 import { MatDialog } from '@angular/material/dialog';
 import { ToasterService } from '../../../../services/toaster.service';
-import { Controller } from '../../../../models/controller';
-import { User } from '../../../../models/users/user';
 import { LLMModelConfigWithSource, LLMModelConfigInheritedResponse } from '../../../../models/ai-profile';
-
-function createMockController(): Controller {
-  const controller = new Controller();
-  controller.id = 1;
-  controller.name = 'Test Controller';
-  controller.host = '127.0.0.1';
-  controller.port = 3080;
-  controller.protocol = 'http:';
-  controller.path = '';
-  return controller;
-}
-
-function createMockUser(): User {
-  return {
-    created_at: '2024-01-01T00:00:00Z',
-    email: 'test@example.com',
-    full_name: 'Test User',
-    last_login: '2024-01-01T00:00:00Z',
-    is_active: true,
-    is_superadmin: false,
-    updated_at: '2024-01-01T00:00:00Z',
-    user_id: 'user-123',
-    username: 'testuser',
-  };
-}
 
 function createMockConfig(overrides: Partial<LLMModelConfigWithSource> = {}): LLMModelConfigWithSource {
   return {
@@ -68,13 +41,9 @@ describe('AiProfileTabComponent', () => {
   let mockToasterService: Pick<ToasterService, 'success' | 'warning' | 'error'>;
   let mockDialogRef: any;
   let afterClosedSubject: BehaviorSubject<any>;
-  let mockController: Controller;
-  let mockUser: User;
   let mockConfigs: LLMModelConfigWithSource[];
 
   beforeEach(async () => {
-    mockController = createMockController();
-    mockUser = createMockUser();
     mockConfigs = [
       createMockConfig({ config_id: 'config-1', name: 'User Config', source: 'user' }),
       createMockConfig({

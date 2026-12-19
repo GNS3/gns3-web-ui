@@ -1,6 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { ControllerResolve } from './controller-resolve';
-import { ControllerService } from '@services/controller.service';
 import { Controller } from '@models/controller';
 import { ActivatedRouteSnapshot } from '@angular/router';
 

@@ -56,14 +56,12 @@ const executeValidator = async (
 ): Promise<{ result: any; serviceCalls: number }> => {
   const control = createMockControl(controlValue);
   let result: any = undefined;
-  let completed = false;
 
   const subscription = validatorFn(control).subscribe({
     next: (value) => {
       result = value;
     },
     complete: () => {
-      completed = true;
     },
   });
 

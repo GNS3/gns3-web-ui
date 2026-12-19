@@ -228,16 +228,6 @@ export class ChatSessionListComponent {
   }
 
   /**
-   * Track session ID (for optimized list rendering)
-   * @param index Index
-   * @param session Session
-   * @returns Session ID
-   */
-  trackBySessionId(_index: number, session: ChatSession): string {
-    return session.thread_id;
-  }
-
-  /**
    * Check if session is a fault injection session
    * @param session Chat session
    * @returns Whether this is a fault injection session

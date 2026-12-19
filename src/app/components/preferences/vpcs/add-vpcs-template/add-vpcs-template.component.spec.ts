@@ -283,7 +283,7 @@ describe('AddVpcsTemplateComponent', () => {
       );
 
       // Override mock to capture the argument
-      mockVpcsService.addTemplate = vi.fn().mockImplementation((controller, template) => {
+      mockVpcsService.addTemplate = vi.fn().mockImplementation((_controller, template) => {
         capturedTemplate = template;
         return of(createMockVpcsTemplate());
       });

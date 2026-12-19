@@ -810,40 +810,8 @@ describe('LinkService', () => {
     });
   });
 
-  describe('streamPcap', () => {
-    it('should call httpController.get with correct endpoint', () => {
-      const mockLink: Link = {
-        link_id: 'link-1',
-        project_id: 'project-1',
-      } as unknown as Link;
-
-      mockHttpController.get.mockReturnValue(of({}));
-
-      service.streamPcap(mockController, mockLink);
-
-      expect(mockHttpController.get).toHaveBeenCalledWith(
-        mockController,
-        '/projects/project-1/links/link-1/capture/stream'
-      );
-    });
-
-    it('should handle HTTP error', () => {
-      mockHttpController.get.mockReturnValue(throwError(() => new Error('Network error')));
-
-      const mockLink = { link_id: 'link-1', project_id: 'project-1' } as unknown as Link;
-
-      service.streamPcap(mockController, mockLink).subscribe({
-        error: (err) => expect(err.message).toBe('Network error'),
-      });
-    });
-  });
-
   describe('Edge Cases', () => {
     it('should handle special characters in project_id', () => {
-      const mockLink: Link = {
-        link_id: 'link-1',
-        project_id: 'project-with-dash',
-      } as unknown as Link;
 
       mockHttpController.get.mockReturnValue(of({}));
 
@@ -853,10 +821,6 @@ describe('LinkService', () => {
     });
 
     it('should handle special characters in link_id', () => {
-      const mockLink: Link = {
-        link_id: 'link-with_underscore',
-        project_id: 'project-1',
-      } as unknown as Link;
 
       mockHttpController.get.mockReturnValue(of({}));
 

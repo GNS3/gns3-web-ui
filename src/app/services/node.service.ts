@@ -216,10 +216,6 @@ export class NodeService {
     return this.httpController.get(controller, `/projects/${node.project_id}/nodes/${node.node_id}`);
   }
 
-  getDefaultCommand(): string {
-    return `putty.exe -telnet \%h \%p -wt \"\%d\" -gns3 5 -skin 4`;
-  }
-
   uploadNodeFile(controller: Controller, projectId: string, nodeId: string, filePath: string, file: File): Observable<any> {
     return this.httpController.post(controller, `/projects/${projectId}/nodes/${nodeId}/files/${encodeURIComponent(filePath)}`, file);
   }
@@ -258,10 +254,6 @@ export class NodeService {
     const base = `/projects/${projectId}/nodes/${nodeId}/files`;
     const params = path ? `?path=${encodeURIComponent(path)}` : '';
     return this.httpController.get(controller, `${base}${params}`);
-  }
-
-  getNodeFilesRecursive(controller: Controller, projectId: string, nodeId: string): Observable<any[]> {
-    return this.httpController.get(controller, `/projects/${projectId}/nodes/${nodeId}/files?recursive=true`);
   }
 
   deleteNodeFile(controller: Controller, projectId: string, nodeId: string, filePath: string): Observable<any> {

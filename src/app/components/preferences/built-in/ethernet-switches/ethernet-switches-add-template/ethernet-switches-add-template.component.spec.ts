@@ -7,7 +7,6 @@ import { ControllerService } from '@services/controller.service';
 import { ToasterService } from '@services/toaster.service';
 import { EthernetSwitchTemplate } from '@models/templates/ethernet-switch-template';
 import { Controller } from '@models/controller';
-import { PortsMappingEntity } from '@models/ethernetHub/ports-mapping-enity';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 
 describe('EthernetSwitchesAddTemplateComponent', () => {
@@ -274,7 +273,7 @@ describe('EthernetSwitchesAddTemplateComponent', () => {
       component.formGroup.get('templateName').setValue(templateName);
       fixture.detectChanges();
 
-      mockBuiltInTemplatesService.addTemplate = vi.fn().mockImplementation((controller, template) => {
+      mockBuiltInTemplatesService.addTemplate = vi.fn().mockImplementation((_controller, template) => {
         addedTemplate = template;
         return of(createMockEthernetSwitchTemplate());
       });
@@ -290,7 +289,7 @@ describe('EthernetSwitchesAddTemplateComponent', () => {
       component.formGroup.get('templateName').setValue(templateName);
       fixture.detectChanges();
 
-      mockBuiltInTemplatesService.addTemplate = vi.fn().mockImplementation((controller, template) => {
+      mockBuiltInTemplatesService.addTemplate = vi.fn().mockImplementation((_controller, template) => {
         addedTemplate = template;
         return of(createMockEthernetSwitchTemplate());
       });
@@ -306,7 +305,7 @@ describe('EthernetSwitchesAddTemplateComponent', () => {
       component.formGroup.get('templateName').setValue(templateName);
       fixture.detectChanges();
 
-      mockBuiltInTemplatesService.addTemplate = vi.fn().mockImplementation((controller, template) => {
+      mockBuiltInTemplatesService.addTemplate = vi.fn().mockImplementation((_controller, template) => {
         addedTemplate = template;
         return of(createMockEthernetSwitchTemplate());
       });
@@ -322,7 +321,7 @@ describe('EthernetSwitchesAddTemplateComponent', () => {
       component.formGroup.get('templateName').setValue(templateName);
       fixture.detectChanges();
 
-      mockBuiltInTemplatesService.addTemplate = vi.fn().mockImplementation((controller, template) => {
+      mockBuiltInTemplatesService.addTemplate = vi.fn().mockImplementation((_controller, template) => {
         addedTemplate = template;
         return of(createMockEthernetSwitchTemplate());
       });
@@ -338,7 +337,7 @@ describe('EthernetSwitchesAddTemplateComponent', () => {
       component.formGroup.get('templateName').setValue(templateName);
       fixture.detectChanges();
 
-      mockBuiltInTemplatesService.addTemplate = vi.fn().mockImplementation((controller, template) => {
+      mockBuiltInTemplatesService.addTemplate = vi.fn().mockImplementation((_controller, template) => {
         addedTemplate = template;
         return of(createMockEthernetSwitchTemplate());
       });
@@ -354,7 +353,7 @@ describe('EthernetSwitchesAddTemplateComponent', () => {
       component.formGroup.get('templateName').setValue(templateName);
       fixture.detectChanges();
 
-      mockBuiltInTemplatesService.addTemplate = vi.fn().mockImplementation((controller, template) => {
+      mockBuiltInTemplatesService.addTemplate = vi.fn().mockImplementation((_controller, template) => {
         addedTemplate = template;
         return of(createMockEthernetSwitchTemplate());
       });
@@ -370,7 +369,7 @@ describe('EthernetSwitchesAddTemplateComponent', () => {
       component.formGroup.get('templateName').setValue(templateName);
       fixture.detectChanges();
 
-      mockBuiltInTemplatesService.addTemplate = vi.fn().mockImplementation((controller, template) => {
+      mockBuiltInTemplatesService.addTemplate = vi.fn().mockImplementation((_controller, template) => {
         addedTemplate = template;
         return of(createMockEthernetSwitchTemplate());
       });
@@ -386,7 +385,7 @@ describe('EthernetSwitchesAddTemplateComponent', () => {
       component.formGroup.get('templateName').setValue(templateName);
       fixture.detectChanges();
 
-      mockBuiltInTemplatesService.addTemplate = vi.fn().mockImplementation((controller, template) => {
+      mockBuiltInTemplatesService.addTemplate = vi.fn().mockImplementation((_controller, template) => {
         addedTemplate = template;
         return of(createMockEthernetSwitchTemplate());
       });
@@ -412,7 +411,7 @@ describe('EthernetSwitchesAddTemplateComponent', () => {
       component.formGroup.get('numberOfPorts').setValue(8);
       fixture.detectChanges();
 
-      mockBuiltInTemplatesService.addTemplate = vi.fn().mockImplementation((controller, template) => {
+      mockBuiltInTemplatesService.addTemplate = vi.fn().mockImplementation((_controller, template) => {
         addedTemplate = template;
         return of(createMockEthernetSwitchTemplate());
       });
@@ -429,7 +428,7 @@ describe('EthernetSwitchesAddTemplateComponent', () => {
       component.formGroup.get('numberOfPorts').setValue(4);
       fixture.detectChanges();
 
-      mockBuiltInTemplatesService.addTemplate = vi.fn().mockImplementation((controller, template) => {
+      mockBuiltInTemplatesService.addTemplate = vi.fn().mockImplementation((_controller, template) => {
         addedTemplate = template;
         return of(createMockEthernetSwitchTemplate());
       });
@@ -449,7 +448,7 @@ describe('EthernetSwitchesAddTemplateComponent', () => {
       component.formGroup.get('numberOfPorts').setValue(3);
       fixture.detectChanges();
 
-      mockBuiltInTemplatesService.addTemplate = vi.fn().mockImplementation((controller, template) => {
+      mockBuiltInTemplatesService.addTemplate = vi.fn().mockImplementation((_controller, template) => {
         addedTemplate = template;
         return of(createMockEthernetSwitchTemplate());
       });
@@ -468,7 +467,7 @@ describe('EthernetSwitchesAddTemplateComponent', () => {
       component.formGroup.get('numberOfPorts').setValue(2);
       fixture.detectChanges();
 
-      mockBuiltInTemplatesService.addTemplate = vi.fn().mockImplementation((controller, template) => {
+      mockBuiltInTemplatesService.addTemplate = vi.fn().mockImplementation((_controller, template) => {
         addedTemplate = template;
         return of(createMockEthernetSwitchTemplate());
       });
@@ -486,7 +485,7 @@ describe('EthernetSwitchesAddTemplateComponent', () => {
       component.formGroup.get('numberOfPorts').setValue(2);
       fixture.detectChanges();
 
-      mockBuiltInTemplatesService.addTemplate = vi.fn().mockImplementation((controller, template) => {
+      mockBuiltInTemplatesService.addTemplate = vi.fn().mockImplementation((_controller, template) => {
         addedTemplate = template;
         return of(createMockEthernetSwitchTemplate());
       });
@@ -504,7 +503,7 @@ describe('EthernetSwitchesAddTemplateComponent', () => {
       component.formGroup.get('numberOfPorts').setValue(2);
       fixture.detectChanges();
 
-      mockBuiltInTemplatesService.addTemplate = vi.fn().mockImplementation((controller, template) => {
+      mockBuiltInTemplatesService.addTemplate = vi.fn().mockImplementation((_controller, template) => {
         addedTemplate = template;
         return of(createMockEthernetSwitchTemplate());
       });
@@ -522,7 +521,7 @@ describe('EthernetSwitchesAddTemplateComponent', () => {
       component.formGroup.get('numberOfPorts').setValue(0);
       fixture.detectChanges();
 
-      mockBuiltInTemplatesService.addTemplate = vi.fn().mockImplementation((controller, template) => {
+      mockBuiltInTemplatesService.addTemplate = vi.fn().mockImplementation((_controller, template) => {
         addedTemplate = template;
         return of(createMockEthernetSwitchTemplate());
       });
@@ -539,7 +538,7 @@ describe('EthernetSwitchesAddTemplateComponent', () => {
       component.formGroup.get('numberOfPorts').setValue(16);
       fixture.detectChanges();
 
-      mockBuiltInTemplatesService.addTemplate = vi.fn().mockImplementation((controller, template) => {
+      mockBuiltInTemplatesService.addTemplate = vi.fn().mockImplementation((_controller, template) => {
         addedTemplate = template;
         return of(createMockEthernetSwitchTemplate());
       });

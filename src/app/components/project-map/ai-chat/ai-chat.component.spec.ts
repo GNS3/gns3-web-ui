@@ -1,7 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ChangeDetectorRef, Component, Input, Output, EventEmitter } from '@angular/core';
-import { Subject, of, throwError } from 'rxjs';
-import { takeUntil } from 'rxjs/operators';
+import { Subject, of } from 'rxjs';
 import { ResizeEvent } from 'angular-resizable-element';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 
@@ -15,7 +14,7 @@ import { AiChatStore } from '../../../stores/ai-chat.store';
 import { WindowBoundaryService, WindowStyle } from '@services/window-boundary.service';
 import { Project } from '@models/project';
 import { Controller, ControllerProtocol } from '@models/controller';
-import { ChatMessage, ChatSession, ChatEvent, ToolCall } from '@models/ai-chat.interface';
+import { ChatMessage, ChatSession } from '@models/ai-chat.interface';
 import { LLMModelConfigWithSource, CopilotMode } from '@models/ai-profile';
 
 // Mock child components
@@ -194,7 +193,7 @@ describe('AiChatComponent', () => {
     mockBoundaryService = {
       setConfig: vi.fn(),
       constrainWindowPosition: vi.fn().mockImplementation((style: WindowStyle) => style),
-      constrainDragPosition: vi.fn().mockImplementation((style: WindowStyle, mx: number, my: number) => style),
+      constrainDragPosition: vi.fn().mockImplementation((style: WindowStyle) => style),
       constrainResizeSize: vi.fn().mockImplementation((w: number, h: number) => ({ width: w, height: h })),
     };
 

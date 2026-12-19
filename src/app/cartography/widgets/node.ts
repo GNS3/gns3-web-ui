@@ -31,7 +31,6 @@ const MISSING_IMAGE_BADGE_OUTLINE_COLOR = 'var(--gns3-missing-image-badge-outlin
 @Injectable()
 export class NodeWidget implements Widget {
   public onContextMenu = new EventEmitter<NodeContextMenu>();
-  public onContextConsoleMenu = new EventEmitter<NodeContextMenu>();
   public onNodeClicked = new EventEmitter<NodeClicked>();
   private controller?: Controller;
 
@@ -233,9 +232,8 @@ export class NodeWidget implements Widget {
         event.preventDefault();
         self.onContextMenu.emit(new NodeContextMenu(event, n));
       })
-      .on('dblclick', function (this: SVGImageElement, event: MouseEvent, n: MapNode) {
+      .on('dblclick', function (this: SVGImageElement, event: MouseEvent) {
         event.preventDefault();
-        self.onContextConsoleMenu.emit(new NodeContextMenu(event, n));
       })
       .each(function (n: MapNode) {
         const currentHref = (this as Element).getAttribute('href');

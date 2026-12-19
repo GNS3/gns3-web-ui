@@ -195,13 +195,6 @@ export class ConfiguratorDialogSwitchComponent implements OnInit {
     this.destinationDlci.set('');
   }
 
-  strMapToObj(strMap) {
-    let obj = Object.create(null);
-    for (let [k, v] of strMap) {
-      obj[k] = v;
-    }
-    return obj;
-  }
 
   onSaveClick() {
     if (this.isApplying()) return;

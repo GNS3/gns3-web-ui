@@ -1,6 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { IouService } from './iou.service';
-import { HttpController } from './http-controller.service';
 import { of, throwError, firstValueFrom } from 'rxjs';
 import { Controller } from '@models/controller';
 import { IouTemplate } from '@models/templates/iou-template';

@@ -332,8 +332,6 @@ export class AiChatService {
     sessionId: string,
     limit: number = 100
   ): Observable<ConversationHistory> {
-    const params = limit ? { limit } : undefined;
-
     return this.httpController
       .get<ConversationHistory>(controller, `/copilot/projects/${projectId}/chat/sessions/${sessionId}/history`)
       .pipe(

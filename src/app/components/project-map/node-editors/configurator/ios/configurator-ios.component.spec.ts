@@ -250,15 +250,13 @@ describe('ConfiguratorDialogIosComponent', () => {
   });
 
   describe('ngOnInit', () => {
-    it('should call getConfiguration and fillSlotsData after node loads', () => {
+    it('should call getConfiguration after node loads', () => {
       const getConfigSpy = vi.spyOn(component, 'getConfiguration');
-      const fillSlotsSpy = vi.spyOn(component, 'fillSlotsData');
 
       fixture.detectChanges();
       nodeSubject.next(mockNode);
 
       expect(getConfigSpy).toHaveBeenCalled();
-      expect(fillSlotsSpy).toHaveBeenCalled();
     });
 
     it('should populate model signals with node data after node loads', () => {
@@ -291,12 +289,6 @@ describe('ConfiguratorDialogIosComponent', () => {
       expect(component.MidplaneTypes).toEqual(['std', 'vxr']);
       expect(component.adapterMatrix).toBeDefined();
       expect(component.wicMatrix).toBeDefined();
-    });
-  });
-
-  describe('fillSlotsData', () => {
-    it('should be a no-op for compatibility', () => {
-      expect(() => component.fillSlotsData()).not.toThrow();
     });
   });
 

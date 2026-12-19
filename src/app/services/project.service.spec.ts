@@ -1,7 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { ProjectService } from './project.service';
-import { HttpController } from './http-controller.service';
-import { RecentlyOpenedProjectService } from './recentlyOpenedProject.service';
 import { Observable, of, throwError, firstValueFrom } from 'rxjs';
 import { Controller } from '@models/controller';
 import { Project } from '@models/project';
@@ -101,18 +99,6 @@ describe('ProjectService', () => {
 
     it('should have projectLockIconSubject defined', () => {
       expect(service.projectLockIconSubject).toBeDefined();
-    });
-  });
-
-  describe('projectListUpdated', () => {
-    it('should emit true on projectListSubject', async () => {
-      const promise = new Promise<boolean>((resolve) => {
-        service.projectListSubject.subscribe((value) => resolve(value));
-      });
-
-      service.projectListUpdated();
-
-      await expect(promise).resolves.toBe(true);
     });
   });
 

@@ -1,6 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { PacketCaptureService } from './packet-capture.service';
-import { ProtocolHandlerService } from './protocol-handler.service';
 import { Controller } from '@models/controller';
 import { Project } from '@models/project';
 import { Link } from '@models/link';

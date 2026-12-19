@@ -6,7 +6,7 @@ import { HttpController } from './http-controller.service';
 import { ControllerService } from './controller.service';
 import { Controller, ControllerProtocol } from '@models/controller';
 import { of, throwError, firstValueFrom } from 'rxjs';
-import { ChatSession, ConversationHistory, ChatEvent, ChatErrorType } from '@models/ai-chat.interface';
+import { ChatSession, ConversationHistory, ChatErrorType } from '@models/ai-chat.interface';
 
 describe('AiChatService', () => {
   let service: AiChatService;

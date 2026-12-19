@@ -1,6 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { BuiltInTemplatesService } from './built-in-templates.service';
-import { HttpController } from './http-controller.service';
 import { Observable, of } from 'rxjs';
 import { Controller } from '@models/controller';
 

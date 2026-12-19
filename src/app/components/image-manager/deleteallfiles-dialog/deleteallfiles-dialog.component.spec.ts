@@ -95,39 +95,6 @@ describe('DeleteAllImageFilesDialogComponent', () => {
     });
   });
 
-  describe('deleteAll()', () => {
-    it('should set isDelete to true when called', () => {
-      mockImageManagerService.deleteFile.mockReturnValue(of(null));
-      component.deleteAll();
-      expect(component.isDelete).toBe(true);
-    });
-
-    it('should delete each image by path, so duplicate file names stay distinct', () => {
-      mockImageManagerService.deleteFile.mockReturnValue(of(null));
-      component.deleteAll();
-      expect(mockImageManagerService.deleteFile).toHaveBeenCalledTimes(2);
-      expect(mockImageManagerService.deleteFile).toHaveBeenCalledWith(
-        mockDeleteData.controller,
-        '/images/QEMU/a/image.img'
-      );
-      expect(mockImageManagerService.deleteFile).toHaveBeenCalledWith(
-        mockDeleteData.controller,
-        '/images/QEMU/b/image.img'
-      );
-    });
-
-    it('should show spinner while deleting', () => {
-      // Verify the state that causes spinner to show: isDelete true, isUsedFiles false
-      component.isDelete = true;
-      component.isUsedFiles = false;
-      // For OnPush components, we need to trigger markForCheck for internal state changes
-      (component as any).cd.markForCheck();
-      fixture.detectChanges();
-      const compiled = fixture.nativeElement;
-      expect(compiled.querySelector('mat-spinner')).toBeTruthy();
-    });
-  });
-
   describe('deleteFile() - all files deleted successfully', () => {
     it('should set isUsedFiles to true after successful deletion', () => {
       mockImageManagerService.deleteFile.mockReturnValue(of(null));

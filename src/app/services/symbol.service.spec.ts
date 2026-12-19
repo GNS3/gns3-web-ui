@@ -1,11 +1,9 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { SymbolService } from './symbol.service';
-import { HttpController } from './http-controller.service';
 import { Observable, of, BehaviorSubject, throwError } from 'rxjs';
 import { firstValueFrom } from 'rxjs';
 import { Controller } from '@models/controller';
 import { Symbol } from '@models/symbol';
-import { Template } from '@models/template';
 import { Node } from '../cartography/models/node';
 
 // Mock environment
@@ -119,27 +117,6 @@ describe('SymbolService', () => {
       expect(result?.symbol_id).toBe('sym-2');
       expect(result?.filename).toBe('switch.svg');
       expect(result?.name).toBe('Switch');
-    });
-  });
-
-  describe('getByFilename', () => {
-    beforeEach(() => {
-      service['symbols'].next(mockSymbols);
-    });
-
-    it('should return symbol by filename', () => {
-      const result = service.getByFilename('router.svg');
-      expect(result).toEqual(mockSymbols[0]);
-    });
-
-    it('should return undefined if symbol not found', () => {
-      const result = service.getByFilename('nonexistent.svg');
-      expect(result).toBeUndefined();
-    });
-
-    it('should find custom symbol by filename', () => {
-      const result = service.getByFilename('custom.svg');
-      expect(result).toEqual(mockSymbols[2]);
     });
   });
 
@@ -531,62 +508,6 @@ describe('SymbolService', () => {
     });
   });
 
-  describe('listBuiltinSymbols', () => {
-    it('should filter builtin symbols', async () => {
-      mockHttpController.get.mockReturnValue(of(mockSymbols));
-
-      const result = await firstValueFrom(service.listBuiltinSymbols(mockController));
-
-      expect(result).toHaveLength(2);
-      expect(result.every((s) => s.builtin)).toBe(true);
-    });
-
-    it('should cache builtin symbols permanently', () => {
-      mockHttpController.get.mockReturnValue(of(mockSymbols));
-
-      service.listBuiltinSymbols(mockController);
-      service.listBuiltinSymbols(mockController);
-
-      expect(mockHttpController.get).toHaveBeenCalledTimes(1);
-    });
-
-    it('should return Observable', () => {
-      mockHttpController.get.mockReturnValue(of(mockSymbols));
-
-      const result = service.listBuiltinSymbols(mockController);
-
-      expect(result).toBeInstanceOf(Observable);
-    });
-  });
-
-  describe('listCustomSymbols', () => {
-    it('should filter custom symbols', async () => {
-      mockHttpController.get.mockReturnValue(of(mockSymbols));
-
-      const result = await firstValueFrom(service.listCustomSymbols(mockController));
-
-      expect(result).toHaveLength(1);
-      expect(result.every((s) => !s.builtin)).toBe(true);
-    });
-
-    it('should not cache custom symbols', () => {
-      mockHttpController.get.mockReturnValue(of(mockSymbols));
-
-      service.listCustomSymbols(mockController);
-      service.listCustomSymbols(mockController);
-
-      expect(mockHttpController.get).toHaveBeenCalledTimes(2);
-    });
-
-    it('should return Observable', () => {
-      mockHttpController.get.mockReturnValue(of(mockSymbols));
-
-      const result = service.listCustomSymbols(mockController);
-
-      expect(result).toBeInstanceOf(Observable);
-    });
-  });
-
   describe('raw', () => {
     it('should call httpController.getText with correct endpoint', () => {
       mockHttpController.getText.mockReturnValue(of('<svg>test</svg>'));
@@ -609,62 +530,6 @@ describe('SymbolService', () => {
       mockHttpController.getText.mockReturnValue(throwError(() => error));
 
       await expect(firstValueFrom(service.raw(mockController, 'test-symbol'))).rejects.toThrow('Raw fetch failed');
-    });
-  });
-
-  describe('getSymbolFromTemplate', () => {
-    it('should construct correct URL for http controller', () => {
-      const template: Template = {
-        template_id: 'tmpl-1',
-        name: 'Test Template',
-        symbol: 'router.svg',
-        builtin: true,
-      } as Template;
-
-      const result = service.getSymbolFromTemplate(mockController, template);
-
-      expect(result).toBe('http://localhost:3080/v3/symbols/router.svg/raw');
-    });
-
-    it('should construct correct URL for https controller', () => {
-      const httpsController = { ...mockController, protocol: 'https:' as any };
-      const template: Template = {
-        template_id: 'tmpl-2',
-        name: 'Test Template',
-        symbol: 'switch.svg',
-        builtin: true,
-      } as Template;
-
-      const result = service.getSymbolFromTemplate(httpsController, template);
-
-      expect(result).toBe('https://localhost:3080/v3/symbols/switch.svg/raw');
-    });
-
-    it('should include controller port in URL', () => {
-      const customPortController = { ...mockController, port: 8080 };
-      const template: Template = {
-        template_id: 'tmpl-3',
-        name: 'Test Template',
-        symbol: 'custom.svg',
-        builtin: false,
-      } as Template;
-
-      const result = service.getSymbolFromTemplate(customPortController, template);
-
-      expect(result).toBe('http://localhost:8080/v3/symbols/custom.svg/raw');
-    });
-
-    it('should handle symbol with special characters', () => {
-      const template: Template = {
-        template_id: 'tmpl-4',
-        name: 'Test Template',
-        symbol: 'symbol-with-dash.svg',
-        builtin: false,
-      } as Template;
-
-      const result = service.getSymbolFromTemplate(mockController, template);
-
-      expect(result).toContain('symbol-with-dash.svg');
     });
   });
 

@@ -1,6 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { ApplianceService } from './appliances.service';
-import { HttpController } from './http-controller.service';
 import { Observable, of } from 'rxjs';
 import { Controller } from '@models/controller';
 import { Appliance } from '@models/appliance';
@@ -60,24 +59,6 @@ describe('ApplianceService', () => {
       mockHttpController.get.mockReturnValue(of([]));
 
       const result = service.getAppliances(mockController);
-
-      expect(result).toBeInstanceOf(Observable);
-    });
-  });
-
-  describe('getAppliance', () => {
-    it('should call httpController.get with provided URL', () => {
-      mockHttpController.get.mockReturnValue(of({}));
-
-      service.getAppliance(mockController, '/appliances/test');
-
-      expect(mockHttpController.get).toHaveBeenCalledWith(mockController, '/appliances/test');
-    });
-
-    it('should return Observable of Appliance', () => {
-      mockHttpController.get.mockReturnValue(of({}));
-
-      const result = service.getAppliance(mockController, '/appliances/test');
 
       expect(result).toBeInstanceOf(Observable);
     });

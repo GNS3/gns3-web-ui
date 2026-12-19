@@ -5,7 +5,6 @@ import { AddControllerDialogComponent } from './add-controller-dialog.component'
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { ControllerService } from '@services/controller.service';
 import { ToasterService } from '@services/toaster.service';
-import { Controller } from '@models/controller';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 
 describe('AddControllerDialogComponent', () => {
@@ -15,22 +14,6 @@ describe('AddControllerDialogComponent', () => {
   let mockControllerService: any;
   let mockToasterService: any;
   let mockChangeDetectorRef: any;
-
-  const createMockController = (overrides?: Partial<Controller>): Controller =>
-    ({
-      id: 1,
-      name: 'Test Controller',
-      location: 'remote',
-      host: '127.0.0.1',
-      port: 3080,
-      protocol: 'http:',
-      status: 'running',
-      authToken: '',
-      username: '',
-      password: '',
-      tokenExpired: false,
-      ...overrides,
-    } as Controller);
 
   beforeEach(async () => {
     vi.clearAllMocks();
