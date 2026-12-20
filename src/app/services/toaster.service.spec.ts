@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { Injector } from '@angular/core';
+import { Subject } from 'rxjs';
 import { NotificationToastComponent } from '@components/notification-center/notification-toast.component';
 import { AppNotification, NotificationCenterService, NotificationKind } from './notification-center.service';
 import { ToasterService } from './toaster.service';
@@ -107,6 +108,22 @@ describe('ToasterService', () => {
       NotificationToastComponent,
       expect.objectContaining({ politeness: 'assertive' })
     );
+  });
+
+  it.each(['warning', 'error'] as const)('does not replace a visible %s toast with a routine one', (kind) => {
+    const dismissed = new Subject<void>();
+    snackbar.openFromComponent.mockReturnValue({ afterDismissed: () => dismissed });
+
+    service[kind]('Important');
+    service.success('Node started');
+    service.info('Info');
+
+    expect(snackbar.openFromComponent).toHaveBeenCalledOnce();
+    expect(notificationCenter.add).toHaveBeenCalledWith('success', 'Node started');
+
+    dismissed.next();
+    service.success('Later');
+    expect(snackbar.openFromComponent).toHaveBeenCalledTimes(2);
   });
 
   it('continues logging errors to the console', () => {

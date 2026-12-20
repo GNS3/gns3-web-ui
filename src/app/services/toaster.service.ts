@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { MatSnackBar, MatSnackBarConfig } from '@angular/material/snack-bar';
+import { MatSnackBar, MatSnackBarConfig, MatSnackBarRef } from '@angular/material/snack-bar';
 import {
   NotificationToastComponent,
   NotificationToastData,
@@ -43,6 +43,8 @@ export class ToasterService {
     verticalPosition: 'bottom',
   };
 
+  private severeToast?: MatSnackBarRef<NotificationToastComponent>;
+
   constructor(
     private snackbar: MatSnackBar,
     private notificationCenter: NotificationCenterService
@@ -76,9 +78,18 @@ export class ToasterService {
       return;
     }
 
-    this.snackbar.openFromComponent(NotificationToastComponent, {
+    const severe = kind === 'warning' || kind === 'error';
+    if (!severe && this.severeToast) {
+      return;
+    }
+
+    const toast = this.snackbar.openFromComponent(NotificationToastComponent, {
       ...config,
       data: { notification } satisfies NotificationToastData,
+    });
+    this.severeToast = severe ? toast : undefined;
+    toast?.afterDismissed().subscribe(() => {
+      if (this.severeToast === toast) this.severeToast = undefined;
     });
   }
 }

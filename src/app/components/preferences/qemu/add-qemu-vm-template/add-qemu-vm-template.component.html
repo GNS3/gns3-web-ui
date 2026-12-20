@@ -162,6 +162,13 @@
                   <span matTextSuffix class="template-wizard__unit-suffix">MB</span>
                 </mat-form-field>
               </div>
+              <mat-checkbox [checked]="uefi()" (change)="uefi.set($event.checked)"
+                >Enable the UEFI boot mode</mat-checkbox
+              >
+              <p class="template-wizard__section-copy">
+                Enable this for images installed in UEFI mode. The compute host needs the OVMF UEFI firmware package
+                (AAVMF for aarch64), otherwise the node will not start.
+              </p>
             </section>
           </div>
         </mat-step>
@@ -348,6 +355,10 @@
                 <div>
                   <dt>Memory</dt>
                   <dd>{{ ramMemory() }} MB</dd>
+                </div>
+                <div>
+                  <dt>Boot mode</dt>
+                  <dd>{{ uefi() ? 'UEFI' : 'BIOS' }}</dd>
                 </div>
                 <div>
                   <dt>Console</dt>
