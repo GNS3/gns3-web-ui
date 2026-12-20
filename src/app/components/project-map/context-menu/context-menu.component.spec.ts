@@ -331,6 +331,19 @@ describe('ContextMenuComponent', () => {
     });
   });
 
+  describe('offersConsole', () => {
+    it.each([
+      ['qemu', 'telnet', true],
+      ['ethernet_switch', 'telnet', true],
+      ['ethernet_switch', 'none', false],
+      ['ethernet_hub', 'none', false],
+      ['cloud', 'none', false],
+      ['nat', 'none', false],
+    ])('offers the console for %s with console type %s: %s', (nodeType, consoleType, expected) => {
+      expect(component.offersConsole({ node_type: nodeType, console_type: consoleType } as Node)).toBe(expected);
+    });
+  });
+
   describe('setPosition', () => {
     it('should set top and left position with px suffix', () => {
       component.setPosition(100, 200);

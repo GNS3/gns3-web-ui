@@ -1099,7 +1099,7 @@ export class ProjectMapComponent implements OnInit, OnDestroy {
       }
 
       this.selectionManager.setSelected([eventNode.node]);
-      const node = this.mapNodeToNode.convert(eventNode.node);
+      const node = this.convertForContextMenu(eventNode.node);
       this.contextMenu().openMenuForNode(node, eventNode.event.clientY, eventNode.event.clientX);
     });
 
@@ -1159,6 +1159,23 @@ export class ProjectMapComponent implements OnInit, OnDestroy {
     this.mapChangeDetectorRef.detectChanges();
   }
 
+  /**
+   * The node for a context menu. The map keeps the copy it drew when only non-visual fields change, so the console
+   * settings of that copy are stale after the console type or port was edited: take them from the current node.
+   */
+  private convertForContextMenu(mapNode: MapNode): Node {
+    const node = this.mapNodeToNode.convert(mapNode);
+    const current = this.nodesDataSource.getItems().find((item) => item.node_id === mapNode.id);
+    if (current) {
+      node.console = current.console;
+      node.console_host = current.console_host;
+      node.console_type = current.console_type;
+      node.aux = current.aux;
+      node.aux_type = current.aux_type;
+    }
+    return node;
+  }
+
   private openMenuForSelection(selectedItems: Indexed[], event: Event): boolean {
     if (selectedItems.length < 2 || !(event instanceof MouseEvent)) {
       return false;
@@ -1173,7 +1190,7 @@ export class ProjectMapComponent implements OnInit, OnDestroy {
       if (elem instanceof MapDrawing) {
         drawings.push(this.mapDrawingToDrawing.convert(elem));
       } else if (elem instanceof MapNode) {
-        nodes.push(this.mapNodeToNode.convert(elem));
+        nodes.push(this.convertForContextMenu(elem));
       } else if (elem instanceof MapLabel) {
         labels.push(this.mapLabelToLabel.convert(elem));
       } else if (elem instanceof MapLink) {

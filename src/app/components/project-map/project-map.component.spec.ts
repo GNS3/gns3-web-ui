@@ -997,6 +997,26 @@ describe('ProjectMapComponent', () => {
       expect(mockContextMenu.openMenuForListOfElements).not.toHaveBeenCalled();
     });
 
+    it('should use the current console settings of the node, not those of its drawn copy', () => {
+      const clickedNode = Object.assign(new MapNode(), { id: 'node-2', consoleType: 'none' });
+      const convertedNode = { node_id: 'node-2', console_type: 'none', console: undefined } as Node;
+      mockSelectionManager.getSelected.mockReturnValue([]);
+      mockSelectionManager.isSelected.mockReturnValue(false);
+      mockMapNodeToNode.convert.mockReturnValue(convertedNode);
+      mockNodesDataSource.getItems.mockReturnValue([{ node_id: 'node-2', console_type: 'telnet', console: 5001 }]);
+      component.setUpMapCallbacks();
+
+      mockNodeWidget.onContextMenu.next(
+        new NodeContextMenu(new MouseEvent('contextmenu', { clientX: 30, clientY: 40 }), clickedNode)
+      );
+
+      expect(mockContextMenu.openMenuForNode).toHaveBeenCalledWith(
+        expect.objectContaining({ node_id: 'node-2', console_type: 'telnet', console: 5001 }),
+        40,
+        30
+      );
+    });
+
     it('should preserve the node selection when right-clicking a selected node hostname', () => {
       const firstNode = Object.assign(new MapNode(), { id: 'node-1' });
       const secondNode = Object.assign(new MapNode(), { id: 'node-2' });
