@@ -66,8 +66,13 @@ export function resizeBox(start: Box, edge: Edge, dx: number, dy: number, keepAs
 }
 
 /** New box after rotating around the center, by the angle the pointer moved around it. */
-export function rotateBox(start: Box, from: Vector, to: Vector): Box {
-  const middle = { x: start.width / 2, y: start.height / 2 };
+export function rotateBox(
+  start: Box,
+  from: Vector,
+  to: Vector,
+  // relative to the drawing's position, for drawings whose box does not start there
+  middle: Vector = { x: start.width / 2, y: start.height / 2 }
+): Box {
   const offset = rotate(middle, start.rotation);
   const center = { x: start.x + offset.x, y: start.y + offset.y };
   const angle =

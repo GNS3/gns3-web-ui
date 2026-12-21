@@ -6,6 +6,7 @@ import { EllipseElement } from '../models/drawings/ellipse-element';
 import { ImageElement } from '../models/drawings/image-element';
 import { LineElement } from '../models/drawings/line-element';
 import { RectElement } from '../models/drawings/rect-element';
+import { TextElement } from '../models/drawings/text-element';
 import { MapDrawing } from '../models/map/map-drawing';
 import { Box, CORNERS, Edge, resizeBox, rotate, rotateBox, SIDES } from './handle-geometry';
 
@@ -31,7 +32,10 @@ function bounds(body: SVGGElement, datum: MapDrawing) {
   } else if (isResizable(datum)) {
     return { x: 0, y: 0, width: element.width, height: element.height };
   } else {
-    return null;
+    // text: only the browser knows its size, the text widget has measured it
+    const area = body.querySelector('rect.text_hit_area');
+    const value = (name: string) => Number(area.getAttribute(name));
+    return area && { x: value('x'), y: value('y'), width: value('width'), height: value('height') };
   }
   if (!points.length) {
     return null;
@@ -107,6 +111,9 @@ export function renderHandles(body: SVGGElement, datum: MapDrawing) {
       handle(edge, 'side_handle').attr('d', path).attr('cursor', cursorFor(edge, datum.rotation));
     });
     cornerHandles(box, (edge) => cursorFor(edge, datum.rotation));
+  } else if (datum.element instanceof TextElement && box) {
+    // The size of a text comes from its font, so its corners only rotate
+    cornerHandles(box, () => 'default');
   } else if (datum.element instanceof LineElement) {
     const { x1, y1, x2, y2 } = datum.element;
     squareHandle('p1', '', x1, y1, 'crosshair');
@@ -131,6 +138,9 @@ function applyBox(datum: MapDrawing, box: Box) {
   datum.x = box.x;
   datum.y = box.y;
   datum.rotation = box.rotation;
+  if (datum.element instanceof TextElement) {
+    return;
+  }
   const element = datum.element;
   element.width = box.width;
   element.height = box.height;
@@ -143,6 +153,8 @@ function applyBox(datum: MapDrawing, box: Box) {
 /** Drag behaviour of one handle: resize, rotate with Ctrl from a corner, or move the end of a line. */
 export function handleDrag(name: Edge | LineEnd, context: Context, callbacks: HandleCallbacks) {
   let gesture: Gesture;
+  // center of a text, relative to its position
+  let textMiddle: { x: number; y: number } | undefined;
 
   const scenePoint = (event: MouseEvent) => {
     const zeroZero = context.getZeroZeroTransformationPoint();
@@ -168,7 +180,12 @@ export function handleDrag(name: Edge | LineEnd, context: Context, callbacks: Ha
     drag<SVGPathElement, MapDrawing>()
       // unlike the default filter, Ctrl must start a drag: it rotates
       .filter((event: MouseEvent) => !event.button)
-      .on('start', (event: any, datum: MapDrawing) => {
+      .on('start', function (this: SVGPathElement, event: any, datum: MapDrawing) {
+        textMiddle = undefined;
+        if (datum.element instanceof TextElement) {
+          const box = bounds(this.closest('g.drawing_body') as SVGGElement, datum);
+          textMiddle = box && { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+        }
         const line = datum.element instanceof LineElement ? datum.element : null;
         gesture = {
           box: {
@@ -222,7 +239,9 @@ export function handleDrag(name: Edge | LineEnd, context: Context, callbacks: Ha
           line.width = Math.abs(line.x2 - line.x1);
           line.height = Math.abs(line.y2 - line.y1);
         } else if (rotating) {
-          applyBox(datum, rotateBox(gesture.box, gesture.pointer, pointer));
+          applyBox(datum, rotateBox(gesture.box, gesture.pointer, pointer, textMiddle));
+        } else if (datum.element instanceof TextElement) {
+          return;
         } else {
           applyBox(datum, resizeBox(gesture.box, name as Edge, dx, dy, source.shiftKey));
         }

@@ -6,6 +6,7 @@ import { DrawingsEventSource } from '../../../cartography/events/drawings-event-
 import { ResizedDataEvent } from '../../../cartography/events/event-source';
 import { resizeImageSvg } from '../../../cartography/helpers/resize-image-svg';
 import { ImageElement } from '../../../cartography/models/drawings/image-element';
+import { TextElement } from '../../../cartography/models/drawings/text-element';
 import { Drawing } from '../../../cartography/models/drawing';
 import { MapDrawing } from '../../../cartography/models/map/map-drawing';
 import { Controller } from '@models/controller';
@@ -99,6 +100,10 @@ export class DrawingResizedComponent implements OnInit, OnDestroy {
   }
 
   private toSvg(drawing: Drawing, event: ResizedDataEvent<MapDrawing>): string {
+    // Rotating a text does not change it, and building it again would lose its attributes
+    if (event.datum.element instanceof TextElement) {
+      return drawing.svg;
+    }
     // The converter cannot build images
     return event.datum.element instanceof ImageElement
       ? resizeImageSvg(drawing.svg, event.width, event.height)

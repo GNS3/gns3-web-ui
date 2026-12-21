@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { select } from 'd3-selection';
 import { LineElement } from '../models/drawings/line-element';
 import { RectElement } from '../models/drawings/rect-element';
+import { TextElement } from '../models/drawings/text-element';
 import { MapDrawing } from '../models/map/map-drawing';
 import { handleDrag, renderHandles } from './drawing-handles';
 
@@ -50,6 +51,43 @@ describe('drawing handles', () => {
     expect(body.querySelector('rect.selection_outline').getAttribute('width')).toBe('100');
     expect(body.querySelectorAll('path.handle_target')).toHaveLength(4);
     expect(body.querySelectorAll('path.side_handle')).toHaveLength(4);
+  });
+
+  // what the text widget leaves in the DOM: the measured box of the text
+  const useText = () => {
+    datum.element = Object.assign(new TextElement(), { text: 'note' });
+    const area = body.appendChild(document.createElementNS('http://www.w3.org/2000/svg', 'rect'));
+    area.setAttribute('class', 'text_hit_area');
+    Object.entries({ x: 0, y: 5, width: 100, height: 40 }).forEach(([name, value]) =>
+      area.setAttribute(name, `${value}`)
+    );
+  };
+
+  it('outlines a text where it is drawn, with corner handles only', () => {
+    useText();
+    renderHandles(body, datum);
+    expect(body.querySelector('rect.selection_outline').getAttribute('y')).toBe('5');
+    expect(body.querySelectorAll('path.handle_target')).toHaveLength(4);
+    expect(body.querySelectorAll('path.side_handle')).toHaveLength(0);
+  });
+
+  it('rotates a text around the center of what is drawn', () => {
+    useText();
+    start('br');
+    // center (50, 25): a quarter turn from the pointer's start at (100, 50)
+    mouse(window, 'mousemove', 25, 75, { ctrlKey: true });
+    mouse(window, 'mouseup', 25, 75);
+    expect([datum.x, datum.y, datum.rotation]).toEqual([75, -25, 90]);
+    expect(done).toHaveBeenCalledWith(datum, true);
+  });
+
+  it('does not resize a text', () => {
+    useText();
+    start('br');
+    mouse(window, 'mousemove', 140, 70);
+    mouse(window, 'mouseup', 140, 70);
+    expect([datum.x, datum.y, datum.element.width]).toEqual([0, 0, undefined]);
+    expect(done).not.toHaveBeenCalled();
   });
 
   it('draws a handle at each end of a line', () => {
