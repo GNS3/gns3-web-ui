@@ -347,7 +347,7 @@ export class DockerManagerComponent implements OnInit, OnDestroy {
       autoFocus: '.cancel-button',
       data: {
         title: 'Delete Docker image?',
-        message: `"${image}" will be removed from the local server.`,
+        message: `"${image}" will be removed from the local server and from the other computes connected to this controller. An offline compute applies the deletion when it reconnects.`,
         note: notes.length ? notes.join(' ') : 'Containers using this image are not deleted.',
         confirmButtonText: 'Delete image',
         tone: 'danger',
@@ -439,7 +439,7 @@ export class DockerManagerComponent implements OnInit, OnDestroy {
         title: 'Delete selected Docker images?',
         message: `${images.length} selected ${images.length === 1 ? 'image' : 'images'} will be permanently deleted.`,
         details: images.map((image) => image.filename),
-        note: 'Images used by templates or running containers will be reported and kept.',
+        note: 'Deleting a Docker image removes it from every compute connected to this controller. Images used by templates or running containers will be reported and kept.',
         confirmButtonText: images.length === 1 ? 'Delete image' : 'Delete images',
         tone: 'danger',
       },

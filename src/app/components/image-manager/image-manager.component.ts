@@ -474,7 +474,7 @@ export class ImageManagerComponent implements OnInit, OnDestroy {
       data: {
         title: 'Delete image?',
         message: 'This image will be permanently deleted.',
-        note: 'This action cannot be undone.',
+        note: 'Deleting an image on the controller also deletes the same image file on all computes connected to this controller. This action cannot be undone.',
         confirmButtonText: 'Delete image',
         tone: 'danger',
       },
@@ -678,7 +678,7 @@ export class ImageManagerComponent implements OnInit, OnDestroy {
         // Typing the count proves the dialog was actually read; the expected
         // number is visible in the message and as the input placeholder.
         typeToConfirm: { value: String(preview.images.length), label: 'Type the number of images to confirm' },
-        note: 'The list is valid for five minutes. If it changes or expires, you are asked to confirm a fresh list.',
+        note: 'Deleting an image on the controller also deletes the same image file on all computes connected to this controller. The list is valid for five minutes. If it changes or expires, you are asked to confirm a fresh list.',
         confirmButtonText: 'Prune images',
         tone: 'danger',
       },
@@ -762,7 +762,7 @@ export class ImageManagerComponent implements OnInit, OnDestroy {
         title: 'Delete selected images?',
         message: `${images.length} selected ${images.length === 1 ? 'image' : 'images'} will be permanently deleted.`,
         details: images.map((image) => image.filename),
-        note: 'Images used by templates or running containers will be reported and kept.',
+        note: 'Deleting an image on the controller also deletes the same image file on all computes connected to this controller. Images used by templates or running containers will be reported and kept.',
         confirmButtonText: images.length === 1 ? 'Delete image' : 'Delete images',
         tone: 'danger',
       },
