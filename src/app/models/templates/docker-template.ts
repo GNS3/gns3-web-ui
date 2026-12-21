@@ -31,5 +31,6 @@ export class DockerTemplate {
   usage: string;
   tags: string[];
   netmiko_device_type?: string | null;
+  privileged?: boolean | null;
   appliance_metadata?: ApplianceMetadata | null;
 }

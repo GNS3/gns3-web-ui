@@ -295,6 +295,20 @@
                 ></textarea>
                 <mat-hint>Container directories to persist, one per line (e.g., /data; /config)</mat-hint>
               </mat-form-field>
+
+              <mat-form-field appearance="outline" subscriptSizing="dynamic" class="form-field">
+                <mat-label>Privileged mode</mat-label>
+                <mat-select [value]="privilegedMode()" (valueChange)="privilegedMode.set($event)">
+                  <mat-option value="auto">Auto (default)</mat-option>
+                  <mat-option value="on">Enabled (full privileges)</mat-option>
+                  <mat-option value="off">Disabled (NET_ADMIN only)</mat-option>
+                </mat-select>
+                <mat-hint
+                  >Auto: privileged only for images that skip the GNS3 init.sh (systemd-based NOS images); other images
+                  get NET_ADMIN + SYS_ADMIN. Disabled is the strict tier (no SYS_ADMIN, so images that need it to boot
+                  cannot run)</mat-hint
+                >
+              </mat-form-field>
             </div>
           </mat-tab>
 

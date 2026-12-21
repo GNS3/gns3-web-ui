@@ -105,6 +105,7 @@ export class Properties {
   environment: string;
   extra_hosts: string;
   start_command: string;
+  privileged?: boolean | null;
   replicate_network_connection_state: boolean;
   memory: number;
   maxcpus?: number;

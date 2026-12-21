@@ -125,6 +125,8 @@ export class ConfiguratorDialogDockerComponent implements OnInit {
   readonly consoleHttpPath = model('');
   readonly environment = model('');
   readonly extraHosts = model('');
+  // tri-state: server field is Optional[bool]; unset = auto tier (privileged only for systemd-based NOS images)
+  readonly privilegedMode = model<'auto' | 'on' | 'off'>('auto');
   readonly extraVolumes = model('');
   readonly extraConfigs = signal<ExtraConfig[]>([]);
   readonly usage = model('');
@@ -162,6 +164,9 @@ export class ConfiguratorDialogDockerComponent implements OnInit {
         this.consoleHttpPath.set(node.properties.console_http_path || '');
         this.environment.set(node.properties.environment || '');
         this.extraHosts.set(node.properties.extra_hosts || '');
+        this.privilegedMode.set(
+          node.properties.privileged === true ? 'on' : node.properties.privileged === false ? 'off' : 'auto'
+        );
         const volumes = node.properties.extra_volumes;
         this.extraVolumes.set(Array.isArray(volumes) ? volumes.join('\n') : volumes || '');
         this.extraConfigs.set(
@@ -345,6 +350,7 @@ export class ConfiguratorDialogDockerComponent implements OnInit {
     this.node.properties.console_http_path = this.consoleHttpPath();
     this.node.properties.environment = this.environment();
     this.node.properties.extra_hosts = this.extraHosts();
+    this.node.properties.privileged = this.privilegedMode() === 'auto' ? null : this.privilegedMode() === 'on';
     this.node.properties.extra_volumes = this.extraVolumes()
       ? this.extraVolumes()
           .split('\n')
