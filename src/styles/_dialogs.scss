@@ -1198,6 +1198,49 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
     gap: var(--gns3-density-space-4);
   }
 
+  // Tabs whose editor must fit the fixed dialog height (issue #2144): the
+  // section heading stays natural, the editor below fills the remaining tab
+  // body and scrolls internally, so the tab body itself never overflows —
+  // regardless of how tall the viewport is.
+  .node-config__tab-fill {
+    display: flex;
+    height: 100%;
+    min-height: 0;
+    flex-direction: column;
+
+    > .node-config__section-heading {
+      flex: 0 0 auto;
+    }
+
+    > app-edit-network-configuration,
+    > .form-container {
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+
+    // Usage editor: bounded by the tab instead of the viewport. The 50vh
+    // preview cap stays for the document-scrolling template details pages;
+    // inside the height-capped configurator dialog it would overflow the tab
+    // on tall maximized windows (outer + inner scrollbar).
+    > .form-container > app-usage-markdown-editor {
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+
+    .usage-markdown-editor {
+      display: flex;
+      height: 100%;
+      min-height: 0;
+      flex-direction: column;
+    }
+
+    .usage-markdown-editor__preview {
+      flex: 1 1 auto;
+      min-height: 160px;
+      max-height: none;
+    }
+  }
+
   // Standalone fields in older configurator tabs do not have a stack wrapper.
   // Dynamic subscripts reserve no empty row, so provide the same separation
   // as .form-container without adding margins to fields inside a grid.
