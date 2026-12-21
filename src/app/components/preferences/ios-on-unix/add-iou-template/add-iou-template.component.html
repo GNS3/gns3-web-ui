@@ -54,40 +54,6 @@
           </div>
         </mat-step>
 
-        <mat-step [completed]="nameStepCompleted()">
-          <ng-template matStepLabel>
-            <span class="template-wizard__step-label">
-              <mat-icon>description</mat-icon>
-              <span class="template-wizard__step-label-text">
-                <span class="template-wizard__step-label-title">Template info</span>
-                <span class="template-wizard__step-label-description">Basic details and icon</span>
-              </span>
-            </span>
-          </ng-template>
-          <div class="iou-add__form template-wizard__panel">
-            <section class="template-wizard__section">
-              <h2 class="template-wizard__section-title">Template information</h2>
-              <p class="template-wizard__section-copy">Choose a name and an optional usage note for your template.</p>
-              <mat-form-field
-                appearance="outline"
-                subscriptSizing="dynamic"
-                class="iou-add__field template-wizard__field"
-              >
-                <mat-label>Template name</mat-label>
-                <input
-                  matInput
-                  required
-                  placeholder="Name"
-                  type="text"
-                  [value]="templateName()"
-                  (input)="templateName.set($event.target.value)"
-                />
-              </mat-form-field>
-              <app-template-info-fields [(usage)]="usage" [(symbol)]="symbol"></app-template-info-fields>
-            </section>
-          </div>
-        </mat-step>
-
         <mat-step [completed]="imageStepCompleted()">
           <ng-template matStepLabel>
             <span class="template-wizard__step-label">
@@ -126,7 +92,7 @@
                 <mat-select
                   placeholder="Type"
                   [value]="selectedType()"
-                  (selectionChange)="selectedType.set($event.value)"
+                  (selectionChange)="onTypeChange($event.value)"
                 >
                   @for (type of types(); track type) {
                   <mat-option [value]="type">
@@ -183,6 +149,44 @@
                 </mat-form-field>
               </div>
               }
+            </section>
+          </div>
+        </mat-step>
+
+        <mat-step [completed]="nameStepCompleted()">
+          <ng-template matStepLabel>
+            <span class="template-wizard__step-label">
+              <mat-icon>description</mat-icon>
+              <span class="template-wizard__step-label-text">
+                <span class="template-wizard__step-label-title">Template info</span>
+                <span class="template-wizard__step-label-description">Basic details and icon</span>
+              </span>
+            </span>
+          </ng-template>
+          <div class="iou-add__form template-wizard__panel">
+            <section class="template-wizard__section">
+              <h2 class="template-wizard__section-title">Template information</h2>
+              <p class="template-wizard__section-copy">Choose a name and an optional usage note for your template.</p>
+              <mat-form-field
+                appearance="outline"
+                subscriptSizing="dynamic"
+                class="iou-add__field template-wizard__field"
+              >
+                <mat-label>Template name</mat-label>
+                <input
+                  matInput
+                  required
+                  placeholder="Name"
+                  type="text"
+                  [value]="templateName()"
+                  (input)="templateName.set($event.target.value)"
+                />
+              </mat-form-field>
+              <app-template-info-fields
+                [(usage)]="usage"
+                [symbol]="symbol()"
+                (symbolChange)="onSymbolChange($event)"
+              ></app-template-info-fields>
             </section>
           </div>
         </mat-step>

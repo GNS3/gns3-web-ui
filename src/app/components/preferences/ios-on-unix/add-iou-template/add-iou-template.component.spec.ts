@@ -57,6 +57,8 @@ describe('AddIouTemplateComponent', () => {
   });
 
   beforeEach(async () => {
+    vi.clearAllMocks();
+
     mockController = {
       id: 1,
       authToken: 'test-token',
@@ -300,6 +302,109 @@ describe('AddIouTemplateComponent', () => {
     });
   });
 
+  describe('symbol default linking', () => {
+    it('should default the symbol to multilayer switch', () => {
+      expect(component.symbol()).toBe(':/symbols/multilayer_switch.svg');
+    });
+
+    it('should apply the router symbol when L3 image type is selected', () => {
+      component.onTypeChange('L3 image');
+
+      expect(component.selectedType()).toBe('L3 image');
+      expect(component.symbol()).toBe(':/symbols/router.svg');
+    });
+
+    it('should apply the multilayer switch symbol when L2 image type is selected', () => {
+      component.onTypeChange('L3 image');
+      component.onTypeChange('L2 image');
+
+      expect(component.symbol()).toBe(':/symbols/multilayer_switch.svg');
+    });
+
+    it('should keep the default symbol when no image type is selected', () => {
+      component.onTypeChange('');
+
+      expect(component.symbol()).toBe(':/symbols/multilayer_switch.svg');
+    });
+
+    it('should mark the symbol as touched when changed via onSymbolChange', () => {
+      expect(component.symbolTouched()).toBe(false);
+
+      component.onSymbolChange(':/symbols/cloud.svg');
+
+      expect(component.symbolTouched()).toBe(true);
+      expect(component.symbol()).toBe(':/symbols/cloud.svg');
+    });
+
+    it('should not overwrite a manually chosen symbol when the image type changes', () => {
+      component.onSymbolChange(':/symbols/hub.svg');
+      component.onTypeChange('L3 image');
+
+      expect(component.symbol()).toBe(':/symbols/hub.svg');
+    });
+
+    it('should not reapply the default symbol once the symbol has been touched', () => {
+      component.onTypeChange('L2 image');
+      component.onSymbolChange(':/symbols/hub.svg');
+      component.onTypeChange('L3 image');
+
+      expect(component.symbol()).toBe(':/symbols/hub.svg');
+    });
+  });
+
+  describe('canAdvance', () => {
+    it('should allow advancing from the controller type step by default', () => {
+      expect(component.canAdvance()).toBe(true);
+    });
+
+    it('should block the controller type step when local is not chosen', () => {
+      component.isLocalComputerChosen.set(false);
+
+      expect(component.canAdvance()).toBe(false);
+    });
+
+    it('should gate the image step on image completion', () => {
+      component.selectedStepIndex.set(1);
+
+      expect(component.canAdvance()).toBe(false);
+
+      component.iouTemplate.update((t) => ({ ...t, path: '/images/iou.bin' }));
+
+      expect(component.canAdvance()).toBe(true);
+    });
+
+    it('should gate the template info step on the template name', () => {
+      component.selectedStepIndex.set(2);
+      component.templateName.set('');
+
+      expect(component.canAdvance()).toBe(false);
+
+      component.templateName.set('My Template');
+
+      expect(component.canAdvance()).toBe(true);
+    });
+
+    it('should always allow advancing from the last step', () => {
+      component.selectedStepIndex.set(3);
+
+      expect(component.canAdvance()).toBe(true);
+    });
+  });
+
+  describe('wizard step order', () => {
+    it('should render the IOU image step before the template info step', () => {
+      const stepTitles = Array.from(
+        fixture.nativeElement.querySelectorAll('.template-wizard__step-label-title')
+      ).map((el) => (el as Element).textContent?.trim());
+      const imageIndex = stepTitles.indexOf('IOU image');
+      const infoIndex = stepTitles.indexOf('Template info');
+
+      expect(imageIndex).toBeGreaterThan(-1);
+      expect(infoIndex).toBeGreaterThan(-1);
+      expect(imageIndex).toBeLessThan(infoIndex);
+    });
+  });
+
   describe('goBack', () => {
     it('should navigate to the consolidated templates page', () => {
       component.controller.set(mockController);
@@ -496,6 +601,7 @@ describe('AddIouTemplateComponent', () => {
 
       expect(capturedTemplate?.ethernet_adapters).toBe(4);
       expect(capturedTemplate?.serial_adapters).toBe(0);
+      expect(capturedTemplate?.category).toBe('switch');
     });
 
     it('should set L3 image ethernet_adapters to 2 and serial_adapters to 2', async () => {
@@ -516,6 +622,26 @@ describe('AddIouTemplateComponent', () => {
 
       expect(capturedTemplate?.ethernet_adapters).toBe(2);
       expect(capturedTemplate?.serial_adapters).toBe(2);
+      expect(capturedTemplate?.category).toBe('router');
+    });
+
+    it('should store the router symbol with the template for L3 images', async () => {
+      component.templateName.set('L3 Template');
+      component.newImageSelected.set(false);
+      component.iouTemplate.update((t) => ({ ...t, path: '/images/iou.bin' }));
+      component.onTypeChange('L3 image');
+      fixture.detectChanges();
+
+      let capturedTemplate: IouTemplate | undefined;
+      mockIouService.addTemplate = vi.fn().mockImplementation((_controller, template) => {
+        capturedTemplate = template;
+        return of(mockIouTemplate);
+      });
+
+      component.addTemplate();
+      await fixture.whenStable();
+
+      expect(capturedTemplate?.symbol).toBe(':/symbols/router.svg');
     });
 
     it('should set template_id to a uuid', async () => {
