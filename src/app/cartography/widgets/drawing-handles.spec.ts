@@ -30,7 +30,10 @@ describe('drawing handles', () => {
     select(body).datum(datum);
   });
 
-  afterEach(() => svg.remove());
+  afterEach(() => {
+    vi.runAllTimers();
+    svg.remove();
+  });
 
   const mouse = (target: EventTarget, type: string, x: number, y: number, init: MouseEventInit = {}) => {
     const event = new MouseEvent(type, { clientX: x, clientY: y, bubbles: true, cancelable: true, ...init });
@@ -154,5 +157,14 @@ describe('drawing handles', () => {
     mouse(window, 'mouseup', 60, 80);
     const line = datum.element as LineElement;
     expect([line.x2, line.y2, line.width, line.height]).toEqual([60, 80, 60, 80]);
+  });
+
+  it('leaves no click blocker behind', () => {
+    const button = document.body.appendChild(document.createElement('button'));
+    const clicked = vi.fn();
+    button.addEventListener('click', clicked);
+    button.click();
+    button.remove();
+    expect(clicked).toHaveBeenCalled();
   });
 });
