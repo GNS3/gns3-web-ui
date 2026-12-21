@@ -127,6 +127,7 @@ describe('NewTemplateDialogComponent', () => {
         image: 'ubuntu:latest',
         start_command: '/sbin/init',
         environment: 'TERM=xterm',
+        privileged: true,
         extra_hosts: 'router:192.0.2.1',
         extra_volumes: ['/etc/network'],
         extra_configs: [{ target: '/etc/gns3/startup.cfg', content: 'hostname docker-node' }],
@@ -1466,6 +1467,7 @@ describe('NewTemplateDialogComponent', () => {
       expect(template.image).toBe('ubuntu:latest');
       expect(template.start_command).toBe('/sbin/init');
       expect(template.environment).toBe('TERM=xterm');
+      expect(template.privileged).toBe(true);
       expect(template.extra_hosts).toBe('router:192.0.2.1');
       expect(template.extra_volumes).toEqual(['/etc/network']);
       expect(template.extra_configs).toEqual([{ target: '/etc/gns3/startup.cfg', content: 'hostname docker-node' }]);

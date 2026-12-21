@@ -36,6 +36,7 @@ export interface Docker {
   image: string;
   start_command?: string;
   environment?: string;
+  privileged?: boolean;
   extra_hosts?: string;
   extra_volumes?: string[];
   extra_configs?: ExtraConfig[];
