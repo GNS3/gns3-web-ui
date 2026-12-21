@@ -121,6 +121,8 @@ export class DockerTemplateDetailsComponent implements OnInit {
   consoleHttpPath = model('');
   environment = model('');
   extraHosts = model('');
+  // tri-state: server field is Optional[bool]; unset = auto tier (privileged only for systemd-based NOS images)
+  privilegedMode = model<'auto' | 'on' | 'off'>('auto');
   extraVolumes = model('');
   extraConfigs = signal<ExtraConfig[]>([]);
   usage = model('');
@@ -168,6 +170,9 @@ export class DockerTemplateDetailsComponent implements OnInit {
             this.cpus.set(dockerTemplate.cpus || 0);
             this.environment.set(dockerTemplate.environment || '');
             this.extraHosts.set(dockerTemplate.extra_hosts || '');
+            this.privilegedMode.set(
+              dockerTemplate.privileged === true ? 'on' : dockerTemplate.privileged === false ? 'off' : 'auto'
+            );
             this.extraVolumes.set((dockerTemplate.extra_volumes || []).join('\n'));
             this.extraConfigs.set(
               (dockerTemplate.extra_configs || []).map((c) => ({ target: c.target || '', content: c.content ?? '' }))
@@ -319,6 +324,7 @@ export class DockerTemplateDetailsComponent implements OnInit {
     this.dockerTemplate.cpus = this.cpus();
     this.dockerTemplate.environment = this.environment();
     this.dockerTemplate.extra_hosts = this.extraHosts();
+    this.dockerTemplate.privileged = this.privilegedMode() === 'auto' ? null : this.privilegedMode() === 'on';
     this.dockerTemplate.extra_volumes = this.extraVolumes()
       ? this.extraVolumes()
           .split('\n')

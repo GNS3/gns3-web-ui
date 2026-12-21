@@ -357,6 +357,19 @@
             placeholder="Hostname to IP mappings, one per line (e.g., gns3.com:192.168.100.10)"
           ></textarea>
         </mat-form-field>
+        <h6 class="docker-details__section-subtitle">Privileged mode</h6>
+        <mat-form-field appearance="outline" subscriptSizing="dynamic" class="form-field">
+          <mat-select [value]="privilegedMode()" (valueChange)="privilegedMode.set($event)">
+            <mat-option value="auto">Auto (default)</mat-option>
+            <mat-option value="on">Enabled (full privileges)</mat-option>
+            <mat-option value="off">Disabled (NET_ADMIN only)</mat-option>
+          </mat-select>
+          <mat-hint
+            >Auto: privileged only for images that skip the GNS3 init.sh (systemd-based NOS images); other images get
+            NET_ADMIN + SYS_ADMIN. Disabled is the strict tier (no SYS_ADMIN, so images that need it to boot cannot
+            run)</mat-hint
+          >
+        </mat-form-field>
       </div>
       }
     </section>
