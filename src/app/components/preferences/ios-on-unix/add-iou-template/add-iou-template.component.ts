@@ -84,6 +84,7 @@ export class AddIouTemplateComponent implements OnInit, OnDestroy {
   netmikoDeviceType = model('');
   usage = model('');
   symbol = model(':/symbols/multilayer_switch.svg');
+  readonly symbolTouched = signal(false);
 
   // Step completion computed signals
   nameStepCompleted = computed(() => !!this.templateName());
@@ -157,8 +158,38 @@ export class AddIouTemplateComponent implements OnInit, OnDestroy {
     this.newImageSelected.set(value === 'newImage');
   }
 
+  onTypeChange(type: string) {
+    this.selectedType.set(type);
+    this.applyDefaultSymbol();
+  }
+
+  onSymbolChange(symbol: string) {
+    this.symbol.set(symbol);
+    this.symbolTouched.set(true);
+  }
+
+  // Apply the default symbol for the selected image type, unless the user
+  // already picked one manually (issue #2142: L3 images default to a router).
+  applyDefaultSymbol() {
+    if (this.symbolTouched()) return;
+    if (this.selectedType() === 'L3 image') {
+      this.symbol.set(':/symbols/router.svg');
+    } else if (this.selectedType() === 'L2 image') {
+      this.symbol.set(':/symbols/multilayer_switch.svg');
+    }
+  }
+
   canAdvance(): boolean {
-    return this.selectedStepIndex() === 0 ? this.isLocalComputerChosen() : this.nameStepCompleted();
+    switch (this.selectedStepIndex()) {
+      case 0:
+        return this.isLocalComputerChosen();
+      case 1:
+        return this.imageStepCompleted();
+      case 2:
+        return this.nameStepCompleted();
+      default:
+        return true;
+    }
   }
 
   canCreateTemplate(): boolean {
@@ -212,9 +243,11 @@ export class AddIouTemplateComponent implements OnInit, OnDestroy {
       if (this.selectedType() === 'L2 image') {
         template.ethernet_adapters = 4;
         template.serial_adapters = 0;
+        template.category = 'switch';
       } else if (this.selectedType() === 'L3 image') {
         template.ethernet_adapters = 2;
         template.serial_adapters = 2;
+        template.category = 'router';
       }
       template.netmiko_device_type = this.netmikoDeviceType().trim() || null;
 
