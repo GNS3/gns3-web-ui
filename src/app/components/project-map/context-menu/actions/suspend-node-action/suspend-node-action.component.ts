@@ -7,6 +7,7 @@ import { Controller } from '@models/controller';
 import { NodeService } from '@services/node.service';
 import { ToasterService } from '@services/toaster.service';
 import { createActionCompletion } from '@utils/action-completion.util';
+import { isLifecycleSupportedNodeType } from '@utils/node-lifecycle.util';
 
 @Component({
   selector: 'app-suspend-node-action',
@@ -27,7 +28,8 @@ export class SuspendNodeActionComponent implements OnChanges {
     if (changes.nodes) {
       this.isNodeWithStartedStatus = false;
       this.nodes().forEach((node) => {
-        if (node.status === 'started') {
+        // Always-running devices (clouds, switches, hubs...) support no suspend: hide the entry.
+        if (node.status === 'started' && isLifecycleSupportedNodeType(node.node_type)) {
           this.isNodeWithStartedStatus = true;
         }
       });

@@ -136,6 +136,33 @@ describe('StopNodeActionComponent', () => {
     });
   });
 
+  describe('always-running nodes (issue 2141)', () => {
+    const alwaysRunningTypes = ['cloud', 'nat', 'ethernet_switch', 'ethernet_hub', 'atm_switch', 'frame_relay_switch'];
+
+    it.each(alwaysRunningTypes)('should hide the stop button for a started "%s" node', (nodeType) => {
+      const nodes = [createMockNode({ status: 'started', node_type: nodeType })];
+      fixture.componentRef.setInput('nodes', nodes);
+      component.ngOnChanges({ nodes: { currentValue: nodes } } as any);
+      fixture.detectChanges();
+
+      expect(component.isNodeWithStartedStatus).toBe(false);
+      expect(fixture.nativeElement.querySelector('button')).toBeNull();
+    });
+
+    it('should show the stop button when a started stoppable node is selected alongside a started always-running node', () => {
+      const nodes = [
+        createMockNode({ node_id: 'node-1', status: 'started', node_type: 'ethernet_switch' }),
+        createMockNode({ node_id: 'node-2', status: 'started', node_type: 'vpcs' }),
+      ];
+      fixture.componentRef.setInput('nodes', nodes);
+      component.ngOnChanges({ nodes: { currentValue: nodes } } as any);
+      fixture.detectChanges();
+
+      expect(component.isNodeWithStartedStatus).toBe(true);
+      expect(fixture.nativeElement.querySelector('button')).not.toBeNull();
+    });
+  });
+
   describe('stop button visibility', () => {
     it('should show stop button when isNodeWithStartedStatus is true', () => {
       const nodes = [createMockNode({ status: 'started' })];
