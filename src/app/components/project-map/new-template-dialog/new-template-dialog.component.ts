@@ -1363,6 +1363,7 @@ export class NewTemplateDialogComponent implements OnInit, OnDestroy {
     dockerTemplate.console_type = docker.console_type;
     dockerTemplate.start_command = docker.start_command;
     dockerTemplate.environment = docker.environment;
+    dockerTemplate.privileged = docker.privileged;
     dockerTemplate.extra_hosts = docker.extra_hosts;
     dockerTemplate.extra_volumes = docker.extra_volumes || [];
     dockerTemplate.extra_configs = (docker.extra_configs || [])
