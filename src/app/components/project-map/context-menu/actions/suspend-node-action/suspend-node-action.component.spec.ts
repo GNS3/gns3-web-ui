@@ -136,6 +136,33 @@ describe('SuspendNodeActionComponent', () => {
     });
   });
 
+  describe('always-running nodes (issue 2141)', () => {
+    const alwaysRunningTypes = ['cloud', 'nat', 'ethernet_switch', 'ethernet_hub', 'atm_switch', 'frame_relay_switch'];
+
+    it.each(alwaysRunningTypes)('should hide the suspend button for a started "%s" node', (nodeType) => {
+      const nodes = [createMockNode({ status: 'started', node_type: nodeType })];
+      fixture.componentRef.setInput('nodes', nodes);
+      fixture.componentRef.setInput('controller', mockController);
+      fixture.detectChanges();
+
+      expect(component.isNodeWithStartedStatus).toBe(false);
+      expect(fixture.nativeElement.querySelector('button')).toBeFalsy();
+    });
+
+    it('should show the suspend button when a started stoppable node is selected alongside a started always-running node', () => {
+      const nodes = [
+        createMockNode({ node_id: 'node-1', status: 'started', node_type: 'ethernet_switch' }),
+        createMockNode({ node_id: 'node-2', status: 'started', node_type: 'vpcs' }),
+      ];
+      fixture.componentRef.setInput('nodes', nodes);
+      fixture.componentRef.setInput('controller', mockController);
+      fixture.detectChanges();
+
+      expect(component.isNodeWithStartedStatus).toBe(true);
+      expect(fixture.nativeElement.querySelector('button')).toBeTruthy();
+    });
+  });
+
   describe('suspendNodes', () => {
     it('should call nodeService.suspend for each node', () => {
       const nodes = [createMockNode({ node_id: 'node-1' }), createMockNode({ node_id: 'node-2' })];
