@@ -372,11 +372,58 @@ describe('StyleEditorDialogComponent', () => {
     });
   });
 
+  describe('keep aspect ratio', () => {
+    beforeEach(() => {
+      component.element = { width: 200, height: 100 } as any;
+    });
+
+    it('changes the other side with the edited one', () => {
+      component.onKeepAspectRatioChange(true);
+      component.onWidthChange(300);
+      expect(component.element.height).toBe(150);
+      component.onHeightChange(50);
+      expect(component.element.width).toBe(100);
+    });
+
+    it('leaves the other side alone when unticked or while a field is empty', () => {
+      component.onWidthChange(300);
+      expect(component.element.height).toBe(100);
+      component.onKeepAspectRatioChange(true);
+      component.onWidthChange(0);
+      expect(component.element.height).toBe(100);
+    });
+  });
+
+  describe('remembering keep aspect ratio', () => {
+    const open = () => {
+      component.drawing = {
+        drawing_id: 'ratio-drawing',
+        rotation: 0,
+        element: Object.assign(new RectElement(), { width: 200, height: 100, stroke_width: 1 }),
+      } as any;
+      component.ngOnInit();
+    };
+
+    beforeEach(() => localStorage.clear());
+
+    it('is ticked the first time', () => {
+      open();
+      expect(component.keepAspectRatio).toBe(true);
+    });
+
+    it('stays unticked after it was applied that way', () => {
+      localStorage.setItem('gns3-drawing-keep-aspect-ratio:ratio-drawing', 'false');
+      open();
+      expect(component.keepAspectRatio).toBe(false);
+    });
+  });
+
   it('keeps an ellipse centered in its new size', () => {
     const element = Object.assign(new EllipseElement(), { width: 200, height: 100, cx: 100, cy: 50, rx: 100, ry: 50 });
     component.drawing = { drawing_id: 'ellipse', rotation: 0, element } as any;
     component.ngOnInit();
     component.formGroup.controls['borderWidth'].setValue(1);
+    component.onKeepAspectRatioChange(false);
     component.onWidthChange(60);
     component.onHeightChange(40);
     component.onYesClick();

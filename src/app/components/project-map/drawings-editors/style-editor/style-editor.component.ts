@@ -13,6 +13,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatOptionModule } from '@angular/material/core';
 import { MatButtonModule } from '@angular/material/button';
+import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { DrawingToMapDrawingConverter } from '../../../../cartography/converters/map/drawing-to-map-drawing-converter';
 import { MapDrawingToSvgConverter } from '../../../../cartography/converters/map/map-drawing-to-svg-converter';
@@ -29,6 +30,9 @@ import { ToasterService } from '@services/toaster.service';
 import { NonNegativeValidator } from '../../../../validators/non-negative-validator';
 import { RotationValidator } from '../../../../validators/rotation-validator';
 
+// The saved drawing has no place for it, so the choice is remembered in the browser
+const KEEP_ASPECT_RATIO_KEY = 'gns3-drawing-keep-aspect-ratio:';
+
 @Component({
   selector: 'app-style-editor',
   templateUrl: './style-editor.component.html',
@@ -42,6 +46,7 @@ import { RotationValidator } from '../../../../validators/rotation-validator';
     MatSelectModule,
     MatOptionModule,
     MatButtonModule,
+    MatCheckboxModule,
     MatProgressSpinnerModule,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -59,6 +64,9 @@ export class StyleEditorDialogComponent implements OnInit {
   private cd = inject(ChangeDetectorRef);
 
   readonly isApplying = signal(false);
+
+  keepAspectRatio = false;
+  private aspectRatio: number;
 
   controller: Controller;
   project: Project;
@@ -153,6 +161,9 @@ export class StyleEditorDialogComponent implements OnInit {
       this.element.ry = this.drawing.element.ry;
     }
 
+    // Ticked unless unticked earlier for this drawing, like the GUI's default
+    this.onKeepAspectRatioChange(localStorage.getItem(KEEP_ASPECT_RATIO_KEY + this.drawing.drawing_id) !== 'false');
+
     if (this.element.stroke_width === undefined) this.element.stroke_width = 0;
     this.formGroup.controls['borderWidth'].setValue(this.element.stroke_width);
     this.formGroup.controls['rotation'].setValue(this.drawing.rotation);
@@ -175,11 +186,25 @@ export class StyleEditorDialogComponent implements OnInit {
 
   onWidthChange(value: number) {
     this.element.width = value;
+    // An emptied field reads as 0, which must not collapse the other side
+    if (this.keepAspectRatio && value > 0) {
+      this.element.height = Math.max(1, Math.round(value / this.aspectRatio));
+    }
     this.cd.markForCheck();
   }
 
   onHeightChange(value: number) {
     this.element.height = value;
+    if (this.keepAspectRatio && value > 0) {
+      this.element.width = Math.max(1, Math.round(value * this.aspectRatio));
+    }
+    this.cd.markForCheck();
+  }
+
+  /** The ratio to keep is the one the shape has when the box is ticked. */
+  onKeepAspectRatioChange(checked: boolean) {
+    this.aspectRatio = this.element.width / this.element.height;
+    this.keepAspectRatio = checked && this.aspectRatio > 0 && Number.isFinite(this.aspectRatio);
     this.cd.markForCheck();
   }
 
@@ -285,6 +310,9 @@ export class StyleEditorDialogComponent implements OnInit {
       this.drawingService.update(this.controller, this.drawing).subscribe({
         next: (controllerDrawing: Drawing) => {
           this.drawingsDataSource.update(controllerDrawing);
+          if (this.element.width !== undefined) {
+            localStorage.setItem(KEEP_ASPECT_RATIO_KEY + this.drawing.drawing_id, String(this.keepAspectRatio));
+          }
           this.toasterService.success('Drawing style updated.');
           this.dialogRef.close();
         },

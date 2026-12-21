@@ -87,6 +87,10 @@
       <mat-label>Rotation</mat-label>
       <input matInput formControlName="rotation" type="number" />
     </mat-form-field>
+    } @if (element.width !== undefined && element.height !== undefined) {
+    <mat-checkbox class="full-width" [checked]="keepAspectRatio" (change)="onKeepAspectRatioChange($event.checked)">
+      Keep aspect ratio
+    </mat-checkbox>
     }
   </form>
 </div>
