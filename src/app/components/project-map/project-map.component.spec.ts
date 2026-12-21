@@ -12,20 +12,13 @@
  *    - Risk: May hide real template errors (typos, missing components)
  *    - Mitigation: Manual code review and integration tests needed
  *
- * 2. DrawingAddedComponent.ngOnDestroy Spy:
- *    - Purpose: Prevents cleanup errors when pointToAddSelected.unsubscribe() is called
- *    - Root Cause: ngOnInit doesn't complete, leaving subscriptions undefined
- *    - Risk: DrawingAddedComponent cleanup logic is not tested
- *    - Mitigation: DrawingAddedComponent should have its own unit tests
- *
- * 3. CartographyModule Dependencies:
+ * 2. CartographyModule Dependencies:
  *    - Purpose: Provides 67+ cartography services required by child components
  *    - Issue: Many mocks are simplified/stub implementations
  *    - Risk: Edge cases in cartography logic may not be covered
  *    - Mitigation: Integration/E2E tests should verify full cartography behavior
  *
  * RECOMMENDATIONS:
- * - Create separate unit tests for DrawingAddedComponent
  * - Add integration tests for cartography module
  * - Periodically review NO_ERRORS_SCHEMA usage
  * - Consider refactoring to reduce deep dependency chains
@@ -40,7 +33,6 @@ import { CommonModule } from '@angular/common';
 import { of, Subject } from 'rxjs';
 import { ProjectMapComponent } from './project-map.component';
 import { CartographyModule } from '../../cartography/cartography.module';
-import { DrawingAddedComponent } from '../drawings-listeners/drawing-added/drawing-added.component';
 import { InRectangleHelper } from '../../cartography/helpers/in-rectangle-helper';
 import { ControllerService } from '@services/controller.service';
 import { ProjectService } from '@services/project.service';
@@ -637,7 +629,6 @@ describe('ProjectMapComponent', () => {
       drawingClick: { emit: vi.fn() },
       drawingDblClick: { emit: vi.fn() },
       drawingChanged: { emit: vi.fn() },
-      pointToAddSelected: { subscribe: vi.fn().mockReturnValue({ unsubscribe: vi.fn() }) },
     };
 
     mockLinksEventSource = {
@@ -830,15 +821,6 @@ describe('ProjectMapComponent', () => {
       // Override D3MapComponent template to simplify it (avoids complex D3.js initialization)
       .overrideComponent(D3MapComponent, { set: { template: '<svg></svg>' } })
       .compileComponents();
-
-    // ⚠️ WORKAROUND: Spy on DrawingAddedComponent.ngOnDestroy to prevent cleanup errors
-    // Root cause: DrawingAddedComponent.ngOnInit doesn't complete when project data is not ready,
-    // leaving pointToAddSelected subscription undefined. When ngOnDestroy tries to unsubscribe,
-    // it throws "Cannot read properties of undefined (reading 'unsubscribe')".
-    //
-    // Impact: DrawingAddedComponent cleanup logic is NOT tested by these tests
-    // Mitigation: DrawingAddedComponent should have its own dedicated unit tests
-    vi.spyOn(DrawingAddedComponent.prototype, 'ngOnDestroy').mockImplementation(() => {});
 
     fixture = TestBed.createComponent(ProjectMapComponent);
     component = fixture.componentInstance;

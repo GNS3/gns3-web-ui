@@ -119,7 +119,6 @@ describe('ProjectMapMenuComponent', () => {
     };
 
     mockDrawingsEventSource = {
-      pointToAddSelected: new EventEmitter<any>(),
       selected: new EventEmitter<any>(),
       saved: new EventEmitter<any>(),
       textAdded: new EventEmitter<any>(),
@@ -448,16 +447,6 @@ describe('ProjectMapMenuComponent', () => {
     });
   });
 
-  describe('onDrawingSaved', () => {
-    it('should call resetDrawToolChoice', () => {
-      const resetDrawToolChoiceSpy = vi.spyOn(component, 'resetDrawToolChoice');
-
-      component.onDrawingSaved();
-
-      expect(resetDrawToolChoiceSpy).toHaveBeenCalled();
-    });
-  });
-
   describe('drawing tool release', () => {
     const scheduler = () => vi.advanceTimersByTimeAsync(50); // runs zoneless change detection (timers are faked)
     const choose = async (tool: string) => {
@@ -470,6 +459,14 @@ describe('ProjectMapMenuComponent', () => {
       const emit = vi.spyOn(mockDrawingsEventSource.selected, 'emit');
       await choose('curve');
       mockDrawingsEventSource.drawingCompleted.next('curve');
+      await scheduler();
+      expect(emit).toHaveBeenLastCalledWith('');
+    });
+
+    it.each(['rectangle', 'ellipse', 'line'])('should deactivate the %s tool after it is drawn', async (tool) => {
+      const emit = vi.spyOn(mockDrawingsEventSource.selected, 'emit');
+      await choose(tool);
+      mockDrawingsEventSource.drawingCompleted.next(tool);
       await scheduler();
       expect(emit).toHaveBeenLastCalledWith('');
     });

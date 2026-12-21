@@ -40,8 +40,8 @@ import { SelectionTool } from '../../tools/selection-tool';
 import { GraphLayout } from '../../widgets/graph-layout';
 import { InterfaceLabelWidget } from '../../widgets/interface-label';
 import { TextEditorComponent } from '../text-editor/text-editor.component';
-import { DrawingAddingComponent } from '../drawing-adding/drawing-adding.component';
 import { CurveDrawingComponent } from '../curve-drawing/curve-drawing.component';
+import { ShapeDrawingComponent } from '../shape-drawing/shape-drawing.component';
 import { DrawingResizingComponent } from '../drawing-resizing/drawing-resizing.component';
 import { SelectionControlComponent } from '../selection-control/selection-control.component';
 import { SelectionSelectComponent } from '../selection-select/selection-select.component';
@@ -57,8 +57,8 @@ import { ZoomingCanvasDirective } from '../../directives/zooming-canvas.directiv
   styleUrl: './d3-map.component.scss',
   imports: [
     TextEditorComponent,
-    DrawingAddingComponent,
     CurveDrawingComponent,
+    ShapeDrawingComponent,
     DrawingResizingComponent,
     SelectionControlComponent,
     SelectionSelectComponent,

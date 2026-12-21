@@ -122,7 +122,7 @@ export class ProjectMapMenuComponent implements OnInit, OnDestroy {
     // Subscribe to drawing completed event to reset tool state
     this.projectSubscriptions.push(
       this.drawingsEventSource.drawingCompleted.subscribe((toolType) => {
-        if (toolType === 'curve') {
+        if (toolType === 'curve' || toolType === 'rectangle' || toolType === 'ellipse' || toolType === 'line') {
           this.resetDrawToolChoice();
           // Emitted from a document mouseup listener, so mark the view for the zoneless scheduler
           this.cdr.markForCheck();
@@ -472,10 +472,6 @@ export class ProjectMapMenuComponent implements OnInit, OnDestroy {
     this.toolsService.textAddingToolActivation(this.drawTools.isTextChosen);
 
     this.selectedDrawing = this.selectedDrawing === selectedObject ? '' : selectedObject;
-  }
-
-  public onDrawingSaved() {
-    this.resetDrawToolChoice();
   }
 
   public resetDrawToolChoice() {

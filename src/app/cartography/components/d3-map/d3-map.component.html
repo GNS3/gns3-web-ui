@@ -18,8 +18,9 @@
 </svg>
 
 <!-- $any(): Angular types #svg template refs as HTMLElement; the child inputs correctly expect SVGSVGElement -->
-<app-drawing-adding [svg]="$any(svg)"></app-drawing-adding>
 <app-curve-drawing [svg]="$any(svg)" [controller]="controller()" [project]="project()"></app-curve-drawing>
+<!-- after the curve tool: both manage the selection tool, and this one yields to it -->
+<app-shape-drawing [svg]="$any(svg)" [controller]="controller()" [project]="project()"></app-shape-drawing>
 <app-drawing-resizing></app-drawing-resizing>
 <app-selection-control></app-selection-control>
 <app-selection-select></app-selection-select>
