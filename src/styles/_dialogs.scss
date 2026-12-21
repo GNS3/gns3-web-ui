@@ -1703,23 +1703,10 @@ html[data-density='compact'] .node-configurator-dialog-panel {
 // Context Menu Action Dialogs
 // ============================================= */
 
-// Edit Text Action - 700px (text editor with multiple columns)
+// Edit Text Action
 .edit-text-action-dialog-panel {
-  /* Grid layout for form controls - 2 rows x 3 columns */
-  .text-editor-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--gns3-density-space-4) var(--gns3-density-space-5);
-    margin-bottom: var(--gns3-density-space-4);
-
-    @media (max-width: 640px) {
-      grid-template-columns: 1fr;
-    }
-  }
-
   /* Full width textarea */
   .text-editor-textarea {
-    grid-column: 1 / -1;
     width: 100%;
   }
 }

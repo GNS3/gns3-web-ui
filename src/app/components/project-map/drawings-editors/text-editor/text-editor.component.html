@@ -1,14 +1,13 @@
 <h1 mat-dialog-title>Text editor</h1>
 
-<div mat-dialog-content>
-  <div class="text-editor-grid">
-    <!-- Row 1: Basic color and font settings -->
-    <mat-form-field appearance="outline">
+<div mat-dialog-content class="gns3-form-grid-container">
+  <form class="gns3-form-grid" [formGroup]="formGroup">
+    <mat-form-field appearance="outline" class="form-field" subscriptSizing="dynamic">
       <mat-label>Fill color</mat-label>
       <input matInput type="color" [value]="element.fill" (input)="changeTextColor($any($event.target).value)" />
     </mat-form-field>
 
-    <mat-form-field appearance="outline">
+    <mat-form-field appearance="outline" class="form-field" subscriptSizing="dynamic">
       <mat-label>Font family</mat-label>
       <mat-select [(value)]="element.font_family" (selectionChange)="changeFontFamily($event)">
         <mat-option value="TypeWriter">TypeWriter</mat-option>
@@ -22,13 +21,12 @@
       </mat-select>
     </mat-form-field>
 
-    <mat-form-field appearance="outline">
+    <mat-form-field appearance="outline" class="form-field" subscriptSizing="dynamic">
       <mat-label>Font size</mat-label>
       <input matInput type="number" [value]="element.font_size" (input)="changeFontSize($any($event.target).value)" min="1" max="200" step="0.5" />
     </mat-form-field>
 
-    <!-- Row 2: Font style and other settings -->
-    <mat-form-field appearance="outline">
+    <mat-form-field appearance="outline" class="form-field" subscriptSizing="dynamic">
       <mat-label>Font weight</mat-label>
       <mat-select [(value)]="element.font_weight" (selectionChange)="changeFontWeight($event)">
         <mat-option value="normal">Normal</mat-option>
@@ -47,7 +45,7 @@
       </mat-select>
     </mat-form-field>
 
-    <mat-form-field appearance="outline">
+    <mat-form-field appearance="outline" class="form-field" subscriptSizing="dynamic">
       <mat-label>Text decoration</mat-label>
       <mat-select [value]="element.text_decoration || 'none'" (selectionChange)="changeTextDecoration($event)">
         <mat-option value="none">None</mat-option>
@@ -57,21 +55,19 @@
       </mat-select>
     </mat-form-field>
 
-    <form [formGroup]="formGroup">
-      <mat-form-field appearance="outline">
-        <mat-label>Rotation</mat-label>
-        <input formControlName="rotation" matInput type="text" />
-      </mat-form-field>
-    </form>
+    <mat-form-field appearance="outline" class="form-field" subscriptSizing="dynamic">
+      <mat-label>Rotation</mat-label>
+      <input formControlName="rotation" matInput type="text" />
+    </mat-form-field>
 
     <!-- Full width textarea -->
-    <div class="text-editor-textarea">
+    <div class="text-editor-textarea gns3-form-grid__full">
       <textarea #textArea id="textArea" class="text" [value]="element.text" (input)="onTextChange($any($event.target).value)" [readonly]="!isTextEditable"></textarea>
     </div>
-  </div>
+  </form>
 </div>
 
-<div mat-dialog-actions>
+<div mat-dialog-actions align="end">
   <button mat-button (click)="onNoClick()" color="accent">Cancel</button>
   <button mat-button (click)="onYesClick()" tabindex="2" mat-raised-button color="primary" [disabled]="isApplying()">
     @if (isApplying()) {
