@@ -301,6 +301,8 @@ describe('AddQemuVmTemplateComponent', () => {
     component.selectedPlatform.set('x86_64');
     component.consoleType.set('vnc');
     component.selectedImage.set(mockQemuImages[0]);
+    expect(component.uefi()).toBe(false);
+    component.uefi.set(true);
 
     mockQemuService.addTemplate.mockReturnValue(of(mockQemuTemplate));
 
@@ -308,6 +310,7 @@ describe('AddQemuVmTemplateComponent', () => {
 
     expect(mockQemuService.addTemplate).toHaveBeenCalledWith(mockController, expect.any(Object));
     const calledTemplate = mockQemuService.addTemplate.mock.calls[0][1];
+    expect(calledTemplate.uefi).toBe(true);
     expect(calledTemplate.name).toBe('TestTemplate');
     expect(calledTemplate.usage).toBe('Lab workstation');
     expect(calledTemplate.symbol).toBe('computer');
@@ -463,7 +466,7 @@ describe('AddQemuVmTemplateComponent', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     const summaryLabels = Array.from(compiled.querySelectorAll('.qemu-add__summary dt')).map((item) => item.textContent);
 
-    expect(summaryLabels).toEqual(['Name', 'Usage', 'Platform', 'Memory', 'Console', 'Disk image', 'Netmiko device type']);
+    expect(summaryLabels).toEqual(['Name', 'Usage', 'Platform', 'Memory', 'Boot mode', 'Console', 'Disk image', 'Netmiko device type']);
     expect(summaryLabels).not.toContain('Auxiliary console');
   });
 

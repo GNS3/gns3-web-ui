@@ -15,6 +15,7 @@ import { goBackOrNavigate } from '@utils/back-navigation.util';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
+import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -48,6 +49,7 @@ import { UsageMarkdownEditorComponent } from '../../common/usage-markdown-editor
     NetmikoDeviceTypeSelectComponent,
     MatIconModule,
     MatButtonModule,
+    MatCheckboxModule,
     MatRadioModule,
     MatFormFieldModule,
     MatInputModule,
@@ -93,6 +95,7 @@ export class AddQemuVmTemplateComponent implements OnInit, OnDestroy {
   ramMemory = model(256);
   fileName = model('');
   selectedPlatform = model('');
+  uefi = model(false);
   consoleType = model('');
   netmikoDeviceType = model('');
 
@@ -278,6 +281,7 @@ export class AddQemuVmTemplateComponent implements OnInit, OnDestroy {
       const template = this.qemuTemplate();
       template.ram = this.ramMemory();
       template.platform = this.selectedPlatform();
+      template.uefi = this.uefi();
       if (this.newImageSelected()) {
         template.hda_disk_image = this.fileName();
       } else {
