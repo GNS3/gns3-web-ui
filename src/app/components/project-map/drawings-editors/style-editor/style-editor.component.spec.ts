@@ -371,4 +371,15 @@ describe('StyleEditorDialogComponent', () => {
       expect(elementData.ry).toBeUndefined();
     });
   });
+
+  it('keeps an ellipse centered in its new size', () => {
+    const element = Object.assign(new EllipseElement(), { width: 200, height: 100, cx: 100, cy: 50, rx: 100, ry: 50 });
+    component.drawing = { drawing_id: 'ellipse', rotation: 0, element } as any;
+    component.ngOnInit();
+    component.formGroup.controls['borderWidth'].setValue(1);
+    component.onWidthChange(60);
+    component.onHeightChange(40);
+    component.onYesClick();
+    expect([element.cx, element.cy, element.rx, element.ry]).toEqual([30, 20, 30, 20]);
+  });
 });
