@@ -340,7 +340,7 @@
             [value]="extraVolumes()"
             (input)="extraVolumes.set($any($event.target).value)"
             type="text"
-            placeholder="Container directories to persist, one per line (e.g., /data/config)"
+            placeholder="Container paths to persist (e.g., /data) or host binds /host:/container:rw|:ro, one per line"
           ></textarea>
         </mat-form-field>
         <h6 class="docker-details__section-subtitle">Extra hosts</h6>

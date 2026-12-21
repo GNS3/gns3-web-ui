@@ -252,4 +252,81 @@ export class DockerValidationService {
   validateNetmikoDeviceType(value: string): ValidationResult {
     return this.base.validateNetmikoDeviceType(value);
   }
+
+  /**
+   * Validates extra volumes entries (one per line)
+   *
+   * Mirrors the server-side parse of extra_volumes entries (docker_vm.py
+   * `_parse_host_bind`): a plain container path carries no colon, and a host
+   * path bind must be "/host/path:/container/path" with an explicit mount
+   * mode ":rw" or ":ro" (both paths absolute). Refused entries:
+   * - a bare "host:container" pair (missing mount mode)
+   * - an unsupported option suffix (e.g. "/host:/container:z")
+   * - any colonful entry that is not a bind (e.g. "/data:ro")
+   * Optional field - empty input passes validation.
+   */
+  validateExtraVolumes(volumesValue: string, sectionLabel: string = 'Extra volumes'): ValidationResult {
+    if (!volumesValue || volumesValue.trim() === '') {
+      return { isValid: true }; // Optional field
+    }
+
+    const lines = volumesValue.split('\n');
+    for (let i = 0; i < lines.length; i++) {
+      const entry = lines[i].trim();
+      if (!entry) continue;
+      const where = `${sectionLabel}, line ${i + 1}`;
+
+      if (!entry.includes(':')) {
+        continue; // plain container path, made persistent
+      }
+
+      // Host bind candidate: split off the trailing mount mode if present
+      let rest = entry;
+      let hasMode = false;
+      if (rest.endsWith(':rw') || rest.endsWith(':ro')) {
+        rest = rest.slice(0, -3);
+        hasMode = true;
+      }
+      const sepIndex = rest.lastIndexOf(':');
+      const hostPath = sepIndex >= 0 ? rest.substring(0, sepIndex) : '';
+      const containerPath = sepIndex >= 0 ? rest.substring(sepIndex + 1) : '';
+      const pairShaped = sepIndex >= 0 && hostPath.startsWith('/') && containerPath.startsWith('/');
+
+      if (hasMode && pairShaped) {
+        return this.checkHostPath(hostPath, entry, where);
+      }
+      if (sepIndex >= 0 && hostPath.startsWith('/') && hostPath.includes(':')) {
+        return {
+          isValid: false,
+          errorMessage: `${where}: host path bind "${entry}" uses an unsupported mount option: ` +
+            "only ':rw' (read-write) and ':ro' (read-only) are supported",
+        };
+      }
+      if (!hasMode && pairShaped) {
+        return {
+          isValid: false,
+          errorMessage: `${where}: host path bind "${entry}" is missing its mount mode: ` +
+            "append ':rw' (read-write) or ':ro' (read-only)",
+        };
+      }
+      return {
+        isValid: false,
+        errorMessage: `${where}: extra volume "${entry}" is invalid: ':' is not allowed in a container path. ` +
+          "A container path must be a plain absolute path (e.g. '/data'); " +
+          "to mount a host path, use '<host path>:<container path>:rw' or ':ro'",
+      };
+    }
+
+    return { isValid: true };
+  }
+
+  private checkHostPath(hostPath: string, entry: string, where: string): ValidationResult {
+    if (!hostPath.startsWith('/') || hostPath.split('/').includes('..')) {
+      return {
+        isValid: false,
+        errorMessage: `${where}: host path "${hostPath}" in extra volume "${entry}" must be an absolute path and not contain '..'`,
+      };
+    }
+    return { isValid: true };
+  }
 }

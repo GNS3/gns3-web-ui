@@ -134,6 +134,7 @@ describe('ConfiguratorDialogDockerComponent', () => {
       validateConsoleHttpPath: vi.fn().mockReturnValue({ isValid: true }),
       validateEnvironment: vi.fn().mockReturnValue({ isValid: true }),
       validateExtraConfigs: vi.fn().mockReturnValue({ isValid: true }),
+      validateExtraVolumes: vi.fn().mockReturnValue({ isValid: true }),
       validateNetmikoDeviceType: vi.fn().mockReturnValue({ isValid: true }),
     };
 

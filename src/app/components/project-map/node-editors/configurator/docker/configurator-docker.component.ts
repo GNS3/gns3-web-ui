@@ -327,6 +327,13 @@ export class ConfiguratorDialogDockerComponent implements OnInit {
       return;
     }
 
+    // Validate extra volumes (persistent container paths or host binds with an explicit mode)
+    const extraVolumesValidation = this.validationService.validateExtraVolumes(this.extraVolumes(), 'Advanced > Extra volumes');
+    if (!extraVolumesValidation.isValid) {
+      this.toasterService.error(extraVolumesValidation.errorMessage);
+      return;
+    }
+
     // Validate netmiko device type format if provided
     const netmikoValidation = this.validationService.validateNetmikoDeviceType(this.netmikoDeviceType());
     if (!netmikoValidation.isValid) {
