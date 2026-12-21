@@ -1,13 +1,12 @@
 import { Injectable } from '@angular/core';
-import { select } from 'd3-selection';
 import { MapSettingsService } from '@services/mapsettings.service';
 import { SelectionManager } from '../managers/selection-manager';
 import { EllipseElement } from '../models/drawings/ellipse-element';
 import { ImageElement } from '../models/drawings/image-element';
-import { LineElement } from '../models/drawings/line-element';
 import { RectElement } from '../models/drawings/rect-element';
 import { MapDrawing } from '../models/map/map-drawing';
 import { SVGSelection } from '../models/types';
+import { renderHandles } from './drawing-handles';
 import { DrawingShapeWidget } from './drawings/drawing-shape-widget';
 import { EllipseDrawingWidget } from './drawings/ellipse-drawing';
 import { ImageDrawingWidget } from './drawings/image-drawing';
@@ -152,134 +151,9 @@ export class DrawingWidget implements Widget {
         .attr('fill', BADGE_OUTLINE_COLOR);
     }
 
-    // Rotation handle — only for rectangle and ellipse shapes, and only when selected
-    drawing_body_merge.select('.rotation-handle-stem').remove();
-    drawing_body_merge.select('.rotation-handle-knob').remove();
-    drawing_body_merge.select('.rotation-center-point').remove();
-    drawing_body_merge
-      .filter((d: MapDrawing) => (d.element instanceof RectElement || d.element instanceof EllipseElement) && this.selectionManager.isSelected(d))
-      .each(function (d: MapDrawing) {
-        const group = select(this);
-        const handleX = d.element.width + 30;
-        const handleY = -30;
-
-        // Rotation center point (top-left corner)
-        group.append<SVGCircleElement>('circle')
-          .attr('class', 'rotation-center-point')
-          .attr('pointer-events', 'none')
-          .attr('cx', 0)
-          .attr('cy', 0)
-          .attr('r', 5)
-          .attr('fill', UNLOCKED_ICON_COLOR);
-
-        group.append<SVGLineElement>('line')
-          .attr('class', 'rotation-handle-stem')
-          .attr('pointer-events', 'none')
-          .attr('stroke', LOCKED_ICON_COLOR)
-          .attr('stroke-width', '2')
-          .attr('stroke-dasharray', '4 2')
-          .attr('x1', 0)
-          .attr('y1', 0)
-          .attr('x2', handleX)
-          .attr('y2', handleY);
-
-        group.append<SVGCircleElement>('circle')
-          .attr('class', 'rotation-handle-knob')
-          .attr('pointer-events', 'all')
-          .attr('cx', handleX)
-          .attr('cy', handleY)
-          .attr('r', 8)
-          .attr('fill', LOCKED_ICON_COLOR)
-          .attr('cursor', 'grab');
-      });
-
-    drawing_body_merge
-      .select<SVGAElement>('line.top')
-      .attr('stroke', 'transparent')
-      .attr('stroke-width', '8px')
-      .attr('x1', (drawing) =>
-        drawing.element instanceof EllipseElement ? drawing.element.cx - drawing.element.width / 10 : '0'
-      )
-      .attr('x2', (drawing) =>
-        drawing.element instanceof EllipseElement
-          ? drawing.element.cx + drawing.element.width / 10
-          : drawing.element.width
-      )
-      .attr('y1', '0')
-      .attr('y2', '0')
-      .attr('draggable', 'true')
-      .attr('cursor', 'ns-resize');
-
-    drawing_body_merge
-      .select<SVGAElement>('line.bottom')
-      .attr('stroke', 'transparent')
-      .attr('stroke-width', '8px')
-      .attr('x1', (drawing) =>
-        drawing.element instanceof EllipseElement ? drawing.element.cx - drawing.element.width / 10 : '0'
-      )
-      .attr('x2', (drawing) =>
-        drawing.element instanceof EllipseElement
-          ? drawing.element.cx + drawing.element.width / 10
-          : drawing.element.width
-      )
-      .attr('y1', (drawing) => drawing.element.height)
-      .attr('y2', (drawing) => drawing.element.height)
-      .attr('draggable', 'true')
-      .attr('cursor', 'ns-resize');
-
-    drawing_body_merge
-      .select<SVGAElement>('line.right')
-      .attr('stroke', 'transparent')
-      .attr('stroke-width', '8px')
-      .attr('x1', '0')
-      .attr('x2', '0')
-      .attr('y1', (drawing) =>
-        drawing.element instanceof EllipseElement ? drawing.element.cy - drawing.element.height / 10 : '0'
-      )
-      .attr('y2', (drawing) =>
-        drawing.element instanceof EllipseElement
-          ? drawing.element.cy + drawing.element.height / 10
-          : drawing.element.height
-      )
-      .attr('draggable', 'true')
-      .attr('cursor', 'ew-resize');
-
-    drawing_body_merge
-      .select<SVGAElement>('line.left')
-      .attr('stroke', 'transparent')
-      .attr('stroke-width', '8px')
-      .attr('x1', (drawing) => drawing.element.width)
-      .attr('x2', (drawing) => drawing.element.width)
-      .attr('y1', (drawing) =>
-        drawing.element instanceof EllipseElement ? drawing.element.cy - drawing.element.height / 10 : '0'
-      )
-      .attr('y2', (drawing) =>
-        drawing.element instanceof EllipseElement
-          ? drawing.element.cy + drawing.element.height / 10
-          : drawing.element.height
-      )
-      .attr('draggable', 'true')
-      .attr('cursor', 'ew-resize');
-
-    drawing_body_merge
-      .select<SVGAElement>('circle.left')
-      .attr('draggable', 'true')
-      .attr('fill', 'transparent')
-      .attr('stroke', 'transparent')
-      .attr('cx', (drawing) => (drawing.element as LineElement).x1)
-      .attr('cy', (drawing) => (drawing.element as LineElement).y1)
-      .attr('r', 10)
-      .attr('cursor', 'move');
-
-    drawing_body_merge
-      .select<SVGAElement>('circle.right')
-      .attr('draggable', 'true')
-      .attr('fill', 'transparent')
-      .attr('stroke', 'transparent')
-      .attr('cx', (drawing) => (drawing.element as LineElement).x2)
-      .attr('cy', (drawing) => (drawing.element as LineElement).y2)
-      .attr('r', 10)
-      .attr('cursor', 'move');
+    drawing_body_merge.each(function (d: MapDrawing) {
+      renderHandles(this, d);
+    });
 
     drawing_body_merge.classed('drawing_selected', (n: MapDrawing) => this.selectionManager.isSelected(n));
   }

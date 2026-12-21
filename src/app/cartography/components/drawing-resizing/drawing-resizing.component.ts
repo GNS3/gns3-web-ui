@@ -20,7 +20,16 @@ export class DrawingResizingComponent implements OnInit, OnDestroy {
   private drawingsWidget = inject(DrawingsWidget);
   private drawingsEventSource = inject(DrawingsEventSource);
 
+  // Ctrl or Cmd turns a corner handle into a rotation handle, the cursor follows the key
+  private onModifierKey = (event: KeyboardEvent) =>
+    document.body.classList.toggle('gns3-rotate-modifier', event.ctrlKey || event.metaKey);
+  // the key can be released while the window is not focused
+  private onBlur = () => document.body.classList.remove('gns3-rotate-modifier');
+
   ngOnInit() {
+    document.addEventListener('keydown', this.onModifierKey);
+    document.addEventListener('keyup', this.onModifierKey);
+    window.addEventListener('blur', this.onBlur);
     this.resizingFinished = this.drawingsWidget.resizingFinished.subscribe((evt: ResizingEnd<MapDrawing>) => {
       this.drawingsEventSource.resized.emit(
         new ResizedDataEvent<MapDrawing>(evt.datum, evt.x, evt.y, evt.width, evt.height, evt.rotation)
@@ -29,6 +38,10 @@ export class DrawingResizingComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy() {
+    document.removeEventListener('keydown', this.onModifierKey);
+    document.removeEventListener('keyup', this.onModifierKey);
+    window.removeEventListener('blur', this.onBlur);
+    this.onBlur();
     this.resizingFinished.unsubscribe();
   }
 }

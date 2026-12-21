@@ -884,6 +884,21 @@ describe('ProjectMapMenuComponent', () => {
       vi.restoreAllMocks();
     });
 
+    it('should leave the selection handles out of the screenshot', async () => {
+      const map = document.body.appendChild(document.createElementNS('http://www.w3.org/2000/svg', 'svg'));
+      map.id = 'map';
+      map.innerHTML = '<g class="drawing_handles"><rect class="selection_outline"/></g>';
+      vi.spyOn(component as any, 'processEmbeddedImages').mockResolvedValue(undefined);
+      const serialize = vi.spyOn(XMLSerializer.prototype, 'serializeToString');
+
+      await (component as any).saveImage({ filetype: 'svg', name: 'test-screenshot' });
+
+      expect((serialize.mock.lastCall[0] as Element).querySelector('.drawing_handles')).toBeNull();
+      expect(map.querySelector('.drawing_handles')).not.toBeNull();
+      serialize.mockRestore();
+      map.remove();
+    });
+
     it('should call URL.revokeObjectURL even when SVG export succeeds', async () => {
       const screenshotProperties = {
         filetype: 'svg' as const,

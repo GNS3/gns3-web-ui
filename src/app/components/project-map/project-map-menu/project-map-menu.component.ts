@@ -171,6 +171,8 @@ export class ProjectMapMenuComponent implements OnInit, OnDestroy {
   private async saveImage(screenshotProperties: Screenshot) {
     const originalSvg = document.getElementById('map');
     const svgClone = originalSvg.cloneNode(true) as SVGElement;
+    // Selection handles are editing aids, and have no style outside the application
+    svgClone.querySelectorAll('.drawing_handles').forEach((handles) => handles.remove());
 
     // Apply computed background from .project-map to the SVG clone
     // This ensures the background is captured when exporting to PNG
