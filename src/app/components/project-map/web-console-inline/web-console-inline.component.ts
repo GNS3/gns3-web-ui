@@ -176,8 +176,7 @@ export class WebConsoleInlineComponent implements OnInit, OnDestroy {
 
     if (node.console_type === 'vnc') {
       // VNC console: use standalone HTML page
-      const wsUrl = this.buildVncWebSocketUrl(controller, node);
-      const pageUrl = this.buildVncConsolePageUrl(wsUrl, node);
+      const pageUrl = this.buildVncConsolePageUrl(controller, node);
       return this.sanitizer.bypassSecurityTrustResourceUrl(pageUrl);
     } else if (node.console_type && node.console_type.startsWith('http')) {
       // HTTP/HTTPS console: direct URL
@@ -195,19 +194,11 @@ export class WebConsoleInlineComponent implements OnInit, OnDestroy {
   }
 
   /**
-   * Build WebSocket URL for VNC console
-   */
-  private buildVncWebSocketUrl(controller: Controller, node: Node): string {
-    const protocol = controller.protocol === 'https:' ? 'wss' : 'ws';
-    return `${protocol}://${controller.host}:${controller.port}/v3/projects/${node.project_id}/nodes/${node.node_id}/console/vnc?token=${controller.authToken}`;
-  }
-
-  /**
    * Build URL for standalone VNC console HTML page
    */
-  private buildVncConsolePageUrl(wsUrl: string, node: Node): string {
+  private buildVncConsolePageUrl(controller: Controller, node: Node): string {
     const params = new URLSearchParams({
-      ws_url: wsUrl,
+      controller_id: String(controller.id),
       node_name: node.name,
       node_id: node.node_id,
       project_id: node.project_id,

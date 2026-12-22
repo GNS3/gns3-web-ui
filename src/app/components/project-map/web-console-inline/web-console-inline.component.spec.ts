@@ -208,7 +208,9 @@ describe('WebConsoleInlineComponent', () => {
       // Manually call ngOnInit since we skipped detectChanges
       component.ngOnInit();
 
-      expect(mockSanitizer.bypassSecurityTrustResourceUrl).toHaveBeenCalled();
+      expect(mockSanitizer.bypassSecurityTrustResourceUrl).toHaveBeenCalledWith(
+        expect.not.stringContaining('token')
+      );
       expect(component.consoleUrl).toBeTruthy();
     });
 
