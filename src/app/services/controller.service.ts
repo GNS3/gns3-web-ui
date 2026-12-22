@@ -73,6 +73,8 @@ export class ControllerService {
     const maxId = existingIds.length > 0 ? Math.max(...existingIds) : 0;
     controller.id = maxId + 1;
 
+    // Older versions could leave a refresh token behind for a reused ID.
+    localStorage.removeItem(`refresh_token_${controller.id}`);
     localStorage.setItem(`controller-${controller.id}`, controllerStorageJson(controller));
 
     this.controllerIds.push(`controller-${controller.id}`);
@@ -125,6 +127,7 @@ export class ControllerService {
   }
 
   public delete(controller: Controller) {
+    localStorage.removeItem(`refresh_token_${controller.id}`);
     localStorage.removeItem(`controller-${controller.id}`);
     this.controllerIds = this.controllerIds.filter((n) => n !== `controller-${controller.id}`);
     this.updatecontrollerIds();
