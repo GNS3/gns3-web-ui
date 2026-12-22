@@ -173,12 +173,6 @@
 >
   <mat-icon>description</mat-icon>
 </button>
-<app-drawing-added
-  [controller]="controller()"
-  [project]="project()"
-  [selectedDrawing]="selectedDrawing"
-  (drawingSaved)="onDrawingSaved()"
->
-</app-drawing-added>
+<app-drawing-added [selectedDrawing]="selectedDrawing"></app-drawing-added>
 
 <div id="crowbar-workspace"></div>

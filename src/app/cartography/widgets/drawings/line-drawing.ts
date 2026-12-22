@@ -49,10 +49,6 @@ export class LineDrawingWidget implements DrawingShapeWidget {
       return d.element && d.element instanceof LineElement && d.element.drawing_type !== 'freeform' ? [d] : [];
     });
 
-    straightLines.enter().append<SVGCircleElement>('circle').attr('class', 'right');
-
-    straightLines.enter().append<SVGCircleElement>('circle').attr('class', 'left');
-
     const straightLinesEnter = straightLines.enter().append<SVGLineElement>('line').attr('class', 'line_element noselect');
 
     // Add text label for straight lines
@@ -138,10 +134,6 @@ export class LineDrawingWidget implements DrawingShapeWidget {
       .data((d: MapDrawing) => {
         return d.element && d.element instanceof LineElement && d.element.drawing_type === 'freeform' ? [d] : [];
       });
-
-    freeformLines.enter().append<SVGCircleElement>('circle').attr('class', 'right');
-
-    freeformLines.enter().append<SVGCircleElement>('circle').attr('class', 'left');
 
     const freeformLinesEnter = freeformLines.enter().append<SVGPathElement>('path').attr('class', 'line_element_freeform noselect');
 

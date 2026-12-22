@@ -199,3 +199,64 @@ svg#map g.link_body.selected path.serial_link,
 svg#map path.curve_element.selected {
   stroke: var(--mat-sys-error);
 }
+
+// Outline and handles of the selected drawing. The elements are created by D3, so these
+// rules have to be global: scoped component styles would not reach them.
+svg#map g.drawing_body .drawing_handles {
+  display: none;
+}
+
+svg#map g.drawing_body.drawing_selected .drawing_handles {
+  display: inline;
+}
+
+/* Widths are in screen pixels, so the outline and the handles look the same at any zoom level */
+svg#map g.drawing_body .drawing_handles * {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+
+svg#map g.drawing_body .selection_outline {
+  stroke: var(--mat-sys-primary);
+  stroke-width: 1px;
+  stroke-dasharray: 3 3;
+  pointer-events: none;
+}
+
+svg#map g.drawing_body .handle_border,
+svg#map g.drawing_body .handle_fill {
+  stroke-linecap: square;
+  pointer-events: none;
+}
+
+svg#map g.drawing_body .handle_border {
+  stroke: var(--mat-sys-primary);
+  stroke-width: 8px;
+}
+
+svg#map g.drawing_body .handle_fill {
+  stroke: var(--mat-sys-surface);
+  stroke-width: 6px;
+}
+
+/* Invisible areas that are dragged */
+svg#map g.drawing_body .side_handle,
+svg#map g.drawing_body .handle_target {
+  stroke: transparent;
+  stroke-width: 10px;
+  pointer-events: stroke;
+}
+
+svg#map g.drawing_body .handle_target {
+  stroke-width: 14px;
+  stroke-linecap: square;
+}
+
+// Rotating a drawing, from a corner handle with Ctrl or Cmd held
+body.gns3-rotate-modifier svg#map g.drawing_body .corner_handle,
+body.gns3-rotating svg#map,
+body.gns3-rotating svg#map g.drawing_body * {
+  cursor:
+    url('../assets/rotate-cursor.svg') 12 12,
+    grab;
+}

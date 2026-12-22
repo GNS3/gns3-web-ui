@@ -119,7 +119,6 @@ describe('ProjectMapMenuComponent', () => {
     };
 
     mockDrawingsEventSource = {
-      pointToAddSelected: new EventEmitter<any>(),
       selected: new EventEmitter<any>(),
       saved: new EventEmitter<any>(),
       textAdded: new EventEmitter<any>(),
@@ -448,16 +447,6 @@ describe('ProjectMapMenuComponent', () => {
     });
   });
 
-  describe('onDrawingSaved', () => {
-    it('should call resetDrawToolChoice', () => {
-      const resetDrawToolChoiceSpy = vi.spyOn(component, 'resetDrawToolChoice');
-
-      component.onDrawingSaved();
-
-      expect(resetDrawToolChoiceSpy).toHaveBeenCalled();
-    });
-  });
-
   describe('drawing tool release', () => {
     const scheduler = () => vi.advanceTimersByTimeAsync(50); // runs zoneless change detection (timers are faked)
     const choose = async (tool: string) => {
@@ -470,6 +459,14 @@ describe('ProjectMapMenuComponent', () => {
       const emit = vi.spyOn(mockDrawingsEventSource.selected, 'emit');
       await choose('curve');
       mockDrawingsEventSource.drawingCompleted.next('curve');
+      await scheduler();
+      expect(emit).toHaveBeenLastCalledWith('');
+    });
+
+    it.each(['rectangle', 'ellipse', 'line'])('should deactivate the %s tool after it is drawn', async (tool) => {
+      const emit = vi.spyOn(mockDrawingsEventSource.selected, 'emit');
+      await choose(tool);
+      mockDrawingsEventSource.drawingCompleted.next(tool);
       await scheduler();
       expect(emit).toHaveBeenLastCalledWith('');
     });
@@ -885,6 +882,21 @@ describe('ProjectMapMenuComponent', () => {
       }
 
       vi.restoreAllMocks();
+    });
+
+    it('should leave the selection handles out of the screenshot', async () => {
+      const map = document.body.appendChild(document.createElementNS('http://www.w3.org/2000/svg', 'svg'));
+      map.id = 'map';
+      map.innerHTML = '<g class="drawing_handles"><rect class="selection_outline"/></g>';
+      vi.spyOn(component as any, 'processEmbeddedImages').mockResolvedValue(undefined);
+      const serialize = vi.spyOn(XMLSerializer.prototype, 'serializeToString');
+
+      await (component as any).saveImage({ filetype: 'svg', name: 'test-screenshot' });
+
+      expect((serialize.mock.lastCall[0] as Element).querySelector('.drawing_handles')).toBeNull();
+      expect(map.querySelector('.drawing_handles')).not.toBeNull();
+      serialize.mockRestore();
+      map.remove();
     });
 
     it('should call URL.revokeObjectURL even when SVG export succeeds', async () => {

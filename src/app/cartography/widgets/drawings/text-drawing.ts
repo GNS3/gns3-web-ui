@@ -5,6 +5,32 @@ import { MapDrawing } from '../../models/map/map-drawing';
 import { SVGSelection } from '../../models/types';
 import { DrawingShapeWidget } from './drawing-shape-widget';
 
+/**
+ * The browser only hits a text on its letters. This invisible area under it lets the whole box be
+ * dragged, right clicked and double clicked, like in the GUI.
+ */
+function drawHitArea(text: SVGTextElement) {
+  const body = text.parentNode as SVGGElement;
+  let area = body.querySelector<SVGRectElement>('rect.text_hit_area');
+  if (!area) {
+    area = body.insertBefore(document.createElementNS('http://www.w3.org/2000/svg', 'rect'), text);
+    area.setAttribute('class', 'text_hit_area');
+    area.setAttribute('fill', 'transparent');
+    // the editor listens on the text itself
+    area.addEventListener('dblclick', (event) => {
+      event.stopPropagation();
+      text.dispatchEvent(new MouseEvent('dblclick', event));
+    });
+  }
+  const { x, y, width, height } = text.getBBox();
+  // the bounding box leaves out the vertical centering, which is a transform of the text
+  const offset = Number(/translate\(0, (.+)\)/.exec(text.getAttribute('transform') ?? '')?.[1] ?? 0);
+  area.setAttribute('x', `${x}`);
+  area.setAttribute('y', `${y + offset}`);
+  area.setAttribute('width', `${width}`);
+  area.setAttribute('height', `${height}`);
+}
+
 @Injectable()
 export class TextDrawingWidget implements DrawingShapeWidget {
   static MARGIN = 4;
@@ -63,6 +89,10 @@ export class TextDrawingWidget implements DrawingShapeWidget {
       const yOffset =
         isFinite(expectedHeight) && fillRatio > 0.5 ? expectedHeight / 2 - (bbox.y + bbox.height / 2) : 0;
       return `translate(0, ${yOffset})`;
+    });
+
+    merge.each(function (this: SVGTextElement) {
+      drawHitArea(this);
     });
 
     drawing.exit().remove();

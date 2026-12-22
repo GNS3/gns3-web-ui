@@ -122,7 +122,7 @@ export class ProjectMapMenuComponent implements OnInit, OnDestroy {
     // Subscribe to drawing completed event to reset tool state
     this.projectSubscriptions.push(
       this.drawingsEventSource.drawingCompleted.subscribe((toolType) => {
-        if (toolType === 'curve') {
+        if (toolType === 'curve' || toolType === 'rectangle' || toolType === 'ellipse' || toolType === 'line') {
           this.resetDrawToolChoice();
           // Emitted from a document mouseup listener, so mark the view for the zoneless scheduler
           this.cdr.markForCheck();
@@ -171,6 +171,8 @@ export class ProjectMapMenuComponent implements OnInit, OnDestroy {
   private async saveImage(screenshotProperties: Screenshot) {
     const originalSvg = document.getElementById('map');
     const svgClone = originalSvg.cloneNode(true) as SVGElement;
+    // Selection handles are editing aids, and have no style outside the application
+    svgClone.querySelectorAll('.drawing_handles').forEach((handles) => handles.remove());
 
     // Apply computed background from .project-map to the SVG clone
     // This ensures the background is captured when exporting to PNG
@@ -472,10 +474,6 @@ export class ProjectMapMenuComponent implements OnInit, OnDestroy {
     this.toolsService.textAddingToolActivation(this.drawTools.isTextChosen);
 
     this.selectedDrawing = this.selectedDrawing === selectedObject ? '' : selectedObject;
-  }
-
-  public onDrawingSaved() {
-    this.resetDrawToolChoice();
   }
 
   public resetDrawToolChoice() {

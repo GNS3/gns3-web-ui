@@ -4,6 +4,9 @@ import { MapDrawingToSvgConverter } from '../../../cartography/converters/map/ma
 import { DrawingsDataSource } from '../../../cartography/datasources/drawings-datasource';
 import { DrawingsEventSource } from '../../../cartography/events/drawings-event-source';
 import { ResizedDataEvent } from '../../../cartography/events/event-source';
+import { resizeImageSvg } from '../../../cartography/helpers/resize-image-svg';
+import { ImageElement } from '../../../cartography/models/drawings/image-element';
+import { TextElement } from '../../../cartography/models/drawings/text-element';
 import { Drawing } from '../../../cartography/models/drawing';
 import { MapDrawing } from '../../../cartography/models/map/map-drawing';
 import { Controller } from '@models/controller';
@@ -44,9 +47,12 @@ export class DrawingResizedComponent implements OnInit, OnDestroy {
       // Rotation: use update() method which includes rotation
       const previousRotation = drawing.rotation;
       const previousSvg = drawing.svg;
+      const { x: previousX, y: previousY } = drawing;
       drawing.rotation = resizedEvent.rotation;
-      let svgString = this.mapDrawingToSvgConverter.convert(resizedEvent.datum);
-      drawing.svg = svgString;
+      // Rotating around the center moves the top left corner too
+      drawing.x = resizedEvent.x;
+      drawing.y = resizedEvent.y;
+      drawing.svg = this.toSvg(drawing, resizedEvent);
 
       this.drawingService
         .update(this.controller(), drawing)
@@ -61,6 +67,8 @@ export class DrawingResizedComponent implements OnInit, OnDestroy {
             // gated redraw would skip and keep the rotated DOM.
             drawing.rotation = previousRotation;
             drawing.svg = previousSvg;
+            drawing.x = previousX;
+            drawing.y = previousY;
             this.drawingsDataSource.update(drawing);
             this.mapChangeDetectorRef.detectChanges();
             const message = err.error?.message || err.message || 'Failed to update drawing rotation';
@@ -70,7 +78,7 @@ export class DrawingResizedComponent implements OnInit, OnDestroy {
         });
     } else {
       // Resize: use updateSizeAndPosition() method
-      let svgString = this.mapDrawingToSvgConverter.convert(resizedEvent.datum);
+      const svgString = this.toSvg(drawing, resizedEvent);
 
       this.drawingService
         .updateSizeAndPosition(this.controller(), drawing, resizedEvent.x, resizedEvent.y, svgString)
@@ -89,6 +97,17 @@ export class DrawingResizedComponent implements OnInit, OnDestroy {
           },
         });
     }
+  }
+
+  private toSvg(drawing: Drawing, event: ResizedDataEvent<MapDrawing>): string {
+    // Rotating a text does not change it, and building it again would lose its attributes
+    if (event.datum.element instanceof TextElement) {
+      return drawing.svg;
+    }
+    // The converter cannot build images
+    return event.datum.element instanceof ImageElement
+      ? resizeImageSvg(drawing.svg, event.width, event.height)
+      : this.mapDrawingToSvgConverter.convert(event.datum);
   }
 
   ngOnDestroy() {

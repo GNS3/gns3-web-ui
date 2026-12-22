@@ -38,7 +38,7 @@
       <input matInput min="0" type="number" [value]="element.height" (input)="onHeightChange(+$event.target.value)" />
     </mat-form-field>
     } @if (element.rx !== undefined) {
-    <mat-form-field appearance="outline" class="form-field full-width" subscriptSizing="dynamic">
+    <mat-form-field appearance="outline" class="form-field" subscriptSizing="dynamic">
       <mat-label>Corner radius</mat-label>
       <input matInput type="number" min="0" max="100" [value]="element.rx" (input)="onRxChange(+$event.target.value)" />
     </mat-form-field>
@@ -77,10 +77,20 @@
       </mat-select>
     </mat-form-field>
     } @if (element.line_drawing_type === undefined || element.line_drawing_type === 'straight') {
-    <mat-form-field appearance="outline" class="form-field full-width" subscriptSizing="dynamic">
+    <!-- takes the whole row only for ellipses, which have nothing to pair it with -->
+    <mat-form-field
+      appearance="outline"
+      class="form-field"
+      [class.full-width]="element.width !== undefined && element.rx === undefined"
+      subscriptSizing="dynamic"
+    >
       <mat-label>Rotation</mat-label>
       <input matInput formControlName="rotation" type="number" />
     </mat-form-field>
+    } @if (element.width !== undefined && element.height !== undefined) {
+    <mat-checkbox class="full-width" [checked]="keepAspectRatio" (change)="onKeepAspectRatioChange($event.checked)">
+      Keep aspect ratio
+    </mat-checkbox>
     }
   </form>
 </div>
