@@ -5,7 +5,6 @@ import RFB from './novnc/core/rfb.js';
 
   // Parse URL parameters
   const params = new URLSearchParams(window.location.search);
-  const wsUrl = params.get('ws_url');
   const nodeName = params.get('node_name') || 'VNC';
   const autoconnect = params.get('autoconnect') !== '0';
 
@@ -107,12 +106,23 @@ import RFB from './novnc/core/rfb.js';
     }
   }
 
-  // Validate required parameters
+  // Build the WebSocket URL from the controller record saved by the web UI, so the
+  // token stays out of the page URL. The host must come from that record too: taking
+  // it from the page URL would let a crafted link send the token to another server.
+  function getWsUrl() {
+    const controller = JSON.parse(localStorage.getItem(`controller-${params.get('controller_id')}`));
+    if (!controller?.authToken) {
+      showError('Session Expired', 'Please log in to the controller again, then reload this page.');
+      return null;
+    }
+    const protocol = controller.protocol === 'https:' ? 'wss' : 'ws';
+    const projectId = encodeURIComponent(params.get('project_id'));
+    const nodeId = encodeURIComponent(params.get('node_id'));
+    return `${protocol}://${controller.host}:${controller.port}/v3/projects/${projectId}/nodes/${nodeId}/console/vnc?token=${controller.authToken}`;
+  }
+
+  const wsUrl = getWsUrl();
   if (!wsUrl) {
-    showError(
-      'Missing Parameter',
-      'WebSocket URL (ws_url) is required. Please close this window and try opening the console again.'
-    );
     return;
   }
 
@@ -1312,6 +1322,12 @@ import RFB from './novnc/core/rfb.js';
         return;
       }
 
+      // The token may have been refreshed or cleared since the last connection
+      const wsUrl = getWsUrl();
+      if (!wsUrl) {
+        return;
+      }
+
       // If disconnected, we need to recreate the RFB object
       log('Reconnecting...');
 
@@ -1538,7 +1554,7 @@ import RFB from './novnc/core/rfb.js';
   // Initialize noVNC
   try {
     log('Initializing noVNC RFB connection...');
-    log(`WebSocket URL: ${wsUrl.replace(/ticket=[^&]+/, 'ticket=***')}`); // Hide token in logs
+    log(`WebSocket URL: ${wsUrl.replace(/token=[^&]+/, 'token=***')}`); // Hide token in logs
 
     // Create RFB instance
     rfb = new RFB(container, wsUrl, {

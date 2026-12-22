@@ -5,12 +5,6 @@ import { ToasterService } from './toaster.service';
 import { Node } from '../cartography/models/node';
 import { Controller } from '@models/controller';
 
-vi.mock('environments/environment', () => ({
-  environment: {
-    current_version: '3.0.0',
-  },
-}));
-
 describe('VncConsoleService', () => {
   let service: VncConsoleService;
   let mockToasterService: any;
@@ -77,46 +71,16 @@ describe('VncConsoleService', () => {
     });
   });
 
-  describe('buildVncWebSocketUrl', () => {
-    it('should return ws URL for http protocol', () => {
-      const url = service.buildVncWebSocketUrl(mockController, mockNode);
-
-      expect(url).toContain('ws://');
-      expect(url).toContain('localhost:3080');
-      expect(url).toContain('/projects/project-1/nodes/node-1/console/vnc');
-      expect(url).toContain('token=test-token');
-    });
-
-    it('should return wss URL for https protocol', () => {
-      const httpsController = { ...mockController, protocol: 'https:' as any };
-      const url = service.buildVncWebSocketUrl(httpsController, mockNode);
-
-      expect(url).toContain('wss://');
-    });
-
-    it('should include version in path', () => {
-      const url = service.buildVncWebSocketUrl(mockController, mockNode);
-
-      expect(url).toContain('/v3/');
-    });
-
-    it('should handle null authToken', () => {
-      const controllerWithNullToken = { ...mockController, authToken: null as any };
-      const url = service.buildVncWebSocketUrl(controllerWithNullToken, mockNode);
-
-      expect(url).toContain('token=null');
-    });
-  });
-
   describe('buildVncConsolePageUrl', () => {
     it('should return path to VNC console HTML page', () => {
       const url = service.buildVncConsolePageUrl(mockController, mockNode);
 
       expect(url).toContain('assets/vnc-console/index.html?');
+      expect(url).not.toContain('test-token');
     });
 
     it.each([
-      { param: 'ws_url=', expected: 'ws%3A%2F%2F' },
+      { param: 'controller_id=', expected: '1' },
       { param: 'node_name=', expected: 'Test+VNC+Node' },
       { param: 'node_id=', expected: 'node-1' },
       { param: 'project_id=', expected: 'project-1' },

@@ -44,8 +44,7 @@ VncConsoleService ──► /assets/vnc-console/index.html
 
 | Method | Description |
 |--------|-------------|
-| `buildVncWebSocketUrl()` | Builds WebSocket URL: `wss://host:port/v3/projects/{id}/nodes/{id}/console/vnc?token=xxx` |
-| `buildVncConsolePageUrl()` | Builds console page URL with query params (`ws_url`, `node_name`, `autoconnect=1`). Also passes `node_id` and `project_id` for reference, though they are not consumed by the standalone page |
+| `buildVncConsolePageUrl()` | Builds console page URL with query params (`controller_id`, `project_id`, `node_id`, `node_name`, `autoconnect=1`). The access token is never part of this URL |
 | `openVncConsole()` | Opens VNC console via `window.open()` with popup blocker detection |
 
 **Key Features**:
@@ -59,7 +58,7 @@ VncConsoleService ──► /assets/vnc-console/index.html
 
 | Feature | Description |
 |---------|-------------|
-| **Initialization** | Parses URL params, creates RFB instance, auto-connects |
+| **Initialization** | Parses URL params, builds the WebSocket URL from the `controller-<id>` record in `localStorage`, creates RFB instance, auto-connects |
 | **Connection States** | connecting → connect → disconnect, with 15s timeout |
 | **Authentication** | VNC password prompt via `rfb.sendCredentials()` |
 | **Send Keys** | Ctrl+Alt+Del, Ctrl+Alt+Backspace, F1-F12, Tab, Esc, PrintScreen |

@@ -2,7 +2,6 @@ import { Injectable } from '@angular/core';
 import { Controller } from '@models/controller';
 import { Node } from '../cartography/models/node';
 import { ToasterService } from './toaster.service';
-import { environment } from 'environments/environment';
 
 /**
  * Service for managing VNC console connections via standalone HTML page
@@ -14,38 +13,17 @@ export class VncConsoleService {
   ) {}
 
   /**
-   * Build WebSocket URL for VNC console connection
-   * Follows the same pattern as NodeConsoleService.getUrl() but for VNC endpoint
-   *
-   * @param controller GNS3 controller
-   * @param node Node with VNC console type
-   * @returns WebSocket URL (e.g., wss://host:port/v3/projects/{id}/nodes/{id}/console/vnc?token=xxx)
-   */
-  buildVncWebSocketUrl(controller: Controller, node: Node): string {
-    // Determine protocol (ws or wss)
-    const protocol = controller.protocol === 'https:' ? 'wss' : 'ws';
-
-    // Build WebSocket URL following GNS3 API pattern
-    // Format: {protocol}://{controller.host}:{controller.port}/{version}/projects/{project_id}/nodes/{node_id}/console/vnc?token={token}
-    const wsUrl = `${protocol}://${controller.host}:${controller.port}/${environment.current_version}/projects/${node.project_id}/nodes/${node.node_id}/console/vnc?token=${controller.authToken}`;
-
-    return wsUrl;
-  }
-
-  /**
-   * Build URL for standalone VNC console HTML page
+   * Build URL for standalone VNC console HTML page. The page reads the access
+   * token from the stored controller record, so it never appears in the URL.
    *
    * @param controller GNS3 controller
    * @param node Node with VNC console type
    * @returns URL to open in new window
    */
   buildVncConsolePageUrl(controller: Controller, node: Node): string {
-    // Get WebSocket URL (already includes token)
-    const wsUrl = this.buildVncWebSocketUrl(controller, node);
-
     // Build page parameters
     const params = new URLSearchParams({
-      ws_url: wsUrl,
+      controller_id: String(controller.id),
       node_name: node.name,
       node_id: node.node_id,
       project_id: node.project_id,
