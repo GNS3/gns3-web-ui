@@ -9,6 +9,15 @@
   background: var(--mat-sys-surface);
 }
 
+// Embedded in the node configurator: the tab-fill wrapper gives the host a
+// definite height, so the shell fills the tab body and the actions footer
+// stays pinned below it instead of the whole grid collapsing to content
+// height (issue #2144: the preview textarea never stretched).
+:host(.network-editor--embedded) {
+  height: 100%;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+
 .network-editor__shell {
   display: grid;
   min-height: 0;
@@ -357,7 +366,9 @@
   }
 }
 
-// The node configurator already supplies the sidebar, scrolling and footer.
+// The node configurator already supplies the sidebar and the scrolling tab
+// frame; the editor fills the tab body with its own content scroller so the
+// actions footer stays pinned below it.
 .network-editor__shell.network-editor__shell--embedded {
   display: flex;
   flex-direction: column;
@@ -380,8 +391,10 @@
   }
 
   .network-editor__content {
+    flex: 1 1 auto;
+    min-height: 0;
     padding: 0;
-    overflow: visible;
+    overflow: auto;
   }
 
   .network-editor__section-header h2 {

@@ -42,6 +42,9 @@ function subnetMask(prefixLength: number): string {
   selector: 'app-edit-network-configuration',
   templateUrl: './edit-network-configuration.component.html',
   styleUrl: './edit-network-configuration.component.scss',
+  // lets the stylesheet align the host grid rows with the embedded layout
+  // (shell + actions footer) so the editor can fill the configurator tab
+  host: { '[class.network-editor--embedded]': 'embedded()' },
   imports: [
     MatButtonModule,
     MatDialogModule,

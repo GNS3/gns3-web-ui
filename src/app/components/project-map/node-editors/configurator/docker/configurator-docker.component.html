@@ -220,12 +220,14 @@
               <span class="node-config__tab-label"><mat-icon>lan</mat-icon>Network</span>
             </ng-template>
             <ng-template matTabContent>
-              <h2 class="node-config__section-heading">Network configuration</h2>
-              <app-edit-network-configuration
-                [embeddedContext]="{ controller: controller, node: node }"
-                [blocked]="isApplying()"
-                (ready)="networkEditor.set($event)"
-              />
+              <div class="node-config__tab-fill">
+                <h2 class="node-config__section-heading">Network configuration</h2>
+                <app-edit-network-configuration
+                  [embeddedContext]="{ controller: controller, node: node }"
+                  [blocked]="isApplying()"
+                  (ready)="networkEditor.set($event)"
+                />
+              </div>
             </ng-template>
           </mat-tab>
 
@@ -293,7 +295,7 @@
                   [value]="extraVolumes()"
                   (input)="extraVolumes.set($any($event.target).value)"
                 ></textarea>
-                <mat-hint>Container directories to persist, one per line (e.g., /data; /config)</mat-hint>
+                <mat-hint>Container paths to persist or host binds /host:/container:rw|:ro, one per line (e.g., /data, /opt/gns3/data:/data:ro)</mat-hint>
               </mat-form-field>
 
               <mat-form-field appearance="outline" subscriptSizing="dynamic" class="form-field">
@@ -363,9 +365,11 @@
             <ng-template mat-tab-label>
               <span class="node-config__tab-label"><mat-icon>bar_chart</mat-icon>Usage</span>
             </ng-template>
-            <h2 class="node-config__section-heading">Usage notes</h2>
-            <div class="form-container">
-              <app-usage-markdown-editor [(usage)]="usage" />
+            <div class="node-config__tab-fill">
+              <h2 class="node-config__section-heading">Usage notes</h2>
+              <div class="form-container">
+                <app-usage-markdown-editor [(usage)]="usage" />
+              </div>
             </div>
           </mat-tab>
         </mat-tab-group>

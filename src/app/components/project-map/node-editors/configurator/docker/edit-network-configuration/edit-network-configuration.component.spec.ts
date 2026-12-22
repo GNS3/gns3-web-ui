@@ -141,6 +141,21 @@ iface eth0 inet dhcp
     });
   });
 
+  describe('embedded host class', () => {
+    it('should not carry the embedded class without an embedded context', () => {
+      fixture.detectChanges();
+
+      expect(fixture.nativeElement.classList.contains('network-editor--embedded')).toBe(false);
+    });
+
+    it('should carry the embedded class when an embedded context is provided', () => {
+      fixture.componentRef.setInput('embeddedContext', { controller: mockController, node: mockNode });
+      fixture.detectChanges();
+
+      expect(fixture.nativeElement.classList.contains('network-editor--embedded')).toBe(true);
+    });
+  });
+
   describe('ngOnInit', () => {
     it('should fetch network configuration from NodeService', () => {
       fixture.detectChanges();
