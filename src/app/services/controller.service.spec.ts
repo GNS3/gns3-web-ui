@@ -472,6 +472,18 @@ describe('ControllerService', () => {
   });
 
   describe('delete', () => {
+    it('does not leave a refresh token behind for a reused controller ID', async () => {
+      const controller = await service.create({ name: 'Old' } as Controller);
+      localStorage.setItem('refresh_token_1', 'old');
+      await service.delete(controller);
+      expect(localStorage.getItem('refresh_token_1')).toBeNull();
+
+      // Left behind by an older version
+      localStorage.setItem('refresh_token_1', 'legacy');
+      await service.create({ name: 'New' } as Controller);
+      expect(localStorage.getItem('refresh_token_1')).toBeNull();
+    });
+
     it('should remove controller from localStorage', async () => {
       const controller: Controller = {
         id: 1,
