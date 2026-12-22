@@ -8426,10 +8426,10 @@ sass@1.97.3:
   optionalDependencies:
     "@parcel/watcher" "^2.4.1"
 
-sass@^1.105.1:
-  version "1.105.1"
-  resolved "https://registry.yarnpkg.com/sass/-/sass-1.105.1.tgz#9ef19b947f65007ccfe0ed385cc570b858ae42e0"
-  integrity sha512-1CnAWPyrrnVQzXGB/DUep1vYCKCm1CIBr+YxjjiW6wk9qtzemnGP4qicH56T2F9S4Hjtv/Ne3jDz8JqfdDU4oA==
+sass@^2.2.0:
+  version "2.2.0"
+  resolved "https://registry.yarnpkg.com/sass/-/sass-2.2.0.tgz#0c4d6770c7740bd412dba96a597f945199b2bc21"
+  integrity sha512-+siJGE7GCLFbsU2n1E0QsqE0qwCqDRFTkCV12yfjTvHGT5i/n5GRYQia+IdbSQgKmAi6kxiZbd9ePPKqPA2RkA==
   dependencies:
     chokidar "^5.0.0"
     immutable "^5.1.5"
