@@ -129,6 +129,13 @@
     row-gap: 0;
   }
 
+  // A checkbox is taller than its box: the click area adds space above and below. Take it out of the row gap so
+  // checkboxes and fields look evenly spaced.
+  html body :is(.qemu-template-details__form, .docker-details__form-card, .vpcs-template-details__form, .iou-template-details__form, .ios-details__form) mat-checkbox,
+  html body .node-configurator-dialog-panel :is(.mat-mdc-tab-body-content, .form-container, .form-grid, .two-column-grid, .disk-card__content) > mat-checkbox {
+    margin-block: calc(-1 * var(--gns3-density-space-2));
+  }
+
   .gns3-form-stack {
     display: flex;
     min-width: 0;

@@ -78,28 +78,28 @@
               </mat-form-field>
 
               <div class="two-column-grid">
-                <mat-form-field appearance="outline" subscriptSizing="fixed" class="form-field">
+                <mat-form-field appearance="outline" subscriptSizing="dynamic" class="form-field">
                   <mat-label>Adapters</mat-label>
                   <input [value]="adapter()" (input)="adapter.set($any($event.target).value)" matInput type="text" />
                 </mat-form-field>
 
-                <mat-form-field appearance="outline" subscriptSizing="fixed" class="form-field">
+                <mat-form-field appearance="outline" subscriptSizing="dynamic" class="form-field">
                   <mat-label>Base MAC</mat-label>
                   <input matInput [value]="macAddress()" (input)="macAddress.set($any($event.target).value)" type="text" />
                 </mat-form-field>
 
-                <mat-form-field appearance="outline" subscriptSizing="fixed" class="form-field">
+                <mat-form-field appearance="outline" subscriptSizing="dynamic" class="form-field">
                   <mat-label>Maximum memory</mat-label>
                   <input [value]="memory()" (input)="memory.set($any($event.target).value)" matInput type="text" min="0" />
                   <span matTextSuffix>MB</span>
                 </mat-form-field>
 
-                <mat-form-field appearance="outline" subscriptSizing="fixed" class="form-field">
+                <mat-form-field appearance="outline" subscriptSizing="dynamic" class="form-field">
                   <mat-label>Max CPUs</mat-label>
                   <input [value]="cpus()" (input)="cpus.set($any($event.target).value)" matInput type="text" min="0" />
                 </mat-form-field>
 
-                <mat-form-field appearance="outline" subscriptSizing="fixed" class="form-field">
+                <mat-form-field appearance="outline" subscriptSizing="dynamic" class="form-field">
                   <mat-label>Console type</mat-label>
                   <mat-select [value]="consoleType()" (valueChange)="consoleType.set($event)">
                     @for (type of consoleTypes; track type) {
@@ -110,7 +110,7 @@
                   </mat-select>
                 </mat-form-field>
 
-                <mat-form-field appearance="outline" subscriptSizing="fixed" class="form-field">
+                <mat-form-field appearance="outline" subscriptSizing="dynamic" class="form-field">
                   <mat-label>Auxiliary console type</mat-label>
                   <mat-select [value]="auxType()" (valueChange)="auxType.set($event)">
                     @for (type of auxConsoleTypes; track type) {
@@ -122,7 +122,7 @@
                 </mat-form-field>
 
                 @if (isVncConsole()) {
-                <mat-form-field appearance="outline" subscriptSizing="fixed" class="form-field">
+                <mat-form-field appearance="outline" subscriptSizing="dynamic" class="form-field">
                   <mat-label>VNC console resolution</mat-label>
                   <mat-select [value]="consoleResolution()" (valueChange)="consoleResolution.set($event)">
                     @for (resolution of consoleResolutions; track resolution) {
@@ -135,7 +135,7 @@
                 }
 
                 @if (isHttpConsole()) {
-                <mat-form-field appearance="outline" subscriptSizing="fixed" class="form-field">
+                <mat-form-field appearance="outline" subscriptSizing="dynamic" class="form-field">
                   <mat-label>HTTP port in the container</mat-label>
                   <input
                     [value]="consoleHttpPort()"
@@ -145,7 +145,7 @@
                   />
                 </mat-form-field>
 
-                <mat-form-field appearance="outline" subscriptSizing="fixed" class="form-field grid-span-2">
+                <mat-form-field appearance="outline" subscriptSizing="dynamic" class="form-field grid-span-2">
                   <mat-label>HTTP path</mat-label>
                   <input
                     matInput
@@ -158,12 +158,12 @@
 
                 <div class="three-column-grid grid-span-2">
                   <app-netmiko-device-type-select
-                    subscriptSizing="fixed"
+                    subscriptSizing="dynamic"
                     [(value)]="netmikoDeviceType"
                     [controller]="controller"
                     class="form-field"
                   />
-                  <mat-form-field appearance="outline" subscriptSizing="fixed" class="form-field">
+                  <mat-form-field appearance="outline" subscriptSizing="dynamic" class="form-field">
                     <mat-label>Default username</mat-label>
                     <input
                       matInput
@@ -173,7 +173,7 @@
                       [placeholder]="defaultUsernamePlaceholder() || 'Username to log into this node'"
                     />
                   </mat-form-field>
-                  <mat-form-field appearance="outline" subscriptSizing="fixed" class="form-field">
+                  <mat-form-field appearance="outline" subscriptSizing="dynamic" class="form-field">
                     <mat-label>Default password</mat-label>
                     <input
                       matInput

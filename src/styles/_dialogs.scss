@@ -150,7 +150,7 @@
   .form-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: var(--gns3-density-space-3) var(--gns3-density-space-5);
+    column-gap: var(--gns3-density-space-5);
   }
 
   .form-grid__full {
@@ -1256,7 +1256,23 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
     width: 100%;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
-    gap: var(--gns3-density-space-3) var(--gns3-density-space-4);
+    column-gap: var(--gns3-density-space-4);
+  }
+
+  .node-config__optimization-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: center;
+    gap: var(--gns3-form-row-gap) var(--gns3-density-space-4);
+
+    // The throttling percentage goes under its checkbox, in the last column.
+    mat-checkbox + mat-form-field {
+      grid-column: -2 / -1;
+    }
+
+    @media (max-width: 1024px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 
   .form-grid__full,
@@ -1268,7 +1284,7 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
   .node-config__two-grid {
     display: grid;
     align-items: start;
-    gap: var(--gns3-density-space-3) var(--gns3-density-space-4);
+    column-gap: var(--gns3-density-space-4);
   }
 
   .node-config__quad-grid {
@@ -1282,10 +1298,11 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
   .node-config__file-row {
     display: grid;
     grid-template-columns: max-content max-content minmax(220px, 1fr);
-    align-items: start;
+    align-items: center;
     gap: var(--gns3-density-space-2);
 
     button {
+      height: var(--gns3-density-control-height);
       white-space: nowrap;
     }
   }
@@ -1342,6 +1359,10 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
     flex-wrap: wrap;
     gap: var(--gns3-density-space-2);
     margin-bottom: var(--gns3-density-space-2);
+
+    button {
+      height: var(--gns3-density-control-height);
+    }
   }
 
   .node-config__add-button {
@@ -1512,6 +1533,7 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
     .two-column-grid,
     .node-config__quad-grid,
     .node-config__two-grid,
+    .node-config__optimization-grid,
     .disk-cards-grid {
       grid-template-columns: 1fr;
     }
@@ -1640,15 +1662,7 @@ html[data-density='compact'] .node-configurator-dialog-panel {
   .two-column-grid,
   .node-config__quad-grid,
   .node-config__two-grid {
-    gap: var(--gns3-density-space-3) var(--gns3-density-space-4);
-  }
-
-  .node-config__file-row {
-    gap: var(--gns3-density-space-2);
-
-    button {
-      height: 32px;
-    }
+    column-gap: var(--gns3-density-space-4);
   }
 
   mat-checkbox,
@@ -1656,10 +1670,6 @@ html[data-density='compact'] .node-configurator-dialog-panel {
     min-height: 32px;
     margin: 0;
     font-size: var(--gns3-font-size-md);
-  }
-
-  .form-container > mat-checkbox + mat-checkbox {
-    margin-top: -2px;
   }
 
   mat-radio-group {

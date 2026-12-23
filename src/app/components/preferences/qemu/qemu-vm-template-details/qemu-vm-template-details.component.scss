@@ -221,11 +221,20 @@
   color: var(--mat-sys-on-surface-variant);
 }
 
-.qemu-template-details__checkbox-list {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--gns3-density-space-1);
+.qemu-template-details__optimization-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: var(--gns3-form-row-gap) var(--gns3-density-card-gap);
+
+  // The throttling percentage goes under its checkbox, in the last column.
+  mat-checkbox + mat-form-field {
+    grid-column: -2 / -1;
+  }
+
+  @media (max-width: 1024px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 /* =============================================

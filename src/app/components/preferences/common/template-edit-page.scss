@@ -166,7 +166,7 @@
   cursor: default;
 }
 
-[class$='__expand-icon'] {
+[class*='__expand-icon'] {
   display: none;
 }
 
