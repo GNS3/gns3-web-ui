@@ -135,7 +135,12 @@ describe('StartCaptureOnStartedLinkActionComponent', () => {
       fixture.nativeElement.querySelector('button').click();
       fixture.detectChanges();
 
-      expect(mockPacketCaptureService.startCapture).toHaveBeenCalledWith(mockController, mockProject, mockLink, 'my');
+      expect(mockPacketCaptureService.startCapture).toHaveBeenCalledWith(
+        mockController,
+        mockProject,
+        mockLink,
+        'my.capture.file'
+      );
     });
   });
 });

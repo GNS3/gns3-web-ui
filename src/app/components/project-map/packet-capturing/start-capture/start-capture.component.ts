@@ -68,7 +68,7 @@ export class StartCaptureDialogComponent implements OnInit {
   constructor() {
     this.inputForm = this.formBuilder.group({
       linkType: new UntypedFormControl('', Validators.required),
-      fileName: new UntypedFormControl('', Validators.required),
+      fileName: new UntypedFormControl('', [Validators.required, Validators.pattern(/^(?!\.{1,2}$)[^/\\]+$/)]),
     });
   }
 
@@ -120,6 +120,11 @@ export class StartCaptureDialogComponent implements OnInit {
 
     if (!isAnyRunningDevice) {
       this.toasterService.error(`Cannot capture because there is no running device on this link`);
+      return;
+    }
+
+    if (this.inputForm.get('fileName').hasError('pattern')) {
+      this.inputForm.markAllAsTouched();
       return;
     }
 
@@ -175,31 +180,27 @@ export class StartCaptureDialogComponent implements OnInit {
               `Failed to start Web Wireshark: ${err.message || 'Unknown error'}`
             );
           }
-          this.toasterService.error(this.errorMessage());
         },
       });
     } else {
       // Normal capture without Web Wireshark - fast response
-      if (this.startProgram()) {
-        this.packetCaptureService.startCapture(
-          this.controller,
-          this.project,
-          this.link,
-          captureSettings.capture_file_name
-        );
-      }
-
       this.linkService.startCaptureOnLink(this.controller, this.link, captureSettings).subscribe({
         next: (updatedLink: Link) => {
           // Update the link in the data source with the response from server
           this.linksDataSource.update(updatedLink);
+          if (this.startProgram()) {
+            this.packetCaptureService.startCapture(
+              this.controller,
+              this.project,
+              this.link,
+              captureSettings.capture_file_name
+            );
+          }
           this.toasterService.success('Packet capture started.');
           this.dialogRef.close();
         },
         error: (err) => {
-          const message = err.error?.message || err.message || 'Failed to start capture';
-          this.errorMessage.set(message);
-          this.toasterService.error(message);
+          this.errorMessage.set(err.error?.message || err.message || 'Failed to start capture');
         },
       });
     }

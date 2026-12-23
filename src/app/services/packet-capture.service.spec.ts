@@ -72,7 +72,7 @@ describe('PacketCaptureService', () => {
     it.each([
       ['project_id', 'project_id=project-123'],
       ['link_id', 'link_id=link-456'],
-      ['project name', 'project=Test Project'],
+      ['project name', 'project=Test%20Project'],
       ['capture name', 'name=capture1'],
     ])('should include %s in URI', (_, expected) => {
       service.startCapture(mockController, mockProject, mockLink, 'capture1');
@@ -108,20 +108,13 @@ describe('PacketCaptureService', () => {
   });
 
   describe('URI encoding', () => {
-    it('should handle special characters in project name (no encoding)', () => {
-      const specialProject = { ...mockProject, name: 'Test & Project=123' };
-      service.startCapture(mockController, specialProject, mockLink, 'capture1');
+    it('should keep special characters in the project and capture names', () => {
+      const name = 'a&b#c=1+2 100% é.pcap';
+      service.startCapture(mockController, { ...mockProject, name }, mockLink, name);
 
-      const uri = mockProtocolHandlerService.open.mock.calls[0][0];
-      // Service does not encode URI components
-      expect(uri).toContain('project=Test & Project=123');
-    });
-
-    it('should handle spaces in capture name (no encoding)', () => {
-      service.startCapture(mockController, mockProject, mockLink, 'my capture');
-
-      const uri = mockProtocolHandlerService.open.mock.calls[0][0];
-      expect(uri).toContain('name=my capture');
+      const params = new URL(mockProtocolHandlerService.open.mock.calls[0][0]).searchParams;
+      expect(params.get('project')).toBe(name);
+      expect(params.get('name')).toBe(name);
     });
 
     it('should handle special characters in link_id (no encoding)', () => {
@@ -164,7 +157,7 @@ describe('PacketCaptureService', () => {
       service.startCapture(mockController, unicodeProject, mockLink, 'capture1');
 
       const uri = mockProtocolHandlerService.open.mock.calls[0][0];
-      expect(uri).toContain('project=Test Project Chinese');
+      expect(uri).toContain('project=Test%20Project%20Chinese');
     });
   });
 });
