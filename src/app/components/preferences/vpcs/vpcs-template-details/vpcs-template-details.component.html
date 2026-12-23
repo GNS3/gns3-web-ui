@@ -29,7 +29,9 @@
       </button>
     </nav>
     <section class="vpcs-template-details__form-card" [class.template-edit-panel-active]="activeSection === 'general'">
-      <h3 class="vpcs-template-details__section-title">General settings</h3>
+      <div class="vpcs-template-details__section-header">
+        <h3 class="vpcs-template-details__section-title">General settings</h3>
+      </div>
       <form class="vpcs-template-details__form">
         <mat-form-field appearance="outline" subscriptSizing="dynamic" class="vpcs-template-details__field">
           <mat-label>Template name</mat-label>
@@ -178,14 +180,18 @@
     </section>
 
     <section class="vpcs-template-details__form-card" [class.template-edit-panel-active]="activeSection === 'usage'">
-      <h3 class="vpcs-template-details__section-title">Usage</h3>
+      <div class="vpcs-template-details__section-header">
+        <h3 class="vpcs-template-details__section-title">Usage</h3>
+      </div>
       <div class="preferences__usage-form">
         <app-usage-markdown-editor [(usage)]="usage" />
       </div>
     </section>
 
     <section class="vpcs-template-details__form-card" [class.template-edit-panel-active]="activeSection === 'metadata'">
-      <h3 class="vpcs-template-details__section-title">Appliance metadata</h3>
+      <div class="vpcs-template-details__section-header">
+        <h3 class="vpcs-template-details__section-title">Appliance metadata</h3>
+      </div>
       <app-template-metadata-section [(metadata)]="applianceMetadata" />
     </section>
     <div class="vpcs-template-details__actions">

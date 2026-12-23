@@ -93,15 +93,6 @@
   flex: 1;
 }
 
-.vpcs-template-details__section-title {
-  padding: var(--gns3-density-section-header-padding);
-  margin: 0;
-  font-size: var(--gns3-font-size-lg);
-  font-weight: 500;
-  color: var(--mat-sys-on-surface-variant);
-  border-bottom: 1px solid color-mix(in srgb, var(--mat-sys-outline) 30%, transparent);
-}
-
 .vpcs-template-details__symbol-row {
   display: flex;
   align-items: center;
