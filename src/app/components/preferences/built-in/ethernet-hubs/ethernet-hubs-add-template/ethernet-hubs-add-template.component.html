@@ -66,11 +66,12 @@
                   matInput
                   required
                   type="number"
-                  min="0"
+                  min="1"
+                  max="128"
                   placeholder="Number of ports"
                 />
-                @if (formGroup.get('numberOfPorts')?.hasError('pattern')) {
-                  <mat-error class="gns3-validation-message">Enter a whole number of ports</mat-error>
+                @if (formGroup.get('numberOfPorts')?.invalid) {
+                  <mat-error class="gns3-validation-message">Enter a whole number of ports from 1 to 128</mat-error>
                 }
               </mat-form-field>
             </form>

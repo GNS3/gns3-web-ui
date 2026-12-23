@@ -106,18 +106,13 @@ export class ConfiguratorDialogEthernetHubComponent implements OnInit {
       return;
     }
 
-    // Validate number of ports (non-negative integer)
-    const portsValue = this.nodeNumberOfPorts();
-    if (portsValue && portsValue.trim() !== '') {
-      const numValue = parseInt(portsValue, 10);
-      if (isNaN(numValue) || numValue < 0 || numValue !== parseFloat(portsValue)) {
-        this.toasterService.error('Number of ports must be a non-negative integer');
-        return;
-      }
-      this.numberOfPorts = numValue;
-    } else {
-      this.numberOfPorts = 0;
+    const ports = Number(this.nodeNumberOfPorts());
+    const validPorts = Number.isInteger(ports) && ports >= 1 && ports <= 128;
+    if (!validPorts && ports !== this.numberOfPorts) {
+      this.toasterService.error('Enter a whole number of ports from 1 to 128');
+      return;
     }
+    this.numberOfPorts = ports;
 
     // Merge signal values back into node
     this.node.name = this.nodeName();
