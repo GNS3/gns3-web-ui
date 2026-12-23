@@ -689,6 +689,7 @@ describe('NodeService', () => {
       const nodeWithCredentials = {
         ...mockNode,
         netmiko_device_type: 'cisco_xr',
+        config_platform: 'cisco_xr',
         default_username: 'admin',
         default_password: 'secret',
       } as Node;
@@ -701,6 +702,7 @@ describe('NodeService', () => {
         '/projects/project-123/nodes/node-1',
         expect.objectContaining({
           netmiko_device_type: 'cisco_xr',
+          config_platform: 'cisco_xr',
           default_username: 'admin',
           default_password: 'secret',
         })
@@ -711,6 +713,7 @@ describe('NodeService', () => {
       const clearedNode = {
         ...mockNode,
         netmiko_device_type: null,
+        config_platform: null,
         default_username: null,
         default_password: null,
       } as Node;
@@ -720,6 +723,7 @@ describe('NodeService', () => {
 
       const payload = mockHttpController.put.mock.calls[0][2];
       expect(payload.netmiko_device_type).toBeNull();
+      expect(payload.config_platform).toBeNull();
       expect(payload.default_username).toBeNull();
       expect(payload.default_password).toBeNull();
     });

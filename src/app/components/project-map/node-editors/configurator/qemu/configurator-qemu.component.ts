@@ -44,6 +44,7 @@ import {
 import { computeDefaultPortName } from '@components/preferences/common/custom-adapters/port-name-format';
 import { QemuImageCreatorComponent } from './qemu-image-creator/qemu-image-creator.component';
 import { startupMediaProfileToSave } from '@models/startup-media-profile';
+import { ConfigPlatformSelectComponent } from '@components/config-platform-select/config-platform-select.component';
 import { NetmikoDeviceTypeSelectComponent } from '@components/netmiko-device-type-select/netmiko-device-type-select.component';
 import { NodeConfigurationComponent } from '../../node-configuration/node-configuration.component';
 import { configurationAllowsLeaving } from '../configurator-configuration-tab';
@@ -73,6 +74,7 @@ import { UsageMarkdownEditorComponent } from '@components/preferences/common/usa
     MatCheckboxModule,
     MatAutocompleteModule,
     MatProgressSpinnerModule,
+    ConfigPlatformSelectComponent,
     NetmikoDeviceTypeSelectComponent,
   ],
 })
@@ -163,6 +165,7 @@ export class ConfiguratorDialogQemuComponent implements OnInit {
   readonly uefi = model(false);
   readonly usage = model('');
   readonly netmikoDeviceType = model('');
+  readonly configPlatform = model('');
   /** Boot media profile id; '' = console restore. */
   readonly startupMediaProfile = model('');
   readonly defaultUsername = model('');
@@ -219,6 +222,7 @@ export class ConfiguratorDialogQemuComponent implements OnInit {
         this.uefi.set(node.properties.uefi || false);
         this.usage.set(node.properties.usage || '');
         this.netmikoDeviceType.set(node.netmiko_device_type || '');
+        this.configPlatform.set(node.config_platform || '');
         this.startupMediaProfile.set(node.properties.startup_media_profile || '');
         this.defaultUsername.set(node.default_username || '');
         this.defaultPassword.set(node.default_password || '');
@@ -597,6 +601,7 @@ export class ConfiguratorDialogQemuComponent implements OnInit {
     updatedNode.properties.uefi = this.uefi();
     updatedNode.properties.usage = this.usage();
     updatedNode.netmiko_device_type = this.netmikoDeviceType().trim() || null;
+    updatedNode.config_platform = this.configPlatform() || null;
     const startupMediaProfile = startupMediaProfileToSave(
       this.startupMediaProfile(),
       updatedNode.properties.startup_media_profile,

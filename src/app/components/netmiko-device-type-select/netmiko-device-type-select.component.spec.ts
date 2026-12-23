@@ -39,21 +39,18 @@ describe('NetmikoDeviceTypeSelectComponent', () => {
     expect(hasDropdown(fixture)).toBe(true);
   });
 
-  it('offers configuration export choices when the Netmiko list is unavailable', () => {
+  it('stays a plain text input when the Netmiko list is unavailable', () => {
     getDeviceTypes.mockReturnValue(of({ deviceTypes: null, netmikoVersion: null }));
     component['state'].set('idle');
-    component['deviceTypes'].set(null);
     component.load();
     fixture.detectChanges();
 
-    expect(hasDropdown(fixture)).toBe(true);
-    expect(component.groups().flatMap((g) => g.types.map((t) => t.name))).toContain('mikrotik_routeros');
+    expect(hasDropdown(fixture)).toBe(false);
   });
 
-  it('groups the device types by vendor prefix', () => {
+  it('groups the device types by vendor prefix and offers only what Netmiko knows', () => {
     const cisco = component.groups().find((group) => group.vendor === 'cisco');
-    expect(cisco.types.map((type) => type.name)).toContain('cisco_asa');
-    expect(cisco.types.filter((type) => type.name === 'cisco_ios_telnet')).toEqual([DEVICE_TYPES[1]]);
+    expect(cisco.types).toEqual([DEVICE_TYPES[0], DEVICE_TYPES[1]]);
   });
 
   it('filters groups by the typed text', () => {

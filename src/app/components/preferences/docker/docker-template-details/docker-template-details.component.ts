@@ -26,6 +26,7 @@ import { finalize } from 'rxjs';
 import { Controller } from '@models/controller';
 import { DockerTemplate } from '@models/templates/docker-template';
 import { ApplianceMetadata } from '@models/appliance-metadata';
+import { ConfigPlatformSelectComponent } from '@components/config-platform-select/config-platform-select.component';
 import { NetmikoDeviceTypeSelectComponent } from '@components/netmiko-device-type-select/netmiko-device-type-select.component';
 import {
   applianceCredentialValue,
@@ -68,6 +69,7 @@ import { UsageMarkdownEditorComponent } from '../../common/usage-markdown-editor
     MatSelectModule,
     MatChipsModule,
     MatCheckboxModule,
+    ConfigPlatformSelectComponent,
     NetmikoDeviceTypeSelectComponent,
     CdkTextareaAutosize,
   ],
@@ -127,6 +129,7 @@ export class DockerTemplateDetailsComponent implements OnInit {
   extraConfigs = signal<ExtraConfig[]>([]);
   usage = model('');
   netmikoDeviceType = model('');
+  configPlatform = model('');
   readonly applianceMetadata = signal<ApplianceMetadata | null>(null);
   readonly defaultUsername = computed(() => applianceCredentialValue(this.applianceMetadata(), 'default_username'));
   readonly defaultPassword = computed(() => applianceCredentialValue(this.applianceMetadata(), 'default_password'));
@@ -179,6 +182,7 @@ export class DockerTemplateDetailsComponent implements OnInit {
             );
             this.usage.set(dockerTemplate.usage || '');
             this.netmikoDeviceType.set(dockerTemplate.netmiko_device_type || '');
+            this.configPlatform.set(dockerTemplate.config_platform || '');
             this.applianceMetadata.set(dockerTemplate.appliance_metadata ?? null);
             this.cd.markForCheck();
           },
@@ -344,6 +348,7 @@ export class DockerTemplateDetailsComponent implements OnInit {
     this.extraConfigs.set(extraConfigs); // drop blank rows so the editor matches what was saved
     this.dockerTemplate.usage = this.usage();
     this.dockerTemplate.netmiko_device_type = this.netmikoDeviceType().trim() || null;
+    this.dockerTemplate.config_platform = this.configPlatform() || null;
     this.dockerTemplate.appliance_metadata = this.applianceMetadata();
 
     this.dockerService.saveTemplate(this.controller, this.dockerTemplate).subscribe({

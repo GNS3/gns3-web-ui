@@ -150,6 +150,7 @@ export class NodeService {
       properties: node.properties,
       tags: node.tags,
       netmiko_device_type: node.netmiko_device_type,
+      config_platform: node.config_platform,
       default_username: node.default_username,
       default_password: node.default_password,
     });

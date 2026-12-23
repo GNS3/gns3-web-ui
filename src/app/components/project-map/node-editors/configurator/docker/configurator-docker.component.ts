@@ -34,6 +34,7 @@ import { ToasterService } from '@services/toaster.service';
 import { DockerValidationService } from '@services/validation';
 import { ConfigureCustomAdaptersDialogComponent } from './configure-custom-adapters/configure-custom-adapters.component';
 import { EditNetworkConfigurationDialogComponent } from './edit-network-configuration/edit-network-configuration.component';
+import { ConfigPlatformSelectComponent } from '@components/config-platform-select/config-platform-select.component';
 import { NetmikoDeviceTypeSelectComponent } from '@components/netmiko-device-type-select/netmiko-device-type-select.component';
 import { NodeConfigurationComponent } from '../../node-configuration/node-configuration.component';
 import { configurationAllowsLeaving, saveConfigurationThenUpdate } from '../configurator-configuration-tab';
@@ -63,6 +64,7 @@ import { UsageMarkdownEditorComponent } from '@components/preferences/common/usa
     MatCheckboxModule,
     MatProgressSpinnerModule,
     CdkTextareaAutosize,
+    ConfigPlatformSelectComponent,
     NetmikoDeviceTypeSelectComponent,
     EditNetworkConfigurationDialogComponent,
   ],
@@ -131,6 +133,7 @@ export class ConfiguratorDialogDockerComponent implements OnInit {
   readonly extraConfigs = signal<ExtraConfig[]>([]);
   readonly usage = model('');
   readonly netmikoDeviceType = model('');
+  readonly configPlatform = model('');
   readonly defaultUsername = model('');
   readonly defaultPassword = model('');
   // inherited values shown as placeholders when the node fields are empty
@@ -174,6 +177,7 @@ export class ConfiguratorDialogDockerComponent implements OnInit {
         );
         this.usage.set(node.properties.usage || '');
         this.netmikoDeviceType.set(node.netmiko_device_type || '');
+        this.configPlatform.set(node.config_platform || '');
         this.defaultUsername.set(node.default_username || '');
         this.defaultPassword.set(node.default_password || '');
         // empty node credentials: show the template appliance metadata as placeholder
@@ -370,6 +374,7 @@ export class ConfiguratorDialogDockerComponent implements OnInit {
     this.extraConfigs.set(extraConfigs); // drop blank rows so the editor matches what was saved
     this.node.properties.usage = this.usage();
     this.node.netmiko_device_type = this.netmikoDeviceType().trim() || null;
+    this.node.config_platform = this.configPlatform() || null;
     this.node.default_username = this.defaultUsername().trim() || null;
     this.node.default_password = this.defaultPassword().trim() || null;
 

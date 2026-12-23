@@ -13,6 +13,7 @@ import { QemuService } from '@services/qemu.service';
 import { NodeService } from '@services/node.service';
 import { TemplateService } from '@services/template.service';
 import { ToasterService } from '@services/toaster.service';
+import { ConfigurationPlatformsService } from '@services/configuration-platforms.service';
 import { NetmikoDeviceTypesService } from '@services/netmiko-device-types.service';
 import { StartupMediaProfilesService } from '@services/startup-media-profiles.service';
 import { ValidationService } from '@services/validation';
@@ -267,6 +268,7 @@ describe('ConfiguratorDialogQemuComponent', () => {
         { provide: QemuService, useValue: mockQemuService },
         { provide: QemuConfigurationService, useValue: mockQemuConfigurationService },
         { provide: ToasterService, useValue: mockToasterService },
+        { provide: ConfigurationPlatformsService, useValue: { list: vi.fn().mockReturnValue(of([])) } },
         {
           provide: NetmikoDeviceTypesService,
           useValue: { getDeviceTypes: vi.fn().mockReturnValue(of({ deviceTypes: null, netmikoVersion: null })) },

@@ -29,6 +29,7 @@ import { Subscription } from 'rxjs';
 import { v4 as uuid } from 'uuid';
 import { QemuImage } from '@models/qemu/qemu-image';
 import { Controller } from '@models/controller';
+import { ConfigPlatformSelectComponent } from '@components/config-platform-select/config-platform-select.component';
 import { NetmikoDeviceTypeSelectComponent } from '@components/netmiko-device-type-select/netmiko-device-type-select.component';
 import { QemuTemplate } from '@models/templates/qemu-template';
 import { QemuConfigurationService } from '@services/qemu-configuration.service';
@@ -46,6 +47,7 @@ import { UsageMarkdownEditorComponent } from '../../common/usage-markdown-editor
   styleUrls: ['./add-qemu-vm-template.component.scss', '../../preferences.component.scss'],
   imports: [
     UsageMarkdownEditorComponent,
+    ConfigPlatformSelectComponent,
     NetmikoDeviceTypeSelectComponent,
     MatIconModule,
     MatButtonModule,
@@ -98,6 +100,7 @@ export class AddQemuVmTemplateComponent implements OnInit, OnDestroy {
   uefi = model(false);
   consoleType = model('');
   netmikoDeviceType = model('');
+  configPlatform = model('');
 
   // Step completion computed signals
   nameStepCompleted = computed(() => !!this.templateName().trim());
@@ -294,6 +297,7 @@ export class AddQemuVmTemplateComponent implements OnInit, OnDestroy {
       template.compute_id = 'local';
       template.console_type = this.consoleType();
       template.netmiko_device_type = this.netmikoDeviceType().trim() || null;
+      template.config_platform = this.configPlatform() || null;
 
       this.qemuService.addTemplate(this.controller(), template).subscribe({
         next: () => {

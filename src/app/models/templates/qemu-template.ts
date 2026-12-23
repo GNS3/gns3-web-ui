@@ -55,6 +55,7 @@ export class QemuTemplate {
   uefi: boolean;
   tags: string[];
   netmiko_device_type?: string | null;
+  config_platform?: string | null;
   startup_media_profile?: string | null;
   appliance_metadata?: ApplianceMetadata | null;
 }

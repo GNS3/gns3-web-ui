@@ -135,7 +135,14 @@
                 </mat-form-field>
               </div>
 
-              <div class="three-column-grid">
+              <div class="node-config__two-grid gns3-form-layout-fixed">
+                <app-config-platform-select
+                  subscriptSizing="fixed"
+                  [(value)]="configPlatform"
+                  nodeType="qemu"
+                  [controller]="controller"
+                  class="form-field"
+                />
                 <app-netmiko-device-type-select
                   subscriptSizing="fixed"
                   [(value)]="netmikoDeviceType"

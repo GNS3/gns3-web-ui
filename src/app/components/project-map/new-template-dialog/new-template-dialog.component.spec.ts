@@ -1455,7 +1455,7 @@ describe('NewTemplateDialogComponent', () => {
     });
 
     it('should create a docker template without requiring images', () => {
-      component.applianceToInstall.set(createDockerAppliance());
+      component.applianceToInstall.set({ ...createDockerAppliance(), config_platform: 'frr' });
       fixture.detectChanges();
 
       component.createTemplate();
@@ -1464,6 +1464,7 @@ describe('NewTemplateDialogComponent', () => {
       const template = mockDockerService.addTemplate.mock.calls[0][1];
       expect(template.name).toBe('Brand new template');
       expect(template.template_type).toBe('docker');
+      expect(template.config_platform).toBe('frr');
       expect(template.image).toBe('ubuntu:latest');
       expect(template.start_command).toBe('/sbin/init');
       expect(template.environment).toBe('TERM=xterm');

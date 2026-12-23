@@ -289,17 +289,24 @@
             <span class="template-wizard__step-label">
               <mat-icon>settings_ethernet</mat-icon>
               <span class="template-wizard__step-label-text">
-                <span class="template-wizard__step-label-title">Netmiko device type</span>
-                <span class="template-wizard__step-label-description">Optional device type</span>
+                <span class="template-wizard__step-label-title">Device type</span>
+                <span class="template-wizard__step-label-description">Optional</span>
               </span>
             </span>
           </ng-template>
           <div class="docker-add__step-content template-wizard__panel">
             <section class="template-wizard__section">
-              <h2 class="template-wizard__section-title">Netmiko device type</h2>
+              <h2 class="template-wizard__section-title">Device type</h2>
               <p class="template-wizard__section-copy">
-                Default device type used for netmiko-driven configuration pushes.
+                Both fields are optional. The Netmiko device type is only used by automation tools.
               </p>
+              <app-config-platform-select
+                subscriptSizing="dynamic"
+                [(value)]="configPlatform"
+                nodeType="docker"
+                [controller]="controller"
+                class="docker-add__field"
+              />
               <app-netmiko-device-type-select
                 subscriptSizing="dynamic"
                 [(value)]="netmikoDeviceType"

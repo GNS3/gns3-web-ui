@@ -1,3 +1,4 @@
+import { NodeConfiguration } from '@models/configuration-platform';
 import { Indexed } from '../../datasources/map-datasource';
 import { MapLabel } from './map-label';
 import { MapPort } from './map-port';
@@ -20,6 +21,8 @@ export class MapNode implements Indexed {
   nodeDirectory: string;
   nodeType: string;
   netmikoDeviceType?: string | null;
+  configPlatform?: string | null;
+  configuration?: NodeConfiguration | null;
   portNameFormat: string;
   portSegmentSize: number;
   ports: MapPort[];

@@ -17,6 +17,7 @@ import { DockerConfigurationService } from '@services/docker-configuration.servi
 import { NodeService } from '@services/node.service';
 import { TemplateService } from '@services/template.service';
 import { ToasterService } from '@services/toaster.service';
+import { ConfigurationPlatformsService } from '@services/configuration-platforms.service';
 import { NetmikoDeviceTypesService } from '@services/netmiko-device-types.service';
 import { DockerValidationService } from '@services/validation';
 import { Node, Properties } from '../../../../../cartography/models/node';
@@ -178,6 +179,7 @@ describe('ConfiguratorDialogDockerComponent', () => {
         { provide: NodeService, useValue: mockNodeService },
         { provide: TemplateService, useValue: { list: () => of([]) } },
         { provide: ToasterService, useValue: mockToasterService },
+        { provide: ConfigurationPlatformsService, useValue: { list: vi.fn().mockReturnValue(of([])) } },
         {
           provide: NetmikoDeviceTypesService,
           useValue: { getDeviceTypes: vi.fn().mockReturnValue(of({ deviceTypes: null, netmikoVersion: null })) },

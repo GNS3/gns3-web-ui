@@ -31,6 +31,7 @@ import { QemuTemplate } from '@models/templates/qemu-template';
 import { ApplianceMetadata } from '@models/appliance-metadata';
 import { startupMediaProfileToSave } from '@models/startup-media-profile';
 import { StartupMediaProfileSelectComponent } from '@components/startup-media-profile-select/startup-media-profile-select.component';
+import { ConfigPlatformSelectComponent } from '@components/config-platform-select/config-platform-select.component';
 import { NetmikoDeviceTypeSelectComponent } from '@components/netmiko-device-type-select/netmiko-device-type-select.component';
 import {
   applianceCredentialValue,
@@ -77,6 +78,7 @@ import { UsageMarkdownEditorComponent } from '../../common/usage-markdown-editor
     MatSelectModule,
     MatChipsModule,
     MatCheckboxModule,
+    ConfigPlatformSelectComponent,
     NetmikoDeviceTypeSelectComponent,
     StartupMediaProfileSelectComponent,
     MatAutocompleteModule,
@@ -182,6 +184,7 @@ export class QemuVmTemplateDetailsComponent implements OnInit {
   // Usage & Tags
   usage = model('');
   netmikoDeviceType = model('');
+  configPlatform = model('');
   /** Boot media profile id; '' = console restore. */
   startupMediaProfile = model('');
   readonly applianceMetadata = signal<ApplianceMetadata | null>(null);
@@ -294,6 +297,7 @@ export class QemuVmTemplateDetailsComponent implements OnInit {
 
     this.usage.set(this.qemuTemplate.usage || '');
     this.netmikoDeviceType.set(this.qemuTemplate.netmiko_device_type || '');
+    this.configPlatform.set(this.qemuTemplate.config_platform || '');
     this.startupMediaProfile.set(this.qemuTemplate.startup_media_profile || '');
     this.applianceMetadata.set(this.qemuTemplate.appliance_metadata ?? null);
     this.tags.set(this.qemuTemplate.tags || []);
@@ -566,6 +570,7 @@ export class QemuVmTemplateDetailsComponent implements OnInit {
 
     this.qemuTemplate.usage = this.usage();
     this.qemuTemplate.netmiko_device_type = this.netmikoDeviceType().trim() || null;
+    this.qemuTemplate.config_platform = this.configPlatform() || null;
     const startupMediaProfile = startupMediaProfileToSave(this.startupMediaProfile(), this.qemuTemplate.startup_media_profile);
     if (startupMediaProfile !== undefined) {
       this.qemuTemplate.startup_media_profile = startupMediaProfile;

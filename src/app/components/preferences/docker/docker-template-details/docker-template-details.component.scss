@@ -116,13 +116,6 @@
       grid-column: 1 / -1;
     }
   }
-
-  .three-column-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--gns3-density-space-4);
-    align-items: start;
-  }
 }
 
 .docker-details__field,
