@@ -19,6 +19,7 @@ import { ToasterService } from '@services/toaster.service';
 import { of, Subject, throwError } from 'rxjs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { NodesDataSource } from '../../../cartography/datasources/nodes-datasource';
+import { RESOLVED_CONFIGURATION } from '../configuration-editor.testing';
 import { NodesMenuComponent } from './nodes-menu.component';
 
 describe('NodesMenuComponent', () => {
@@ -161,7 +162,9 @@ describe('NodesMenuComponent', () => {
   });
 
   it('exports directly to the startup set without opening a dialog', () => {
-    mockNodesDataSource.getItems.mockReturnValue([{ node_id: 'node-1', node_type: 'iou', status: 'started' }]);
+    mockNodesDataSource.getItems.mockReturnValue([
+      { node_id: 'node-1', node_type: 'iou', configuration: RESOLVED_CONFIGURATION.iou, status: 'started' },
+    ]);
     fixture.detectChanges();
     fixture.nativeElement.querySelector('button[aria-label="Export all configurations"]').click();
     expect(TestBed.inject(StartupConfigurationsService).capture).toHaveBeenCalledWith(
@@ -180,11 +183,11 @@ describe('NodesMenuComponent', () => {
 
   it('asks before an export replaces saved text and exports only when confirmed', () => {
     mockNodesDataSource.getItems.mockReturnValue([
-      { node_id: 'node-1', node_type: 'iou', status: 'started' },
-      { node_id: 'node-2', node_type: 'iou', status: 'started' },
+      { node_id: 'node-1', node_type: 'iou', configuration: RESOLVED_CONFIGURATION.iou, status: 'started' },
+      { node_id: 'node-2', node_type: 'iou', configuration: RESOLVED_CONFIGURATION.iou, status: 'started' },
     ]);
     const service = TestBed.inject(StartupConfigurationsService);
-    const entry = (content: string) => ({ device_type: 'cisco_ios_telnet', content, enabled: true });
+    const entry = (content: string) => ({ device_type: 'cisco_ios', content, enabled: true });
     vi.mocked(service.get).mockReturnValue(
       of({
         selected: 'active-set',
@@ -212,7 +215,9 @@ describe('NodesMenuComponent', () => {
   });
 
   it('stays busy and prevents duplicate exports until the job is done', () => {
-    mockNodesDataSource.getItems.mockReturnValue([{ node_id: 'node-1', node_type: 'iou', status: 'started' }]);
+    mockNodesDataSource.getItems.mockReturnValue([
+      { node_id: 'node-1', node_type: 'iou', configuration: RESOLVED_CONFIGURATION.iou, status: 'started' },
+    ]);
     const service = TestBed.inject(StartupConfigurationsService);
     const done = new Subject<any>();
     vi.mocked(service.waitForJob).mockReturnValue(done);
@@ -228,7 +233,9 @@ describe('NodesMenuComponent', () => {
   });
 
   it('releases the toolbar and reports it when waiting for the job fails', () => {
-    mockNodesDataSource.getItems.mockReturnValue([{ node_id: 'node-1', node_type: 'iou', status: 'started' }]);
+    mockNodesDataSource.getItems.mockReturnValue([
+      { node_id: 'node-1', node_type: 'iou', configuration: RESOLVED_CONFIGURATION.iou, status: 'started' },
+    ]);
     const service = TestBed.inject(StartupConfigurationsService);
     vi.mocked(service.waitForJob).mockReturnValue(throwError(() => new Error('configuration_job_still_running')));
     fixture.componentInstance.exportAllConfigurations();
@@ -241,7 +248,9 @@ describe('NodesMenuComponent', () => {
     const destination = new Subject<any>();
     vi.mocked(service.get).mockReturnValue(destination);
     const controller = fixture.componentInstance.controller();
-    mockNodesDataSource.getItems.mockReturnValue([{ node_id: 'original-node', node_type: 'iou', status: 'started' }]);
+    mockNodesDataSource.getItems.mockReturnValue([
+      { node_id: 'original-node', node_type: 'iou', configuration: RESOLVED_CONFIGURATION.iou, status: 'started' },
+    ]);
     fixture.componentInstance.exportAllConfigurations();
     fixture.componentRef.setInput('project', { ...createMockProject(), project_id: 'other-project' });
     mockNodesDataSource.getItems.mockReturnValue([]);
@@ -257,7 +266,9 @@ describe('NodesMenuComponent', () => {
       'Exported 2 configurations; 2 nodes not exported.',
     ],
   ])('reports partial exports without claiming success for every node (%j)', (nodes, totals) => {
-    mockNodesDataSource.getItems.mockReturnValue([{ node_id: 'node-1', node_type: 'iou', status: 'started' }]);
+    mockNodesDataSource.getItems.mockReturnValue([
+      { node_id: 'node-1', node_type: 'iou', configuration: RESOLVED_CONFIGURATION.iou, status: 'started' },
+    ]);
     vi.mocked(TestBed.inject(StartupConfigurationsService).capture).mockReturnValue(
       of({ id: 'export-1', status: 'finished', nodes: nodes as any, set_id: 'active-set', operation: 'capture' }),
     );
@@ -275,9 +286,17 @@ describe('NodesMenuComponent', () => {
     },
   ])('reports missing files and any stopped console nodes ($stoppedRouter)', ({ stoppedRouter, expected }) => {
     mockNodesDataSource.getItems.mockReturnValue([
-      { node_id: 'pc', name: 'PC1', node_type: 'vpcs', status: 'stopped' },
-      { node_id: 'term', name: 'Webterm-1', node_type: 'docker', status: 'stopped' },
-      ...(stoppedRouter ? [{ node_id: 'router', node_type: 'iou', status: 'stopped' }] : []),
+      { node_id: 'pc', name: 'PC1', node_type: 'vpcs', configuration: RESOLVED_CONFIGURATION.vpcs, status: 'stopped' },
+      {
+        node_id: 'term',
+        name: 'Webterm-1',
+        node_type: 'docker',
+        configuration: RESOLVED_CONFIGURATION.docker,
+        status: 'stopped',
+      },
+      ...(stoppedRouter
+        ? [{ node_id: 'router', node_type: 'iou', configuration: RESOLVED_CONFIGURATION.iou, status: 'stopped' }]
+        : []),
     ]);
     vi.mocked(TestBed.inject(StartupConfigurationsService).capture).mockReturnValue(
       of({
@@ -315,9 +334,21 @@ describe('NodesMenuComponent', () => {
     },
   ])('keeps missing files separate from failures in a mixed export ($channel)', ({ failures, channel, message }) => {
     mockNodesDataSource.getItems.mockReturnValue([
-      { node_id: 'pc', name: 'PC1', node_type: 'vpcs', status: 'stopped' },
-      { node_id: 'term', name: 'Webterm-1', node_type: 'docker', status: 'stopped' },
-      { node_id: 'router', name: 'Router', node_type: 'iou', status: 'started' },
+      { node_id: 'pc', name: 'PC1', node_type: 'vpcs', configuration: RESOLVED_CONFIGURATION.vpcs, status: 'stopped' },
+      {
+        node_id: 'term',
+        name: 'Webterm-1',
+        node_type: 'docker',
+        configuration: RESOLVED_CONFIGURATION.docker,
+        status: 'stopped',
+      },
+      {
+        node_id: 'router',
+        name: 'Router',
+        node_type: 'iou',
+        configuration: RESOLVED_CONFIGURATION.iou,
+        status: 'started',
+      },
     ]);
     vi.mocked(TestBed.inject(StartupConfigurationsService).capture).mockReturnValue(
       of({
@@ -340,7 +371,9 @@ describe('NodesMenuComponent', () => {
     [new Error('Export unavailable'), 'Export unavailable'],
     [{ status: 409, error: { message: 'configuration_operation_in_progress' } }, 'already running'],
   ])('releases the toolbar and reports an export request failure (%s)', (failure, text) => {
-    mockNodesDataSource.getItems.mockReturnValue([{ node_id: 'node-1', node_type: 'iou', status: 'started' }]);
+    mockNodesDataSource.getItems.mockReturnValue([
+      { node_id: 'node-1', node_type: 'iou', configuration: RESOLVED_CONFIGURATION.iou, status: 'started' },
+    ]);
     vi.mocked(TestBed.inject(StartupConfigurationsService).capture).mockReturnValue(throwError(() => failure));
     fixture.componentInstance.exportAllConfigurations();
     expect(mockToasterService.error).toHaveBeenCalledWith(expect.stringContaining(text));
@@ -369,7 +402,9 @@ describe('NodesMenuComponent', () => {
   it('does not export or wipe configurations in a read-only project', async () => {
     fixture.componentRef.setInput('project', { ...createMockProject(), readonly: true });
     vi.mocked(TestBed.inject(ProjectService).isReadOnly).mockReturnValue(true);
-    mockNodesDataSource.getItems.mockReturnValue([{ node_id: 'node-1', node_type: 'iou', status: 'started' }]);
+    mockNodesDataSource.getItems.mockReturnValue([
+      { node_id: 'node-1', node_type: 'iou', configuration: RESOLVED_CONFIGURATION.iou, status: 'started' },
+    ]);
     await fixture.componentInstance.exportAllConfigurations();
     expect(TestBed.inject(ProjectService).nodes).not.toHaveBeenCalled();
     expect(TestBed.inject(StartupConfigurationsService).capture).not.toHaveBeenCalled();
@@ -396,8 +431,8 @@ describe('NodesMenuComponent', () => {
     mockNodesDataSource.getItems.mockReturnValue([]);
     vi.mocked(TestBed.inject(ProjectService).nodes).mockReturnValue(
       of([
-        { node_id: 'running-iou', node_type: 'iou', status: 'started' },
-        { node_id: 'stopped-iou', node_type: 'iou', status: 'stopped' },
+        { node_id: 'running-iou', node_type: 'iou', configuration: RESOLVED_CONFIGURATION.iou, status: 'started' },
+        { node_id: 'stopped-iou', node_type: 'iou', configuration: RESOLVED_CONFIGURATION.iou, status: 'stopped' },
       ] as Node[]),
     );
     fixture.componentInstance.exportAllConfigurations();
@@ -413,8 +448,8 @@ describe('NodesMenuComponent', () => {
 
   it('tells the user to start stopped console nodes when there is nothing to export yet', () => {
     mockNodesDataSource.getItems.mockReturnValue([
-      { node_id: 'first', node_type: 'iou', status: 'stopped' },
-      { node_id: 'second', node_type: 'qemu', status: 'suspended', netmiko_device_type: 'cisco_ios' },
+      { node_id: 'first', node_type: 'iou', configuration: RESOLVED_CONFIGURATION.iou, status: 'stopped' },
+      { node_id: 'second', node_type: 'qemu', status: 'suspended', config_platform: 'cisco_ios' },
     ]);
     fixture.componentInstance.exportAllConfigurations();
     expect(mockToasterService.info).toHaveBeenCalledExactlyOnceWith('Start or resume 2 nodes before exporting.');
@@ -424,8 +459,8 @@ describe('NodesMenuComponent', () => {
 
   it('reports a node that stopped after the export started in the start or resume count', () => {
     mockNodesDataSource.getItems.mockReturnValue([
-      { node_id: 'first', node_type: 'iou', status: 'started' },
-      { node_id: 'second', node_type: 'iou', status: 'stopped' },
+      { node_id: 'first', node_type: 'iou', configuration: RESOLVED_CONFIGURATION.iou, status: 'started' },
+      { node_id: 'second', node_type: 'iou', configuration: RESOLVED_CONFIGURATION.iou, status: 'stopped' },
     ]);
     vi.mocked(TestBed.inject(StartupConfigurationsService).capture).mockReturnValue(
       of({

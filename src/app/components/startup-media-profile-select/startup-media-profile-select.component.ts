@@ -4,7 +4,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { Controller } from '@models/controller';
 import { StartupMediaProfile } from '@models/startup-media-profile';
-import { startupMediaProfileFitsDevice } from '@services/configuration-capabilities';
+import { startupMediaProfileFitsPlatform } from '@services/configuration-capabilities';
 import { StartupMediaProfilesService } from '@services/startup-media-profiles.service';
 
 const CONSOLE_LABEL = 'Console (default)';
@@ -12,8 +12,8 @@ const CONSOLE_LABEL = 'Console (default)';
 /**
  * "Startup configuration profile" select of the QEMU template and node editors.
  * '' is the console restore (stored as none); every other value is the id of a
- * boot media profile from the server catalog. Only profiles that fit the node's Netmiko device type
- * are offered, and a selected profile that stops fitting (the device type changed) is cleared.
+ * boot media profile from the server catalog. Only profiles that fit the node's configuration platform
+ * are offered, and a selected profile that stops fitting (the platform changed) is cleared.
  * When the catalog cannot be read the
  * current value is shown read-only with a short note; the editor stays usable.
  */
@@ -31,15 +31,15 @@ export class StartupMediaProfileSelectComponent {
   readonly controller = input<Controller>(undefined);
   readonly subscriptSizing = input<'fixed' | 'dynamic'>('fixed');
   readonly disabled = input(false);
-  /** Netmiko device type of the node or template; limits the profiles to its own appliance's. */
-  readonly deviceType = input<string | null | undefined>(undefined);
+  /** Configuration platform of the node or template; limits the profiles to its own appliance's. */
+  readonly platform = input<string | null | undefined>(undefined);
 
   private readonly service = inject(StartupMediaProfilesService);
 
   readonly state = signal<'idle' | 'loading' | 'ready' | 'unavailable'>('idle');
   readonly profiles = signal<StartupMediaProfile[]>([]);
   readonly available = computed(() =>
-    this.profiles().filter((profile) => startupMediaProfileFitsDevice(profile.device_type, this.deviceType())),
+    this.profiles().filter((profile) => startupMediaProfileFitsPlatform(profile.device_type, this.platform())),
   );
 
   readonly consoleLabel = CONSOLE_LABEL;
@@ -69,7 +69,7 @@ export class StartupMediaProfileSelectComponent {
       onCleanup(() => subscription.unsubscribe());
     });
     effect(() => {
-      // Never keep a profile of another appliance than the device type (a profile unknown to the catalog is kept).
+      // Never keep a profile of another appliance than the platform (a profile unknown to the catalog is kept).
       const value = this.value();
       if (
         value &&

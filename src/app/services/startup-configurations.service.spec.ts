@@ -39,11 +39,11 @@ describe('Configuration export request', () => {
     });
   });
   it.each([
-    ['', 'started', { source: 'saved_files' }],
-    ['GNS3_IOL_RUNNER=1', 'stopped', { source: 'saved_startup' }],
-    ['GNS3_IOL_RUNNER=1', 'started', { source: 'running', device_type: 'cisco_ios_telnet' }],
-  ])('maps a Docker node (%j, %s) to its fixed source', (environment, status, expected) => {
-    const docker = node({ node_type: 'docker', status, properties: { environment } as any });
+    ['linux_interfaces', 'started', { source: 'saved_files' }],
+    ['cisco_ios', 'stopped', { source: 'saved_startup' }],
+    ['cisco_ios', 'started', { source: 'running', device_type: 'cisco_ios' }],
+  ])('maps a Docker node (%j, %s) to its fixed source', (platform, status, expected) => {
+    const docker = node({ node_type: 'docker', status, configuration: { platform, delivery: 'native' } });
     expect(configurationExportRequest(docker, { device_type: 'cisco_asa' })).toEqual(expected);
   });
   it('builds a safe fallback file name', () => {
@@ -160,7 +160,7 @@ describe('StartupConfigurationsService', () => {
           unknown_set: 'b',
           nodes: {
             'node-1': {
-              device_type: 'cisco_ios_telnet',
+              device_type: 'cisco_ios',
               content: 'hostname R1',
               enabled: true,
               files: [],
@@ -180,7 +180,7 @@ describe('StartupConfigurationsService', () => {
         {
           id: setA,
           name: 'Default',
-          nodes: { 'node-1': { device_type: 'cisco_ios_telnet', content: 'hostname R1', enabled: true } },
+          nodes: { 'node-1': { device_type: 'cisco_ios', content: 'hostname R1', enabled: true } },
         },
       ],
     };

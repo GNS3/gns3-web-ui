@@ -3,16 +3,16 @@ import { startupMediaProfileDeviceType, startupMediaProfileToSave } from '@model
 
 describe('startupMediaProfileDeviceType', () => {
   it('knows the shipped profiles before the catalog is fetched', () => {
-    expect(startupMediaProfileDeviceType('cisco-c8000v-autonomous')).toBe('cisco_ios_telnet');
+    expect(startupMediaProfileDeviceType('cisco-c8000v-autonomous')).toBe('cisco_ios');
     expect(startupMediaProfileDeviceType('cisco-viptela')).toBe('cisco_viptela');
     expect(startupMediaProfileDeviceType('cisco-asav')).toBe('cisco_asa');
     expect(startupMediaProfileDeviceType('cisco-nxosv9k')).toBe('cisco_nxos');
     expect(startupMediaProfileDeviceType('cisco-iosxrv9k')).toBe('cisco_xr');
-    expect(startupMediaProfileDeviceType('cisco-cat9kv')).toBe('cisco_ios_telnet');
+    expect(startupMediaProfileDeviceType('cisco-cat9kv')).toBe('cisco_ios');
     expect(startupMediaProfileDeviceType('juniper-vsrx')).toBe('juniper_junos');
     expect(startupMediaProfileDeviceType('arista-veos')).toBe('arista_eos');
     expect(startupMediaProfileDeviceType('paloalto-panos')).toBe('paloalto_panos');
-    expect(startupMediaProfileDeviceType('cisco-iosv')).toBe('cisco_ios_telnet');
+    expect(startupMediaProfileDeviceType('cisco-iosv')).toBe('cisco_ios');
     expect(startupMediaProfileDeviceType('nope')).toBeUndefined();
     expect(startupMediaProfileDeviceType('')).toBeUndefined();
     expect(startupMediaProfileDeviceType(null)).toBeUndefined();
@@ -23,7 +23,7 @@ describe('startupMediaProfileDeviceType', () => {
     expect(startupMediaProfileDeviceType('vendor-x', lookup)).toBe('vendor_x_cli');
     expect(startupMediaProfileDeviceType('cisco-viptela', lookup)).toBe('cisco_viptela_v2');
     expect(startupMediaProfileDeviceType('no-type', lookup)).toBeUndefined();
-    expect(startupMediaProfileDeviceType('cisco-c8000v-controller', lookup)).toBe('cisco_ios_telnet');
+    expect(startupMediaProfileDeviceType('cisco-c8000v-controller', lookup)).toBe('cisco_ios');
   });
 });
 

@@ -10,7 +10,7 @@
   @if (node().node_type === 'qemu') {
     <app-startup-media-profile-select
       [(value)]="mediaProfile"
-      [deviceType]="pendingDeviceType()"
+      [platform]="pendingPlatform()"
       [controller]="controller()"
       [disabled]="disabled()"
       subscriptSizing="dynamic"

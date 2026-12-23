@@ -118,9 +118,9 @@ const BASE: Record<string, string> = {
     'Console configuration support is unavailable. Update the compute server and its dependencies.',
   device_version_unsupported: 'This software version is not supported by the selected configuration driver.',
   device_type_required:
-    'Choose the node’s Netmiko device type in its General settings before using a saved startup configuration.',
+    'Choose the node’s configuration platform in its General settings before using a saved startup configuration.',
   device_type_unsupported:
-    'The node’s Netmiko device type has no console recipe, so its startup configuration cannot be applied. Choose a supported device type in General settings.',
+    'The node’s configuration platform has no console recipe, so its startup configuration cannot be applied. Choose a supported platform in General settings.',
   console_authentication_failed:
     'Console authentication failed. Check the node’s saved default username and password in General settings.',
   console_enable_secret_required:
@@ -374,7 +374,7 @@ export function configurationErrorMessage(
     if (context === 'export') {
       return hints.nodeType === 'docker'
         ? 'The server rejected the saved-file export request. Check that the GNS3 server is up to date.'
-        : 'The server rejected the export request. Check the node’s Netmiko device type and console credentials.';
+        : 'The server rejected the export request. Check the node’s configuration platform and console credentials.';
     }
     const locations = problems
       .slice(0, 3)

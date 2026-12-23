@@ -7,7 +7,7 @@ import { ToasterService } from '@services/toaster.service';
 import { of, Subject, throwError } from 'rxjs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { Node } from '../../../../../cartography/models/node';
-import { captureDownloads } from '../../../configuration-editor.testing';
+import { captureDownloads, RESOLVED_CONFIGURATION } from '../../../configuration-editor.testing';
 import { ExportConfigActionComponent } from './export-config-action.component';
 
 const controller = { id: 1 } as Controller;
@@ -18,7 +18,8 @@ const nodeFor = (node_type: string, driver?: string) =>
     node_type,
     name: 'Router-1',
     status: 'started',
-    netmiko_device_type: driver,
+    config_platform: driver,
+    configuration: RESOLVED_CONFIGURATION[node_type],
     default_username: 'admin',
     default_password: 'saved-password',
   }) as Node;
@@ -58,8 +59,8 @@ describe('Direct configuration export', () => {
   });
 
   it.each([
-    ['qemu', 'cisco_ios', { device_type: 'cisco_ios_telnet' }],
-    ['qemu', 'cisco_nxos_telnet', { device_type: 'cisco_nxos' }],
+    ['qemu', 'cisco_ios', { device_type: 'cisco_ios' }],
+    ['qemu', 'cisco_nxos', { device_type: 'cisco_nxos' }],
     ['docker', undefined, {}],
     ['vpcs', undefined, {}],
   ])('exports %s using saved settings without any dialog', (type, driver, options) => {
@@ -101,21 +102,18 @@ describe('Direct configuration export', () => {
     fixture.nativeElement.querySelector('button').click();
     expect(service.exportConfiguration).toHaveBeenCalledWith(controller, node, {
       source: 'running',
-      device_type: 'cisco_ios_telnet',
+      device_type: 'cisco_ios',
     });
     expect(dialog.open).not.toHaveBeenCalled();
   });
 
-  it.each([undefined, '', 'linux', 'unsupported_os'])(
-    'explains missing QEMU metadata without asking for credentials (%s)',
-    (driver) => {
-      fixture.componentRef.setInput('node', nodeFor('qemu', driver));
-      fixture.componentInstance.exportConfig();
-      expect(service.exportConfiguration).not.toHaveBeenCalled();
-      expect(toaster.error).toHaveBeenCalledWith(expect.stringContaining('General settings'));
-      expect(dialog.open).not.toHaveBeenCalled();
-    },
-  );
+  it.each([undefined, ''])('explains missing QEMU metadata without asking for credentials (%s)', (driver) => {
+    fixture.componentRef.setInput('node', nodeFor('qemu', driver));
+    fixture.componentInstance.exportConfig();
+    expect(service.exportConfiguration).not.toHaveBeenCalled();
+    expect(toaster.error).toHaveBeenCalledWith(expect.stringContaining('General settings'));
+    expect(dialog.open).not.toHaveBeenCalled();
+  });
 
   it('passes the returned blob and its filename to the download helper', () => {
     const archive = new Blob(['zip'], { type: 'application/zip' });

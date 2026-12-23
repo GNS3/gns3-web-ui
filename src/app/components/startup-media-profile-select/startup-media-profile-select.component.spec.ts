@@ -12,7 +12,7 @@ const CATALOG = [
   {
     id: 'cisco-c8000v-autonomous',
     title: 'Cisco Catalyst 8000v (autonomous)',
-    device_type: 'cisco_ios_telnet',
+    device_type: 'cisco_ios',
     description: 'Day-0 config from a CD-ROM',
   },
   { id: 'cisco-viptela', title: 'Cisco Viptela', device_type: 'cisco_viptela', description: 'NoCloud seed' },
@@ -26,11 +26,11 @@ describe('StartupMediaProfileSelectComponent', () => {
 
   async function create({
     value = '',
-    deviceType,
+    platform,
     disabled = false,
   }: {
     value?: string;
-    deviceType?: string;
+    platform?: string;
     disabled?: boolean;
   } = {}) {
     TestBed.configureTestingModule({
@@ -40,7 +40,7 @@ describe('StartupMediaProfileSelectComponent', () => {
     fixture = TestBed.createComponent(StartupMediaProfileSelectComponent);
     fixture.componentRef.setInput('controller', controller);
     fixture.componentRef.setInput('value', value);
-    fixture.componentRef.setInput('deviceType', deviceType);
+    fixture.componentRef.setInput('platform', platform);
     fixture.componentRef.setInput('disabled', disabled);
     fixture.detectChanges();
     await fixture.whenStable();
@@ -53,8 +53,8 @@ describe('StartupMediaProfileSelectComponent', () => {
 
   it.each([
     {
-      label: 'no device type',
-      deviceType: '',
+      label: 'no platform',
+      platform: '',
       value: '',
       profiles: CATALOG,
       selected: 'Console (default)',
@@ -62,7 +62,7 @@ describe('StartupMediaProfileSelectComponent', () => {
     },
     {
       label: 'incompatible selection',
-      deviceType: 'cisco_xe',
+      platform: 'cisco_ios',
       value: CATALOG[1].id,
       profiles: [CATALOG[0]],
       selected: 'Console (default)',
@@ -70,7 +70,7 @@ describe('StartupMediaProfileSelectComponent', () => {
     },
     {
       label: 'compatible selection',
-      deviceType: 'cisco_viptela',
+      platform: 'cisco_viptela',
       value: CATALOG[1].id,
       profiles: [CATALOG[1]],
       selected: CATALOG[1].title,
@@ -78,8 +78,8 @@ describe('StartupMediaProfileSelectComponent', () => {
     },
   ])(
     'shows available profiles and selection for $label',
-    async ({ deviceType, value, profiles, selected, selectedValue }) => {
-      await create({ deviceType, value });
+    async ({ platform, value, profiles, selected, selectedValue }) => {
+      await create({ platform, value });
       expect(list).toHaveBeenCalledExactlyOnceWith(controller);
       const select = await loader.getHarness(MatSelectHarness);
       await select.open();
@@ -97,7 +97,7 @@ describe('StartupMediaProfileSelectComponent', () => {
     const oldCatalog = new Subject<typeof CATALOG>();
     const otherController = { id: 2 } as Controller;
     list.mockReturnValueOnce(oldCatalog).mockReturnValueOnce(of([CATALOG[0]]));
-    await create({ value: 'cisco-viptela', deviceType: 'cisco_xe' });
+    await create({ value: 'cisco-viptela', platform: 'cisco_ios' });
     fixture.componentRef.setInput('controller', otherController);
     fixture.detectChanges();
     await fixture.whenStable();

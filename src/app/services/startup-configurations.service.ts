@@ -16,7 +16,7 @@ import {
 } from 'rxjs';
 import { Node } from '../cartography/models/node';
 import { downloadBlob, sanitizeFileName } from '../utils/file-download.util';
-import { ConfigurationExportDeviceType, isDockerIol, StartupDeviceType } from './configuration-capabilities';
+import { isDockerIol, StartupDeviceType } from './configuration-capabilities';
 import { HttpController } from './http-controller.service';
 import {
   BulkSelectionResult,
@@ -33,7 +33,7 @@ import {
 
 export interface ConfigurationExportOptions {
   source?: 'running' | 'saved_startup' | 'saved_files';
-  device_type?: ConfigurationExportDeviceType;
+  device_type?: StartupDeviceType;
 }
 
 /** Download a configuration text under the node's name, with the extension of its device type. */
@@ -50,7 +50,7 @@ export function configurationExportRequest(node: Node, options: ConfigurationExp
   // Generic Docker exports node-owned files; IOL has a known native IOS path.
   return isDockerIol(node)
     ? node.status === 'started'
-      ? { source: 'running', device_type: 'cisco_ios_telnet' }
+      ? { source: 'running', device_type: 'cisco_ios' }
       : { source: 'saved_startup' }
     : { source: 'saved_files' };
 }

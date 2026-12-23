@@ -78,16 +78,18 @@ export class ExportConfigActionComponent {
       this.chooseSavedFile(controller, node);
       return;
     }
-    const driver = configurationExportDriver(node.netmiko_device_type);
+    const driver = configurationExportDriver(node.config_platform);
     if (node.node_type === 'qemu' && !driver) {
-      this.toasterService.error('Set a supported Netmiko device type in the node’s General settings before exporting.');
+      this.toasterService.error(
+        'Set a supported configuration platform in the node’s General settings before exporting.',
+      );
       return;
     }
     const options: ConfigurationExportOptions =
       node.node_type === 'qemu'
         ? { device_type: driver }
         : this.running()
-          ? { source: 'running', device_type: 'cisco_ios_telnet' }
+          ? { source: 'running', device_type: 'cisco_ios' }
           : {};
     this.exportDownload(controller, node, options);
   }
