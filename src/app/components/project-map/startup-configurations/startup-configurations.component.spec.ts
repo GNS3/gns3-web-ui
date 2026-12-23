@@ -1112,6 +1112,18 @@ describe('Startup configurations', () => {
         expect(component.busy()).toBe(false);
       });
 
+      it('keeps the full list of skipped nodes in the notifications', async () => {
+        const skipped = ['R1', 'R2', 'R3', 'R4'].map((name) => ({
+          node_id: name,
+          node_name: name,
+          reason: 'node_not_found',
+        }));
+        service.importSet.mockReturnValue(of({ ...imported, skipped }));
+        answerDialog('Restored');
+        await component.importSet({ target: input() } as unknown as Event);
+        expect(toast.warning).toHaveBeenCalledWith(expect.stringContaining('R4 (node not found)'), { showToast: false });
+      });
+
       it('does nothing when the name dialog is cancelled, and resets the input', async () => {
         answerDialog(undefined);
         const chosen = input();

@@ -147,6 +147,10 @@ function importedNames(names: string[]): string {
   return names.slice(0, IMPORT_REPORT_NAMES).join(', ') + (names.length > IMPORT_REPORT_NAMES ? ', …' : '');
 }
 
+function skippedNodeLabel(item: SetImportResult['skipped'][number]): string {
+  return `${item.node_name || item.node_id} (${item.reason.replace(/_/g, ' ')})`;
+}
+
 /** One sentence per outcome of a set import: what was matched by name and what stayed out, with node names. */
 export function importResultMessage(result: SetImportResult): string {
   const matched = result.matched_by_name;
@@ -159,10 +163,18 @@ export function importResultMessage(result: SetImportResult): string {
   }
   if (skipped.length) {
     message += ` ${skipped.length} node${skipped.length === 1 ? ' was' : 's were'} skipped: ${importedNames(
-      skipped.map((item) => `${item.node_name || item.node_id} (${item.reason.replace(/_/g, ' ')})`),
+      skipped.map(skippedNodeLabel),
     )}.`;
+    if (skipped.length > IMPORT_REPORT_NAMES) message += ' See Notifications for the full list.';
   }
   return message;
+}
+
+/** Every skipped node, one per line, when `importResultMessage` cannot name them all; otherwise empty. */
+export function skippedNodesReport(result: SetImportResult): string {
+  const skipped = result.skipped || [];
+  if (skipped.length <= IMPORT_REPORT_NAMES) return '';
+  return [`Nodes skipped when importing "${result.set.name}":`, ...skipped.map(skippedNodeLabel)].join('\n');
 }
 
 /** Startup can be switched ON for an entry with text that the node (when given) can restore. */
