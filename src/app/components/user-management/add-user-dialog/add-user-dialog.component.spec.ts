@@ -249,30 +249,25 @@ describe('AddUserDialogComponent', () => {
       component.addUserForm.patchValue({
         username: 'testuser',
         email: 'test@example.com',
-        password: 'password123',
+        password: 'Password123',
         confirmPassword: 'differentpassword',
       });
       component.onAddClick();
       expect(mockUserService.add).not.toHaveBeenCalled();
     });
 
-    it('should reject passwords shorter than 8 characters', () => {
-      component.addUserForm.patchValue({
-        username: 'newuser',
-        email: 'newuser@example.com',
-        password: '1234567',
-        confirmPassword: '1234567',
-      });
+    it.each(['Pass123', 'password123', 'PASSWORD123', 'Password'])('should reject the password %s', (password) => {
+      component.addUserForm.patchValue({ password, confirmPassword: password });
 
-      expect(component.addUserForm.get('password')?.valid).toBe(false);
+      expect(component.addUserForm.get('password').valid).toBe(false);
     });
 
     it('should not call userService.add when no group is selected', () => {
       component.addUserForm.patchValue({
         username: 'newuser',
         email: 'newuser@example.com',
-        password: 'password123',
-        confirmPassword: 'password123',
+        password: 'Password123',
+        confirmPassword: 'Password123',
         full_name: 'New User',
         is_active: true,
       });
@@ -287,8 +282,8 @@ describe('AddUserDialogComponent', () => {
       component.addUserForm.patchValue({
         username: 'newuser',
         email: 'newuser@example.com',
-        password: 'password123',
-        confirmPassword: 'password123',
+        password: 'Password123',
+        confirmPassword: 'Password123',
         full_name: 'New User',
         is_active: true,
       });
@@ -299,7 +294,7 @@ describe('AddUserDialogComponent', () => {
         expect.objectContaining({
           username: 'newuser',
           email: 'newuser@example.com',
-          password: 'password123',
+          password: 'Password123',
           full_name: 'New User',
           is_active: true,
           user_group_id: 'group-1',
@@ -311,8 +306,8 @@ describe('AddUserDialogComponent', () => {
       component.addUserForm.patchValue({
         username: 'newuser',
         email: 'newuser@example.com',
-        password: 'password123',
-        confirmPassword: 'password123',
+        password: 'Password123',
+        confirmPassword: 'Password123',
         full_name: 'New User',
         is_active: true,
       });
@@ -327,8 +322,8 @@ describe('AddUserDialogComponent', () => {
       component.addUserForm.patchValue({
         username: 'newuser',
         email: 'newuser@example.com',
-        password: 'password123',
-        confirmPassword: 'password123',
+        password: 'Password123',
+        confirmPassword: 'Password123',
         full_name: 'New User',
         is_active: true,
       });
@@ -352,8 +347,8 @@ describe('AddUserDialogComponent', () => {
       component.addUserForm.patchValue({
         username: 'existinguser',
         email: 'existing@example.com',
-        password: 'password123',
-        confirmPassword: 'password123',
+        password: 'Password123',
+        confirmPassword: 'Password123',
         full_name: 'Existing User',
         is_active: true,
       });
@@ -370,8 +365,8 @@ describe('AddUserDialogComponent', () => {
       component.addUserForm.patchValue({
         username: 'newuser',
         email: 'newuser@example.com',
-        password: 'password123',
-        confirmPassword: 'password123',
+        password: 'Password123',
+        confirmPassword: 'Password123',
         full_name: 'New User',
         is_active: true,
       });
@@ -388,8 +383,8 @@ describe('AddUserDialogComponent', () => {
       component.addUserForm.patchValue({
         username: 'newuser',
         email: 'newuser@example.com',
-        password: 'password123',
-        confirmPassword: 'password123',
+        password: 'Password123',
+        confirmPassword: 'Password123',
         full_name: 'New User',
         is_active: true,
       });
@@ -408,8 +403,8 @@ describe('AddUserDialogComponent', () => {
       component.addUserForm.patchValue({
         username: 'newuser',
         email: 'newuser@example.com',
-        password: 'password123',
-        confirmPassword: 'password123',
+        password: 'Password123',
+        confirmPassword: 'Password123',
         full_name: 'New User',
         is_active: true,
       });
@@ -512,8 +507,8 @@ describe('AddUserDialogComponent', () => {
         component.addUserForm.patchValue({
           username: 'newuser',
           email: 'newuser@example.com',
-          password: 'password123',
-          confirmPassword: 'password123',
+          password: 'Password123',
+          confirmPassword: 'Password123',
           full_name: 'New User',
           is_active: true,
         });
@@ -529,8 +524,8 @@ describe('AddUserDialogComponent', () => {
         component.addUserForm.patchValue({
           username: 'newuser',
           email: 'newuser@example.com',
-          password: 'password123',
-          confirmPassword: 'password123',
+          password: 'Password123',
+          confirmPassword: 'Password123',
           full_name: 'New User',
           is_active: true,
         });

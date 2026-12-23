@@ -37,8 +37,9 @@
         <mat-icon matSuffix class="add-user-dialog__toggle" (click)="hidePassword = !hidePassword">{{
           hidePassword ? 'visibility_off' : 'visibility'
         }}</mat-icon>
+        <mat-hint>Use at least 8 characters, including a digit, a lowercase letter and an uppercase letter.</mat-hint>
         @if (form.password?.touched && form.password?.errors) {
-        <mat-error>A password between 8 and 100 characters is required.</mat-error>
+        <mat-error>Use at least 8 characters, including a digit, a lowercase letter and an uppercase letter.</mat-error>
         }
       </mat-form-field>
 

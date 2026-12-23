@@ -272,21 +272,27 @@ describe('ChangeUserPasswordComponent', () => {
 
   describe('password validation', () => {
     it.each([
-      ['Password123', true, 'valid password matching pattern'],
-      ['Pass123', false, 'password too short (less than 8 chars)'],
-      ['password123', false, 'password without uppercase'],
-      ['PASSWORD123', false, 'password without lowercase'],
-      ['Password', false, 'password without digit'],
-      ['', false, 'empty password'],
-    ])('should validate %s as %p (%s)', (password, expectedValid, _description) => {
-      component.editPasswordForm.setValue({
-        password: password,
-        confirmPassword: password,
-      });
-      fixture.detectChanges();
+      ['', false],
+      ['Pass123', false],
+      ['Passw123', true],
+      ['Aa1' + 'a'.repeat(97), true],
+      ['Aa1' + 'a'.repeat(98), false],
+      ['password123', false],
+      ['PASSWORD123', false],
+      ['Password', false],
+    ])('should validate "%s" as %s', (password, valid) => {
+      component.editPasswordForm.setValue({ password, confirmPassword: password });
 
-      const isValid = component.editPasswordForm.valid;
-      expect(isValid).toBe(expectedValid);
+      expect(component.editPasswordForm.valid).toBe(valid);
+    });
+
+    it('should accept the form once the first password is corrected', () => {
+      component.editPasswordForm.setValue({ password: 'Passwrd123', confirmPassword: 'Password123' });
+      expect(component.editPasswordForm.valid).toBe(false);
+
+      component.editPasswordForm.get('password').setValue('Password123');
+
+      expect(component.editPasswordForm.valid).toBe(true);
     });
 
     it('should fail validation when passwords do not match', () => {

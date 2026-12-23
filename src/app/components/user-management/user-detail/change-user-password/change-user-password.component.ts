@@ -12,7 +12,7 @@ import { ToasterService } from '@services/toaster.service';
 import { HttpController } from '@services/http-controller.service';
 import { ConnectionManagerService } from '@services/connection-manager.service';
 import { ConfirmationDialogComponent } from '@components/dialogs/confirmation-dialog/confirmation-dialog.component';
-import { matchingPassword } from '@components/user-management/ConfirmPasswordValidator';
+import { matchingPassword, PASSWORD_PATTERN } from '@components/user-management/ConfirmPasswordValidator';
 
 @Component({
   selector: 'app-change-user-password',
@@ -34,18 +34,8 @@ export class ChangeUserPasswordComponent {
   user = signal<User | undefined>(this.data.user);
   editPasswordForm = new UntypedFormGroup(
     {
-      password: new UntypedFormControl(null, [
-        Validators.minLength(6),
-        Validators.maxLength(100),
-        Validators.pattern(/^(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}$/),
-        Validators.required,
-      ]),
-      confirmPassword: new UntypedFormControl(null, [
-        Validators.minLength(6),
-        Validators.maxLength(100),
-        Validators.pattern(/^(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}$/),
-        Validators.required,
-      ]),
+      password: new UntypedFormControl(null, [Validators.required, Validators.pattern(PASSWORD_PATTERN)]),
+      confirmPassword: new UntypedFormControl(null, Validators.required),
     },
     {
       validators: [matchingPassword],
