@@ -1298,10 +1298,11 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
   .node-config__file-row {
     display: grid;
     grid-template-columns: max-content max-content minmax(220px, 1fr);
-    align-items: start;
+    align-items: center;
     gap: var(--gns3-density-space-2);
 
     button {
+      height: var(--gns3-density-control-height);
       white-space: nowrap;
     }
   }
@@ -1358,6 +1359,10 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
     flex-wrap: wrap;
     gap: var(--gns3-density-space-2);
     margin-bottom: var(--gns3-density-space-2);
+
+    button {
+      height: var(--gns3-density-control-height);
+    }
   }
 
   .node-config__add-button {
@@ -1658,14 +1663,6 @@ html[data-density='compact'] .node-configurator-dialog-panel {
   .node-config__quad-grid,
   .node-config__two-grid {
     column-gap: var(--gns3-density-space-4);
-  }
-
-  .node-config__file-row {
-    gap: var(--gns3-density-space-2);
-
-    button {
-      height: 32px;
-    }
   }
 
   mat-checkbox,
