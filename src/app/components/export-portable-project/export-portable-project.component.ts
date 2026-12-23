@@ -17,6 +17,9 @@ import { ToasterService } from '@services/toaster.service';
 
 // Node types the server counts when it refuses to export a running project;
 // other types (switches, hubs, clouds...) are always running.
+// The extra "vmware"/"virtualbox" entries are a harmless legacy: the server
+// dropped those node types (GNS3/gns3-server#3327) but old projects may still
+// carry them, always stopped.
 const STOPPABLE_NODE_TYPES = ['qemu', 'docker', 'dynamips', 'vpcs', 'vmware', 'virtualbox', 'iou'];
 
 interface CompressionMethod {
@@ -121,12 +124,17 @@ export class ExportPortableProjectComponent implements OnInit {
     };
     // The export is a browser download, so a refusal would replace the app
     // with the server's JSON error: check the most common one first.
+    // A closed project reports no status at all (its nodes come from the
+    // topology file, which does not store one): every node of it is stopped
+    // by definition, so a missing status must count as stopped.
     this.projectService
       .nodes(this.controller, this.project.project_id)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (nodes: Node[]) => {
-          const running = nodes.some((n) => n.status !== 'stopped' && STOPPABLE_NODE_TYPES.includes(n.node_type));
+          const running = nodes.some(
+            (n) => !!n.status && n.status !== 'stopped' && STOPPABLE_NODE_TYPES.includes(n.node_type)
+          );
           if (running) {
             this.toasterService.error('Project with running nodes cannot be exported.');
             this.isExport.set(false);

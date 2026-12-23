@@ -298,6 +298,37 @@ describe('ExportPortableProjectComponent', () => {
       expect(component.isExport()).toBe(false);
     });
 
+    it('should start the download for a closed project whose nodes carry no status', () => {
+      // A closed project reports nodes without any status (they come from the
+      // topology file, which does not store one): they are stopped by
+      // definition, so the export must not be refused.
+      mockProjectService.nodes.mockReturnValue(of([{ node_type: 'qemu' }, { node_type: 'vpcs' }]));
+
+      component.exportPortableProject();
+
+      expect(mockToasterService.error).not.toHaveBeenCalled();
+      expect(window.location.assign).toHaveBeenCalled();
+      expect(mockDialogRef.close).toHaveBeenCalled();
+    });
+
+    it('should not start the download when a node is suspended', () => {
+      mockProjectService.nodes.mockReturnValue(of([{ node_type: 'qemu', status: 'suspended' }]));
+
+      component.exportPortableProject();
+
+      expect(window.location.assign).not.toHaveBeenCalled();
+      expect(mockToasterService.error).toHaveBeenCalledWith('Project with running nodes cannot be exported.');
+    });
+
+    it('should not start the download when a node is starting', () => {
+      mockProjectService.nodes.mockReturnValue(of([{ node_type: 'qemu', status: 'starting' }]));
+
+      component.exportPortableProject();
+
+      expect(window.location.assign).not.toHaveBeenCalled();
+      expect(mockToasterService.error).toHaveBeenCalledWith('Project with running nodes cannot be exported.');
+    });
+
     it('should use zstd as default compression when compression value is undefined', () => {
       component.export_project_form.patchValue({
         compression: undefined,
