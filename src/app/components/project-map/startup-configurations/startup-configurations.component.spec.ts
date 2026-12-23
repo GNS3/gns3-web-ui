@@ -382,7 +382,7 @@ describe('Startup configurations', () => {
         const input = fileInput(async () => 'ab\u0000cd');
         await component.upload({ target: input } as unknown as Event);
         expect(service.save).not.toHaveBeenCalled();
-        expect(toast.error).toHaveBeenCalledWith(expect.stringContaining('binary'));
+        expect(toast.error).toHaveBeenCalledWith(expect.stringContaining('Line 1 '));
         expect(component.draft().content).toBe('');
         expect(component.busy()).toBe(false);
         expect(input.value).toBe('');

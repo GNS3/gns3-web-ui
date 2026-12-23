@@ -218,10 +218,13 @@ describe('configurationFileExtension', () => {
 
 describe('configurationFileProblem', () => {
   it('rejects oversized and binary files, accepts normal text', () => {
-    expect(configurationFileProblem(0)).toBe('empty');
-    expect(configurationFileProblem(2 * 1024 * 1024 + 1)).toBe('too_large');
-    expect(configurationFileProblem(10, 'hostname R1\r\n\tdescription x\f')).toBeUndefined();
-    expect(configurationFileProblem(10, 'abc\u0000def')).toBe('binary');
-    expect(configurationFileProblem(10, 'abc\u0007')).toBe('binary');
+    expect(configurationFileProblem(0)).toContain('empty');
+    expect(configurationFileProblem(2 * 1024 * 1024)).toBeUndefined();
+    expect(configurationFileProblem(2 * 1024 * 1024 + 1)).toContain('2 MiB');
+    expect(configurationFileProblem(10, 'hostname R1\r\n\tdescription x\n')).toBeUndefined();
+  });
+
+  it.each(['\0', '\x07', '\v', '\f', '\x1f'])('names the first line with the control character %j', (character) => {
+    expect(configurationFileProblem(10, `one\r\ntwo\nthree${character}\nfour${character}`)).toContain('Line 3 ');
   });
 });
