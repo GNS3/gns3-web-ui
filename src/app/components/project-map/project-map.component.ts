@@ -564,7 +564,6 @@ export class ProjectMapComponent implements OnInit, OnDestroy {
               return new Observable<Project>((observer) => observer.complete());
             }
 
-            this.projectService.open(this.controller, this.project.project_id);
             this.title.setTitle(this.project.name);
 
             // Project-scoped privilege list: the exact judgement source for
@@ -603,15 +602,15 @@ export class ProjectMapComponent implements OnInit, OnDestroy {
           },
           // Note: Not using error-handler skill pattern because:
           // 1. The error is wrapped by ControllerErrorHandler, so message is at error.message (not err.error?.message)
-          // 2. For 404 errors, we redirect to projects page with error message via queryParams since toast won't persist
+          // 2. For 403 and 404 errors, we redirect to projects page with error message via queryParams since toast won't persist
           (error) => {
             this.progressService.setError(error);
             const message = error?.message || error?.originalError?.message || 'Failed to load project';
-            // Redirect to projects page if project not found (404)
+            // Redirect to projects page if opening is denied (403) or project not found (404)
             const status = error?.originalError?.status;
-            if (status === 404) {
+            if (status === 403 || status === 404) {
               this.router.navigate(['/controller', controller_id, 'projects'], {
-                queryParams: { error: message },
+                queryParams: { error: status === 403 ? 'You do not have permission to open this project.' : message },
               });
             } else {
               this.toasterService.error(message);

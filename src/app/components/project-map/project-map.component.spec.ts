@@ -30,7 +30,7 @@ import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { of, Subject } from 'rxjs';
+import { of, Subject, throwError } from 'rxjs';
 import { ProjectMapComponent } from './project-map.component';
 import { CartographyModule } from '../../cartography/cartography.module';
 import { InRectangleHelper } from '../../cartography/helpers/in-rectangle-helper';
@@ -1310,6 +1310,23 @@ describe('ProjectMapComponent', () => {
 
         expect(mockMapScaleService.resetToDefault).toHaveBeenCalled();
       });
+    });
+  });
+
+  describe('Opening a project', () => {
+    it.each([
+      [403, 'You do not have permission to open this project.'],
+      [404, 'server message'],
+    ])('should return to the projects page with an explanation on a %s error', (status, error) => {
+      mockProject.status = 'closed';
+      mockProjectService.open.mockReturnValue(
+        throwError(() => ({ message: 'server message', originalError: { status } }))
+      );
+
+      component.getData();
+
+      expect(mockProjectService.open).toHaveBeenCalledTimes(1);
+      expect(mockRouter.navigate).toHaveBeenCalledWith(['/controller', 1, 'projects'], { queryParams: { error } });
     });
   });
 

@@ -53,7 +53,9 @@ export class ProjectService {
   }
 
   open(controller: Controller, project_id: string) {
-    return this.httpController.post<Project>(controller, `/projects/${project_id}/open`, {});
+    return this.httpController.post<Project>(controller, `/projects/${project_id}/open`, {}, {
+      suppressForbiddenToast: true,
+    });
   }
 
   close(controller: Controller, project_id: string) {
