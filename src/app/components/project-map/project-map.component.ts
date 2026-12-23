@@ -2047,16 +2047,12 @@ export class ProjectMapComponent implements OnInit, OnDestroy {
   }
 
   exportProject() {
-    if (this.nodes().filter((node) => node.node_type === 'virtualbox').length > 0) {
-      this.toasterService.error('Map with VirtualBox machines cannot be exported.');
-    } else if (
-      this.nodes().filter(
-        (node) =>
-          (node.status === 'started' && node.node_type === 'vpcs') ||
-          (node.status === 'started' && node.node_type === 'virtualbox') ||
-          (node.status === 'started' && node.node_type === 'vmware')
-      ).length > 0
-    ) {
+    // VirtualBox and VMware are gone from the server (GNS3/gns3-server#3327):
+    // no new project can contain such nodes, so the old blanket VirtualBox
+    // ban and the started-VMware/VirtualBox checks are dead code. Only a
+    // started VPCS is screened here for early feedback; the export dialog
+    // re-checks every node type anyway.
+    if (this.nodes().filter((node) => node.status === 'started' && node.node_type === 'vpcs').length > 0) {
       this.toasterService.error('Project with running nodes cannot be exported.');
     } else {
       // location.assign(this.projectService.getExportPath(this.controller, this.project));

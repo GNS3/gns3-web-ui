@@ -1436,7 +1436,9 @@ describe('ProjectMapComponent', () => {
   });
 
   describe('Export Project', () => {
-    it('should show error when project has VirtualBox machines', () => {
+    it('should not block the export for a VirtualBox machine anymore', () => {
+      // VirtualBox support was removed from the server (GNS3/gns3-server#3327):
+      // the old blanket ban is gone and the export dialog handles the gating.
       const vboxNode = {
         node_id: 'node1',
         name: 'VBox',
@@ -1469,7 +1471,8 @@ describe('ProjectMapComponent', () => {
 
       component.exportProject();
 
-      expect(mockToasterService.error).toHaveBeenCalledWith('Map with VirtualBox machines cannot be exported.');
+      expect(mockToasterService.error).not.toHaveBeenCalled();
+      expect(mockMatDialog.open).toHaveBeenCalled();
     });
 
     it('should show error when project has running VPCS nodes', () => {
