@@ -33,7 +33,7 @@ import { Observable } from 'rxjs';
 import { Group } from '@models/groups/group';
 import { GroupService } from '@services/group.service';
 import { startWith, map } from 'rxjs/operators';
-import { matchingPassword } from '@components/user-management/ConfirmPasswordValidator';
+import { matchingPassword, PASSWORD_PATTERN } from '@components/user-management/ConfirmPasswordValidator';
 
 @Component({
   standalone: true,
@@ -92,16 +92,8 @@ export class AddUserDialogComponent implements OnInit {
           [Validators.email, Validators.pattern(/^[^\s@]+@[^\s@]+\.[^\s@]+$/), Validators.required],
           [userEmailAsyncValidator(this.controller, this.userService)]
         ),
-        password: new UntypedFormControl(null, [
-          Validators.required,
-          Validators.minLength(8),
-          Validators.maxLength(100),
-        ]),
-        confirmPassword: new UntypedFormControl(null, [
-          Validators.minLength(8),
-          Validators.maxLength(100),
-          Validators.required,
-        ]),
+        password: new UntypedFormControl(null, [Validators.required, Validators.pattern(PASSWORD_PATTERN)]),
+        confirmPassword: new UntypedFormControl(null, Validators.required),
         is_active: new UntypedFormControl(true),
       },
       {
