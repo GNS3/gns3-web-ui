@@ -700,31 +700,45 @@
 
         <div class="qemu-template-details__subsection">
           <h4 class="qemu-template-details__subsection-title">Optimization</h4>
-          <mat-checkbox [checked]="activateCpuThrottling()" (change)="activateCpuThrottling.set($event.checked)"
-            >Activate CPU throttling</mat-checkbox
-          >
-          @if (activateCpuThrottling()) {
-          <mat-form-field appearance="outline" subscriptSizing="dynamic" class="qemu-template-details__field">
-            <mat-label>Perecentage of CPU allowed</mat-label>
-            <input
-              matInput
-              [value]="cpuThrottling()"
-              (input)="cpuThrottling.set(+$event.target.value)"
-              type="number"
-              placeholder="Perecentage of CPU allowed"
-            />
-          </mat-form-field>
-          }
-          <mat-form-field appearance="outline" subscriptSizing="dynamic" class="qemu-template-details__field">
-            <mat-label>Process priority</mat-label>
-            <mat-select [value]="processPriority()" (selectionChange)="processPriority.set($event.value)">
-              @for (priority of priorities; track priority) {
-              <mat-option [value]="priority">
-                {{ priority }}
-              </mat-option>
-              }
-            </mat-select>
-          </mat-form-field>
+          <div class="qemu-template-details__optimization-grid">
+            <mat-form-field appearance="outline" subscriptSizing="dynamic" class="qemu-template-details__field">
+              <mat-label>Max CPUs (hot-plug)</mat-label>
+              <input
+                matInput
+                [value]="maxcpus()"
+                (input)="maxcpus.set(+$event.target.value)"
+                type="text"
+                placeholder="Max CPUs"
+              />
+            </mat-form-field>
+            <mat-form-field appearance="outline" subscriptSizing="dynamic" class="qemu-template-details__field">
+              <mat-label>Process priority</mat-label>
+              <mat-select [value]="processPriority()" (selectionChange)="processPriority.set($event.value)">
+                @for (priority of priorities; track priority) {
+                <mat-option [value]="priority">
+                  {{ priority }}
+                </mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+            <mat-checkbox
+              [checked]="activateCpuThrottling()"
+              (change)="activateCpuThrottling.set($event.checked)"
+              >Activate CPU throttling</mat-checkbox
+            >
+            @if (activateCpuThrottling()) {
+            <mat-form-field appearance="outline" subscriptSizing="dynamic" class="qemu-template-details__field">
+              <mat-label>Percentage of CPU allowed</mat-label>
+              <input
+                matInput
+                [value]="cpuThrottling()"
+                (input)="cpuThrottling.set(+$event.target.value)"
+                type="number"
+                placeholder="Percentage of CPU allowed"
+              />
+            </mat-form-field>
+            }
+          </div>
         </div>
 
         <div class="qemu-template-details__subsection">
@@ -751,32 +765,18 @@
             />
           </mat-form-field>
 
-          <div class="qemu-template-details__checkbox-list">
-            <mat-checkbox [checked]="linkedClone()" (change)="linkedClone.set($event.checked)"
-              >Use as a linked base VM</mat-checkbox
-            >
-            <mat-checkbox [checked]="tpm()" (change)="tpm.set($event.checked)"
-              >Enable the Trusted Platform Module (TPM)</mat-checkbox
-            >
-            <mat-checkbox [checked]="uefi()" (change)="uefi.set($event.checked)"
-              >Enable the UEFI boot mode</mat-checkbox
-            >
-          </div>
-          <div class="two-column-grid">
-            <mat-form-field appearance="outline" subscriptSizing="fixed" class="qemu-template-details__field">
-              <mat-label>Max CPUs (hot-plug)</mat-label>
-              <input
-                matInput
-                [value]="maxcpus()"
-                (input)="maxcpus.set(+$event.target.value)"
-                type="text"
-                placeholder="Max CPUs"
-              />
-            </mat-form-field>
-            <mat-checkbox [checked]="createConfigDisk()" (change)="createConfigDisk.set($event.checked)"
-              >Auto-create config disk</mat-checkbox
-            >
-          </div>
+          <mat-checkbox [checked]="linkedClone()" (change)="linkedClone.set($event.checked)"
+            >Use as a linked base VM</mat-checkbox
+          >
+          <mat-checkbox [checked]="tpm()" (change)="tpm.set($event.checked)"
+            >Enable the Trusted Platform Module (TPM)</mat-checkbox
+          >
+          <mat-checkbox [checked]="uefi()" (change)="uefi.set($event.checked)"
+            >Enable the UEFI boot mode</mat-checkbox
+          >
+          <mat-checkbox [checked]="createConfigDisk()" (change)="createConfigDisk.set($event.checked)"
+            >Auto-create config disk</mat-checkbox
+          >
         </div>
       </div>
       }

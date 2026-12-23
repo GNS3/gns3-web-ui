@@ -733,43 +733,39 @@
                     <h3 class="disk-card__title">Optimization</h3>
                   </div>
                   <div class="disk-card__content">
-                    <mat-checkbox [checked]="linkedClone()" (change)="linkedClone.set($event.checked)"
-                      >Linked clone</mat-checkbox
-                    >
-                    <mat-checkbox [checked]="createConfigDisk()" (change)="createConfigDisk.set($event.checked)"
-                      >Auto-create config disk</mat-checkbox
-                    >
-                    <mat-form-field appearance="outline" subscriptSizing="dynamic" class="form-field">
-                      <mat-label>Max CPUs (hot-plug)</mat-label>
-                      <input matInput type="text" [value]="maxcpus()" (input)="maxcpus.set($event.target.value)" />
-                    </mat-form-field>
-                    <mat-checkbox
-                      [checked]="activateCpuThrottling()"
-                      (change)="activateCpuThrottling.set($event.checked)"
-                    >
-                      Activate CPU throttling
-                    </mat-checkbox>
-                    @if (activateCpuThrottling()) {
-                    <mat-form-field appearance="outline" subscriptSizing="dynamic" class="form-field">
-                      <mat-label>Percentage of CPU allowed</mat-label>
-                      <input
-                        matInput
-                        type="text"
-                        [value]="cpuThrottling()"
-                        (input)="cpuThrottling.set($event.target.value)"
-                      />
-                    </mat-form-field>
-                    }
-                    <mat-form-field appearance="outline" subscriptSizing="dynamic" class="form-field">
-                      <mat-label>Process priority</mat-label>
-                      <mat-select [value]="processPriority()" (valueChange)="processPriority.set($event)">
-                        @for (priority of priorities; track priority) {
-                        <mat-option [value]="priority">
-                          {{ priority }}
-                        </mat-option>
-                        }
-                      </mat-select>
-                    </mat-form-field>
+                    <div class="node-config__optimization-grid">
+                      <mat-form-field appearance="outline" subscriptSizing="dynamic" class="form-field">
+                        <mat-label>Max CPUs (hot-plug)</mat-label>
+                        <input matInput type="text" [value]="maxcpus()" (input)="maxcpus.set($event.target.value)" />
+                      </mat-form-field>
+                      <mat-form-field appearance="outline" subscriptSizing="dynamic" class="form-field">
+                        <mat-label>Process priority</mat-label>
+                        <mat-select [value]="processPriority()" (valueChange)="processPriority.set($event)">
+                          @for (priority of priorities; track priority) {
+                          <mat-option [value]="priority">
+                            {{ priority }}
+                          </mat-option>
+                          }
+                        </mat-select>
+                      </mat-form-field>
+                      <mat-checkbox
+                        [checked]="activateCpuThrottling()"
+                        (change)="activateCpuThrottling.set($event.checked)"
+                      >
+                        Activate CPU throttling
+                      </mat-checkbox>
+                      @if (activateCpuThrottling()) {
+                      <mat-form-field appearance="outline" subscriptSizing="dynamic" class="form-field">
+                        <mat-label>Percentage of CPU allowed</mat-label>
+                        <input
+                          matInput
+                          type="text"
+                          [value]="cpuThrottling()"
+                          (input)="cpuThrottling.set($event.target.value)"
+                        />
+                      </mat-form-field>
+                      }
+                    </div>
                   </div>
                 </div>
 
@@ -787,12 +783,18 @@
                       <mat-label>Options</mat-label>
                       <input matInput type="text" [value]="options()" (input)="options.set($event.target.value)" />
                     </mat-form-field>
+                    <mat-checkbox [checked]="linkedClone()" (change)="linkedClone.set($event.checked)"
+                      >Linked clone</mat-checkbox
+                    >
                     <mat-checkbox [checked]="tpm()" (change)="tpm.set($event.checked)">
                       Enable the Trusted Platform Module (TPM)
                     </mat-checkbox>
                     <mat-checkbox [checked]="uefi()" (change)="uefi.set($event.checked)">
                       Enable the UEFI boot mode
                     </mat-checkbox>
+                    <mat-checkbox [checked]="createConfigDisk()" (change)="createConfigDisk.set($event.checked)"
+                      >Auto-create config disk</mat-checkbox
+                    >
                   </div>
                 </div>
               </div>
