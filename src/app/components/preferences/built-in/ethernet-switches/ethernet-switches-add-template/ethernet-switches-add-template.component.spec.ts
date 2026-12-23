@@ -515,23 +515,6 @@ describe('EthernetSwitchesAddTemplateComponent', () => {
       expect(addedTemplate?.ports_mapping[1].vlan).toBe(1);
     });
 
-    it('should create 0 ports when numberOfPorts is 0', async () => {
-      const templateName = 'Test Switch';
-      component.formGroup.get('templateName').setValue(templateName);
-      component.formGroup.get('numberOfPorts').setValue(0);
-      fixture.detectChanges();
-
-      mockBuiltInTemplatesService.addTemplate = vi.fn().mockImplementation((_controller, template) => {
-        addedTemplate = template;
-        return of(createMockEthernetSwitchTemplate());
-      });
-
-      component.addTemplate();
-      await fixture.whenStable();
-
-      expect(addedTemplate?.ports_mapping.length).toBe(0);
-    });
-
     it('should create 16 ports when numberOfPorts is 16', async () => {
       const templateName = 'Test Switch';
       component.formGroup.get('templateName').setValue(templateName);
@@ -566,12 +549,17 @@ describe('EthernetSwitchesAddTemplateComponent', () => {
       expect(component.formGroup.valid).toBe(true);
     });
 
-    it('should be valid when numberOfPorts is set to 0', () => {
-      component.formGroup.get('templateName').setValue('My Switch');
-      component.formGroup.get('numberOfPorts').setValue(0);
+    it.each([
+      [0, false],
+      [1, true],
+      [1.5, false],
+      [128, true],
+      [129, false],
+    ])('should validate %s ports as %s', (ports, valid) => {
       fixture.detectChanges();
+      component.formGroup.setValue({ templateName: 'My Switch', numberOfPorts: ports });
 
-      expect(component.formGroup.valid).toBe(true);
+      expect(component.formGroup.valid).toBe(valid);
     });
   });
 });

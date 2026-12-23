@@ -408,22 +408,22 @@ describe('ConfiguratorDialogEthernetHubComponent', () => {
       expect(mockNodeService.updateNode).not.toHaveBeenCalled();
     });
 
-    it('should show error when numberOfPorts is invalid', () => {
-      component.nodeNumberOfPorts.set('-1');
+    it.each(['abc', '0', '1.5', '129'])('should refuse "%s" as number of ports', (ports) => {
+      component.nodeNumberOfPorts.set(ports);
 
       component.onSaveClick();
 
-      expect(mockToasterService.error).toHaveBeenCalledWith('Number of ports must be a non-negative integer');
+      expect(mockToasterService.error).toHaveBeenCalledWith('Enter a whole number of ports from 1 to 128');
       expect(mockNodeService.updateNode).not.toHaveBeenCalled();
     });
 
-    it('should show error when numberOfPorts is not a number', () => {
-      component.nodeNumberOfPorts.set('abc');
+    it('should still save an existing hub whose port count is out of range', () => {
+      component.numberOfPorts = 200;
+      component.nodeNumberOfPorts.set('200');
 
       component.onSaveClick();
 
-      expect(mockToasterService.error).toHaveBeenCalledWith('Number of ports must be a non-negative integer');
-      expect(mockNodeService.updateNode).not.toHaveBeenCalled();
+      expect(component.node.properties.ports_mapping.length).toBe(200);
     });
   });
 

@@ -136,6 +136,13 @@ export class EthernetHubsTemplateDetailsComponent implements OnInit {
       return;
     }
 
+    const numPorts = this.numberOfPorts();
+    const validPorts = Number.isInteger(numPorts) && numPorts >= 1 && numPorts <= 128;
+    if (!validPorts && numPorts !== this.ethernetHubTemplate.ports_mapping.length) {
+      this.toasterService.error('Enter a whole number of ports from 1 to 128');
+      return;
+    }
+
     // Update ethernetHubTemplate from model signals
     this.ethernetHubTemplate.name = this.templateName();
     this.ethernetHubTemplate.default_name_format = this.defaultName();
@@ -144,7 +151,6 @@ export class EthernetHubsTemplateDetailsComponent implements OnInit {
     this.ethernetHubTemplate.tags = this.tags();
     this.ethernetHubTemplate.usage = this.usage();
 
-    const numPorts = this.numberOfPorts();
     this.ethernetHubTemplate.ports_mapping = [];
     for (let i = 0; i < numPorts; i++) {
       this.ethernetHubTemplate.ports_mapping.push({
