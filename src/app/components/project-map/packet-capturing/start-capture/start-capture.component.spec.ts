@@ -16,7 +16,7 @@ import { Project } from '@models/project';
 import { Link } from '@models/link';
 import { LinkNode } from '@models/link-node';
 import { Node } from '../../../../cartography/models/node';
-import { of } from 'rxjs';
+import { of, Subject } from 'rxjs';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 
 describe('StartCaptureDialogComponent', () => {
@@ -329,16 +329,17 @@ describe('StartCaptureDialogComponent', () => {
       expect(mockDialogRef.close).not.toHaveBeenCalled();
     });
 
-    it('should call packetCaptureService.startCapture when startProgram is true', () => {
+    it('should launch the program only after the capture started', () => {
+      const response = new Subject<Link>();
+      mockLinkService.startCaptureOnLink.mockReturnValue(response);
       const { link } = setupWithEthernetLink();
-      fixture.componentInstance.inputForm.setValue({
-        linkType: 'DLT_EN10MB',
-        fileName: 'test_capture',
-      });
+      fixture.componentInstance.inputForm.patchValue({ fileName: 'test_capture' });
       fixture.componentInstance.startProgram.set(true);
 
       fixture.componentInstance.onYesClick();
+      expect(mockPacketCaptureService.startCapture).not.toHaveBeenCalled();
 
+      response.next(link);
       expect(mockPacketCaptureService.startCapture).toHaveBeenCalledWith(
         mockController,
         mockProject,
@@ -358,6 +359,48 @@ describe('StartCaptureDialogComponent', () => {
       fixture.componentInstance.onYesClick();
 
       expect(mockPacketCaptureService.startCapture).not.toHaveBeenCalled();
+    });
+
+    it.each([false, true])('should show a failure in the dialog and allow a retry (Web Wireshark: %s)', (wireshark) => {
+      const response = new Subject<Link>();
+      mockLinkService.startCaptureOnLink.mockReturnValueOnce(response);
+      const { sourceNode } = setupWithEthernetLink();
+      mockNodesDataSource.get.mockReset().mockReturnValue(sourceNode);
+      fixture.componentInstance.startProgram.set(true);
+      fixture.componentInstance.webWireshark.set(wireshark);
+
+      fixture.componentInstance.onYesClick();
+      response.error({ status: 409, error: { message: 'Capture already running' } });
+      fixture.detectChanges();
+
+      expect(fixture.nativeElement.querySelector('[role="alert"]')?.textContent).toContain('Capture already running');
+      expect(mockPacketCaptureService.startCapture).not.toHaveBeenCalled();
+      expect(mockDialogRef.close).not.toHaveBeenCalled();
+
+      fixture.componentInstance.onYesClick();
+      fixture.detectChanges();
+
+      expect(fixture.nativeElement.querySelector('[role="alert"]')).toBeNull();
+      expect(mockPacketCaptureService.startCapture).toHaveBeenCalledTimes(1);
+      expect(mockDialogRef.close).toHaveBeenCalled();
+    });
+
+    it.each(['a/b.pcap', 'a\\b.pcap', '.', '..'])('should reject the file name %s', (fileName) => {
+      setupWithEthernetLink();
+      fixture.componentInstance.inputForm.patchValue({ fileName });
+
+      fixture.componentInstance.onYesClick();
+      fixture.detectChanges();
+
+      expect(fixture.nativeElement.querySelector('mat-error')?.textContent).toContain('Enter a file name, not a path');
+      expect(mockLinkService.startCaptureOnLink).not.toHaveBeenCalled();
+    });
+
+    it('should accept a file name with spaces, dots and special characters', () => {
+      setupWithEthernetLink();
+      fixture.componentInstance.inputForm.patchValue({ fileName: '..my capture&#é.v1.pcap' });
+
+      expect(fixture.componentInstance.inputForm.valid).toBe(true);
     });
   });
 });

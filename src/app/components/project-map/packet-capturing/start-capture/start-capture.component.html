@@ -10,6 +10,9 @@
 </div>
 } @else {
 <h1 mat-dialog-title>Packet capture</h1>
+@if (errorMessage()) {
+<p class="capture-error" role="alert">{{ errorMessage() }}</p>
+}
 
 <div class="modal-form-container">
   <form class="gns3-form-stack" [formGroup]="inputForm">
@@ -26,6 +29,9 @@
     <mat-form-field subscriptSizing="dynamic" appearance="outline" class="input-field">
       <mat-label>Capture file name</mat-label>
       <input matInput formControlName="fileName" type="text" />
+      @if (inputForm.get('fileName').hasError('pattern')) {
+      <mat-error>Enter a file name, not a path</mat-error>
+      }
     </mat-form-field>
     <mat-checkbox [checked]="startProgram()" (change)="startProgram.set($event.checked)">
       Start the capture visualization program

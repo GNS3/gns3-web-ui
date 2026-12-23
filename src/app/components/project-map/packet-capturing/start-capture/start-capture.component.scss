@@ -2,6 +2,13 @@
   width: 100%;
 }
 
+.capture-error {
+  margin: 0;
+  padding: var(--gns3-density-space-4) var(--gns3-density-space-5) 0;
+  color: var(--mat-sys-error);
+  overflow-wrap: anywhere;
+}
+
 .nested-checkbox {
   margin-left: var(--gns3-density-space-5);
 }

@@ -12,7 +12,7 @@ export class PacketCaptureService {
     const uri = `gns3+pcap://${controller.host}:${controller.port}?protocol=${controller.protocol.slice(
       0,
       -1
-    )}&project_id=${project.project_id}&link_id=${link.link_id}&project=${project.name}&name=${name}`;
+    )}&project_id=${project.project_id}&link_id=${link.link_id}&project=${encodeURIComponent(project.name)}&name=${encodeURIComponent(name)}`;
     this.protocolHandlerService.open(uri);
   }
 }

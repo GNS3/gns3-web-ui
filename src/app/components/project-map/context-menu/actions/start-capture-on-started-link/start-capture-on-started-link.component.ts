@@ -21,7 +21,7 @@ export class StartCaptureOnStartedLinkActionComponent {
   readonly link = input<Link>(undefined);
 
   startCapture() {
-    var splittedFileName = this.link().capture_file_name.split('.');
-    this.packetCaptureService.startCapture(this.controller(), this.project(), this.link(), splittedFileName[0]);
+    const name = this.link().capture_file_name.replace(/\.[^.]+$/, '');
+    this.packetCaptureService.startCapture(this.controller(), this.project(), this.link(), name);
   }
 }
