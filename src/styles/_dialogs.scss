@@ -150,7 +150,7 @@
   .form-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: var(--gns3-density-space-3) var(--gns3-density-space-5);
+    column-gap: var(--gns3-density-space-5);
   }
 
   .form-grid__full {
@@ -1256,7 +1256,7 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
     width: 100%;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
-    gap: var(--gns3-density-space-3) var(--gns3-density-space-4);
+    column-gap: var(--gns3-density-space-4);
   }
 
   .form-grid__full,
@@ -1268,7 +1268,7 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
   .node-config__two-grid {
     display: grid;
     align-items: start;
-    gap: var(--gns3-density-space-3) var(--gns3-density-space-4);
+    column-gap: var(--gns3-density-space-4);
   }
 
   .node-config__quad-grid {
@@ -1640,7 +1640,7 @@ html[data-density='compact'] .node-configurator-dialog-panel {
   .two-column-grid,
   .node-config__quad-grid,
   .node-config__two-grid {
-    gap: var(--gns3-density-space-3) var(--gns3-density-space-4);
+    column-gap: var(--gns3-density-space-4);
   }
 
   .node-config__file-row {
@@ -1656,10 +1656,6 @@ html[data-density='compact'] .node-configurator-dialog-panel {
     min-height: 32px;
     margin: 0;
     font-size: var(--gns3-font-size-md);
-  }
-
-  .form-container > mat-checkbox + mat-checkbox {
-    margin-top: -2px;
   }
 
   mat-radio-group {

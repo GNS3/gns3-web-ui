@@ -78,12 +78,12 @@
 
               <div class="three-column-grid">
                 <app-netmiko-device-type-select
-                  subscriptSizing="fixed"
+                  subscriptSizing="dynamic"
                   [(value)]="netmikoDeviceType"
                   [controller]="controller"
                   class="form-field"
                 />
-                <mat-form-field appearance="outline" subscriptSizing="fixed" class="form-field">
+                <mat-form-field appearance="outline" subscriptSizing="dynamic" class="form-field">
                   <mat-label>Default username</mat-label>
                   <input
                     matInput
@@ -93,7 +93,7 @@
                     [placeholder]="defaultUsernamePlaceholder() || 'Username to log into this node'"
                   />
                 </mat-form-field>
-                <mat-form-field appearance="outline" subscriptSizing="fixed" class="form-field">
+                <mat-form-field appearance="outline" subscriptSizing="dynamic" class="form-field">
                   <mat-label>Default password</mat-label>
                   <input
                     matInput

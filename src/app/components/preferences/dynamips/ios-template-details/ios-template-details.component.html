@@ -45,8 +45,8 @@
       </div>
       @if (activeSection === 'general') {
       <div class="ios-details__form">
-        <div class="two-column-grid gns3-form-layout-fixed">
-          <mat-form-field appearance="outline" subscriptSizing="fixed" class="ios-details__field">
+        <div class="two-column-grid">
+          <mat-form-field appearance="outline" subscriptSizing="dynamic" class="ios-details__field">
             <mat-label>Template name</mat-label>
             <input
               matInput
@@ -56,7 +56,7 @@
               placeholder="Template name"
             />
           </mat-form-field>
-          <mat-form-field appearance="outline" subscriptSizing="fixed" class="ios-details__field">
+          <mat-form-field appearance="outline" subscriptSizing="dynamic" class="ios-details__field">
             <mat-label>Default name format</mat-label>
             <input
               matInput
@@ -177,8 +177,8 @@
           <mat-hint>Filename only (e.g. ios-private-config.txt)</mat-hint>
         </mat-form-field>
 
-        <div class="two-column-grid gns3-form-layout-fixed">
-          <mat-form-field appearance="outline" subscriptSizing="fixed" class="ios-details__field">
+        <div class="two-column-grid">
+          <mat-form-field appearance="outline" subscriptSizing="dynamic" class="ios-details__field">
             <mat-label>Console type</mat-label>
             <mat-select [value]="iosTemplate.console_type" (valueChange)="iosTemplate.console_type = $event">
               @for (type of consoleTypes; track type) {
@@ -186,7 +186,7 @@
               }
             </mat-select>
           </mat-form-field>
-          <mat-form-field appearance="outline" subscriptSizing="fixed" class="ios-details__field">
+          <mat-form-field appearance="outline" subscriptSizing="dynamic" class="ios-details__field">
             <mat-label>Auxiliary console type</mat-label>
             <mat-select [value]="iosTemplate.aux_type" (valueChange)="iosTemplate.aux_type = $event">
               @for (type of consoleTypes; track type) {
@@ -198,13 +198,13 @@
 
         <div class="three-column-grid">
           <app-netmiko-device-type-select
-            subscriptSizing="fixed"
+            subscriptSizing="dynamic"
             [(value)]="netmikoDeviceType"
             [controller]="controller"
             appearance="outline"
             class="ios-details__field"
           />
-          <mat-form-field appearance="outline" subscriptSizing="fixed" class="ios-details__field">
+          <mat-form-field appearance="outline" subscriptSizing="dynamic" class="ios-details__field">
             <mat-label>Default username</mat-label>
             <input
               matInput
@@ -214,7 +214,7 @@
               placeholder="Username to log into this node"
             />
           </mat-form-field>
-          <mat-form-field appearance="outline" subscriptSizing="fixed" class="ios-details__field">
+          <mat-form-field appearance="outline" subscriptSizing="dynamic" class="ios-details__field">
             <mat-label>Default password</mat-label>
             <input
               matInput
@@ -227,7 +227,6 @@
         </div>
 
         <mat-checkbox
-          class="ios-details__checkbox"
           [checked]="iosTemplate.console_auto_start"
           (change)="iosTemplate.console_auto_start = $event.checked"
           >Auto start console</mat-checkbox
@@ -320,7 +319,7 @@
           </mat-form-field>
         </div>
 
-        <mat-checkbox class="ios-details__checkbox">Automatically delete NVRAM and disk files</mat-checkbox>
+        <mat-checkbox>Automatically delete NVRAM and disk files</mat-checkbox>
       </div>
       }
     </section>
@@ -434,8 +433,8 @@
           <button mat-raised-button color="primary" type="button" class="ios-details__action-btn" (click)="findIdlePC()">Idle-PC finder</button>
         </div>
 
-        <div class="three-column-grid gns3-form-layout-fixed">
-          <mat-form-field appearance="outline" subscriptSizing="fixed" class="ios-details__field">
+        <div class="three-column-grid">
+          <mat-form-field appearance="outline" subscriptSizing="dynamic" class="ios-details__field">
             <mat-label>Idlemax</mat-label>
             <input
               matInput
@@ -447,7 +446,7 @@
               placeholder="Idlemax"
             />
           </mat-form-field>
-          <mat-form-field appearance="outline" subscriptSizing="fixed" class="ios-details__field">
+          <mat-form-field appearance="outline" subscriptSizing="dynamic" class="ios-details__field">
             <mat-label>Idlesleep</mat-label>
             <input
               matInput
@@ -459,7 +458,7 @@
               placeholder="Idlesleep"
             />
           </mat-form-field>
-          <mat-form-field appearance="outline" subscriptSizing="fixed" class="ios-details__field">
+          <mat-form-field appearance="outline" subscriptSizing="dynamic" class="ios-details__field">
             <mat-label>Exec area</mat-label>
             <input
               matInput
@@ -474,10 +473,10 @@
         </div>
 
         <div class="two-column-grid">
-          <mat-checkbox class="ios-details__checkbox" [checked]="mmap()" (change)="mmap.set($event.checked)"
+          <mat-checkbox [checked]="mmap()" (change)="mmap.set($event.checked)"
             >Enable mmap support</mat-checkbox
           >
-          <mat-checkbox class="ios-details__checkbox" [checked]="sparsemem()" (change)="sparsemem.set($event.checked)"
+          <mat-checkbox [checked]="sparsemem()" (change)="sparsemem.set($event.checked)"
             >Enable sparse memory support</mat-checkbox
           >
         </div>

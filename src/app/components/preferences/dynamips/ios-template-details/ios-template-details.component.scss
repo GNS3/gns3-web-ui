@@ -133,6 +133,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
   gap: var(--gns3-density-card-gap);
+  align-items: start;
 }
 
 .ios-details__field--full {
@@ -183,10 +184,6 @@
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: var(--gns3-density-card-gap);
-}
-
-.ios-details__checkbox {
-  margin-top: var(--gns3-density-space-2);
 }
 
 /* =============================================

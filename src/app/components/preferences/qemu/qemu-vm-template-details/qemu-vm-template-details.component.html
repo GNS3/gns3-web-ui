@@ -49,8 +49,8 @@
       </div>
       @if (activeSection === 'general') {
       <form class="qemu-template-details__form">
-        <div class="two-column-grid gns3-form-layout-fixed">
-          <mat-form-field appearance="outline" subscriptSizing="fixed" class="qemu-template-details__field">
+        <div class="two-column-grid">
+          <mat-form-field appearance="outline" subscriptSizing="dynamic" class="qemu-template-details__field">
             <mat-label>Template name</mat-label>
             <input
               matInput
@@ -60,7 +60,7 @@
               placeholder="Template name"
             />
           </mat-form-field>
-          <mat-form-field appearance="outline" subscriptSizing="fixed" class="qemu-template-details__field">
+          <mat-form-field appearance="outline" subscriptSizing="dynamic" class="qemu-template-details__field">
             <mat-label>Default name format</mat-label>
             <input
               matInput
@@ -139,8 +139,8 @@
           </mat-chip-grid>
         </div>
 
-        <div class="four-column-grid gns3-form-layout-fixed">
-          <mat-form-field appearance="outline" subscriptSizing="fixed" class="qemu-template-details__field">
+        <div class="four-column-grid">
+          <mat-form-field appearance="outline" subscriptSizing="dynamic" class="qemu-template-details__field">
             <mat-label>Platform</mat-label>
             <mat-select [value]="platform()" (selectionChange)="platform.set($event.value)">
               @for (p of selectPlatform; track p) {
@@ -148,16 +148,16 @@
               }
             </mat-select>
           </mat-form-field>
-          <mat-form-field appearance="outline" subscriptSizing="fixed" class="qemu-template-details__field">
+          <mat-form-field appearance="outline" subscriptSizing="dynamic" class="qemu-template-details__field">
             <mat-label>RAM</mat-label>
             <input matInput [value]="ram()" (input)="ram.set(+$event.target.value)" type="text" placeholder="RAM" />
             <span matTextSuffix>MB</span>
           </mat-form-field>
-          <mat-form-field appearance="outline" subscriptSizing="fixed" class="qemu-template-details__field">
+          <mat-form-field appearance="outline" subscriptSizing="dynamic" class="qemu-template-details__field">
             <mat-label>vCPUs</mat-label>
             <input matInput [value]="cpus()" (input)="cpus.set(+$event.target.value)" type="text" placeholder="vCPUs" />
           </mat-form-field>
-          <mat-form-field appearance="outline" subscriptSizing="fixed" class="qemu-template-details__field">
+          <mat-form-field appearance="outline" subscriptSizing="dynamic" class="qemu-template-details__field">
             <mat-label>Boot priority</mat-label>
             <mat-select [value]="bootPriority()" (selectionChange)="bootPriority.set($event.value)">
               @for (priority of bootPriorities; track priority[1]) {
@@ -178,8 +178,8 @@
           </mat-select>
         </mat-form-field>
 
-        <div class="two-column-grid gns3-form-layout-fixed">
-          <mat-form-field appearance="outline" subscriptSizing="fixed" class="qemu-template-details__field">
+        <div class="two-column-grid">
+          <mat-form-field appearance="outline" subscriptSizing="dynamic" class="qemu-template-details__field">
             <mat-label>Console type</mat-label>
             <mat-select [value]="consoleType()" (selectionChange)="consoleType.set($event.value)">
               @for (type of consoleTypes; track type) {
@@ -187,7 +187,7 @@
               }
             </mat-select>
           </mat-form-field>
-          <mat-form-field appearance="outline" subscriptSizing="fixed" class="qemu-template-details__field">
+          <mat-form-field appearance="outline" subscriptSizing="dynamic" class="qemu-template-details__field">
             <mat-label>Auxiliary console type</mat-label>
             <mat-select [value]="auxConsoleType()" (selectionChange)="auxConsoleType.set($event.value)">
               @for (type of auxConsoleTypes; track type) {
@@ -199,20 +199,20 @@
 
         <div class="startup-config-grid">
           <app-startup-media-profile-select
-            subscriptSizing="fixed"
+            subscriptSizing="dynamic"
             [(value)]="startupMediaProfile"
             [deviceType]="netmikoDeviceType()"
             [controller]="controller"
             class="qemu-template-details__field"
           />
           <app-netmiko-device-type-select
-            subscriptSizing="fixed"
+            subscriptSizing="dynamic"
             [(value)]="netmikoDeviceType"
             [controller]="controller"
             appearance="outline"
             class="qemu-template-details__field"
           />
-          <mat-form-field appearance="outline" subscriptSizing="fixed" class="qemu-template-details__field">
+          <mat-form-field appearance="outline" subscriptSizing="dynamic" class="qemu-template-details__field">
             <mat-label>Default username</mat-label>
             <input
               matInput
@@ -222,7 +222,7 @@
               placeholder="Username to log into this node"
             />
           </mat-form-field>
-          <mat-form-field appearance="outline" subscriptSizing="fixed" class="qemu-template-details__field">
+          <mat-form-field appearance="outline" subscriptSizing="dynamic" class="qemu-template-details__field">
             <mat-label>Default password</mat-label>
             <input
               matInput

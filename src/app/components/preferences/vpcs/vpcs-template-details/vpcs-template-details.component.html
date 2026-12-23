@@ -143,13 +143,13 @@
 
         <div class="three-column-grid">
           <app-netmiko-device-type-select
-            subscriptSizing="fixed"
+            subscriptSizing="dynamic"
             [(value)]="netmikoDeviceType"
             [controller]="controller"
             appearance="outline"
             class="vpcs-template-details__field"
           />
-          <mat-form-field appearance="outline" subscriptSizing="fixed" class="vpcs-template-details__field">
+          <mat-form-field appearance="outline" subscriptSizing="dynamic" class="vpcs-template-details__field">
             <mat-label>Default username</mat-label>
             <input
               matInput
@@ -159,7 +159,7 @@
               placeholder="Username to log into this node"
             />
           </mat-form-field>
-          <mat-form-field appearance="outline" subscriptSizing="fixed" class="vpcs-template-details__field">
+          <mat-form-field appearance="outline" subscriptSizing="dynamic" class="vpcs-template-details__field">
             <mat-label>Default password</mat-label>
             <input
               matInput

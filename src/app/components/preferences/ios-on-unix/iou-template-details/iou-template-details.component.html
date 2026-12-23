@@ -39,8 +39,8 @@
       </div>
       @if (activeSection === 'general') {
       <form class="iou-template-details__form">
-        <div class="two-column-grid gns3-form-layout-fixed">
-          <mat-form-field appearance="outline" subscriptSizing="fixed" class="iou-template-details__field">
+        <div class="two-column-grid">
+          <mat-form-field appearance="outline" subscriptSizing="dynamic" class="iou-template-details__field">
             <mat-label>Template name</mat-label>
             <input
               matInput
@@ -50,7 +50,7 @@
               placeholder="Template name"
             />
           </mat-form-field>
-          <mat-form-field appearance="outline" subscriptSizing="fixed" class="iou-template-details__field">
+          <mat-form-field appearance="outline" subscriptSizing="dynamic" class="iou-template-details__field">
             <mat-label>Default name format</mat-label>
             <input
               matInput
@@ -191,13 +191,13 @@
 
         <div class="three-column-grid">
           <app-netmiko-device-type-select
-            subscriptSizing="fixed"
+            subscriptSizing="dynamic"
             [(value)]="netmikoDeviceType"
             [controller]="controller"
             appearance="outline"
             class="iou-template-details__field"
           />
-          <mat-form-field appearance="outline" subscriptSizing="fixed" class="iou-template-details__field">
+          <mat-form-field appearance="outline" subscriptSizing="dynamic" class="iou-template-details__field">
             <mat-label>Default username</mat-label>
             <input
               matInput
@@ -207,7 +207,7 @@
               placeholder="Username to log into this node"
             />
           </mat-form-field>
-          <mat-form-field appearance="outline" subscriptSizing="fixed" class="iou-template-details__field">
+          <mat-form-field appearance="outline" subscriptSizing="dynamic" class="iou-template-details__field">
             <mat-label>Default password</mat-label>
             <input
               matInput
@@ -230,8 +230,8 @@
         </mat-checkbox>
 
         @if (!useDefaultIouValues()) {
-        <div class="two-column-grid gns3-form-layout-fixed">
-          <mat-form-field appearance="outline" subscriptSizing="fixed" class="iou-template-details__field">
+        <div class="two-column-grid">
+          <mat-form-field appearance="outline" subscriptSizing="dynamic" class="iou-template-details__field">
             <mat-label>RAM size</mat-label>
             <input
               matInput
@@ -243,7 +243,7 @@
             />
             <span matTextSuffix>MB</span>
           </mat-form-field>
-          <mat-form-field appearance="outline" subscriptSizing="fixed" class="iou-template-details__field">
+          <mat-form-field appearance="outline" subscriptSizing="dynamic" class="iou-template-details__field">
             <mat-label>NVRAM size</mat-label>
             <input
               matInput
