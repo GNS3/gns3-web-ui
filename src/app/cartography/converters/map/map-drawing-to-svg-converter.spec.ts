@@ -21,6 +21,21 @@ describe('MapDrawingToSvgConverter text', () => {
     expect((new SvgToDrawingConverter().convert(svg) as TextElement).text).toBe('R1 & R2 if a<b');
   });
 
+  it('keeps the opacity and a quoted font name through save and reload', () => {
+    const element = Object.assign(new TextElement(), { text: '"a"', fill_opacity: 0.5, font_family: '"A&B", <Arial>' });
+    const svg = new MapDrawingToSvgConverter().convert(Object.assign(new MapDrawing(), { element }));
+
+    expect(new SvgToDrawingConverter().convert(svg)).toMatchObject({
+      text: '"a"',
+      fill_opacity: 0.5,
+      font_family: '"A&B", <Arial>',
+    });
+  });
+
+  it('saves text without an opacity as solid', () => {
+    expect(roundTrip().fill_opacity).toBe(1);
+  });
+
   it('keeps the text decoration through save and reload', () => {
     expect(roundTrip('underline').text_decoration).toBe('underline');
     expect(roundTrip().text_decoration).toBeUndefined();

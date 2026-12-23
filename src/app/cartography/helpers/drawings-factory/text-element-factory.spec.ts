@@ -21,6 +21,7 @@ describe('TextElementFactory', () => {
     expect(element.font_size).toBe(14);
     expect(element.font_weight).toBe('normal');
     expect(element.fill).toBe('#123456');
+    expect(element.fill_opacity).toBe(1);
   });
 
   it('should preserve the established note dimensions', () => {

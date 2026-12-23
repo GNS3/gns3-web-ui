@@ -25,6 +25,10 @@ export class MapDrawingToSvgConverter implements Converter<MapDrawing, string> {
     }
   }
 
+  private escape(value: string): string {
+    return `${value}`.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
   convert(mapDrawing: MapDrawing) {
     let elem = ``;
 
@@ -58,10 +62,9 @@ export class MapDrawingToSvgConverter implements Converter<MapDrawing, string> {
       const pathData = lineGenerator(points) || '';
       elem = `<path d=\"${pathData}\" stroke=\"${curve.stroke}\" stroke-width=\"${curve.stroke_width}\" stroke-dasharray=\"${curve.stroke_dasharray ?? 'none'}\" fill=\"none\" data-curve-type=\"${curve.curve_type ?? 'catmullrom'}\" data-arrow-start=\"${curve.arrow_start}\" data-arrow-end=\"${curve.arrow_end}\" />`;
     } else if (mapDrawing.element instanceof TextElement) {
-      const textDecoration = mapDrawing.element.text_decoration
-        ? ` text-decoration=\"${mapDrawing.element.text_decoration}\"`
-        : '';
-      elem = `<text fill=\"${mapDrawing.element.fill}\" fill-opacity=\"1.0\" font-family=\"${mapDrawing.element.font_family}\" font-size=\"${mapDrawing.element.font_size}\" font-weight=\"${mapDrawing.element.font_weight}\"${textDecoration}>${(mapDrawing.element.text ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</text>`;
+      const text = mapDrawing.element;
+      const textDecoration = text.text_decoration ? ` text-decoration="${this.escape(text.text_decoration)}"` : '';
+      elem = `<text fill="${this.escape(text.fill)}" fill-opacity="${text.fill_opacity ?? 1}" font-family="${this.escape(text.font_family)}" font-size="${text.font_size}" font-weight="${this.escape(text.font_weight)}"${textDecoration}>${this.escape(text.text ?? '')}</text>`;
     } else return '';
 
     return `<svg height=\"${mapDrawing.element.height}\" width=\"${mapDrawing.element.width}\">${elem}</svg>`;
