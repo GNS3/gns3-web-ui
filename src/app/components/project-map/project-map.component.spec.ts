@@ -979,13 +979,25 @@ describe('ProjectMapComponent', () => {
       expect(mockContextMenu.openMenuForListOfElements).not.toHaveBeenCalled();
     });
 
-    it('should use the current console settings of the node, not those of its drawn copy', () => {
+    it('should use the current settings of the node, not those of its drawn copy', () => {
       const clickedNode = Object.assign(new MapNode(), { id: 'node-2', consoleType: 'none' });
-      const convertedNode = { node_id: 'node-2', console_type: 'none', console: undefined } as Node;
+      const convertedNode = {
+        node_id: 'node-2',
+        console_type: 'none',
+        console: undefined,
+        netmiko_device_type: 'linux',
+        properties: { ram: 256 },
+      } as Node;
+      const settings = {
+        console_type: 'telnet',
+        console: 5001,
+        netmiko_device_type: 'cisco_ios',
+        properties: { ram: 512 },
+      };
       mockSelectionManager.getSelected.mockReturnValue([]);
       mockSelectionManager.isSelected.mockReturnValue(false);
       mockMapNodeToNode.convert.mockReturnValue(convertedNode);
-      mockNodesDataSource.getItems.mockReturnValue([{ node_id: 'node-2', console_type: 'telnet', console: 5001 }]);
+      mockNodesDataSource.getItems.mockReturnValue([{ node_id: 'node-2', ...settings }]);
       component.setUpMapCallbacks();
 
       mockNodeWidget.onContextMenu.next(
@@ -993,7 +1005,7 @@ describe('ProjectMapComponent', () => {
       );
 
       expect(mockContextMenu.openMenuForNode).toHaveBeenCalledWith(
-        expect.objectContaining({ node_id: 'node-2', console_type: 'telnet', console: 5001 }),
+        expect.objectContaining({ node_id: 'node-2', ...settings }),
         40,
         30
       );
