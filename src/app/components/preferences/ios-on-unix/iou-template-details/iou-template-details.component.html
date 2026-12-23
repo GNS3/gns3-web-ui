@@ -178,6 +178,35 @@
           />
         </mat-form-field>
 
+        @if (!useDefaultIouValues()) {
+        <div class="two-column-grid">
+          <mat-form-field appearance="outline" subscriptSizing="dynamic" class="iou-template-details__field">
+            <mat-label>RAM size</mat-label>
+            <input
+              matInput
+              [value]="ram()"
+              (input)="ram.set(+$event.target.value)"
+              type="number"
+              min="1"
+              placeholder="RAM size"
+            />
+            <span matTextSuffix>MB</span>
+          </mat-form-field>
+          <mat-form-field appearance="outline" subscriptSizing="dynamic" class="iou-template-details__field">
+            <mat-label>NVRAM size</mat-label>
+            <input
+              matInput
+              [value]="nvram()"
+              (input)="nvram.set(+$event.target.value)"
+              type="number"
+              min="1"
+              placeholder="NVRAM size"
+            />
+            <span matTextSuffix>KB</span>
+          </mat-form-field>
+        </div>
+        }
+
         <mat-form-field appearance="outline" subscriptSizing="dynamic" class="iou-template-details__field">
           <mat-label>Console type</mat-label>
           <mat-select [value]="consoleType()" (selectionChange)="consoleType.set($event.value)">
@@ -228,35 +257,6 @@
         <mat-checkbox [checked]="useDefaultIouValues()" (change)="useDefaultIouValues.set($event.checked)">
           Use default IOU values for memories
         </mat-checkbox>
-
-        @if (!useDefaultIouValues()) {
-        <div class="two-column-grid">
-          <mat-form-field appearance="outline" subscriptSizing="dynamic" class="iou-template-details__field">
-            <mat-label>RAM size</mat-label>
-            <input
-              matInput
-              [value]="ram()"
-              (input)="ram.set(+$event.target.value)"
-              type="number"
-              min="1"
-              placeholder="RAM size"
-            />
-            <span matTextSuffix>MB</span>
-          </mat-form-field>
-          <mat-form-field appearance="outline" subscriptSizing="dynamic" class="iou-template-details__field">
-            <mat-label>NVRAM size</mat-label>
-            <input
-              matInput
-              [value]="nvram()"
-              (input)="nvram.set(+$event.target.value)"
-              type="number"
-              min="1"
-              placeholder="NVRAM size"
-            />
-            <span matTextSuffix>KB</span>
-          </mat-form-field>
-        </div>
-        }
       </form>
       }
     </section>

@@ -67,6 +67,21 @@
                 </mat-chip-grid>
               </div>
 
+              @if (!useDefaultIouValues()) {
+              <div class="two-column-grid">
+                <mat-form-field appearance="outline" subscriptSizing="dynamic" class="form-field">
+                  <mat-label>RAM size</mat-label>
+                  <input matInput type="text" [value]="ram()" (input)="ram.set($event.target.value)" />
+                  <span matTextSuffix>MB</span>
+                </mat-form-field>
+                <mat-form-field appearance="outline" subscriptSizing="dynamic" class="form-field">
+                  <mat-label>NVRAM size</mat-label>
+                  <input matInput type="text" [value]="nvram()" (input)="nvram.set($event.target.value)" />
+                  <span matTextSuffix>KB</span>
+                </mat-form-field>
+              </div>
+              }
+
               <mat-form-field appearance="outline" subscriptSizing="dynamic" class="form-field">
                 <mat-label>Console type</mat-label>
                 <mat-select [value]="consoleType()" (valueChange)="consoleType.set($event)">
@@ -116,20 +131,6 @@
               <mat-checkbox [checked]="useDefaultIouValues()" (change)="useDefaultIouValues.set($event.checked)">
                 Use default IOU values for memories
               </mat-checkbox>
-
-              @if (!useDefaultIouValues()) {
-              <mat-form-field appearance="outline" subscriptSizing="dynamic" class="form-field">
-                <mat-label>RAM size</mat-label>
-                <input matInput type="text" [value]="ram()" (input)="ram.set($event.target.value)" />
-                <span matTextSuffix>MB</span>
-              </mat-form-field>
-              } @if (!useDefaultIouValues()) {
-              <mat-form-field appearance="outline" subscriptSizing="dynamic" class="form-field">
-                <mat-label>NVRAM size</mat-label>
-                <input matInput type="text" [value]="nvram()" (input)="nvram.set($event.target.value)" />
-                <span matTextSuffix>KB</span>
-              </mat-form-field>
-              }
             </div>
           </mat-tab>
           <mat-tab>
