@@ -36,7 +36,6 @@ import {
   canEnableStartup,
   canToggleStartupEntry,
   hasSavedConfiguration,
-  CONFIGURATION_FILE_PROBLEMS,
   configurationFileProblem,
   ConfigurationSet,
   importResultMessage,
@@ -647,10 +646,10 @@ export class StartupConfigurationsComponent implements OnInit {
       let text: string;
       try {
         const early = configurationFileProblem(file.size);
-        if (early) throw new Error(CONFIGURATION_FILE_PROBLEMS[early]);
+        if (early) throw new Error(early);
         text = await file.text();
         const problem = configurationFileProblem(file.size, text);
-        if (problem) throw new Error(CONFIGURATION_FILE_PROBLEMS[problem]);
+        if (problem) throw new Error(problem);
       } catch (error) {
         this.busy.set(false);
         this.error(error);
