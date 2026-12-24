@@ -12,3 +12,12 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+// Cursor-anchored upper-right variant: combine with matTooltipPosition="right"
+// and matTooltipPositionAtOrigin. The show/hide animation animates transform on
+// the .mat-mdc-tooltip root, so the shift lives on the surface: it lifts the
+// tooltip a full own-height above the cursor line while position="right" keeps
+// its left edge beside the cursor point.
+.mat-mdc-tooltip.custom-tooltip--cursor-top-right .mdc-tooltip__surface {
+  transform: translateY(-50%);
+}
