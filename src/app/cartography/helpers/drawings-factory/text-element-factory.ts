@@ -14,7 +14,7 @@ export class TextElementFactory implements DrawingElementFactory {
     textElement.height = 100;
     textElement.width = 100;
     textElement.fill = style.color;
-    textElement.fill_opacity = 0;
+    textElement.fill_opacity = 1;
     textElement.font_family = style.fontFamily;
     textElement.font_size = style.fontSize;
     textElement.font_weight = style.fontWeight;

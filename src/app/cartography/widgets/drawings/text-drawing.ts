@@ -63,6 +63,7 @@ export class TextDrawingWidget implements DrawingShapeWidget {
       })
       .attr('dominant-baseline', 'text-before-edge')
       .attr('fill', (text) => text.fill)
+      .attr('fill-opacity', (text) => text.fill_opacity)
       .attr('text-decoration', (text) => text.text_decoration);
 
     const lines = merge.selectAll<SVGTSpanElement, string>('tspan').data((text: TextElement) => {

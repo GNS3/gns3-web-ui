@@ -15,7 +15,7 @@ describe('TextDrawingWidget hit area', () => {
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     body = svg.appendChild(document.createElementNS('http://www.w3.org/2000/svg', 'g'));
     document.body.appendChild(svg);
-    const element = Object.assign(new TextElement(), { text: 'a\nlonger line', width: 120, height: 60 });
+    const element = Object.assign(new TextElement(), { text: 'a\nlonger line', width: 120, height: 60, fill_opacity: 0.5 });
     select(body).datum(Object.assign(new MapDrawing(), { element }));
     const widget = new TextDrawingWidget(new FontFixer());
     widget.draw(select(body) as any);
@@ -33,6 +33,10 @@ describe('TextDrawingWidget hit area', () => {
     expect(areas[0].getAttribute('width')).toBe('120');
     expect(areas[0].getAttribute('height')).toBe('60');
     expect(areas[0].nextElementSibling.getAttribute('class')).toContain('text_element');
+  });
+
+  it('draws the text with its opacity', () => {
+    expect(body.querySelector('text').getAttribute('fill-opacity')).toBe('0.5');
   });
 
   it('passes a double click on to the text, which opens the editor', () => {
