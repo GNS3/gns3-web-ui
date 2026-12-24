@@ -1160,8 +1160,8 @@ export class ProjectMapComponent implements OnInit, OnDestroy {
   }
 
   /**
-   * The node for a context menu. The map keeps the copy it drew when only non-visual fields change, so the console
-   * settings of that copy are stale after the console type or port was edited: take them from the current node.
+   * The node for a context menu. The map keeps the copy it drew when only non-visual fields change, so the
+   * settings of that copy can be stale: take them from the current node, or saving would undo them.
    */
   private convertForContextMenu(mapNode: MapNode): Node {
     const node = this.mapNodeToNode.convert(mapNode);
@@ -1172,6 +1172,8 @@ export class ProjectMapComponent implements OnInit, OnDestroy {
       node.console_type = current.console_type;
       node.aux = current.aux;
       node.aux_type = current.aux_type;
+      node.netmiko_device_type = current.netmiko_device_type;
+      node.properties = current.properties;
     }
     return node;
   }
