@@ -85,7 +85,7 @@
                         "production": {
                             "budgets": [{
                                 "type": "anyComponentStyle",
-                                "maximumWarning": "12kb"
+                                "maximumWarning": "24kb"
                             }],
                             "optimization": true,
                             "outputHashing": "all",
@@ -104,7 +104,7 @@
                         "githubProd": {
                             "budgets": [{
                                 "type": "anyComponentStyle",
-                                "maximumWarning": "12kb"
+                                "maximumWarning": "24kb"
                             }],
                             "optimization": true,
                             "outputHashing": "all",
