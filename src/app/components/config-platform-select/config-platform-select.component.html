@@ -1,0 +1,9 @@
+<mat-form-field appearance="outline" [subscriptSizing]="subscriptSizing()" class="config-platform-select__field">
+  <mat-label>Configuration platform</mat-label>
+  <mat-select [value]="value()" (valueChange)="value.set($event)">
+    <mat-option value="">{{ emptyLabel() }}</mat-option>
+    @for (platform of options(); track platform.name) {
+      <mat-option [value]="platform.name">{{ platform.title }}</mat-option>
+    }
+  </mat-select>
+</mat-form-field>

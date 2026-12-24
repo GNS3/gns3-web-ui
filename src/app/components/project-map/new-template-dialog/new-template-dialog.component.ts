@@ -1383,6 +1383,7 @@ export class NewTemplateDialogComponent implements OnInit, OnDestroy {
     dockerTemplate.tags = appliance.tags || [];
     dockerTemplate.usage = appliance.usage;
     dockerTemplate.netmiko_device_type = appliance.netmiko_device_type || null;
+    dockerTemplate.config_platform = appliance.config_platform || null;
     dockerTemplate.appliance_metadata = buildApplianceMetadata(appliance);
     dockerTemplate.compute_id = 'local';
     dockerTemplate.template_id = uuid();
@@ -1444,6 +1445,7 @@ export class NewTemplateDialogComponent implements OnInit, OnDestroy {
     qemuTemplate.cdrom2_interface = qemuProps.cdrom2_interface || 'ide';
     qemuTemplate.template_type = 'qemu';
     qemuTemplate.netmiko_device_type = qemuProps.netmiko_device_type || appliance.netmiko_device_type || null;
+    qemuTemplate.config_platform = appliance.config_platform || null;
     qemuTemplate.appliance_metadata = buildApplianceMetadata(appliance, version);
     qemuTemplate.name = name;
     return qemuTemplate;

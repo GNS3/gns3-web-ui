@@ -1,3 +1,4 @@
+import { ConfigurationPlatformsService } from '@services/configuration-platforms.service';
 import { StartupMediaProfilesService } from '@services/startup-media-profiles.service';
 import {
   ChangeDetectionStrategy,
@@ -25,8 +26,8 @@ import {
   canCaptureConfiguration,
   configurationExportDriver,
   startupBlocker,
+  StartupLookup,
   startupDeviceType,
-  isCaptureOnlyDriver,
   startupWarning,
 } from '@services/configuration-capabilities';
 import {
@@ -47,14 +48,14 @@ import {
   startupToggleState,
 } from '@models/startup-configuration';
 import { ToasterService } from '@services/toaster.service';
-import { catchError, defer, finalize, map, Observable, of, switchMap, tap } from 'rxjs';
+import { catchError, defer, EMPTY, finalize, map, Observable, of, switchMap, tap } from 'rxjs';
 import { Node } from '../../../../cartography/models/node';
 import { StartupMediaProfileSelectComponent } from '@components/startup-media-profile-select/startup-media-profile-select.component';
 import { ConfigurationTextEditorComponent } from '../../configuration-text-editor/configuration-text-editor.component';
 import { StartupToggleComponent } from '../../startup-toggle/startup-toggle.component';
 
 const MISSING_DEVICE_TYPE_MESSAGE =
-  'Set a Netmiko device type in General settings and save the node settings before fetching its configuration.';
+  'Set a configuration platform in General settings and save the node settings before fetching its configuration.';
 
 @Component({
   selector: 'app-node-configuration',
@@ -82,15 +83,19 @@ export class NodeConfigurationComponent implements OnInit {
    * saves in the node properties. Blockers, hints and notes use this pending value, not the saved node.
    */
   readonly mediaProfile = model('');
-  /** The Netmiko device type the configurator is about to save; the saved node's one when not given. */
-  readonly netmikoDeviceType = input<string | null | undefined>(undefined);
-  pendingDeviceType() {
-    const pending = this.netmikoDeviceType();
-    return pending === undefined ? this.node().netmiko_device_type : pending;
+  /** The configuration platform the configurator is about to save; the saved node's one when not given. */
+  readonly configPlatform = input<string | null | undefined>(undefined);
+  pendingPlatform() {
+    const pending = this.configPlatform();
+    return pending === undefined ? this.node().config_platform : pending;
   }
   private service = inject(StartupConfigurationsService);
   private profiles = inject(StartupMediaProfilesService);
-  private profileType = (id: string) => this.profiles.deviceType(this.controller(), id);
+  private platforms = inject(ConfigurationPlatformsService);
+  private lookup: StartupLookup = {
+    profileType: (id) => this.profiles.deviceType(this.controller(), id),
+    captureOnly: (platform) => this.platforms.captureOnly(this.controller(), platform),
+  };
   private toaster = inject(ToasterService);
   private dialog = inject(MatDialog);
   private dialogRef = inject(MatDialogRef, { optional: true });
@@ -114,7 +119,7 @@ export class NodeConfigurationComponent implements OnInit {
     return node.node_type === 'qemu'
       ? {
           ...node,
-          netmiko_device_type: this.pendingDeviceType(),
+          config_platform: this.pendingPlatform(),
           properties: { ...node.properties, startup_media_profile: this.mediaProfile().trim() || null },
         }
       : node;
@@ -126,7 +131,7 @@ export class NodeConfigurationComponent implements OnInit {
   /** Why the saved configuration cannot be started on this node (device type, console), or ''. */
   readonly startupHint = computed(() => {
     const blocker = hasSavedConfiguration(this.saved())
-      ? startupBlocker(this.pendingNode(), this.saved(), this.profileType)
+      ? startupBlocker(this.pendingNode(), this.saved(), this.lookup)
       : undefined;
     return blocker ? configurationErrorText(blocker, 'startup') : '';
   });
@@ -143,17 +148,20 @@ export class NodeConfigurationComponent implements OnInit {
       : 'Save or fetch a configuration first',
   );
   readonly canToggleStartup = computed(
-    () => !this.unavailable() && canToggleStartupEntry(this.saved(), this.pendingNode(), this.profileType),
+    () => !this.unavailable() && canToggleStartupEntry(this.saved(), this.pendingNode(), this.lookup),
   );
   private readonly runningDriver = computed(() =>
-    this.node().node_type === 'qemu' ? configurationExportDriver(this.node().netmiko_device_type) : this.driver(),
+    this.node().node_type === 'qemu' ? configurationExportDriver(this.node().config_platform) : this.driver(),
   );
-  /** A QEMU node without a Netmiko device type: Fetch stays clickable on a started node and explains what to set. */
+  /** A QEMU node without a configuration platform: Fetch stays clickable on a started node and explains what to set. */
   readonly needsDeviceType = computed(() => this.node().node_type === 'qemu' && !this.runningDriver());
   readonly canFetch = computed(() =>
     this.needsDeviceType()
       ? !this.unavailable() && this.node().status === 'started'
       : !!this.runningDriver() && !this.unavailable() && canCaptureConfiguration(this.node(), this.runningDriver()),
+  );
+  private readonly captureOnly = computed(
+    () => this.lookup.captureOnly(this.runningDriver()) || this.lookup.captureOnly(this.saved()?.device_type),
   );
   readonly canApply = computed(
     () =>
@@ -161,9 +169,8 @@ export class NodeConfigurationComponent implements OnInit {
       !this.dirty() &&
       hasSavedConfiguration(this.saved()) &&
       this.node().status === 'started' &&
-      // Live apply replays the text through the console; Viptela and PAN-OS can only be delivered as boot media.
-      !isCaptureOnlyDriver(this.runningDriver()) &&
-      !isCaptureOnlyDriver(this.saved()?.device_type) &&
+      // Live apply replays the text through the console; some platforms are only delivered as boot media.
+      !this.captureOnly() &&
       ['telnet', 'ssh'].includes(this.node().console_type) &&
       !this.node().locked &&
       !!configurationExportDriver(this.runningDriver()) &&
@@ -173,7 +180,7 @@ export class NodeConfigurationComponent implements OnInit {
   /**
    * Why Fetch or Apply is unavailable, or ''. A disabled button shows no tooltip, so the reason is a visible note.
    * A boot media profile gives the entry a device type, but Fetch and Apply read the console, which needs the
-   * node's own Netmiko device type.
+   * node's own configuration platform.
    */
   readonly actionHint = computed(() => {
     const node = this.node();
@@ -188,7 +195,7 @@ export class NodeConfigurationComponent implements OnInit {
     if (!this.canFetch() && !started) return 'Start the node to fetch or apply its configuration.';
     if (!hasSavedConfiguration(this.saved()) || this.canApply()) return '';
     if (!started) return 'Start the node to apply the saved configuration.';
-    if (isCaptureOnlyDriver(this.runningDriver()) || isCaptureOnlyDriver(this.saved()?.device_type)) {
+    if (this.captureOnly()) {
       return 'This device receives its configuration only as boot media at startup, so Apply is not available.';
     }
     if (!['telnet', 'ssh'].includes(node.console_type)) {
@@ -215,11 +222,18 @@ export class NodeConfigurationComponent implements OnInit {
    */
   private currentDriver() {
     return this.node().node_type === 'qemu'
-      ? startupDeviceType(this.pendingNode(), this.profileType)
+      ? startupDeviceType(this.pendingNode(), this.lookup)
       : this.saved()?.device_type || startupDeviceType(this.node());
   }
   ngOnInit() {
     this.load();
+    this.platforms
+      .list(this.controller())
+      .pipe(
+        catchError(() => EMPTY),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe();
   }
   load() {
     if (this.busy() || this.dirty()) return;
@@ -265,7 +279,7 @@ export class NodeConfigurationComponent implements OnInit {
       () => {
         const document = structuredClone(this.document());
         const entry = document.sets.find((set) => set.id === next)?.nodes[this.node().node_id];
-        if (entry) entry.enabled = canEnableStartup(entry, this.pendingNode(), this.profileType);
+        if (entry) entry.enabled = canEnableStartup(entry, this.pendingNode(), this.lookup);
         assignStartupSet(document, this.node().node_id, next);
         this.busy.set(true);
         this.service
@@ -396,7 +410,7 @@ export class NodeConfigurationComponent implements OnInit {
     // An existing entry keeps its ON/OFF choice; a new one starts ON only if this node can restore it.
     entry.enabled =
       !!entry.content.trim() &&
-      (this.saved() ? this.startupEnabled() : canEnableStartup(entry, this.pendingNode(), this.profileType));
+      (this.saved() ? this.startupEnabled() : canEnableStartup(entry, this.pendingNode(), this.lookup));
     selected.nodes[this.node().node_id] = entry;
     assignStartupSet(document, this.node().node_id, selected.nodes[this.node().node_id].enabled ? this.setId() : null);
     this.busy.set(true);

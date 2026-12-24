@@ -1,3 +1,4 @@
+import { ConfigurationPlatformsService } from '@services/configuration-platforms.service';
 import { StartupMediaProfilesService } from '@services/startup-media-profiles.service';
 import { ClipboardModule } from '@angular/cdk/clipboard';
 import { ChangeDetectionStrategy, Component, computed, DestroyRef, inject, OnInit, signal } from '@angular/core';
@@ -19,6 +20,7 @@ import {
   canCaptureConfiguration,
   nodeConfigCapabilities,
   startupBlocker,
+  StartupLookup,
   startupDeviceType,
   startupMediaProfileId,
   startupWarning,
@@ -98,7 +100,11 @@ export class StartupConfigurationsComponent implements OnInit {
   readonly data = inject<{ controller: Controller; project: Project }>(MAT_DIALOG_DATA);
   private service = inject(StartupConfigurationsService);
   private profiles = inject(StartupMediaProfilesService);
-  private profileType = (id: string) => this.profiles.deviceType(this.data.controller, id);
+  private platforms = inject(ConfigurationPlatformsService);
+  private lookup: StartupLookup = {
+    profileType: (id) => this.profiles.deviceType(this.data.controller, id),
+    captureOnly: (platform) => this.platforms.captureOnly(this.data.controller, platform),
+  };
   private projects = inject(ProjectService);
   private symbols = inject(NodeSymbolResolverService);
   private toaster = inject(ToasterService);
@@ -138,6 +144,13 @@ export class StartupConfigurationsComponent implements OnInit {
 
   ngOnInit() {
     this.load();
+    this.platforms
+      .list(this.data.controller)
+      .pipe(
+        catchError(() => EMPTY),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe();
     timer(0, 2000)
       .pipe(
         filter(() => !!this.document() && !this.loadError()),
@@ -224,18 +237,18 @@ export class StartupConfigurationsComponent implements OnInit {
       : 'Not using this set at startup. Turn ON to assign it to this node.';
   }
   canToggleStartup(nodeId: string): boolean {
-    return canToggleStartupEntry(this.startupEntry(nodeId), this.nodesById().get(nodeId), this.profileType);
+    return canToggleStartupEntry(this.startupEntry(nodeId), this.nodesById().get(nodeId), this.lookup);
   }
   /** Why a saved configuration cannot be switched ON for this node (device type, console), or ''. */
   startupHint(nodeId: string): string {
     const entry = this.startupEntry(nodeId);
     const blocker = hasSavedConfiguration(entry)
-      ? startupBlocker(this.nodesById().get(nodeId), entry, this.profileType)
+      ? startupBlocker(this.nodesById().get(nodeId), entry, this.lookup)
       : undefined;
     return blocker ? configurationErrorText(blocker, 'startup') : '';
   }
   canApplySet(): boolean {
-    return this.nodes().some((node) => canEnableStartup(this.startupEntry(node.node_id), node, this.profileType));
+    return this.nodes().some((node) => canEnableStartup(this.startupEntry(node.node_id), node, this.lookup));
   }
   setStartupForAll(enabled: boolean) {
     if (this.readOnly || this.blocked() || !this.currentSet() || (enabled && !this.canApplySet())) return;
@@ -278,7 +291,7 @@ export class StartupConfigurationsComponent implements OnInit {
       for (const [id, entry] of Object.entries(set.nodes)) {
         entries[id] = {
           ...entry,
-          enabled: enabled && nodes.has(id) && canEnableStartup(entry, nodes.get(id), this.profileType),
+          enabled: enabled && nodes.has(id) && canEnableStartup(entry, nodes.get(id), this.lookup),
         };
       }
       this.document.update((document) => {
@@ -320,7 +333,7 @@ export class StartupConfigurationsComponent implements OnInit {
   /** A QEMU entry is replayed through the console, so it always carries the node's own console recipe. */
   private alignDeviceType() {
     const node = this.currentNode();
-    const recipe = node?.node_type === 'qemu' ? startupDeviceType(node, this.profileType) : undefined;
+    const recipe = node?.node_type === 'qemu' ? startupDeviceType(node, this.lookup) : undefined;
     if (recipe && recipe !== this.draft().device_type)
       this.draft.update((draft) => ({ ...draft, device_type: recipe }));
   }
@@ -329,7 +342,7 @@ export class StartupConfigurationsComponent implements OnInit {
     const node = this.currentNode();
     if (!node || this.draft().device_type) return '';
     return configurationErrorText(
-      startupBlocker(node, undefined, this.profileType) === 'device_type_unsupported'
+      startupBlocker(node, undefined, this.lookup) === 'device_type_unsupported'
         ? 'device_type_unsupported'
         : 'device_type_required',
       'startup',
@@ -417,7 +430,7 @@ export class StartupConfigurationsComponent implements OnInit {
     this.draft.set(
       saved
         ? { ...saved }
-        : { device_type: startupDeviceType(this.currentNode(), this.profileType) || null, content: '', enabled: false },
+        : { device_type: startupDeviceType(this.currentNode(), this.lookup) || null, content: '', enabled: false },
     );
     this.loadedDraft = this.draft();
   }
@@ -675,7 +688,7 @@ export class StartupConfigurationsComponent implements OnInit {
       this.saveSetChange(() => {
         this.draft.update((draft) => ({ ...draft, content: text }));
         this.alignDeviceType();
-        const enabled = canEnableStartup(this.draft(), this.currentNode(), this.profileType);
+        const enabled = canEnableStartup(this.draft(), this.currentNode(), this.lookup);
         this.draft.update((draft) => ({ ...draft, enabled }));
         this.updateEntry(this.nodeId(), this.draft(), true);
         this.changed();

@@ -1,5 +1,6 @@
 import { Type } from '@angular/core';
 import { MatDialogConfig, MatDialogRef } from '@angular/material/dialog';
+import { NodeConfiguration } from '@models/configuration-platform';
 import {
   ConfigurationJob,
   STARTUP_DEFAULT_SET_ID,
@@ -67,6 +68,12 @@ export function configurationEditorUiMocks(defaultAnswer?: unknown) {
 /** The media profile catalog of a controller that has none. */
 export const noStartupMediaProfiles = { list: () => of([]), deviceType: () => undefined };
 
+/** The server's platform list with one platform that is only restored through boot media. */
+export const viptelaIsCaptureOnly = {
+  list: () => of([]),
+  captureOnly: (_controller: unknown, platform?: string | null) => platform === 'cisco_viptela',
+};
+
 /** Records the downloads made through the shared downloadBlob helper; `vi.restoreAllMocks()` undoes it. */
 export function captureDownloads() {
   const recorded = { names: [] as string[], blobs: [] as Blob[] };
@@ -80,3 +87,11 @@ export function captureDownloads() {
   });
   return recorded;
 }
+
+/** What the server reports as `configuration` for nodes that need no configuration platform of their own. */
+export const RESOLVED_CONFIGURATION: Record<string, NodeConfiguration> = {
+  vpcs: { platform: 'vpcs', delivery: 'native' },
+  iou: { platform: 'cisco_ios', delivery: 'native' },
+  dynamips: { platform: 'cisco_ios', delivery: 'native' },
+  docker: { platform: 'linux_interfaces', delivery: 'native' },
+};

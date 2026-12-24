@@ -83,10 +83,10 @@
     gap: var(--gns3-density-card-gap);
   }
 
-  .startup-config-grid {
+  .login-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(max(240px, calc((100% - 48px) / 4)), 1fr));
-    gap: var(--gns3-density-space-4);
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--gns3-density-card-gap);
     align-items: start;
   }
 }

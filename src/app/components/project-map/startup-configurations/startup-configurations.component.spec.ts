@@ -5,8 +5,11 @@ import {
   configurationEditorUiMocks,
   configurationJob,
   startupDocument,
+  viptelaIsCaptureOnly,
+  RESOLVED_CONFIGURATION,
   startupStatus,
 } from '../configuration-editor.testing';
+import { ConfigurationPlatformsService } from '@services/configuration-platforms.service';
 import { StartupMediaProfilesService } from '@services/startup-media-profiles.service';
 import { HttpErrorResponse } from '@angular/common/http';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
@@ -62,6 +65,7 @@ describe('Startup configurations', () => {
         { provide: MatDialog, useValue: nameDialog },
         { provide: StartupConfigurationsService, useValue: service },
         { provide: StartupMediaProfilesService, useValue: noStartupMediaProfiles },
+        { provide: ConfigurationPlatformsService, useValue: viptelaIsCaptureOnly },
         {
           provide: ProjectService,
           useValue: {
@@ -72,11 +76,29 @@ describe('Startup configurations', () => {
                   name: 'ASA1',
                   status: 'started',
                   node_type: 'qemu',
-                  netmiko_device_type: 'cisco_asa',
+                  config_platform: 'cisco_asa',
                 },
-                { node_id: otherId, name: 'IOS1', status: 'stopped', node_type: 'iou' },
-                { node_id: webtermId, name: 'Webterm-1', status: 'stopped', node_type: 'docker' },
-                { node_id: vpcsId, name: 'PC1', status: 'stopped', node_type: 'vpcs' },
+                {
+                  node_id: otherId,
+                  name: 'IOS1',
+                  status: 'stopped',
+                  node_type: 'iou',
+                  configuration: RESOLVED_CONFIGURATION.iou,
+                },
+                {
+                  node_id: webtermId,
+                  name: 'Webterm-1',
+                  status: 'stopped',
+                  node_type: 'docker',
+                  configuration: RESOLVED_CONFIGURATION.docker,
+                },
+                {
+                  node_id: vpcsId,
+                  name: 'PC1',
+                  status: 'stopped',
+                  node_type: 'vpcs',
+                  configuration: RESOLVED_CONFIGURATION.vpcs,
+                },
                 ...['cloud', 'nat', 'ethernet_switch', 'ethernet_hub'].map((node_type) => ({
                   node_id: node_type,
                   name: node_type,
@@ -223,7 +245,7 @@ describe('Startup configurations', () => {
       component.draft.update((draft) => ({ ...draft, enabled: true }));
       component.changed();
       component.selectNode(otherId);
-      expect(component.draft().device_type).toBe('cisco_ios_telnet');
+      expect(component.draft().device_type).toBe('cisco_ios');
       component.selectNode(nodeId);
       expect(component.draft().content).toBe('hostname ASA1\n');
       component.save();
@@ -355,11 +377,11 @@ describe('Startup configurations', () => {
       });
 
       it('does not accept edits or uploads for a QEMU node without a device type instead of dropping them', async () => {
-        component.nodes().find((node) => node.node_id === nodeId).netmiko_device_type = null;
+        component.nodes().find((node) => node.node_id === nodeId).config_platform = null;
         component.readDraft();
         component.nodes.update((nodes) => [...nodes]);
         fixture.detectChanges();
-        expect(component.editBlockedHint()).toContain('Netmiko device type');
+        expect(component.editBlockedHint()).toContain('configuration platform');
         expect(fixture.nativeElement.querySelector('textarea').readOnly).toBe(true);
         expect(fixture.nativeElement.querySelector('.upload-config').disabled).toBe(true);
         await component.upload({ target: fileInput(async () => 'hostname x\n') } as unknown as Event);
@@ -413,7 +435,7 @@ describe('Startup configurations', () => {
       component.addSet(false, 'Recovery');
       component.draft.update((draft) => ({ ...draft, content: 'hostname ASA1\n' }));
       component.currentSet().nodes[otherId] = {
-        device_type: 'cisco_ios_telnet',
+        device_type: 'cisco_ios',
         content: 'hostname IOS1\n',
         enabled: false,
       };
@@ -508,7 +530,7 @@ describe('Startup configurations', () => {
         sets: document.sets.map((set) => ({
           ...set,
           nodes: {
-            [otherId]: { device_type: 'cisco_ios_telnet', content: 'hostname IOS1', enabled: false },
+            [otherId]: { device_type: 'cisco_ios', content: 'hostname IOS1', enabled: false },
             [webtermId]: { device_type: 'linux_interfaces', content: 'auto eth0', enabled: true },
           },
         })),
@@ -545,7 +567,7 @@ describe('Startup configurations', () => {
     });
 
     it('refuses Viptela startup without a startup media profile and points at the profile', () => {
-      component.nodes()[0].netmiko_device_type = 'cisco_viptela';
+      component.nodes()[0].config_platform = 'cisco_viptela';
       component.draft.set({ device_type: 'cisco_viptela', content: 'system\n host-name vsmart\n!\n', enabled: false });
       fixture.detectChanges();
       expect(component.canToggleStartup(nodeId)).toBe(false);
@@ -554,7 +576,7 @@ describe('Startup configurations', () => {
 
     it('enables Viptela startup as boot media without a Netmiko type or console and keeps it downloadable', () => {
       component.nodes()[0].properties = { startup_media_profile: 'cisco-viptela' } as any;
-      component.nodes()[0].netmiko_device_type = null;
+      component.nodes()[0].config_platform = null;
       component.nodes()[0].console_type = 'vnc';
       component.draft.set({ device_type: 'cisco_viptela', content: 'system\n host-name vsmart\n!\n', enabled: false });
       fixture.detectChanges();
@@ -596,7 +618,7 @@ describe('Startup configurations', () => {
 
     it('toggles another device without switching the editor or losing its current draft', () => {
       component.currentSet().nodes[otherId] = {
-        device_type: 'cisco_ios_telnet',
+        device_type: 'cisco_ios',
         content: 'hostname IOS1\n',
         enabled: false,
       };
@@ -650,7 +672,7 @@ describe('Startup configurations', () => {
       expect(component.canToggleStartup(nodeId)).toBe(false);
       expect(component.startupDescription(nodeId)).toContain('different device type');
       const docker = component.nodes().find((node) => node.node_id === webtermId);
-      docker.netmiko_device_type = 'frr';
+      docker.configuration = { platform: null, delivery: 'console' };
       component.currentSet().nodes[webtermId] = {
         device_type: 'linux_interfaces',
         content: 'auto lo\n',
@@ -692,7 +714,7 @@ describe('Startup configurations', () => {
         id: 'other',
         name: 'Other',
         nodes: {
-          [otherId]: { device_type: 'cisco_ios_telnet', content: 'hostname other\n', enabled: true },
+          [otherId]: { device_type: 'cisco_ios', content: 'hostname other\n', enabled: true },
         },
       });
       document.selections = {

@@ -693,7 +693,7 @@ describe('ContextMenuComponent configuration actions', () => {
       node_type,
       node_id: 'node-1',
       project_id: 'project-1',
-      netmiko_device_type: node_type === 'qemu' ? 'cisco_ios_telnet' : undefined,
+      config_platform: node_type === 'qemu' ? 'cisco_ios' : undefined,
     }) as Node;
 
   beforeEach(async () => {
@@ -769,7 +769,7 @@ describe('ContextMenuComponent configuration actions', () => {
   }
 
   it('preserves export metadata when right-clicking a canvas node', () => {
-    const selected = throughCanvas({ ...node('qemu'), netmiko_device_type: 'cisco_nxos' });
+    const selected = throughCanvas({ ...node('qemu'), config_platform: 'cisco_nxos' });
     fixture.componentInstance.openMenuForNode(selected, 0, 0);
     fixture.detectChanges();
     exportButton()!.click();
@@ -831,7 +831,7 @@ describe('ContextMenuComponent configuration actions', () => {
   });
 
   it('shows Export config without requiring recognized QEMU metadata', () => {
-    fixture.componentInstance.openMenuForNode({ ...node('qemu'), netmiko_device_type: undefined }, 0, 0);
+    fixture.componentInstance.openMenuForNode({ ...node('qemu'), config_platform: undefined }, 0, 0);
     fixture.detectChanges();
     expect(exportButton()?.textContent).toContain('Export config');
     expect(exportConfiguration).not.toHaveBeenCalled();

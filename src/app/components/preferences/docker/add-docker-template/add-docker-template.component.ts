@@ -16,6 +16,7 @@ import { finalize } from 'rxjs';
 import { v4 as uuid } from 'uuid';
 import { DockerImage } from '@models/docker/docker-image';
 import { Controller } from '@models/controller';
+import { ConfigPlatformSelectComponent } from '@components/config-platform-select/config-platform-select.component';
 import { NetmikoDeviceTypeSelectComponent } from '@components/netmiko-device-type-select/netmiko-device-type-select.component';
 import { DockerTemplate } from '@models/templates/docker-template';
 import { DockerConfigurationService } from '@services/docker-configuration.service';
@@ -33,6 +34,7 @@ import { TemplateInfoFieldsComponent } from '../../common/template-info-fields/t
   templateUrl: './add-docker-template.component.html',
   styleUrls: ['./add-docker-template.component.scss', '../../preferences.component.scss'],
   imports: [
+    ConfigPlatformSelectComponent,
     NetmikoDeviceTypeSelectComponent,
     MatIconModule,
     MatButtonModule,
@@ -78,6 +80,7 @@ export class AddDockerTemplateComponent implements OnInit {
   consoleType = model('telnet');
   environment = model('');
   netmikoDeviceType = model('');
+  configPlatform = model('');
   usage = model('');
   symbol = model(':/symbols/docker.svg');
 
@@ -259,6 +262,7 @@ export class AddDockerTemplateComponent implements OnInit {
     template.console_type = this.consoleType() || 'none';
     template.environment = this.environment();
     template.netmiko_device_type = this.netmikoDeviceType().trim() || null;
+    template.config_platform = this.configPlatform() || null;
     template.usage = this.usage();
     template.symbol = this.symbol();
 

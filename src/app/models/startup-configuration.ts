@@ -1,6 +1,5 @@
-import { StartupProfileLookup } from './startup-media-profile';
 import { Node } from '../cartography/models/node';
-import { StartupDeviceType, startupBlocker } from '@services/configuration-capabilities';
+import { StartupDeviceType, StartupLookup, startupBlocker } from '@services/configuration-capabilities';
 
 /** Server-owned set that must always exist and cannot be renamed or deleted. */
 export const STARTUP_DEFAULT_SET_ID = '00000000-0000-0000-0000-000000000000';
@@ -178,7 +177,7 @@ export function skippedNodesReport(result: SetImportResult): string {
 }
 
 /** Startup can be switched ON for an entry with text that the node (when given) can restore. */
-export function canEnableStartup(entry: StartupEntry | undefined, node?: Node, lookup?: StartupProfileLookup): boolean {
+export function canEnableStartup(entry: StartupEntry | undefined, node?: Node, lookup?: StartupLookup): boolean {
   return !!entry?.device_type && !(node && startupBlocker(node, entry, lookup)) && !!entry.content.trim();
 }
 
@@ -188,11 +187,7 @@ export function hasSavedConfiguration(entry: StartupEntry | undefined): boolean 
 }
 
 /** Whether the startup switch may be flipped: turning OFF is always allowed, ON needs an applicable entry. */
-export function canToggleStartupEntry(
-  entry: StartupEntry | undefined,
-  node?: Node,
-  lookup?: StartupProfileLookup,
-): boolean {
+export function canToggleStartupEntry(entry: StartupEntry | undefined, node?: Node, lookup?: StartupLookup): boolean {
   return hasSavedConfiguration(entry) && (entry.enabled || canEnableStartup(entry, node, lookup));
 }
 

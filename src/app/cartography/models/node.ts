@@ -1,3 +1,4 @@
+import { NodeConfiguration } from '@models/configuration-platform';
 import { QemuCdromInterface } from '@models/qemu/qemu-cdrom';
 import { Port } from '@models/port';
 import { Label } from './label';
@@ -176,6 +177,10 @@ export class Node {
   z: number;
   aux_type?: string;
   netmiko_device_type?: string | null;
+  /** What configuration management treats the node as; empty lets the server decide (Docker) or means none (QEMU). */
+  config_platform?: string | null;
+  /** Read only: the platform and delivery the server resolved, null when the node type is not supported. */
+  configuration?: NodeConfiguration | null;
   template_id?: string;
   // controller-only credentials (seeded from the template appliance metadata
   // on creation, editable per node, not sent to the compute)

@@ -396,7 +396,7 @@
 // Dynamic subscripts reserve no empty space. Separate controls even when
 // their form wrappers and shared field components are siblings of each other.
 .template-wizard__section
-  > :is(form, mat-form-field, app-netmiko-device-type-select)
+  > :is(form, mat-form-field, app-netmiko-device-type-select, app-config-platform-select)
   + :is(mat-form-field, app-netmiko-device-type-select, app-template-info-fields, .iou-add__file-row) {
   margin-top: var(--gns3-density-space-4);
 }

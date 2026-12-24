@@ -1,3 +1,4 @@
+import { viptelaIsCaptureOnly } from '../../../configuration-editor.testing';
 import { MatTabGroup } from '@angular/material/tabs';
 import { NodeConfigurationComponent } from '../../node-configuration/node-configuration.component';
 import { StartupConfigurationsService } from '@services/startup-configurations.service';
@@ -13,6 +14,7 @@ import { QemuService } from '@services/qemu.service';
 import { NodeService } from '@services/node.service';
 import { TemplateService } from '@services/template.service';
 import { ToasterService } from '@services/toaster.service';
+import { ConfigurationPlatformsService } from '@services/configuration-platforms.service';
 import { NetmikoDeviceTypesService } from '@services/netmiko-device-types.service';
 import { StartupMediaProfilesService } from '@services/startup-media-profiles.service';
 import { ValidationService } from '@services/validation';
@@ -54,7 +56,7 @@ describe('ConfiguratorDialogQemuComponent', () => {
       status: 'started',
       console_host: '0.0.0.0',
       node_type: 'qemu',
-      netmiko_device_type: 'cisco_ios',
+      config_platform: 'cisco_ios',
       project_id: 'proj-1',
       command_line: '',
       compute_id: 'local',
@@ -267,6 +269,7 @@ describe('ConfiguratorDialogQemuComponent', () => {
         { provide: QemuService, useValue: mockQemuService },
         { provide: QemuConfigurationService, useValue: mockQemuConfigurationService },
         { provide: ToasterService, useValue: mockToasterService },
+        { provide: ConfigurationPlatformsService, useValue: viptelaIsCaptureOnly },
         {
           provide: NetmikoDeviceTypesService,
           useValue: { getDeviceTypes: vi.fn().mockReturnValue(of({ deviceTypes: null, netmikoVersion: null })) },
@@ -324,7 +327,7 @@ describe('ConfiguratorDialogQemuComponent', () => {
       ),
     ).toEqual(['Startup configuration set', 'Startup configuration profile']);
     const document = structuredClone(configuration.document());
-    document.sets[0].nodes[component.node.node_id] = { device_type: 'cisco_ios_telnet', content: '', enabled: false };
+    document.sets[0].nodes[component.node.node_id] = { device_type: 'cisco_ios', content: '', enabled: false };
     configuration.document.set(document);
     const configurations = TestBed.inject(StartupConfigurationsService);
     const pending = new Subject<any>();
@@ -365,11 +368,11 @@ describe('ConfiguratorDialogQemuComponent', () => {
     const save = vi.mocked(TestBed.inject(StartupConfigurationsService).save);
     save.mockReturnValue(throwError(() => new Error('save failed')));
     configuration.content.set('hostname first\n');
-    component.netmikoDeviceType.set('');
+    component.configPlatform.set('');
     fixture.detectChanges();
     component.onSaveClick();
     expect(mockNodeService.updateNodeWithCustomAdapters).not.toHaveBeenCalled();
-    component.netmikoDeviceType.set('cisco_ios_telnet');
+    component.configPlatform.set('cisco_ios');
     fixture.detectChanges();
     component.onSaveClick();
     expect(mockNodeService.updateNodeWithCustomAdapters.mock.invocationCallOrder[0]).toBeLessThan(
@@ -392,7 +395,7 @@ describe('ConfiguratorDialogQemuComponent', () => {
     ).not.toBeNull();
     const configuration = fixture.debugElement.query(By.directive(NodeConfigurationComponent))
       .componentInstance as NodeConfigurationComponent;
-    component.netmikoDeviceType.set('');
+    component.configPlatform.set('');
     component.startupMediaProfile.set('cisco-viptela');
     fixture.detectChanges();
     expect(configuration.mediaProfile()).toBe('cisco-viptela');
@@ -642,16 +645,16 @@ describe('ConfiguratorDialogQemuComponent', () => {
     });
 
     it('keeps the live recipe and profile when the settings update fails', () => {
-      const original = component.node.netmiko_device_type;
+      const original = component.node.config_platform;
       const profile = component.node.properties.startup_media_profile;
-      component.netmikoDeviceType.set('cisco_viptela');
+      component.configPlatform.set('cisco_viptela');
       component.startupMediaProfile.set('cisco-viptela');
       mockNodeService.updateNodeWithCustomAdapters.mockReturnValueOnce(throwError(() => new Error('update failed')));
       component.onSaveClick();
       const requested = mockNodeService.updateNodeWithCustomAdapters.mock.calls.at(-1)[1];
-      expect(requested.netmiko_device_type).toBe('cisco_viptela');
+      expect(requested.config_platform).toBe('cisco_viptela');
       expect(requested.properties.startup_media_profile).toBe('cisco-viptela');
-      expect(component.node.netmiko_device_type).toBe(original);
+      expect(component.node.config_platform).toBe(original);
       expect(component.node.properties.startup_media_profile).toBe(profile);
     });
 

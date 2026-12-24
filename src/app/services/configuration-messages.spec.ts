@@ -62,7 +62,7 @@ describe('configurationErrorText', () => {
     );
     expect(configurationErrorText('node_not_found', 'wipe')).toBe('The node no longer exists in this project.');
     expect(configurationErrorText('configuration_wipe_unsupported', 'wipe')).toContain('unsupported');
-    expect(configurationErrorText('device_type_required', 'startup')).toContain('Netmiko device type');
+    expect(configurationErrorText('device_type_required', 'startup')).toContain('configuration platform');
     expect(configurationErrorText('device_type_unsupported', 'startup')).toContain('no console recipe');
     expect(configurationErrorText('configuration_profile_mismatch', 'startup')).toContain('different device type');
     expect(configurationErrorText('configuration_restore_console_required', 'wipe')).toContain('Telnet or SSH');
@@ -81,7 +81,7 @@ describe('configurationErrorText', () => {
     ['configuration_mount_shadowed', /mounts/],
     ['configuration_image_changed', /image has changed/],
     ['invalid_startup_runtime', /startup state file/],
-    ['device_type_required', /Netmiko device type/],
+    ['device_type_required', /configuration platform/],
     ['configuration_profile_mismatch', /different device type/],
     ['configuration_restore_console_required', /Telnet or SSH/],
   ] as const)('gives the wipe reason for %s', (code, reason) => {
@@ -172,7 +172,7 @@ describe('configurationErrorMessage', () => {
   it('explains engine-specific export rejections', () => {
     const plain = { error: { message: 'invalid_configuration_request' } };
     expect(configurationErrorMessage(plain, 'export', { nodeType: 'docker' })).toContain('saved-file export request');
-    expect(configurationErrorMessage(plain, 'export', { nodeType: 'qemu' })).toContain('Netmiko device type');
+    expect(configurationErrorMessage(plain, 'export', { nodeType: 'qemu' })).toContain('configuration platform');
   });
   it('lists the first validation reasons for a rejected set', () => {
     const error = {

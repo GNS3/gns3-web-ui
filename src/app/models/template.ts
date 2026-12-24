@@ -12,5 +12,6 @@ export class Template {
   template_type: string;
   tags?: string[];
   netmiko_device_type?: string | null;
+  config_platform?: string | null;
   appliance_metadata?: ApplianceMetadata | null;
 }

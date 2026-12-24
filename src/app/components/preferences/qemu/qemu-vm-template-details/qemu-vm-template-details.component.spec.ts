@@ -10,6 +10,7 @@ import { QemuConfigurationService } from '@services/qemu-configuration.service';
 import { ToasterService } from '@services/toaster.service';
 import { QemuValidationService } from '@services/validation';
 import { DialogConfigService } from '@services/dialog-config.service';
+import { ConfigurationPlatformsService } from '@services/configuration-platforms.service';
 import { NetmikoDeviceTypesService } from '@services/netmiko-device-types.service';
 import { StartupMediaProfilesService } from '@services/startup-media-profiles.service';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
@@ -219,6 +220,7 @@ describe('QemuVmTemplateDetailsComponent', () => {
             ),
           },
         },
+        { provide: ConfigurationPlatformsService, useValue: { list: vi.fn().mockReturnValue(of([])) } },
         {
           provide: NetmikoDeviceTypesService,
           useValue: { getDeviceTypes: vi.fn().mockReturnValue(of({ deviceTypes: null, netmikoVersion: null })) },

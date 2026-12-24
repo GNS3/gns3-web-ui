@@ -4,7 +4,6 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { Controller } from '@models/controller';
 import { NetmikoDeviceType } from '@models/netmiko-device-type';
-import { CONFIGURATION_EXPORT_DRIVERS, configurationExportDriver } from '@services/configuration-capabilities';
 import { NetmikoDeviceTypesService } from '@services/netmiko-device-types.service';
 
 interface DeviceTypeGroup {
@@ -14,7 +13,7 @@ interface DeviceTypeGroup {
 
 /**
  * Netmiko device type input for template and node editors: a free-text
- * field with searchable configuration export and Netmiko console choices.
+ * field with the Netmiko console types of the server as searchable choices.
  * Typing always writes through to the editor.
  */
 @Component({
@@ -39,16 +38,11 @@ export class NetmikoDeviceTypeSelectComponent {
   private readonly state = signal<'idle' | 'loading' | 'ready' | 'unavailable'>('idle');
   private readonly deviceTypes = signal<NetmikoDeviceType[] | null>(null);
 
-  readonly hasList = computed(() => this.state() === 'ready' || this.state() === 'unavailable');
-  readonly configurationExportDriver = configurationExportDriver;
+  readonly hasList = computed(() => this.state() === 'ready');
 
-  private readonly choices = computed(() => {
-    const types = new Map((this.deviceTypes() ?? []).map((type) => [type.name, type]));
-    for (const name of CONFIGURATION_EXPORT_DRIVERS) {
-      if (!types.has(name)) types.set(name, { name, telnet: false, custom: false });
-    }
-    return [...types.values()].sort((a, b) => a.name.localeCompare(b.name));
-  });
+  private readonly choices = computed(() =>
+    [...(this.deviceTypes() ?? [])].sort((a, b) => a.name.localeCompare(b.name)),
+  );
 
   /** Vendor-grouped (name.split('_')[0]) list, filtered by the typed text. */
   readonly groups = computed<DeviceTypeGroup[]>(() => {
@@ -75,7 +69,7 @@ export class NetmikoDeviceTypeSelectComponent {
   readonly notInList = computed(() => {
     const types = this.deviceTypes();
     const value = this.value().trim();
-    if (!types || !value || configurationExportDriver(value)) return false;
+    if (!types || !value) return false;
     return !types.some((type) => type.name === value);
   });
 

@@ -7,100 +7,47 @@ import { startupMediaProfileDeviceType, StartupProfileLookup } from '@models/sta
  * asks this module instead of keeping its own node-type list.
  */
 
-export const CONFIGURATION_EXPORT_DRIVERS = [
-  'cisco_ios_telnet',
-  'cisco_nxos',
-  'cisco_asa',
-  'cisco_xr',
-  'cisco_viptela',
-  'mikrotik_routeros',
-  'paloalto_panos',
-  'arista_eos',
-  'juniper_junos',
-] as const;
+/** A platform name of the server (`GET /v3/startup-configurations/platforms`), or `vpcs`. */
+export type StartupDeviceType = string;
 
-export type ConfigurationExportDeviceType = (typeof CONFIGURATION_EXPORT_DRIVERS)[number];
+/** Platforms whose configuration is a file of the node. Every other one is read through the console. */
+const FILE_PLATFORMS: ReadonlySet<string> = new Set(['vpcs', 'linux_interfaces', 'frr']);
 
-/** Recipes that only capture: their startup is delivered as boot media, never replayed through the console. */
-const CAPTURE_ONLY_DRIVERS: ReadonlySet<string> = new Set([
-  'cisco_viptela',
-  'paloalto_panos',
-  'arista_eos',
-  'juniper_junos',
-]);
-
-export function isCaptureOnlyDriver(driver?: string | null): boolean {
-  return !!driver && CAPTURE_ONLY_DRIVERS.has(driver);
+/** The console recipe a configuration platform names, if it is one. The server only stores platforms it supports. */
+export function configurationExportDriver(platform?: string | null): string | undefined {
+  return platform && !FILE_PLATFORMS.has(platform) ? platform : undefined;
 }
 
-export function configurationExportDriver(value?: string): ConfigurationExportDeviceType | undefined {
-  // Mirrors the server's normalize_device_type: ASAv and Catalyst 8000v/CSR reuse the ASA and IOS recipes.
-  const aliases = {
-    cisco_ios: 'cisco_ios_telnet',
-    cisco_xe: 'cisco_ios_telnet',
-    cisco_xe_ssh: 'cisco_ios_telnet',
-    cisco_xe_telnet: 'cisco_ios_telnet',
-    cisco_asa_ssh: 'cisco_asa',
-  };
-  const canonical = aliases[value] || value?.replace(/_telnet$/, '');
-  return CONFIGURATION_EXPORT_DRIVERS.find((driver) => driver === value || driver === canonical);
+/** What the checks below need from the server's lists. */
+export interface StartupLookup {
+  /** The device type of a boot media profile. */
+  profileType: StartupProfileLookup;
+  /** The platform's startup is only delivered as boot media, never replayed through the console. */
+  captureOnly: (platform?: string | null) => boolean;
 }
-
-export type StartupDeviceType = ConfigurationExportDeviceType | 'linux_interfaces' | 'frr' | 'vpcs';
 
 /** Node types the server's configuration engines know about. */
 const STARTUP_NODE_TYPES: ReadonlySet<string> = new Set(['dynamips', 'iou', 'qemu', 'docker', 'vpcs']);
 /** Node types whose startup file can be written directly through the node-files API. */
 const NODE_FILE_IMPORT_TYPES: ReadonlySet<string> = new Set(['vpcs', 'iou', 'dynamips']);
 
-const IOL_RUNNER_LINE = /^\s*GNS3_IOL_RUNNER=(.*)$/;
-
-/**
- * The only parser of the `GNS3_IOL_RUNNER=` environment line. Returns the
- * runner value, or undefined when the node is not a Docker IOL appliance.
- */
-export function dockerIolRunner(node: Node | undefined): string | undefined {
-  if (node?.node_type !== 'docker' || node.console_type === 'docker_exec') return undefined;
-  const environment = node.properties?.environment;
-  if (typeof environment !== 'string') return undefined;
-  for (const line of environment.split(/\r?\n/)) {
-    const marker = line.trim().replace(/,+$/, '');
-    if (marker.startsWith('GNS3_UNIX_SOCKET_NIO=')) return undefined;
-    const match = IOL_RUNNER_LINE.exec(marker);
-    if (match) return match[1].trim();
-  }
-  return undefined;
-}
-
+/** A Docker node the server handles as native IOS (Cisco IOL containers). */
 export function isDockerIol(node: Node | undefined): boolean {
-  return dockerIolRunner(node) !== undefined;
+  return dockerHasNativeStartup(node) && node.configuration.platform === 'cisco_ios';
 }
 
-/**
- * True for an FRRouting container: an image repository named `frr`, or the GNS3 FRR image's `FRR_PROFILE`
- * setting. Mirrors the server's `is_frr_node`; vendor and IOL containers are never one, and a declared
- * Netmiko device type takes precedence.
- */
+/** A Docker node the server handles as an FRRouting container. */
 export function isDockerFrr(node: Node | undefined): boolean {
-  if (node?.node_type !== 'docker' || node.console_type === 'docker_exec' || node.netmiko_device_type) return false;
-  const environment = typeof node.properties?.environment === 'string' ? node.properties.environment : '';
-  const lines = environment.split(/\r?\n/).map((line) => line.trim());
-  if (lines.some((line) => line.startsWith('GNS3_IOL_RUNNER=') || line.startsWith('GNS3_UNIX_SOCKET_NIO='))) {
-    return false;
-  }
-  const image = typeof node.properties?.image === 'string' ? node.properties.image : '';
-  const repository = image.split('@')[0].split('/').pop().split(':')[0];
-  return repository === 'frr' || lines.some((line) => line.startsWith('FRR_PROFILE='));
+  return node?.node_type === 'docker' && node.configuration?.platform === 'frr';
 }
 
 /**
- * True when a boot media profile of this device type can be used on a node of the given Netmiko device type.
- * A node without a device type accepts every profile; one with a device type only its own appliance's profiles
+ * True when a boot media profile of this device type can be used on a node of the given configuration platform.
+ * A node without a platform accepts every profile; one with a platform only its own appliance's profiles
  * (a Viptela profile on a Catalyst 8000v would deliver a configuration the guest cannot read).
  */
-export function startupMediaProfileFitsDevice(profileDeviceType: string, netmikoDeviceType?: string | null): boolean {
-  const recipe = configurationExportDriver(netmikoDeviceType || undefined);
-  return !netmikoDeviceType?.trim() || recipe === profileDeviceType;
+export function startupMediaProfileFitsPlatform(profileDeviceType: string, platform?: string | null): boolean {
+  return !platform || platform === profileDeviceType;
 }
 
 /** The startup media profile selected on a QEMU node ('' and null mean none). */
@@ -112,22 +59,19 @@ export function startupMediaProfileId(node: Node | undefined): string | undefine
 
 /**
  * The device type of the node's startup entry. A QEMU node with a boot media
- * profile uses the profile's type; otherwise it is the node's console recipe.
+ * profile uses the profile's type; otherwise it is the node's configuration platform.
  */
-export function startupDeviceType(node: Node, lookup?: StartupProfileLookup): StartupDeviceType | undefined {
-  const profileType = startupMediaProfileDeviceType(startupMediaProfileId(node), lookup);
+export function startupDeviceType(node: Node, lookup?: StartupLookup): StartupDeviceType | undefined {
+  const profileType = startupMediaProfileDeviceType(startupMediaProfileId(node), lookup?.profileType);
   if (profileType) return profileType as StartupDeviceType;
-  if (['dynamips', 'iou'].includes(node?.node_type)) return 'cisco_ios_telnet';
-  if (node?.node_type === 'vpcs') return 'vpcs';
-  if (isDockerIol(node)) return 'cisco_ios_telnet';
-  if (isDockerFrr(node)) return 'frr';
-  const driver = configurationExportDriver(node?.netmiko_device_type);
-  return driver || (node?.node_type === 'docker' ? 'linux_interfaces' : undefined);
+  // The editors hold a platform that is not saved yet; the other node types use what the server resolved.
+  if (node?.node_type === 'qemu') return configurationExportDriver(node.config_platform);
+  return (node?.configuration?.platform as StartupDeviceType) || undefined;
 }
 
-/** Docker nodes the server can wipe and start from a saved configuration: the network file or IOL. */
-function dockerHasNativeStartup(node: Node): boolean {
-  return isDockerIol(node) || ['', 'linux', 'linux_telnet'].includes(node.netmiko_device_type || '');
+/** Docker nodes the server can wipe and start from a saved configuration: the network file, FRR or IOL. */
+function dockerHasNativeStartup(node: Node | undefined): boolean {
+  return node?.node_type === 'docker' && node.configuration?.delivery === 'native';
 }
 
 /** Why a saved configuration cannot be started on this node (server codes), if it cannot. */
@@ -141,33 +85,33 @@ export type StartupBlocker =
 
 /**
  * Mirrors the server's start/wipe checks. A QEMU node with a startup media
- * profile receives the text as boot media: it needs no Netmiko device type and
+ * profile receives the text as boot media: it needs no configuration platform and
  * no Telnet or SSH console, only an entry of the profile's device type. Without
  * a profile the text is replayed through the console, so the node needs a
- * console recipe from its Netmiko device type, an entry of the same type and a
- * Telnet or SSH console; Viptela cannot be replayed (only delivered as media).
- * Docker nodes other than the network file and IOL cannot be wiped or restored.
+ * console recipe as its configuration platform, an entry of the same type and a
+ * Telnet or SSH console; some platforms cannot be replayed (only delivered as media).
+ * Docker nodes other than the network file, FRR and IOL cannot be wiped or restored.
  */
 export function startupBlocker(
   node: Node | undefined,
   entry?: { device_type?: string | null },
-  lookup?: StartupProfileLookup,
+  lookup?: StartupLookup,
 ): StartupBlocker | undefined {
   if (node?.node_type === 'docker') return dockerHasNativeStartup(node) ? undefined : 'configuration_wipe_unsupported';
   if (node?.node_type !== 'qemu') return undefined;
   const profile = startupMediaProfileId(node);
   if (profile) {
-    const required = startupMediaProfileDeviceType(profile, lookup);
+    const required = startupMediaProfileDeviceType(profile, lookup?.profileType);
     return required &&
-      (!startupMediaProfileFitsDevice(required, node.netmiko_device_type) ||
+      (!startupMediaProfileFitsPlatform(required, node.config_platform) ||
         (entry?.device_type && entry.device_type !== required))
       ? 'configuration_profile_mismatch'
       : undefined;
   }
-  const declared = node.netmiko_device_type || '';
+  const declared = node.config_platform || '';
   const recipe = configurationExportDriver(declared);
   if (!recipe) return declared ? 'device_type_unsupported' : 'device_type_required';
-  if (isCaptureOnlyDriver(recipe)) return 'configuration_apply_unsupported';
+  if (lookup?.captureOnly(recipe)) return 'configuration_apply_unsupported';
   if (entry?.device_type && entry.device_type !== recipe) return 'configuration_profile_mismatch';
   // An unknown console type is not a refusal; a graphical or absent console is.
   return !node.console_type || ['telnet', 'ssh'].includes(node.console_type)
@@ -194,12 +138,12 @@ function captureAvailability(
   node: Node | undefined,
   deviceType: StartupDeviceType | undefined,
 ): 'ready' | 'start_required' | 'unavailable' {
-  if (['vpcs', 'linux_interfaces', 'frr'].includes(deviceType)) return 'ready';
-  // Export reads the running console, so a QEMU node needs its own Netmiko recipe even with a boot media profile.
+  if (FILE_PLATFORMS.has(deviceType)) return 'ready';
+  // Export reads the running console, so a QEMU node needs its own console recipe even with a boot media profile.
   if (
     !node ||
     !configurationExportDriver(deviceType) ||
-    (node.node_type === 'qemu' && !configurationExportDriver(node.netmiko_device_type))
+    (node.node_type === 'qemu' && !configurationExportDriver(node.config_platform))
   ) {
     return 'unavailable';
   }

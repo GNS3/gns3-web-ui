@@ -158,6 +158,7 @@ export interface Appliance {
   default_password?: string;
   installation_instructions?: string;
   netmiko_device_type?: string;
+  config_platform?: string | null;
 
   emulator?: string;
 }

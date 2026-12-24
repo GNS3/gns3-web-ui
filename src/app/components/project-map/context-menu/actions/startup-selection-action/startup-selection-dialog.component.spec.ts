@@ -69,7 +69,7 @@ describe('StartupSelectionDialogComponent', () => {
   });
 
   it('warns which saved configurations a capture into an existing set replaces', () => {
-    const entry = (content: string) => ({ device_type: 'cisco_ios_telnet', content, enabled: true });
+    const entry = (content: string) => ({ device_type: 'cisco_ios', content, enabled: true });
     service.get.mockReturnValue(
       of({
         ...structuredClone(document),

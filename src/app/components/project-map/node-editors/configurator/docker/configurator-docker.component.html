@@ -156,7 +156,14 @@
                 </mat-form-field>
                 }
 
-                <div class="three-column-grid grid-span-2">
+                <div class="node-config__two-grid grid-span-2">
+                  <app-config-platform-select
+                    subscriptSizing="dynamic"
+                    [(value)]="configPlatform"
+                    nodeType="docker"
+                    [controller]="controller"
+                    class="form-field"
+                  />
                   <app-netmiko-device-type-select
                     subscriptSizing="dynamic"
                     [(value)]="netmikoDeviceType"

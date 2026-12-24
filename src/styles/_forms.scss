@@ -92,11 +92,15 @@
   html body :is(#{$layouts}) {
     row-gap: var(--gns3-form-row-gap);
 
-    > :is(mat-form-field.mat-mdc-form-field, app-netmiko-device-type-select.form-field) {
+    > :is(
+      mat-form-field.mat-mdc-form-field,
+      app-netmiko-device-type-select.form-field,
+      app-config-platform-select.form-field
+    ) {
       margin-block: 0;
     }
 
-    :is(mat-form-field, app-netmiko-device-type-select, app-startup-media-profile-select) {
+    :is(mat-form-field, app-netmiko-device-type-select, app-config-platform-select, app-startup-media-profile-select) {
       --mat-form-field-subscript-text-line-height: 16px;
     }
 

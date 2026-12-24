@@ -197,14 +197,24 @@
           </mat-form-field>
         </div>
 
-        <div class="startup-config-grid">
+        <div class="two-column-grid">
           <app-startup-media-profile-select
             subscriptSizing="dynamic"
             [(value)]="startupMediaProfile"
-            [deviceType]="netmikoDeviceType()"
+            [platform]="configPlatform()"
             [controller]="controller"
             class="qemu-template-details__field"
           />
+          <app-config-platform-select
+            subscriptSizing="dynamic"
+            [(value)]="configPlatform"
+            nodeType="qemu"
+            [controller]="controller"
+            class="qemu-template-details__field"
+          />
+        </div>
+
+        <div class="login-grid">
           <app-netmiko-device-type-select
             subscriptSizing="dynamic"
             [(value)]="netmikoDeviceType"

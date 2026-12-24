@@ -129,7 +129,7 @@ describe('importResultMessage', () => {
 });
 
 describe('nextStartDescription', () => {
-  const entry = { device_type: 'cisco_ios_telnet', content: 'hostname R1', enabled: true };
+  const entry = { device_type: 'cisco_ios', content: 'hostname R1', enabled: true };
   const document = (extra: Partial<StartupDocument> = {}, node = entry): StartupDocument =>
     ({
       version: 1,
@@ -167,17 +167,17 @@ describe('nextStartDescription', () => {
 describe('canEnableStartup', () => {
   it('refuses an entry the node cannot restore', () => {
     const entry = { device_type: 'cisco_asa' as const, content: 'hostname A', enabled: false };
-    expect(canEnableStartup(entry, started({ netmiko_device_type: 'cisco_asa' }))).toBe(true);
-    expect(canEnableStartup(entry, started({ netmiko_device_type: null }))).toBe(false);
-    expect(canEnableStartup(entry, started({ netmiko_device_type: 'cisco_asa', console_type: 'vnc' }))).toBe(false);
-    expect(canEnableStartup(entry, started({ netmiko_device_type: 'cisco_nxos' }))).toBe(false);
+    expect(canEnableStartup(entry, started({ config_platform: 'cisco_asa' }))).toBe(true);
+    expect(canEnableStartup(entry, started({ config_platform: null }))).toBe(false);
+    expect(canEnableStartup(entry, started({ config_platform: 'cisco_asa', console_type: 'vnc' }))).toBe(false);
+    expect(canEnableStartup(entry, started({ config_platform: 'cisco_nxos' }))).toBe(false);
   });
   it('enables a boot media entry without a Netmiko type or a console, and refuses a wrong entry type', () => {
     const viptela = started({ properties: { startup_media_profile: 'cisco-viptela' } as any, console_type: 'vnc' });
     const entry = { device_type: 'cisco_viptela' as const, content: 'system', enabled: false };
     expect(canEnableStartup(entry, viptela)).toBe(true);
     expect(canToggleStartupEntry(entry, viptela)).toBe(true);
-    expect(canEnableStartup({ ...entry, device_type: 'cisco_ios_telnet' }, viptela)).toBe(false);
+    expect(canEnableStartup({ ...entry, device_type: 'cisco_ios' }, viptela)).toBe(false);
   });
   it('needs content', () => {
     expect(canEnableStartup(undefined)).toBe(false);

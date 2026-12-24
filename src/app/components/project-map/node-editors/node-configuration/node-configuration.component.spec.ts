@@ -5,9 +5,11 @@ import {
   configurationEditorUiMocks,
   configurationJob,
   startupDocument,
+  viptelaIsCaptureOnly,
 } from '../../configuration-editor.testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
+import { ConfigurationPlatformsService } from '@services/configuration-platforms.service';
 import { StartupMediaProfilesService } from '@services/startup-media-profiles.service';
 import { StartupConfigurationsService } from '@services/startup-configurations.service';
 import { ConfigurationJob, STARTUP_DEFAULT_SET_ID, StartupDocument } from '@models/startup-configuration';
@@ -25,7 +27,7 @@ const initial = () =>
       {
         id: setId,
         name: 'Baseline',
-        nodes: { [nodeId]: { device_type: 'cisco_ios_telnet', content: 'hostname old\n', enabled: true } },
+        nodes: { [nodeId]: { device_type: 'cisco_ios', content: 'hostname old\n', enabled: true } },
       },
     ],
   });
@@ -60,6 +62,7 @@ describe('Node configuration tab', () => {
         { provide: ToasterService, useValue: toast },
         { provide: MatDialogRef, useValue: ref },
         { provide: StartupMediaProfilesService, useValue: noStartupMediaProfiles },
+        { provide: ConfigurationPlatformsService, useValue: viptelaIsCaptureOnly },
       ],
     })
       .overrideProvider(MatDialog, { useValue: dialog })
@@ -73,7 +76,7 @@ describe('Node configuration tab', () => {
       status: 'started',
       console_type: 'telnet',
       name: 'R1',
-      netmiko_device_type: 'cisco_ios',
+      config_platform: 'cisco_ios',
       locked: false,
     });
     component = fixture.componentInstance;
@@ -98,7 +101,7 @@ describe('Node configuration tab', () => {
     expect(component.canLeave()).toBe(false);
     component.save();
     expect(service.save.mock.calls[0][2].sets[0].nodes[nodeId]).toEqual({
-      device_type: 'cisco_ios_telnet',
+      device_type: 'cisco_ios',
       content: 'hostname edited\n',
       enabled: true,
     });
@@ -154,7 +157,7 @@ describe('Node configuration tab', () => {
     toggle.click();
     fixture.detectChanges();
     expect(service.save.mock.calls[0][2].sets[0].nodes[nodeId]).toEqual({
-      device_type: 'cisco_ios_telnet',
+      device_type: 'cisco_ios',
       content: 'hostname old\n',
       enabled: false,
     });
@@ -181,7 +184,7 @@ describe('Node configuration tab', () => {
       id: 'other',
       name: 'Other',
       nodes: {
-        [nodeId]: { device_type: 'cisco_ios_telnet', content: 'hostname other\n', enabled: false },
+        [nodeId]: { device_type: 'cisco_ios', content: 'hostname other\n', enabled: false },
         neighbor: { device_type: 'vpcs', content: 'ip dhcp\n', enabled: true },
       },
     });
@@ -287,7 +290,7 @@ describe('Node configuration tab', () => {
   });
   it('blocks live apply when the saved entry belongs to a different QEMU recipe', () => {
     expect(component.canApply()).toBe(true);
-    fixture.componentRef.setInput('node', { ...component.node(), netmiko_device_type: 'cisco_nxos' });
+    fixture.componentRef.setInput('node', { ...component.node(), config_platform: 'cisco_nxos' });
     fixture.detectChanges();
     expect(component.canApply()).toBe(false);
     component.apply();
@@ -297,7 +300,7 @@ describe('Node configuration tab', () => {
     const document = initial();
     document.sets[0].nodes[nodeId] = { device_type: 'cisco_viptela', content: 'system\n', enabled: false };
     service.get.mockReturnValue(of(document));
-    fixture.componentRef.setInput('node', { ...component.node(), netmiko_device_type: null, console_type: 'vnc' });
+    fixture.componentRef.setInput('node', { ...component.node(), config_platform: null, console_type: 'vnc' });
     component.load();
     component.mediaProfile.set('');
     expect(component.canToggleStartup()).toBe(false);
@@ -310,13 +313,13 @@ describe('Node configuration tab', () => {
   });
   it('checks pending boot settings independently of the running guest recipe', () => {
     expect(component.canApply()).toBe(true);
-    fixture.componentRef.setInput('netmikoDeviceType', 'cisco_nxos');
+    fixture.componentRef.setInput('configPlatform', 'cisco_nxos');
     component.mediaProfile.set('cisco-iosv');
     fixture.detectChanges();
     expect(component.startupHint()).toContain('different device type');
     expect(component.canApply()).toBe(true);
     expect(component.canFetch()).toBe(true);
-    fixture.componentRef.setInput('netmikoDeviceType', null);
+    fixture.componentRef.setInput('configPlatform', null);
     fixture.detectChanges();
     expect(component.startupHint()).toBe('');
   });
@@ -327,19 +330,23 @@ describe('Node configuration tab', () => {
     expect(hint()).toBe('');
 
     // A boot media profile gives the entry a device type, but Fetch and Apply still read the console.
-    fixture.componentRef.setInput('node', { ...component.node(), netmiko_device_type: null });
+    fixture.componentRef.setInput('node', { ...component.node(), config_platform: null });
     component.mediaProfile.set('cisco-iosv');
     fixture.detectChanges();
-    expect(component.driver()).toBe('cisco_ios_telnet');
+    expect(component.driver()).toBe('cisco_ios');
     expect(component.canFetch()).toBe(true);
     expect(hint()).toBe('');
     component.fetch();
     fixture.detectChanges();
-    expect(toast.warning).toHaveBeenCalledWith(expect.stringContaining('Netmiko device type'));
+    expect(toast.warning).toHaveBeenCalledWith(expect.stringContaining('configuration platform'));
     expect(component.result()).toBe('');
     expect(service.captureNode).not.toHaveBeenCalled();
 
-    fixture.componentRef.setInput('node', { ...component.node(), netmiko_device_type: 'cisco_ios', status: 'stopped' });
+    fixture.componentRef.setInput('node', {
+      ...component.node(),
+      config_platform: 'cisco_ios',
+      status: 'stopped',
+    });
     fixture.detectChanges();
     expect(hint()).toContain('Start the node');
 
@@ -352,19 +359,19 @@ describe('Node configuration tab', () => {
     fixture.detectChanges();
     expect(hint()).toContain('Unlock the node');
   });
-  it('explains a missing device type only when Fetch is pressed on a started node', () => {
+  it('explains a missing platform only when Fetch is pressed on a started node', () => {
     const text = () => fixture.nativeElement.textContent as string;
-    fixture.componentRef.setInput('node', { ...component.node(), netmiko_device_type: null, status: 'stopped' });
+    fixture.componentRef.setInput('node', { ...component.node(), config_platform: null, status: 'stopped' });
     component.mediaProfile.set('cisco-iosv');
     fixture.detectChanges();
     expect(component.canFetch()).toBe(false);
-    expect(text()).not.toContain('Netmiko device type');
+    expect(text()).not.toContain('configuration platform');
     expect(component.actionHint()).toContain('Start the node');
 
     fixture.componentRef.setInput('node', { ...component.node(), status: 'started' });
     fixture.detectChanges();
     expect(component.canFetch()).toBe(true);
-    expect(text()).not.toContain('Netmiko device type');
+    expect(text()).not.toContain('configuration platform');
   });
   it('shows the profile select next to the set select on QEMU nodes only', () => {
     const heading = fixture.nativeElement.querySelector('.configuration-heading') as HTMLElement;
@@ -377,7 +384,7 @@ describe('Node configuration tab', () => {
     ['docker', 'linux_interfaces'],
     ['vpcs', 'vpcs'],
   ] as const)('disables live apply and console capture on a %s node', (node_type, device_type) => {
-    fixture.componentRef.setInput('node', { ...component.node(), node_type, netmiko_device_type: null });
+    fixture.componentRef.setInput('node', { ...component.node(), node_type, config_platform: null });
     const document = initial();
     document.sets[0].nodes[nodeId].device_type = device_type;
     service.get.mockReturnValue(of(document));
@@ -387,18 +394,18 @@ describe('Node configuration tab', () => {
     expect(service.apply).not.toHaveBeenCalled();
   });
   it('writes the node’s current console recipe as the QEMU entry type, also when General settings change in place', () => {
-    fixture.componentRef.setInput('node', { ...component.node(), netmiko_device_type: 'cisco_xe_ssh' });
-    expect(component.driver()).toBe('cisco_ios_telnet');
-    fixture.componentRef.setInput('node', { ...component.node(), netmiko_device_type: 'cisco_nxos' });
+    fixture.componentRef.setInput('node', { ...component.node(), config_platform: 'cisco_ios' });
+    expect(component.driver()).toBe('cisco_ios');
+    fixture.componentRef.setInput('node', { ...component.node(), config_platform: 'cisco_nxos' });
     expect(component.driver()).toBe('cisco_nxos');
     component.content.set('hostname new\n');
     component.save();
     expect(service.save.mock.calls[0][2].sets[0].nodes[nodeId].device_type).toBe('cisco_nxos');
     // The configurator mutates the same node object before it saves the Configuration tab.
-    component.node().netmiko_device_type = 'cisco_ios';
+    component.node().config_platform = 'cisco_ios';
     component.content.set('hostname moved\n');
     component.saveBeforeApply().subscribe();
-    expect(service.save.mock.calls[1][2].sets[0].nodes[nodeId].device_type).toBe('cisco_ios_telnet');
+    expect(service.save.mock.calls[1][2].sets[0].nodes[nodeId].device_type).toBe('cisco_ios');
   });
   it('does not start a new entry ON on a QEMU node whose console cannot restore it', () => {
     const document = initial();
@@ -450,7 +457,7 @@ describe('Node configuration tab', () => {
       id: 'other',
       name: 'Other',
       nodes: {
-        [nodeId]: { device_type: 'cisco_ios_telnet', content: 'hostname other\n', enabled: true },
+        [nodeId]: { device_type: 'cisco_ios', content: 'hostname other\n', enabled: true },
       },
     });
     document.selection_revision = 7;
