@@ -39,6 +39,7 @@ import {
   configurationFileProblem,
   ConfigurationSet,
   importResultMessage,
+  skippedNodesReport,
   MAX_CONFIGURATION_SETS,
   MAX_SET_ARCHIVE_BYTES,
   STARTUP_DEFAULT_SET_ID,
@@ -740,6 +741,8 @@ export class StartupConfigurationsComponent implements OnInit {
         )
         .subscribe({
           next: (result) => {
+            const skippedNodes = skippedNodesReport(result);
+            if (skippedNodes) this.toaster.warning(skippedNodes, { showToast: false });
             this.toaster.success(importResultMessage(result));
             // The server created the set; show it once the document is reloaded.
             this.viewing.set(result.set.id);

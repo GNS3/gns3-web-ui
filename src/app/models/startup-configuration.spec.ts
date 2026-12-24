@@ -6,6 +6,7 @@ import {
   configurationFileProblem,
   configurationFileExtension,
   importResultMessage,
+  skippedNodesReport,
   nextStartDescription,
   normalizeStartupStatus,
   SetImportResult,
@@ -110,6 +111,19 @@ describe('importResultMessage', () => {
     ];
     expect(importResultMessage(result({ skipped }))).toContain(
       '2 nodes were skipped: R1 (node name ambiguous), b (node not found).',
+    );
+    expect(skippedNodesReport(result({ skipped }))).toBe('');
+  });
+
+  it('reports every skipped node when the message cannot list them all', () => {
+    const skipped = ['R1', 'R2', 'R3', 'R4'].map((name) => ({
+      node_id: name,
+      node_name: name,
+      reason: 'node_not_found',
+    }));
+    expect(importResultMessage(result({ skipped }))).toContain('See Notifications for the full list.');
+    expect(skippedNodesReport(result({ skipped }))).toBe(
+      'Nodes skipped when importing "Lab":\nR1 (node not found)\nR2 (node not found)\nR3 (node not found)\nR4 (node not found)',
     );
   });
 });
