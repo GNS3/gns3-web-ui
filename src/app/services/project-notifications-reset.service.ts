@@ -7,7 +7,7 @@ import { NotificationCenterService } from '@services/notification-center.service
  *
  * The notification panel keeps a persistent history (localStorage) that
  * would otherwise carry notifications from the previously opened project
- * over to the next one (issue #2140). Whenever a navigation lands on a
+ * over to the next one (issue 2140). Whenever a navigation lands on a
  * project map route (`controller/:controller_id/project/:project_id`)
  * for a project other than the last one entered, the history is cleared
  * so the panel starts fresh for that project.
