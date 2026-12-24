@@ -71,7 +71,13 @@ Run `yarn ng generate component component-name` to generate a new component. You
 
 ### Build
 
-Run `yarn ng build` to build the project. The build artifacts will be stored in the `dist/` directory. Use the `-prod` flag for a production build.
+Run `yarn ng build` to build the project. The build artifacts will be stored in the `dist/` directory. For the production build served by GNS3, run:
+
+```bash
+yarn buildforproduction
+```
+
+This uses the Angular production configuration and sets the base URL to `/static/web-ui/`. For the Electron application, use `yarn buildforelectron` instead. It selects the separate `electronProd` configuration.
 
 ### Running unit tests
 
