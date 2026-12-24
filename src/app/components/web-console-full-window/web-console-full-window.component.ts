@@ -39,6 +39,7 @@ export class WebConsoleFullWindowComponent implements OnInit, OnDestroy {
   private controllerId: string;
   private projectId: string;
   private nodeId: string;
+  private auxiliary: boolean;
   private destroy$ = new Subject<void>();
   private controller: Controller;
   private node: GNS3Node;
@@ -91,6 +92,7 @@ export class WebConsoleFullWindowComponent implements OnInit, OnDestroy {
     this.controllerId = this.route.snapshot.paramMap.get('controller_id');
     this.projectId = this.route.snapshot.paramMap.get('project_id');
     this.nodeId = this.route.snapshot.paramMap.get('node_id');
+    this.auxiliary = this.route.snapshot.data['auxiliary'] === true;
 
     this.consoleService.consoleResized.pipe(takeUntil(this.destroy$)).subscribe(() => {
       this.fitAddon.fit();
@@ -105,7 +107,10 @@ export class WebConsoleFullWindowComponent implements OnInit, OnDestroy {
           .subscribe({
             next: (node: GNS3Node) => {
               this.node = node;
-              this.title.setTitle(this.node.name);
+              this.title.setTitle(this.auxiliary ? `${node.name} (aux)` : node.name);
+              if (this.auxiliary && !this.validateAuxConsole(node)) {
+                return;
+              }
               this.openTerminal();
             },
             error: (err) => {
@@ -123,6 +128,23 @@ export class WebConsoleFullWindowComponent implements OnInit, OnDestroy {
     );
   }
 
+  /** Client-side gate for the auxiliary console page: mirrors the context menu entry conditions. */
+  private validateAuxConsole(node: GNS3Node): boolean {
+    if (node.status !== 'started') {
+      this.toasterService.error(`Please start the node '${node.name}' before opening the console.`);
+      return false;
+    }
+    if (!node.aux || !node.aux_type || node.aux_type === 'none') {
+      this.toasterService.error(`Node '${node.name}' has no auxiliary console configured.`);
+      return false;
+    }
+    if (node.aux_type !== 'telnet' && node.aux_type !== 'ssh') {
+      this.toasterService.error(`Auxiliary console type '${node.aux_type}' is not supported in the web console.`);
+      return false;
+    }
+    return true;
+  }
+
   openTerminal() {
     setTimeout(() => {
       const terminal = this.terminal();
@@ -131,7 +153,10 @@ export class WebConsoleFullWindowComponent implements OnInit, OnDestroy {
       // Set theme based on current Material Design 3 theme
       this.xtermService.updateTerminalTheme(this.term, this.cdr);
 
-      this.socket = new WebSocket(this.consoleService.getUrl(this.controller, this.node));
+      const url = this.auxiliary
+        ? this.consoleService.getAuxUrl(this.controller, this.node)
+        : this.consoleService.getUrl(this.controller, this.node);
+      this.socket = new WebSocket(url);
 
       this.socket.onerror = () => {
         console.error('[WebConsoleFullWindow] Socket connection error');

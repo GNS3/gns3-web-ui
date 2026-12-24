@@ -340,6 +340,12 @@ const routes: Routes = [
     canActivate: [LoginGuard],
   },
   {
+    path: 'static/web-ui/controller/:controller_id/project/:project_id/nodes/:node_id/aux',
+    component: WebConsoleFullWindowComponent,
+    canActivate: [LoginGuard],
+    data: { auxiliary: true },
+  },
+  {
     path: '',
     component: DefaultLayoutComponent,
     children: [{ path: '**', component: PageNotFoundComponent }],

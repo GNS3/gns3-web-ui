@@ -1,0 +1,16 @@
+@if (hasWebAuxConsole()) {
+<button mat-menu-item (click)="openInlineConsole()">
+  <mat-icon>terminal</mat-icon>
+  <span>Aux console (Inline)</span>
+</button>
+<button mat-menu-item (click)="openNewTabConsole()">
+  <mat-icon>open_in_new</mat-icon>
+  <span>Aux console in new tab</span>
+</button>
+}
+@if (offersNativeAux()) {
+<button mat-menu-item (click)="openNativeConsole()">
+  <mat-icon>web_asset</mat-icon>
+  <span>Auxiliary console</span>
+</button>
+}

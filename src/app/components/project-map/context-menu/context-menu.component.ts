@@ -23,6 +23,7 @@ import { ReloadNodeActionComponent } from './actions/reload-node-action/reload-n
 import { HttpConsoleActionComponent } from './actions/http-console/http-console-action.component';
 import { HttpConsoleNewTabActionComponent } from './actions/http-console-new-tab/http-console-new-tab-action.component';
 import { ConsoleDeviceActionBrowserComponent } from './actions/console-device-action-browser/console-device-action-browser.component';
+import { AuxConsoleActionComponent } from './actions/aux-console-action/aux-console-action.component';
 import { IsolateNodeActionComponent } from './actions/isolate-node-action/isolate-node-action.component';
 import { UnisolateNodeActionComponent } from './actions/unisolate-node-action/unisolate-node-action.component';
 import { ChangeHostnameActionComponent } from './actions/change-hostname/change-hostname-action.component';
@@ -75,6 +76,7 @@ import { HasProjectPrivilegeDirective } from '@directives/has-project-privilege.
     HttpConsoleActionComponent,
     HttpConsoleNewTabActionComponent,
     ConsoleDeviceActionBrowserComponent,
+    AuxConsoleActionComponent,
     IsolateNodeActionComponent,
     UnisolateNodeActionComponent,
     ChangeHostnameActionComponent,
@@ -229,6 +231,16 @@ export class ContextMenuComponent implements OnInit {
     return (
       !this.isCloudLikeNode(node.node_type) || (node.node_type === 'ethernet_switch' && node.console_type === 'telnet')
     );
+  }
+
+  /**
+   * Whether the auxiliary console group is offered: driven by the node data itself
+   * (a non-empty aux port), never by a hardcoded node type list. Individual entries
+   * refine the condition: terminal aux types for the web console entries, node types
+   * for the native protocol handler entry.
+   */
+  offersAuxConsole(node: Node): boolean {
+    return !!node.aux && node.aux_type !== 'none';
   }
 
   /** The project is a frozen distributed template: edits are refused server-side. */

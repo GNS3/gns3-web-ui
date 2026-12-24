@@ -42,11 +42,11 @@
           [selectedIndex]="selected.value"
           (selectedIndexChange)="selected.setValue($event)"
         >
-          @for (node of nodes; track $index; let index = $index) {
+          @for (tab of tabs; track $index; let index = $index) {
           <mat-tab>
             <ng-template mat-tab-label>
               <span class="tab-label-spacer"></span>
-              <span class="tab-label-text">{{ node.name }}</span>
+              <span class="tab-label-text">{{ tab.node.name }}{{ tab.auxiliary ? ' (aux)' : '' }}</span>
               <button class="tab-close-btn" (mousedown)="$event.stopPropagation()" (click)="removeTab(index)" title="Close" aria-label="Close tab">
                 <mat-icon>close</mat-icon>
               </button>
@@ -101,11 +101,16 @@
       />
       }
 
-      <app-log-console [hidden]="!(selected.value === nodes.length)" [controller]="controller()" [project]="project()">
+      <app-log-console [hidden]="!(selected.value === tabs.length)" [controller]="controller()" [project]="project()">
       </app-log-console>
 
-      @for (node of nodes; track $index; let index = $index) {
-      <app-web-console [hidden]="!(selected.value === index)" [controller]="controller()" [node]="nodes[index]">
+      @for (tab of tabs; track $index; let index = $index) {
+      <app-web-console
+        [hidden]="!(selected.value === index)"
+        [controller]="controller()"
+        [node]="tab.node"
+        [auxiliary]="tab.auxiliary"
+      >
       </app-web-console>
       }
     </div>

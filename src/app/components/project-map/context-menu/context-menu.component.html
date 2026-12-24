@@ -66,6 +66,12 @@
       [controller]="controller"
       [node]="nodes[0]"
     ></app-console-device-action-browser>
+    } @if (!projectService.isReadOnly(project) && nodes.length === 1 && offersAuxConsole(nodes[0])) {
+    <app-aux-console-action
+      *appHasProjectPrivilege="'Node.Console'"
+      [controller]="controller"
+      [nodes]="nodes"
+    ></app-aux-console-action>
     } @if (nodes.length === 1) {
     <app-export-config-action
       *appHasProjectPrivilege="exportPrivileges(nodes[0])"

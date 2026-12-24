@@ -10,7 +10,8 @@ import { environment } from 'environments/environment';
 @Injectable()
 export class NodeConsoleService {
   public nodeConsoleTrigger = new EventEmitter<Node>();
-  public closeNodeConsoleTrigger = new Subject<Node>();
+  public auxNodeConsoleTrigger = new EventEmitter<Node>();
+  public closeNodeConsoleTrigger = new Subject<ConsoleCloseEvent>();
   public consoleResized = new Subject<ConsoleResizedEvent>();
   public openConsoles: number = 0;
 
@@ -49,8 +50,12 @@ export class NodeConsoleService {
     this.nodeConsoleTrigger.emit(node);
   }
 
-  closeConsoleForNode(node: Node) {
-    this.closeNodeConsoleTrigger.next(node);
+  openAuxConsoleForNode(node: Node) {
+    this.auxNodeConsoleTrigger.emit(node);
+  }
+
+  closeConsoleForNode(node: Node, auxiliary: boolean = false) {
+    this.closeNodeConsoleTrigger.next({ node, auxiliary });
   }
 
   getUrl(controller: Controller, node: Node) {
@@ -60,6 +65,15 @@ export class NodeConsoleService {
     }
 
     return `${protocol}://${controller.host}:${controller.port}/${environment.current_version}/projects/${node.project_id}/nodes/${node.node_id}/console/ws?token=${controller.authToken}`;
+  }
+
+  getAuxUrl(controller: Controller, node: Node) {
+    let protocol: string = 'ws';
+    if (controller.protocol === 'https:') {
+      protocol = 'wss';
+    }
+
+    return `${protocol}://${controller.host}:${controller.port}/${environment.current_version}/projects/${node.project_id}/nodes/${node.node_id}/aux/ws?token=${controller.authToken}`;
   }
 
   sendTerminalSize(socket: WebSocket | null, cols: number, rows: number) {
@@ -118,4 +132,9 @@ export class NodeConsoleService {
 export interface ConsoleResizedEvent {
   width: number;
   height: number;
+}
+
+export interface ConsoleCloseEvent {
+  node: Node;
+  auxiliary: boolean;
 }

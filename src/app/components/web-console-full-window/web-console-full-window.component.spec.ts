@@ -95,6 +95,7 @@ describe('WebConsoleFullWindowComponent', () => {
   const mockNodeConsoleService = {
     consoleResized: new Subject<ConsoleResizedEvent>(),
     getUrl: vi.fn().mockReturnValue('ws://localhost:3080/test'),
+    getAuxUrl: vi.fn().mockReturnValue('ws://localhost:3080/aux'),
     sendTerminalSize: vi.fn(),
   };
 
@@ -150,6 +151,7 @@ describe('WebConsoleFullWindowComponent', () => {
         ['project_id', 'project-1'],
         ['node_id', 'node-1'],
       ]),
+      data: {},
     },
   };
 
@@ -273,6 +275,9 @@ describe('WebConsoleFullWindowComponent', () => {
     if (fixture) {
       fixture.destroy();
     }
+    // Reset per-test route/node overrides so tests stay independent
+    (mockActivatedRoute.snapshot as any).data = {};
+    mockNodeService.getNodeById.mockReturnValue(of(mockNode));
 
     // Clean up any DOM elements created during tests
     domElementsToCleanup.forEach((element) => {
@@ -363,6 +368,58 @@ describe('WebConsoleFullWindowComponent', () => {
     it('should subscribe to consoleResized events', () => {
       fixture.detectChanges();
       expect(mockNodeConsoleService.consoleResized).toBeDefined();
+    });
+  });
+
+  describe('auxiliary console mode', () => {
+    it('should connect to the aux WebSocket URL and set the aux page title', async () => {
+      (mockActivatedRoute.snapshot as any).data = { auxiliary: true };
+      mockNodeService.getNodeById.mockReturnValue(
+        of({ ...mockNode, aux: 5002, aux_type: 'telnet' } as GNS3Node)
+      );
+      fixture.detectChanges();
+      await vi.runAllTimersAsync();
+
+      expect(mockTitle.setTitle).toHaveBeenCalledWith('Test Node (aux)');
+      const wsMock = vi.mocked(WebSocket);
+      expect(wsMock.mock.calls[wsMock.mock.calls.length - 1]?.[0]).toBe('ws://localhost:3080/aux');
+    });
+
+    it('should show an error and not connect when the node has no aux port', async () => {
+      (mockActivatedRoute.snapshot as any).data = { auxiliary: true };
+      fixture.detectChanges();
+      await vi.runAllTimersAsync();
+
+      expect(mockToasterService.error).toHaveBeenCalledWith("Node 'Test Node' has no auxiliary console configured.");
+      expect(mockNodeConsoleService.getAuxUrl).not.toHaveBeenCalled();
+    });
+
+    it('should show an error and not connect when the node is not started', async () => {
+      (mockActivatedRoute.snapshot as any).data = { auxiliary: true };
+      mockNodeService.getNodeById.mockReturnValue(
+        of({ ...mockNode, status: 'stopped', aux: 5002, aux_type: 'telnet' } as GNS3Node)
+      );
+      fixture.detectChanges();
+      await vi.runAllTimersAsync();
+
+      expect(mockToasterService.error).toHaveBeenCalledWith(
+        "Please start the node 'Test Node' before opening the console."
+      );
+      expect(mockNodeConsoleService.getAuxUrl).not.toHaveBeenCalled();
+    });
+
+    it('should show an error for aux types not supported by the web console', async () => {
+      (mockActivatedRoute.snapshot as any).data = { auxiliary: true };
+      mockNodeService.getNodeById.mockReturnValue(
+        of({ ...mockNode, aux: 5002, aux_type: 'vnc' } as GNS3Node)
+      );
+      fixture.detectChanges();
+      await vi.runAllTimersAsync();
+
+      expect(mockToasterService.error).toHaveBeenCalledWith(
+        "Auxiliary console type 'vnc' is not supported in the web console."
+      );
+      expect(mockNodeConsoleService.getAuxUrl).not.toHaveBeenCalled();
     });
   });
 
