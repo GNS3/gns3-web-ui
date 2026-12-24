@@ -97,7 +97,7 @@ function baseSettings(): ServerSettings {
       allow_unsafe_options: false,
       ovmf_firmware_dir: '/usr/share/OVMF',
     },
-    Docker: { allow_host_binds: false, host_bind_roots: [] },
+    Docker: { allow_host_binds: false, host_bind_roots: [], allow_aux_console_on_privileged_containers: false },
     WebWireshark: {
       enabled: true,
       image: 'gns3/web-wireshark:latest',
@@ -253,7 +253,7 @@ describe('SETTINGS_METADATA integrity', () => {
     }
   });
 
-  it('should provide options for every enum field and cover 71 writable fields', () => {
+  it('should provide options for every enum field and cover 72 writable fields', () => {
     let count = 0;
     for (const section of SETTINGS_METADATA) {
       for (const field of section.groups.flatMap((group) => group.fields)) {
@@ -264,6 +264,18 @@ describe('SETTINGS_METADATA integrity', () => {
         }
       }
     }
-    expect(count).toBe(71);
+    expect(count).toBe(72);
+  });
+
+  it('should flag exactly the security-sensitive fields as danger', () => {
+    const dangerFields: string[] = [];
+    for (const section of SETTINGS_METADATA) {
+      for (const field of section.groups.flatMap((group) => group.fields)) {
+        if (field.danger) {
+          dangerFields.push(`${section.name}.${field.key}`);
+        }
+      }
+    }
+    expect(dangerFields).toEqual(['Docker.allow_aux_console_on_privileged_containers']);
   });
 });

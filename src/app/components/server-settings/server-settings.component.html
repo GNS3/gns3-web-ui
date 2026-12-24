@@ -138,6 +138,11 @@
               <span class="server-settings__restart-legend"
                 ><mat-icon aria-hidden="true">restart_alt</mat-icon>Restart required</span
               >
+              @if (activeSectionHasDanger()) {
+              <span class="server-settings__restart-legend server-settings__danger-legend"
+                ><mat-icon aria-hidden="true">warning</mat-icon>Security-sensitive</span
+              >
+              }
               <button mat-button type="button" (click)="toggleAllGroups()" [disabled]="!activeSectionMeta()">
                 {{ allGroupsExpanded() ? 'Collapse all' : 'Expand all' }}
               </button>
@@ -258,6 +263,15 @@
                                         >restart_alt</mat-icon
                                       >
                                     }
+                                    @if (field.danger) {
+                                      <mat-icon
+                                        class="server-settings__danger-marker"
+                                        matTooltip="Security-sensitive setting: review the note before enabling"
+                                        role="img"
+                                        aria-label="Security-sensitive setting"
+                                        >warning</mat-icon
+                                      >
+                                    }
                                   </span>
                                   @if (field.hint) {
                                     <span class="server-settings__field-hint">{{ field.hint }}</span>
@@ -288,6 +302,15 @@
                                           role="img"
                                           aria-label="Requires a server restart"
                                           >restart_alt</mat-icon
+                                        >
+                                      }
+                                      @if (field.danger) {
+                                        <mat-icon
+                                          class="server-settings__danger-marker"
+                                          matTooltip="Security-sensitive setting: review the note before enabling"
+                                          role="img"
+                                          aria-label="Security-sensitive setting"
+                                          >warning</mat-icon
                                         >
                                       }
                                     </span></mat-label
@@ -346,6 +369,15 @@
                                           >restart_alt</mat-icon
                                         >
                                       }
+                                      @if (field.danger) {
+                                        <mat-icon
+                                          class="server-settings__danger-marker"
+                                          matTooltip="Security-sensitive setting: review the note before enabling"
+                                          role="img"
+                                          aria-label="Security-sensitive setting"
+                                          >warning</mat-icon
+                                        >
+                                      }
                                     </span></mat-label
                                   >
                                   @if (secretState(section, field).state === 'clear') {
@@ -394,6 +426,15 @@
                                           role="img"
                                           aria-label="Requires a server restart"
                                           >restart_alt</mat-icon
+                                        >
+                                      }
+                                      @if (field.danger) {
+                                        <mat-icon
+                                          class="server-settings__danger-marker"
+                                          matTooltip="Security-sensitive setting: review the note before enabling"
+                                          role="img"
+                                          aria-label="Security-sensitive setting"
+                                          >warning</mat-icon
                                         >
                                       }
                                     </span></mat-label

@@ -556,6 +556,24 @@ describe('ConfiguratorDialogDockerComponent', () => {
 
       expect(mockToasterService.success).toHaveBeenCalledWith('Node Docker-Saved updated.');
     });
+
+    it('should map the privileged sentinel onto node properties (auto means unset)', () => {
+      component.privilegedMode.set('auto');
+
+      component.onSaveClick();
+
+      expect(component.node.properties.privileged).toBeNull();
+    });
+
+    it('should map the privileged sentinel onto node properties (on/off)', () => {
+      component.privilegedMode.set('on');
+      component.onSaveClick();
+      expect(component.node.properties.privileged).toBe(true);
+
+      component.privilegedMode.set('off');
+      component.onSaveClick();
+      expect(component.node.properties.privileged).toBe(false);
+    });
   });
 
   describe('onCancelClick', () => {

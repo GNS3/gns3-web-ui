@@ -79,6 +79,9 @@ export class AddDockerTemplateComponent implements OnInit {
   startCommand = model('');
   consoleType = model('telnet');
   environment = model('');
+  // tri-state: server field is Optional[bool]; unset = auto tier (NET_ADMIN + SYS_ADMIN, mount(2) seccomp-blocked);
+  // privileged resolves solely from this field, images that skip GNS3 init.sh no longer escalate automatically
+  privilegedMode = model<'auto' | 'on' | 'off'>('auto');
   netmikoDeviceType = model('');
   configPlatform = model('');
   usage = model('');
@@ -261,6 +264,7 @@ export class AddDockerTemplateComponent implements OnInit {
     template.start_command = this.startCommand();
     template.console_type = this.consoleType() || 'none';
     template.environment = this.environment();
+    template.privileged = this.privilegedMode() === 'auto' ? null : this.privilegedMode() === 'on';
     template.netmiko_device_type = this.netmikoDeviceType().trim() || null;
     template.config_platform = this.configPlatform() || null;
     template.usage = this.usage();

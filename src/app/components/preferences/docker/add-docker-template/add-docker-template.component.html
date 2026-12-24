@@ -251,6 +251,21 @@
                   placeholder="Environment variables (one per line, KEY=VALUE format). Supports: %vm-name%, %vm-id%, %project-id%, %project-path%"
                 ></textarea>
               </mat-form-field>
+
+              <mat-form-field appearance="outline" subscriptSizing="dynamic" class="docker-add__field">
+                <mat-label>Privileged mode</mat-label>
+                <mat-select [value]="privilegedMode()" (valueChange)="privilegedMode.set($event)">
+                  <mat-option value="auto">Auto (default)</mat-option>
+                  <mat-option value="on">Enabled (full privileges)</mat-option>
+                  <mat-option value="off">Disabled (NET_ADMIN only)</mat-option>
+                </mat-select>
+                <mat-hint
+                  >Auto: NET_ADMIN + SYS_ADMIN for every image; mount(2) stays seccomp-blocked, so the host filesystem
+                  remains inaccessible. Images that skip the GNS3 init.sh (vendor NOS) no longer escalate automatically:
+                  pick Enabled if the NOS needs host-root capabilities. Disabled is the strict tier (NET_ADMIN only, no
+                  SYS_ADMIN, so images that need it to boot cannot run)</mat-hint
+                >
+              </mat-form-field>
             </section>
           </div>
         </mat-step>

@@ -183,6 +183,10 @@ describe('AddDockerTemplateComponent', () => {
     it('should have empty environment model', () => {
       expect(component.environment()).toBe('');
     });
+
+    it('should default privilegedMode to auto', () => {
+      expect(component.privilegedMode()).toBe('auto');
+    });
   });
 
   describe('ngOnInit', () => {
@@ -401,6 +405,65 @@ describe('AddDockerTemplateComponent', () => {
       await fixture.whenStable();
 
       expect(mockRouter.navigate).toHaveBeenCalledWith(['/controller', mockController.id, 'preferences']);
+    });
+
+    it('should set the template privileged field from the sentinel (auto means unset)', async () => {
+      component.newImageSelected = false;
+      component.selectedImage = mockDockerImages[0];
+      component.templateName.set('Test Template');
+      component.adapters.set(1);
+      fixture.detectChanges();
+
+      let capturedTemplate: DockerTemplate | undefined;
+      mockDockerService.addTemplate = vi.fn().mockImplementation((_controller, template) => {
+        capturedTemplate = template;
+        return of(mockDockerTemplate);
+      });
+
+      component.addTemplate();
+      await fixture.whenStable();
+
+      expect(capturedTemplate?.privileged).toBeNull();
+    });
+
+    it('should set the template privileged field from the sentinel (on)', async () => {
+      component.newImageSelected = false;
+      component.selectedImage = mockDockerImages[0];
+      component.templateName.set('Test Template');
+      component.adapters.set(1);
+      component.privilegedMode.set('on');
+      fixture.detectChanges();
+
+      let capturedTemplate: DockerTemplate | undefined;
+      mockDockerService.addTemplate = vi.fn().mockImplementation((_controller, template) => {
+        capturedTemplate = template;
+        return of(mockDockerTemplate);
+      });
+
+      component.addTemplate();
+      await fixture.whenStable();
+
+      expect(capturedTemplate?.privileged).toBe(true);
+    });
+
+    it('should set the template privileged field from the sentinel (off)', async () => {
+      component.newImageSelected = false;
+      component.selectedImage = mockDockerImages[0];
+      component.templateName.set('Test Template');
+      component.adapters.set(1);
+      component.privilegedMode.set('off');
+      fixture.detectChanges();
+
+      let capturedTemplate: DockerTemplate | undefined;
+      mockDockerService.addTemplate = vi.fn().mockImplementation((_controller, template) => {
+        capturedTemplate = template;
+        return of(mockDockerTemplate);
+      });
+
+      component.addTemplate();
+      await fixture.whenStable();
+
+      expect(capturedTemplate?.privileged).toBe(false);
     });
 
     it('should set template_id to a uuid', async () => {

@@ -99,6 +99,7 @@ export interface WebWiresharkSection {
 export interface DockerSection {
   allow_host_binds: boolean;
   host_bind_roots: string[];
+  allow_aux_console_on_privileged_containers: boolean;
 }
 
 export interface LdapSection {

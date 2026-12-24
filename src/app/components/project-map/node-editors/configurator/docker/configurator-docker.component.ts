@@ -127,7 +127,8 @@ export class ConfiguratorDialogDockerComponent implements OnInit {
   readonly consoleHttpPath = model('');
   readonly environment = model('');
   readonly extraHosts = model('');
-  // tri-state: server field is Optional[bool]; unset = auto tier (privileged only for systemd-based NOS images)
+  // tri-state: server field is Optional[bool]; unset = auto tier (NET_ADMIN + SYS_ADMIN, mount(2) seccomp-blocked);
+  // privileged resolves solely from this field, images that skip GNS3 init.sh no longer escalate automatically
   readonly privilegedMode = model<'auto' | 'on' | 'off'>('auto');
   readonly extraVolumes = model('');
   readonly extraConfigs = signal<ExtraConfig[]>([]);
