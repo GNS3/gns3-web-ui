@@ -27,6 +27,7 @@ const SHIPPED_DEVICE_TYPES: Readonly<Record<string, string>> = {
   'cisco-nxosv9k': 'cisco_nxos',
   'cisco-viptela': 'cisco_viptela',
   'juniper-vsrx': 'juniper_junos',
+  'mikrotik-chr': 'mikrotik_chr',
   'paloalto-panos': 'paloalto_panos',
 };
 
