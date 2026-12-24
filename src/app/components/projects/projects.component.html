@@ -153,7 +153,11 @@
           <ng-container matColumnDef="name">
             <mat-header-cell *matHeaderCellDef mat-sort-header> Name </mat-header-cell>
             <mat-cell *matCellDef="let row">
-              <a [routerLink]="['/controller', controller.id, 'project', row.project_id]" class="projects__link">
+              <a
+                [routerLink]="canOpen(row) ? ['/controller', controller.id, 'project', row.project_id] : null"
+                (click)="canOpen(row) || openIfRunning(row)"
+                class="projects__link"
+              >
                 {{ row.name }}
               </a>
               <app-project-badges
@@ -335,7 +339,11 @@
           [class.projects__card--selected]="selectedProject()?.project_id === project.project_id"
         >
           <!-- Card Body (click navigates to topology) -->
-          <a class="projects__card-body" [routerLink]="['/controller', controller.id, 'project', project.project_id]">
+          <a
+            class="projects__card-body"
+            [routerLink]="canOpen(project) ? ['/controller', controller.id, 'project', project.project_id] : null"
+            (click)="canOpen(project) || openIfRunning(project)"
+          >
             <h3 class="projects__card-name">{{ project.name }}</h3>
             <div class="projects__card-meta">
               <span

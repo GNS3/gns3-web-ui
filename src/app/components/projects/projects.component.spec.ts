@@ -108,6 +108,7 @@ describe('ProjectsComponent', () => {
       delete: vi.fn().mockReturnValue(of({})),
       discard: vi.fn().mockReturnValue(of({})),
       restore: vi.fn().mockReturnValue(of({})),
+      get: vi.fn().mockReturnValue(of(mockProjects[0])),
       open: vi.fn().mockReturnValue(of({})),
       close: vi.fn().mockReturnValue(of({})),
       getStatistics: vi.fn().mockReturnValue(of({ nodes: 2, links: 1, drawings: 0, snapshots: 0 })),
@@ -519,6 +520,33 @@ describe('ProjectsComponent', () => {
       const status = projectName.nextElementSibling.querySelector('.projects__card-status');
       expect(status).not.toBeNull();
     });
+  });
+
+  it.each(['list', 'grid'] as const)('denies a closed project without Project.Allocate in the %s view', (view) => {
+    mockProjectService.getMyPrivileges.mockReturnValue(of({ is_superadmin: false, privileges: ['Project.Audit'] }));
+    fixture.detectChanges();
+    if (component.viewMode() !== view) component.toggleView(view);
+    fixture.detectChanges();
+
+    const links = [...fixture.nativeElement.querySelectorAll('.projects__link, .projects__card-body')];
+    const closed = links.find((link) => link.textContent.includes('Project A'));
+    const opened = links.find((link) => link.textContent.includes('Project B'));
+
+    opened.click();
+    expect(mockProjectService.get).not.toHaveBeenCalled();
+
+    // Started by someone else since the list was loaded
+    mockProjectService.get.mockReturnValueOnce(of({ ...mockProjects[0], status: 'opened' }));
+    closed.click();
+    expect(mockRouter.navigate).toHaveBeenCalledWith(['/controller', component.controller.id, 'project', 'proj1']);
+    expect(mockToasterService.error).not.toHaveBeenCalled();
+
+    closed.click();
+    expect(mockToasterService.error).toHaveBeenCalledWith('You do not have permission to open this project.');
+
+    component.open(mockProjects[0]);
+    expect(mockToasterService.error).toHaveBeenCalledTimes(2);
+    expect(mockProgressService.activate).not.toHaveBeenCalled();
   });
 
   describe('Grid view card actions', () => {

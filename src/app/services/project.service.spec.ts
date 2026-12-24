@@ -205,7 +205,9 @@ describe('ProjectService', () => {
 
       service.open(mockController, 'project-123');
 
-      expect(mockHttpController.post).toHaveBeenCalledWith(mockController, '/projects/project-123/open', {});
+      expect(mockHttpController.post).toHaveBeenCalledWith(mockController, '/projects/project-123/open', {}, {
+        suppressForbiddenToast: true,
+      });
     });
 
     it('should return Observable that emits Project', async () => {

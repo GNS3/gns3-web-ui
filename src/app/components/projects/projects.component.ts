@@ -217,6 +217,26 @@ export class ProjectsComponent implements OnInit {
     return this.hasProjectPrivilege(project, 'Project.Distribute');
   }
 
+  /** Whether the project link can lead to the map; allowed until the project privileges are known. */
+  canOpen(project: Project): boolean {
+    const pending = this.needsProjectPrivileges(project) && !this._projectPrivileges().has(project.project_id);
+    return project.status === 'opened' || pending || this.hasProjectPrivilege(project, 'Project.Allocate');
+  }
+
+  /** The listed status can be outdated: someone else may have started the project since. */
+  openIfRunning({ project_id }: Project): void {
+    this.projectService.get(this.controller, project_id).subscribe({
+      next: ({ status }) => {
+        if (status === 'opened') {
+          this.router.navigate(['/controller', this.controller.id, 'project', project_id]);
+        } else {
+          this.toasterService.error('You do not have permission to open this project.');
+        }
+      },
+      error: (err) => this.toasterService.error(err.error?.message || err.message || 'Failed to open project'),
+    });
+  }
+
   private hasProjectPrivilege(project: Project, privilege: string): boolean {
     if (this.permissionService.isSuperadmin()) {
       return true;
@@ -679,7 +699,7 @@ export class ProjectsComponent implements OnInit {
     // Handle error queryParam from redirect after project not found (404)
     const errorParam = this.route.snapshot.queryParams['error'];
     if (errorParam) {
-      this.toasterService.error(errorParam);
+      queueMicrotask(() => this.toasterService.error(errorParam));
       this.router.navigate([], { queryParams: {}, replaceUrl: true });
     }
 
@@ -940,6 +960,10 @@ export class ProjectsComponent implements OnInit {
   }
 
   open(project: Project) {
+    if (!this.canOpen(project)) {
+      this.openIfRunning(project);
+      return;
+    }
     this.progressService.activate();
 
     this.projectService.open(this.controller, project.project_id).subscribe({
