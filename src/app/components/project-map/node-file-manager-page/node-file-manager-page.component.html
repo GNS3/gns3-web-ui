@@ -155,9 +155,19 @@
         </ng-container>
         <ng-container matColumnDef="file_type">
           <mat-header-cell *matHeaderCellDef>Type</mat-header-cell>
-          <mat-cell *matCellDef="let row" class="node-file-manager__text-sm">{{
-            row.isDir ? 'Dir' : shortFileType(row.file_type)
-          }}</mat-cell>
+          <mat-cell *matCellDef="let row" class="node-file-manager__text-sm">
+            @if (row.isDir) {
+              Dir
+            } @else {
+              <span
+                matTooltipPosition="right"
+                [matTooltipPositionAtOrigin]="true"
+                [matTooltipClass]="['custom-tooltip', 'custom-tooltip--single-line', 'custom-tooltip--cursor-top-right']"
+                [matTooltip]="shortFileType(row.file_type) !== row.file_type ? row.file_type : null"
+                >{{ shortFileType(row.file_type) }}</span
+              >
+            }
+          </mat-cell>
         </ng-container>
         <ng-container matColumnDef="size">
           <mat-header-cell *matHeaderCellDef>Size</mat-header-cell>

@@ -21,6 +21,7 @@ import { Clipboard, ClipboardModule } from '@angular/cdk/clipboard';
 import { firstValueFrom } from 'rxjs';
 import { MatMenuModule, MatMenuTrigger } from '@angular/material/menu';
 import { MatDividerModule } from '@angular/material/divider';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import { Node } from '../../../cartography/models/node';
 import { Controller } from '@models/controller';
 import { NodeService } from '@services/node.service';
@@ -65,6 +66,7 @@ export interface NodeFile {
     ClipboardModule,
     MatMenuModule,
     MatDividerModule,
+    MatTooltipModule,
     HasProjectPrivilegeDirective,
   ],
 })
