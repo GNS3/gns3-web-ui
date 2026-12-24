@@ -50,7 +50,7 @@ const started = (overrides: Partial<Node> = {}) =>
 describe('configurationExportDriver', () => {
   it.each([
     ['cisco_ios', 'cisco_ios'],
-    ['mikrotik_routeros', 'mikrotik_routeros'],
+    ['mikrotik_chr', 'mikrotik_chr'],
     // A platform added to the server later needs no change here.
     ['future_os', 'future_os'],
     ['linux_interfaces', undefined],

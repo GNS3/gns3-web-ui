@@ -160,7 +160,7 @@ describe('Startup configurations', () => {
 
     it('downloads the draft under the node name with the extension of its device type', () => {
       component.draft.set({
-        device_type: 'mikrotik_routeros',
+        device_type: 'mikrotik_chr',
         content: '/system identity set name=R1',
         enabled: false,
       });

@@ -51,7 +51,7 @@ describe('Configuration export request', () => {
       'Router_one_configuration.vpc',
     );
     expect(
-      configurationExportFileName(node(), { device_type: 'mikrotik_routeros' }, new Blob([], { type: 'text/plain' })),
+      configurationExportFileName(node(), { device_type: 'mikrotik_chr' }, new Blob([], { type: 'text/plain' })),
     ).toBe('R1_configuration.rsc');
     expect(
       configurationExportFileName(node(), { device_type: 'paloalto_panos' }, new Blob([], { type: 'text/plain' })),
