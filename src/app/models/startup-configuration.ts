@@ -201,7 +201,7 @@ export function startupToggleState(entry: StartupEntry | undefined, enabled: boo
 const FILE_EXTENSIONS: Readonly<Partial<Record<StartupDeviceType, string>>> = {
   frr: 'conf',
   vpcs: 'vpc',
-  mikrotik_routeros: 'rsc',
+  mikrotik_chr: 'rsc',
   paloalto_panos: 'xml',
 };
 

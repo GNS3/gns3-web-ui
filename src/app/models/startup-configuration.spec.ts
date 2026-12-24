@@ -222,7 +222,7 @@ describe('selection helpers', () => {
 describe('configurationFileExtension', () => {
   it.each([
     ['vpcs', 'vpc'],
-    ['mikrotik_routeros', 'rsc'],
+    ['mikrotik_chr', 'rsc'],
     ['paloalto_panos', 'xml'],
     ['cisco_asa', 'cfg'],
   ])('%s -> .%s', (deviceType, extension) => {
