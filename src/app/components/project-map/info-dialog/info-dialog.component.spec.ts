@@ -8,7 +8,7 @@ import { HttpClientModule } from '@angular/common/http';
 import { MarkdownModule } from 'ngx-markdown';
 import { Clipboard } from '@angular/cdk/clipboard';
 import { InfoDialogComponent } from './info-dialog.component';
-import { InfoService, NodeCommandLineInfo, NodeInfo } from '@services/info.service';
+import { InfoService, NodeApiInfo, NodeCommandLineInfo, NodeInfo } from '@services/info.service';
 import { ToasterService } from '@services/toaster.service';
 import { Node, Properties } from '../../../cartography/models/node';
 import { Controller } from '@models/controller';
@@ -154,6 +154,44 @@ describe('InfoDialogComponent', () => {
     ...overrides,
   });
 
+  const createMockNodeApiInfo = (): NodeApiInfo => ({
+    baseUrl: 'http://192.168.1.100:3080/v3',
+    groups: [
+      {
+        label: 'Node',
+        endpoints: [
+          {
+            method: 'GET',
+            label: 'Get node details',
+            path: '/v3/projects/proj1/nodes/node-1',
+            curl: 'curl -X GET "http://192.168.1.100:3080/v3/projects/proj1/nodes/node-1" -H "Authorization: Bearer $GNS3_API_KEY"',
+          },
+          {
+            method: 'PUT',
+            label: 'Update node properties',
+            path: '/v3/projects/proj1/nodes/node-1',
+            curl:
+              'curl -X PUT "http://192.168.1.100:3080/v3/projects/proj1/nodes/node-1" ' +
+              '-H "Authorization: Bearer $GNS3_API_KEY" -H "Content-Type: application/json" -d \'{"name": "new-name"}\'',
+          },
+        ],
+      },
+      {
+        label: 'Links and files',
+        endpoints: [
+          {
+            method: 'POST',
+            label: 'Isolate the node (suspend its links)',
+            path: '/v3/projects/proj1/nodes/node-1/isolate',
+            curl:
+              'curl -X POST "http://192.168.1.100:3080/v3/projects/proj1/nodes/node-1/isolate" ' +
+              '-H "Authorization: Bearer $GNS3_API_KEY"',
+          },
+        ],
+      },
+    ],
+  });
+
   const createFixture = (node: Node, controller: Controller): ComponentFixture<InfoDialogComponent> => {
     TestBed.overrideProvider(MAT_DIALOG_DATA, { useValue: { node, controller } });
     const f = TestBed.createComponent(InfoDialogComponent);
@@ -169,6 +207,7 @@ describe('InfoDialogComponent', () => {
     mockInfoService = {
       getInfoAboutNode: vi.fn().mockReturnValue(createMockNodeInfo()),
       getCommandLine: vi.fn().mockReturnValue(createMockCommandLineInfo()),
+      getNodeApiInfo: vi.fn().mockReturnValue(createMockNodeApiInfo()),
     };
 
     mockClipboard = {
@@ -233,7 +272,7 @@ describe('InfoDialogComponent', () => {
 
       const activeBody = fixture.nativeElement.querySelector('.mat-mdc-tab-body-active');
       const values = Array.from(activeBody.querySelectorAll('.detail-row__value')).map((el: HTMLElement) =>
-        el.textContent.trim()
+        el.textContent.trim(),
       );
       expect(values.some((text) => text.includes('Started'))).toBe(true);
       expect(values.some((text) => text.includes('QEMU VM'))).toBe(true);
@@ -253,7 +292,7 @@ describe('InfoDialogComponent', () => {
       fixture = createFixture(createMockNode(), createMockController());
 
       const rows = Array.from(
-        fixture.nativeElement.querySelectorAll('.info-dialog__ports-table tbody tr')
+        fixture.nativeElement.querySelectorAll('.info-dialog__ports-table tbody tr'),
       ) as HTMLElement[];
       expect(rows.length).toBe(2);
       expect(rows[0].textContent).toContain('eth0');
@@ -372,7 +411,7 @@ describe('InfoDialogComponent', () => {
           kind: 'unsupported',
           commandLine: '',
           message: 'Command line information is not supported for this type of node.',
-        })
+        }),
       );
       fixture = createFixture(createMockNode(), createMockController());
 
@@ -391,7 +430,7 @@ describe('InfoDialogComponent', () => {
           kind: 'not-running',
           commandLine: '',
           message: 'Please start the node in order to get the command line information.',
-        })
+        }),
       );
       fixture = createFixture(createMockNode(), createMockController());
 
@@ -401,6 +440,80 @@ describe('InfoDialogComponent', () => {
 
       const activeBody = fixture.nativeElement.querySelector('.mat-mdc-tab-body-active');
       expect(activeBody.textContent).toContain('Please start the node');
+    });
+  });
+
+  describe('API tab', () => {
+    const openApiTab = () => {
+      const tabLabels = fixture.nativeElement.querySelectorAll('.mat-mdc-tab');
+      tabLabels[3].click();
+      fixture.detectChanges();
+      return fixture.nativeElement.querySelector('.mat-mdc-tab-body-active');
+    };
+
+    it('should render grouped endpoints with method chips and paths', () => {
+      fixture = createFixture(createMockNode(), createMockController());
+      const activeBody = openApiTab();
+
+      const groupLabels = Array.from(activeBody.querySelectorAll('.info-dialog__api-group-label')).map(
+        (el: HTMLElement) => el.textContent.trim(),
+      );
+      expect(groupLabels).toEqual(['Node', 'Links and files']);
+
+      const rows = activeBody.querySelectorAll('.info-dialog__api-endpoint');
+      expect(rows.length).toBe(3);
+
+      const firstMethod = rows[0].querySelector('.info-dialog__api-method');
+      expect(firstMethod.textContent.trim()).toBe('GET');
+      expect(firstMethod.getAttribute('data-method')).toBe('GET');
+      expect(rows[0].querySelector('.info-dialog__api-path').textContent).toBe('/v3/projects/proj1/nodes/node-1');
+    });
+
+    it('should show the authentication placeholder in the tab note', () => {
+      fixture = createFixture(createMockNode(), createMockController());
+      const activeBody = openApiTab();
+
+      expect(activeBody.textContent).toContain('$GNS3_API_KEY');
+      expect(activeBody.querySelector('.info-dialog__api-base code').textContent).toBe('http://192.168.1.100:3080/v3');
+    });
+
+    it('should copy an endpoint curl command and show a success toast', () => {
+      fixture = createFixture(createMockNode(), createMockController());
+      const activeBody = openApiTab();
+
+      const firstRow = activeBody.querySelector('.info-dialog__api-endpoint');
+      expect(firstRow.querySelector('button').getAttribute('aria-label')).toBe(
+        'Copy curl command for Get node details',
+      );
+      firstRow.querySelector('button').click();
+
+      expect(mockClipboard.copy).toHaveBeenCalledWith(
+        'curl -X GET "http://192.168.1.100:3080/v3/projects/proj1/nodes/node-1" -H "Authorization: Bearer $GNS3_API_KEY"',
+      );
+      expect(mockToasterService.success).toHaveBeenCalledWith('API request copied to clipboard');
+    });
+
+    it('should show an error toast when copying an endpoint fails', () => {
+      mockClipboard.copy.mockReturnValue(false);
+      fixture = createFixture(createMockNode(), createMockController());
+      const activeBody = openApiTab();
+
+      activeBody.querySelector('.info-dialog__api-endpoint button').click();
+
+      expect(mockToasterService.error).toHaveBeenCalledWith('Failed to copy to clipboard');
+      expect(mockToasterService.success).not.toHaveBeenCalled();
+    });
+
+    it('should copy the base URL and show a success toast', () => {
+      fixture = createFixture(createMockNode(), createMockController());
+      const activeBody = openApiTab();
+
+      const baseUrlButton = activeBody.querySelector('.info-dialog__api-base button');
+      expect(baseUrlButton.getAttribute('aria-label')).toBe('Copy API base URL');
+      baseUrlButton.click();
+
+      expect(mockClipboard.copy).toHaveBeenCalledWith('http://192.168.1.100:3080/v3');
+      expect(mockToasterService.success).toHaveBeenCalledWith('Base URL copied to clipboard');
     });
   });
 

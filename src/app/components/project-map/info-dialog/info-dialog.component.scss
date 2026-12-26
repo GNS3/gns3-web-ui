@@ -146,3 +146,97 @@
     white-space: nowrap;
   }
 }
+
+.info-dialog__api-note {
+  margin: 0 0 var(--gns3-density-space-4);
+  font-size: var(--gns3-font-size-sm);
+  color: var(--mat-sys-on-surface-variant);
+
+  code {
+    font-family: var(--gns3-font-code);
+    color: var(--mat-sys-on-surface);
+  }
+}
+
+.info-dialog__api-base {
+  display: flex;
+  align-items: center;
+  gap: var(--gns3-density-space-2);
+  margin-bottom: var(--gns3-density-space-4);
+
+  &-label {
+    flex: none;
+    font-size: var(--gns3-font-size-xs);
+    font-weight: 500;
+    color: var(--mat-sys-on-surface-variant);
+  }
+
+  code {
+    flex: 1;
+    min-width: 0;
+    padding: var(--gns3-density-space-1) var(--gns3-density-space-2);
+    background: var(--mat-sys-surface-container-highest);
+    border-radius: var(--gns3-density-radius-xs);
+    font-family: var(--gns3-font-code);
+    font-size: var(--gns3-font-size-sm);
+    overflow-wrap: anywhere;
+    user-select: all;
+  }
+}
+
+.info-dialog__api-group {
+  margin-bottom: var(--gns3-density-space-4);
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.info-dialog__api-group-label {
+  margin: 0 0 var(--gns3-density-space-1);
+  font-size: var(--gns3-font-size-xs);
+  font-weight: 500;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.info-dialog__api-endpoint {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--gns3-density-space-2);
+  padding: var(--gns3-density-space-1) 0;
+}
+
+.info-dialog__api-method {
+  padding: 2px 0;
+  border-radius: var(--gns3-density-radius-xs);
+  background: var(--mat-sys-surface-container-high);
+  text-align: center;
+  font-family: var(--gns3-font-code);
+  font-size: var(--gns3-font-size-xs);
+  font-weight: 500;
+  color: var(--mat-sys-on-surface-variant);
+
+  &[data-method='GET'] {
+    color: var(--mat-sys-primary);
+  }
+
+  &[data-method='POST'] {
+    color: var(--custom-mat-sys-success);
+  }
+
+  &[data-method='PUT'] {
+    color: var(--mat-sys-secondary);
+  }
+
+  &[data-method='DELETE'] {
+    color: var(--mat-sys-error);
+  }
+}
+
+.info-dialog__api-path {
+  font-family: var(--gns3-font-code);
+  font-size: var(--gns3-font-size-sm);
+  overflow-wrap: anywhere;
+  user-select: all;
+}
