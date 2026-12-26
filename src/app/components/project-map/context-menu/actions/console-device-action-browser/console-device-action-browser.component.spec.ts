@@ -165,36 +165,6 @@ describe('ConsoleDeviceActionBrowserComponent', () => {
       expect(buttons[0].textContent).toContain('Console');
     });
 
-    it('should render Auxiliary console button for docker node', () => {
-      fixture.componentRef.setInput('controller', mockController);
-      fixture.componentRef.setInput('node', createMockNode({ node_type: 'docker' }));
-      fixture.detectChanges();
-
-      const buttons = fixture.nativeElement.querySelectorAll('button[mat-menu-item]');
-      expect(buttons.length).toBe(2);
-      expect(buttons[1].textContent).toContain('Auxiliary console');
-    });
-
-    it('should render Auxiliary console button for dynamips node', () => {
-      fixture.componentRef.setInput('controller', mockController);
-      fixture.componentRef.setInput('node', createMockNode({ node_type: 'dynamips' }));
-      fixture.detectChanges();
-
-      const buttons = fixture.nativeElement.querySelectorAll('button[mat-menu-item]');
-      expect(buttons.length).toBe(2);
-      expect(buttons[1].textContent).toContain('Auxiliary console');
-    });
-
-    it('should render Auxiliary console button for qemu node', () => {
-      fixture.componentRef.setInput('controller', mockController);
-      fixture.componentRef.setInput('node', createMockNode({ node_type: 'qemu' }));
-      fixture.detectChanges();
-
-      const buttons = fixture.nativeElement.querySelectorAll('button[mat-menu-item]');
-      expect(buttons.length).toBe(2);
-      expect(buttons[1].textContent).toContain('Auxiliary console');
-    });
-
     it('should not render Auxiliary console button for other node types', () => {
       fixture.componentRef.setInput('controller', mockController);
       fixture.componentRef.setInput('node', createMockNode({ node_type: 'iou' }));
@@ -300,33 +270,10 @@ describe('ConsoleDeviceActionBrowserComponent', () => {
       fixture.componentRef.setInput('node', mockNode);
       fixture.detectChanges();
 
-      component.startConsole(false);
+      component.startConsole();
 
       expect(mockProtocolHandlerService.open).toHaveBeenCalledWith(
         'gns3+telnet://192.168.1.1:5000?name=Router1&project_id=2cb4374b-ad11-49fc-a814-0da0a34e82f4&node_id=1034b8d1-27da-42cb-b3eb-1d3728230084'
-      );
-    });
-
-    it('should open the auxiliary console with its own port and type', () => {
-      const mockNode = createMockNode({
-        console_host: '192.168.1.1',
-        console: 5000,
-        console_type: 'vnc',
-        aux: 5002,
-        aux_type: 'telnet',
-        name: 'Router1',
-        project_id: '2cb4374b-ad11-49fc-a814-0da0a34e82f4',
-        node_id: '1034b8d1-27da-42cb-b3eb-1d3728230084',
-      });
-
-      fixture.componentRef.setInput('controller', mockController);
-      fixture.componentRef.setInput('node', mockNode);
-      fixture.detectChanges();
-
-      component.startConsole(true);
-
-      expect(mockProtocolHandlerService.open).toHaveBeenCalledWith(
-        'gns3+telnet://192.168.1.1:5002?name=Router1&project_id=2cb4374b-ad11-49fc-a814-0da0a34e82f4&node_id=1034b8d1-27da-42cb-b3eb-1d3728230084'
       );
     });
 
@@ -344,27 +291,11 @@ describe('ConsoleDeviceActionBrowserComponent', () => {
       fixture.componentRef.setInput('node', mockNode);
       fixture.detectChanges();
 
-      component.startConsole(false);
+      component.startConsole();
 
       expect(mockProtocolHandlerService.open).toHaveBeenCalledWith(
         'gns3+telnet://192.168.1.1:5000?name=Router%201%20%26%20Edge&project_id=2cb4374b-ad11-49fc-a814-0da0a34e82f4&node_id=1034b8d1-27da-42cb-b3eb-1d3728230084'
       );
-    });
-
-    it('should show error when the node has no auxiliary console', () => {
-      const mockNode = createMockNode({
-        console_type: 'telnet',
-        aux: null,
-        aux_type: 'none',
-      });
-
-      fixture.componentRef.setInput('controller', mockController);
-      fixture.componentRef.setInput('node', mockNode);
-      fixture.detectChanges();
-
-      component.startConsole(true);
-
-      expect(mockToasterService.error).toHaveBeenCalledWith('Auxiliary console port is not set.');
     });
   });
 
@@ -383,7 +314,7 @@ describe('ConsoleDeviceActionBrowserComponent', () => {
       fixture.componentRef.setInput('node', mockNode);
       fixture.detectChanges();
 
-      component.startConsole(false);
+      component.startConsole();
 
       expect(mockProtocolHandlerService.open).toHaveBeenCalledWith(
         'gns3+ssh://192.168.1.1:5000?name=Router1&project_id=proj-1&node_id=node-1'
@@ -406,7 +337,7 @@ describe('ConsoleDeviceActionBrowserComponent', () => {
       fixture.componentRef.setInput('node', mockNode);
       fixture.detectChanges();
 
-      component.startConsole(false);
+      component.startConsole();
 
       expect(mockProtocolHandlerService.open).toHaveBeenCalledWith(
         'gns3+telnet://[::1]:5000?name=Router1&project_id=proj-1&node_id=node-1'
@@ -427,7 +358,7 @@ describe('ConsoleDeviceActionBrowserComponent', () => {
       fixture.componentRef.setInput('node', mockNode);
       fixture.detectChanges();
 
-      component.startConsole(false);
+      component.startConsole();
 
       expect(mockProtocolHandlerService.open).toHaveBeenCalledWith(
         `gns3+telnet://${mockController.host}:5000?name=Router1&project_id=proj-1&node_id=node-1`
@@ -448,7 +379,7 @@ describe('ConsoleDeviceActionBrowserComponent', () => {
       fixture.componentRef.setInput('node', mockNode);
       fixture.detectChanges();
 
-      component.startConsole(false);
+      component.startConsole();
 
       expect(mockProtocolHandlerService.open).toHaveBeenCalledWith(
         `gns3+telnet://${mockController.host}:5000?name=Router1&project_id=proj-1&node_id=node-1`
@@ -471,7 +402,7 @@ describe('ConsoleDeviceActionBrowserComponent', () => {
       fixture.componentRef.setInput('node', mockNode);
       fixture.detectChanges();
 
-      component.startConsole(false);
+      component.startConsole();
 
       expect(mockProtocolHandlerService.open).toHaveBeenCalledWith(
         'gns3+vnc://192.168.1.1:5900?name=VM1&project_id=proj-1&node_id=node-1'
@@ -494,7 +425,7 @@ describe('ConsoleDeviceActionBrowserComponent', () => {
       fixture.componentRef.setInput('node', mockNode);
       fixture.detectChanges();
 
-      component.startConsole(false);
+      component.startConsole();
 
       expect(mockProtocolHandlerService.open).toHaveBeenCalledWith(
         'gns3+spice://192.168.1.1:5900?name=VM1&project_id=proj-1&node_id=node-1'
@@ -517,7 +448,7 @@ describe('ConsoleDeviceActionBrowserComponent', () => {
       fixture.componentRef.setInput('node', mockNode);
       fixture.detectChanges();
 
-      component.startConsole(false);
+      component.startConsole();
 
       expect(windowOpenSpy).toHaveBeenCalledWith('http://192.168.1.1:8080');
       expect(mockProtocolHandlerService.open).not.toHaveBeenCalled();
@@ -536,7 +467,7 @@ describe('ConsoleDeviceActionBrowserComponent', () => {
       fixture.componentRef.setInput('node', mockNode);
       fixture.detectChanges();
 
-      component.startConsole(false);
+      component.startConsole();
 
       expect(mockToasterService.error).toHaveBeenCalledWith(
         'Supported console types are: telnet, ssh, vnc, spice and spice+agent.'
@@ -548,7 +479,7 @@ describe('ConsoleDeviceActionBrowserComponent', () => {
       fixture.componentRef.setInput('node', undefined);
       fixture.detectChanges();
 
-      component.startConsole(false);
+      component.startConsole();
 
       expect(mockProtocolHandlerService.open).not.toHaveBeenCalled();
       expect(mockToasterService.error).not.toHaveBeenCalled();

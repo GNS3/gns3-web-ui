@@ -26,7 +26,7 @@ export class ConsoleDeviceActionBrowserComponent {
   readonly node = input<Node>(undefined);
   private updatedNode = signal<Node | undefined>(undefined);
 
-  openConsole(auxiliary: boolean = false) {
+  openConsole() {
     const currentNode = this.node();
     if (!currentNode) return;
 
@@ -35,7 +35,7 @@ export class ConsoleDeviceActionBrowserComponent {
         this.updatedNode.set(node);
         // In zoneless mode, mark for check after async data arrives
         this.cd.markForCheck();
-        this.startConsole(auxiliary);
+        this.startConsole();
       },
       error: (err) => {
         const message = err.error?.message || err.message || 'Failed to get node information';
@@ -45,7 +45,7 @@ export class ConsoleDeviceActionBrowserComponent {
     });
   }
 
-  startConsole(auxiliary: boolean) {
+  startConsole() {
     let node = this.updatedNode() || this.node();
     if (!node) return;
 
@@ -63,13 +63,7 @@ export class ConsoleDeviceActionBrowserComponent {
         if (ipaddr.IPv6.isValid(host)) {
           host = `[${host}]`;
         }
-        if (auxiliary === true) {
-          if (!node.aux || !node.aux_type || node.aux_type === 'none') {
-            this.toasterService.error('Auxiliary console port is not set.');
-            return;
-          }
-          uri = `gns3+${node.aux_type}://${host}:${node.aux}?name=${encodeURIComponent(node.name)}&project_id=${node.project_id}&node_id=${node.node_id}`;
-        } else if (node.console_type === 'telnet' || node.console_type === 'ssh' || node.console_type === 'docker_exec') {
+        if (node.console_type === 'telnet' || node.console_type === 'ssh' || node.console_type === 'docker_exec') {
           uri = `gns3+${node.console_type}://${host}:${node.console}?name=${encodeURIComponent(node.name)}&project_id=${node.project_id}&node_id=${node.node_id}`;
         } else if (node.console_type === 'vnc') {
           uri = `gns3+vnc://${host}:${node.console}?name=${encodeURIComponent(node.name)}&project_id=${node.project_id}&node_id=${node.node_id}`;

@@ -54,6 +54,7 @@ describe('WebConsoleComponent', () => {
   const mockNodeConsoleService = {
     consoleResized: new Subject<ConsoleResizedEvent>(),
     getUrl: vi.fn().mockReturnValue('ws://localhost:3080/test'),
+    getAuxUrl: vi.fn().mockReturnValue('ws://localhost:3080/aux'),
     getNumberOfColumns: vi.fn().mockReturnValue(80),
     getNumberOfRows: vi.fn().mockReturnValue(24),
     setNumberOfColumns: vi.fn(),
@@ -282,7 +283,29 @@ describe('WebConsoleComponent', () => {
       if (wsInstance && wsInstance.onclose) {
         wsInstance.onclose(new CloseEvent('close'));
       }
-      expect(mockNodeConsoleService.closeConsoleForNode).toHaveBeenCalledWith(mockNode);
+      expect(mockNodeConsoleService.closeConsoleForNode).toHaveBeenCalledWith(mockNode, false);
+    });
+  });
+
+  describe('auxiliary console', () => {
+    it('should connect to the aux WebSocket URL when auxiliary input is set', () => {
+      fixture.componentRef.setInput('auxiliary', true);
+      fixture.detectChanges();
+
+      const wsMock = vi.mocked(WebSocket);
+      expect(wsMock.mock.calls[wsMock.mock.calls.length - 1]?.[0]).toBe('ws://localhost:3080/aux');
+    });
+
+    it('should close the aux tab with the auxiliary flag on socket close', () => {
+      fixture.componentRef.setInput('auxiliary', true);
+      fixture.detectChanges();
+      const wsMock = vi.mocked(WebSocket);
+      const wsInstance = wsMock.mock.results[wsMock.mock.results.length - 1]?.value;
+      if (wsInstance && wsInstance.onclose) {
+        wsInstance.onclose(new CloseEvent('close'));
+      }
+
+      expect(mockNodeConsoleService.closeConsoleForNode).toHaveBeenCalledWith(mockNode, true);
     });
   });
 

@@ -43,6 +43,12 @@ import { ConsoleDevicesPanelComponent } from './console-devices-panel.component'
 import { WebConsoleComponent } from '../web-console/web-console.component';
 import { LogConsoleComponent } from '../log-console/log-console.component';
 
+/** One device tab in the console window: a node console or its auxiliary console. */
+export interface ConsoleTab {
+  node: Node;
+  auxiliary: boolean;
+}
+
 @Component({
   selector: 'app-console-wrapper',
   templateUrl: './console-wrapper.component.html',
@@ -153,7 +159,7 @@ export class ConsoleWrapperComponent implements OnInit, AfterViewInit, OnDestroy
     });
   }
 
-  nodes: Node[] = [];
+  tabs: ConsoleTab[] = [];
   selected = new UntypedFormControl(0);
 
   readonly webConsoleComponents = viewChildren(WebConsoleComponent);
@@ -173,11 +179,15 @@ export class ConsoleWrapperComponent implements OnInit, AfterViewInit, OnDestroy
     this.loadWindowState();
 
     this.consoleService.nodeConsoleTrigger.pipe(takeUntil(this.destroy$)).subscribe((node) => {
-      this.addTab(node, true);
+      this.addTab(node, false, true);
     });
 
-    this.consoleService.closeNodeConsoleTrigger.pipe(takeUntil(this.destroy$)).subscribe((node) => {
-      const index = this.nodes.findIndex((n) => n.node_id === node.node_id);
+    this.consoleService.auxNodeConsoleTrigger.pipe(takeUntil(this.destroy$)).subscribe((node) => {
+      this.addTab(node, true, true);
+    });
+
+    this.consoleService.closeNodeConsoleTrigger.pipe(takeUntil(this.destroy$)).subscribe(({ node, auxiliary }) => {
+      const index = this.tabs.findIndex((t) => t.node.node_id === node.node_id && t.auxiliary === auxiliary);
       if (index >= 0) {
         this.removeTab(index);
       }
@@ -185,8 +195,8 @@ export class ConsoleWrapperComponent implements OnInit, AfterViewInit, OnDestroy
 
     // Listen to tab changes and emit deviceSelected event
     this.selected.valueChanges.pipe(takeUntil(this.destroy$)).subscribe((index: number) => {
-      if (index >= 0 && index < this.nodes.length) {
-        this.deviceSelected.emit(this.nodes[index].node_id);
+      if (index >= 0 && index < this.tabs.length) {
+        this.deviceSelected.emit(this.tabs[index].node.node_id);
       }
     });
   }
@@ -242,10 +252,10 @@ export class ConsoleWrapperComponent implements OnInit, AfterViewInit, OnDestroy
 
       // Auto-focus to terminal after restoring window
       const selectedIndex = this.selected.value;
-      if (selectedIndex < this.nodes.length) {
+      if (selectedIndex < this.tabs.length) {
         // Device console - focus xterm
         this.focusTerminalAfterRender(selectedIndex);
-      } else if (selectedIndex === this.nodes.length) {
+      } else if (selectedIndex === this.tabs.length) {
         // GNS3 console - focus input
         this.focusGns3ConsoleInput();
       }
@@ -291,16 +301,16 @@ export class ConsoleWrapperComponent implements OnInit, AfterViewInit, OnDestroy
     this.saveWindowState();
   }
 
-  addTab(node: Node, selectAfterAdding: boolean) {
-    // Skip VNC nodes - they use standalone windows, not embedded console
-    if (node.console_type === 'vnc') {
+  addTab(node: Node, auxiliary: boolean, selectAfterAdding: boolean) {
+    // Skip VNC nodes for the main console - they use standalone windows, not embedded console
+    if (!auxiliary && node.console_type === 'vnc') {
       return;
     }
 
     this.minimize(false);
 
-    // Check if node already exists in tabs
-    const existingIndex = this.nodes.findIndex((n) => n.node_id === node.node_id);
+    // Check if the same console of the node already exists in tabs
+    const existingIndex = this.tabs.findIndex((t) => t.node.node_id === node.node_id && t.auxiliary === auxiliary);
 
     if (existingIndex >= 0) {
       // Node already exists, just switch to that tab
@@ -310,11 +320,11 @@ export class ConsoleWrapperComponent implements OnInit, AfterViewInit, OnDestroy
       }
     } else {
       // Add new tab
-      this.nodes.push(node);
+      this.tabs.push({ node, auxiliary });
       this.consoleService.openConsoles++;
 
       if (selectAfterAdding) {
-        const newIndex = this.nodes.length - 1;
+        const newIndex = this.tabs.length - 1;
         // Force Material tab group to reset by setting to -1 first, then to the correct index
         // This ensures tab indicator updates to the correct position
         this.selected.setValue(-1);
@@ -331,19 +341,19 @@ export class ConsoleWrapperComponent implements OnInit, AfterViewInit, OnDestroy
   }
 
   removeTab(index: number) {
-    if (index < 0 || index >= this.nodes.length) {
+    if (index < 0 || index >= this.tabs.length) {
       return;
     }
 
-    // Remove the node at the specified index
-    this.nodes.splice(index, 1);
+    // Remove the tab at the specified index
+    this.tabs.splice(index, 1);
     if (this.consoleService.openConsoles > 0) {
       this.consoleService.openConsoles--;
     }
 
     // Update selected index to prevent out-of-bounds or incorrect selection
     const currentSelected = this.selected.value;
-    const newLength = this.nodes.length;
+    const newLength = this.tabs.length;
 
     // If no more device tabs, select GNS3 console (last tab)
     if (newLength === 0) {
@@ -519,9 +529,9 @@ export class ConsoleWrapperComponent implements OnInit, AfterViewInit, OnDestroy
    */
   getActiveTabName(): string {
     const selectedIndex = this.selected.value;
-    if (selectedIndex < this.nodes.length) {
+    if (selectedIndex < this.tabs.length) {
       // Device console tab
-      const nodeName = this.nodes[selectedIndex].name;
+      const nodeName = this.tabs[selectedIndex].node.name;
       // Truncate if too long for taskbar display
       return nodeName.length > 12 ? nodeName.substring(0, 10) + '…' : nodeName;
     } else {
@@ -534,7 +544,7 @@ export class ConsoleWrapperComponent implements OnInit, AfterViewInit, OnDestroy
    * Handle device selection from devices panel
    */
   onDeviceSelected(node: Node): void {
-    this.addTab(node, true);
+    this.addTab(node, false, true);
     this.deviceSelected.emit(node.node_id);
   }
 
@@ -564,10 +574,10 @@ export class ConsoleWrapperComponent implements OnInit, AfterViewInit, OnDestroy
 
     // Alt+1-8 = device consoles (tab 0-7), Alt+9 = GNS3 console (last tab)
     if (key === '9') {
-      this.switchToTab(this.nodes.length); // GNS3 console (last tab)
+      this.switchToTab(this.tabs.length); // GNS3 console (last tab)
     } else {
       const tabIndex = parseInt(key) - 1; // Alt+1 = tab 0, Alt+2 = tab 1, etc.
-      if (tabIndex < this.nodes.length) {
+      if (tabIndex < this.tabs.length) {
         this.switchToTab(tabIndex);
       }
     }
@@ -630,19 +640,19 @@ export class ConsoleWrapperComponent implements OnInit, AfterViewInit, OnDestroy
    * @param index Tab index (0-n = devices, last = GNS3 console)
    */
   switchToTab(index: number): void {
-    if (index < 0 || index > this.nodes.length) {
+    if (index < 0 || index > this.tabs.length) {
       return; // Invalid index
     }
     this.selected.setValue(index);
 
     // Auto-focus xterm when switching to device console tab (not GNS3 console)
-    if (index < this.nodes.length && this.webConsoleComponents()) {
+    if (index < this.tabs.length && this.webConsoleComponents()) {
       // Use requestAnimationFrame to ensure DOM has updated before focusing
       this.focusTerminalAfterRender(index);
     }
 
     // Auto-focus GNS3 console input when switching to GNS3 console tab (last tab)
-    if (index === this.nodes.length) {
+    if (index === this.tabs.length) {
       this.focusGns3ConsoleInput();
     }
   }

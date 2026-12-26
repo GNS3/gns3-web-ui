@@ -326,6 +326,24 @@ describe('DockerTemplateDetailsComponent', () => {
 
       expect(mockToasterService.success).toHaveBeenCalledWith('Changes saved');
     });
+
+    it('should map the privileged sentinel onto the template (auto means unset)', () => {
+      component.privilegedMode.set('auto');
+
+      component.onSave();
+
+      expect(component.dockerTemplate.privileged).toBeNull();
+    });
+
+    it('should map the privileged sentinel onto the template (on/off)', () => {
+      component.privilegedMode.set('on');
+      component.onSave();
+      expect(component.dockerTemplate.privileged).toBe(true);
+
+      component.privilegedMode.set('off');
+      component.onSave();
+      expect(component.dockerTemplate.privileged).toBe(false);
+    });
   });
 
   describe('pullImage', () => {

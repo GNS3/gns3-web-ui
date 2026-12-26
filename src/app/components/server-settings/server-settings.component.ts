@@ -161,6 +161,11 @@ export class ServerSettingsComponent implements OnInit, OnDestroy {
     return sections.find((section) => section.name === this.activeSection()) ?? sections[0];
   });
 
+  /** Whether the visible section contains security-sensitive fields (drives the legend marker). */
+  readonly activeSectionHasDanger = computed(() =>
+    this.activeSectionMeta()?.groups.some((group) => group.fields.some((field) => field.danger === true))
+  );
+
   readonly dirtyKeys = computed<ReadonlySet<string>>(() => {
     const form = this.formValues();
     if (!form || !this.initialValues) {

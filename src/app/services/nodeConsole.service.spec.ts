@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { NodeConsoleService } from './nodeConsole.service';
+import { NodeConsoleService, ConsoleCloseEvent } from './nodeConsole.service';
 import { Node } from '../cartography/models/node';
 import { Controller } from '@models/controller';
 
@@ -114,14 +114,14 @@ describe('NodeConsoleService', () => {
 
   describe('closeConsoleForNode', () => {
     it('should emit node on closeNodeConsoleTrigger', () => {
-      const emittedNode: (Node | undefined)[] = [];
-      const subscription = service.closeNodeConsoleTrigger.subscribe((node) => {
-        emittedNode.push(node);
+      const emittedEvents: ConsoleCloseEvent[] = [];
+      const subscription = service.closeNodeConsoleTrigger.subscribe((event) => {
+        emittedEvents.push(event);
       });
 
       service.closeConsoleForNode(mockNode);
 
-      expect(emittedNode[0]).toBe(mockNode);
+      expect(emittedEvents[0]).toEqual({ node: mockNode, auxiliary: false });
       subscription.unsubscribe();
     });
   });
@@ -150,6 +150,39 @@ describe('NodeConsoleService', () => {
 
       expect(url).toMatch(
         /^ws:\/\/localhost:3080\/v3\/projects\/project-1\/nodes\/node-1\/console\/ws\?token=test-token$/
+      );
+    });
+  });
+
+  describe('openAuxConsoleForNode', () => {
+    it('should emit node on auxNodeConsoleTrigger', () => {
+      const openedNode: (Node | undefined)[] = [];
+      const subscription = service.auxNodeConsoleTrigger.subscribe((node) => {
+        openedNode.push(node);
+      });
+
+      service.openAuxConsoleForNode(mockNode);
+
+      expect(openedNode[0]).toBe(mockNode);
+      subscription.unsubscribe();
+    });
+  });
+
+  describe('getAuxUrl', () => {
+    it('should return ws URL for http protocol', () => {
+      const url = service.getAuxUrl(mockController, mockNode);
+
+      expect(url).toMatch(
+        /^ws:\/\/localhost:3080\/v3\/projects\/project-1\/nodes\/node-1\/aux\/ws\?token=test-token$/
+      );
+    });
+
+    it('should return wss URL for https protocol', () => {
+      const httpsController = { ...mockController, protocol: 'https:' as any };
+      const url = service.getAuxUrl(httpsController, mockNode);
+
+      expect(url).toMatch(
+        /^wss:\/\/localhost:3080\/v3\/projects\/project-1\/nodes\/node-1\/aux\/ws\?token=test-token$/
       );
     });
   });

@@ -253,6 +253,12 @@
   }
 }
 
+.server-settings__danger-legend {
+  mat-icon {
+    color: var(--mat-sys-error);
+  }
+}
+
 .server-settings__search-status {
   @include forms.helper-text;
   margin: var(--gns3-density-space-3) var(--gns3-density-page-padding);
@@ -468,6 +474,15 @@
   font-size: var(--gns3-font-size-lg);
   line-height: 16px;
   color: var(--mat-sys-on-surface-variant);
+}
+
+.server-settings__danger-marker {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  font-size: var(--gns3-font-size-lg);
+  line-height: 16px;
+  color: var(--mat-sys-error);
 }
 
 .server-settings__group-reset {

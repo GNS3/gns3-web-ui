@@ -372,9 +372,10 @@
             <mat-option value="off">Disabled (NET_ADMIN only)</mat-option>
           </mat-select>
           <mat-hint
-            >Auto: privileged only for images that skip the GNS3 init.sh (systemd-based NOS images); other images get
-            NET_ADMIN + SYS_ADMIN. Disabled is the strict tier (no SYS_ADMIN, so images that need it to boot cannot
-            run)</mat-hint
+            >Auto: NET_ADMIN + SYS_ADMIN for every image; mount(2) stays seccomp-blocked, so the host filesystem remains
+            inaccessible. Images that skip the GNS3 init.sh (vendor NOS) no longer escalate automatically: pick Enabled
+            if the NOS needs host-root capabilities. Disabled is the strict tier (NET_ADMIN only, no SYS_ADMIN, so images
+            that need it to boot cannot run)</mat-hint
           >
         </mat-form-field>
       </div>

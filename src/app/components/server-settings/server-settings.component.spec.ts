@@ -343,4 +343,26 @@ describe('ServerSettingsComponent settings workspace', () => {
     expect(open).toHaveBeenCalled();
     expect(leave).toBe(false);
   });
+
+  it('marks the security-sensitive Docker field with the danger marker and legend', async () => {
+    const categoryButtons = Array.from(
+      fixture.nativeElement.querySelectorAll('.server-settings__category')
+    ) as HTMLButtonElement[];
+    const categoryButton = categoryButtons.find((button) => button.textContent?.includes('Docker'));
+    categoryButton!.click();
+    await fixture.whenStable();
+
+    const marker = fixture.nativeElement.querySelector(
+      '[data-setting="Docker.allow_aux_console_on_privileged_containers"] .server-settings__danger-marker'
+    );
+    expect(marker).toBeTruthy();
+    const legend = fixture.nativeElement.querySelector('.server-settings__danger-legend');
+    expect(legend?.textContent).toContain('Security-sensitive');
+  });
+
+  it('does not show the security-sensitive legend on sections without danger fields', async () => {
+    // Field markers for other sections stay in the hidden DOM, so only the
+    // toolbar legend (driven by the active section) is asserted here.
+    expect(fixture.nativeElement.querySelector('.server-settings__danger-legend')).toBeNull();
+  });
 });

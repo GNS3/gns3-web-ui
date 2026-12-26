@@ -27,6 +27,9 @@ export interface SettingsFieldMeta {
   // fields per row, 'two-thirds' pairs with a 'third' (roughly 65/35).
   // Unmarked fields occupy a full row.
   width?: 'half' | 'third' | 'two-thirds';
+  // Marks a security-sensitive setting: the field label gets a warning marker
+  // and the hint (server description) carries the risk explanation.
+  danger?: boolean;
 }
 
 export interface SettingsGroupMeta {
@@ -486,6 +489,20 @@ export const SETTINGS_METADATA: SettingsSectionMeta[] = [
       fields: [
         { key: 'allow_host_binds', label: 'Allow host binds', type: 'boolean', width: 'half', defaultValue: false },
         { key: 'host_bind_roots', label: 'Host bind roots', type: 'list', defaultValue: [] },
+      ],
+    },
+    {
+      id: 'aux-console',
+      label: 'Auxiliary console',
+      summary: 'privileged containers opt-in',
+      fields: [
+        {
+          key: 'allow_aux_console_on_privileged_containers',
+          label: 'Allow aux console on privileged containers',
+          type: 'boolean',
+          danger: true,
+          defaultValue: false,
+        },
       ],
     },
   ]),
