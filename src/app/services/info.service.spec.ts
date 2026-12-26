@@ -293,6 +293,135 @@ describe('InfoService', () => {
     });
   });
 
+  describe('getNodeApiInfo', () => {
+    // A function on purpose: describe-level constants evaluate before beforeEach
+    // initializes mockNode, so a spread captured here would lose node_id.
+    const nodeWithProject = () => ({ ...mockNode, project_id: 'test-project-uuid' }) as Node;
+    const nodePath = '/v3/projects/test-project-uuid/nodes/test-node-uuid';
+    const baseUrl = 'http://localhost:3080/v3';
+    const nodeUrl = 'http://localhost:3080/v3/projects/test-project-uuid/nodes/test-node-uuid';
+
+    const findEndpoint = (result: any, method: string, path: string) =>
+      result.groups.flatMap((group: any) => group.endpoints).find((e: any) => e.method === method && e.path === path);
+
+    describe('Base URL', () => {
+      it('should compose the base URL from controller protocol, host, port and the API version', () => {
+        const result = service.getNodeApiInfo(nodeWithProject(), mockController);
+
+        expect(result.baseUrl).toBe(baseUrl);
+      });
+
+      it('should default to http when the controller protocol is missing', () => {
+        const controllerWithoutProtocol = { ...mockController, protocol: undefined } as unknown as Controller;
+        const result = service.getNodeApiInfo(nodeWithProject(), controllerWithoutProtocol);
+
+        expect(result.baseUrl).toBe(baseUrl);
+      });
+
+      it('should keep https controllers', () => {
+        const httpsController = { ...mockController, protocol: 'https:' as const, port: 8443 };
+        const result = service.getNodeApiInfo(nodeWithProject(), httpsController);
+
+        expect(result.baseUrl).toBe('https://localhost:8443/v3');
+      });
+    });
+
+    describe('Endpoint groups', () => {
+      it('should expose the node CRUD endpoints with real project and node IDs', () => {
+        const result = service.getNodeApiInfo(nodeWithProject(), mockController);
+        const nodeGroup = result.groups.find((group) => group.label === 'Node');
+
+        expect(nodeGroup.endpoints.map((e) => `${e.method} ${e.path}`)).toEqual([
+          `GET ${nodePath}`,
+          `PUT ${nodePath}`,
+          `DELETE ${nodePath}`,
+          `POST ${nodePath}/duplicate`,
+        ]);
+      });
+
+      it('should expose power management endpoints for status-bearing node types', () => {
+        const result = service.getNodeApiInfo(nodeWithProject(), mockController);
+        const powerGroup = result.groups.find((group) => group.label === 'Power management');
+
+        expect(powerGroup.endpoints.map((e) => `${e.method} ${e.path}`)).toEqual([
+          `POST ${nodePath}/start`,
+          `POST ${nodePath}/stop`,
+          `POST ${nodePath}/suspend`,
+          `POST ${nodePath}/reload`,
+        ]);
+      });
+
+      it.each(['cloud', 'nat', 'ethernet_switch', 'dynamips', 'iou'])(
+        'should omit power management endpoints for always-on %s nodes',
+        (nodeType) => {
+          const alwaysOnNode = { ...nodeWithProject(), node_type: nodeType } as Node;
+          const result = service.getNodeApiInfo(alwaysOnNode, mockController);
+
+          expect(result.groups.find((group) => group.label === 'Power management')).toBeUndefined();
+        },
+      );
+
+      it('should expose links, files and isolation endpoints', () => {
+        const result = service.getNodeApiInfo(nodeWithProject(), mockController);
+        const linksGroup = result.groups.find((group) => group.label === 'Links and files');
+
+        expect(linksGroup.endpoints.map((e) => `${e.method} ${e.path}`)).toEqual([
+          `GET ${nodePath}/links`,
+          `GET ${nodePath}/files`,
+          `POST ${nodePath}/isolate`,
+          `POST ${nodePath}/unisolate`,
+        ]);
+      });
+
+      it('should only show the curated groups in order', () => {
+        const statusBearingResult = service.getNodeApiInfo(nodeWithProject(), mockController);
+        expect(statusBearingResult.groups.map((group) => group.label)).toEqual([
+          'Node',
+          'Power management',
+          'Links and files',
+        ]);
+
+        const alwaysOnResult = service.getNodeApiInfo(
+          { ...nodeWithProject(), node_type: 'cloud' } as Node,
+          mockController,
+        );
+        expect(alwaysOnResult.groups.map((group) => group.label)).toEqual(['Node', 'Links and files']);
+      });
+    });
+
+    describe('Curl commands', () => {
+      it('should build absolute curl commands with the authentication placeholder', () => {
+        const result = service.getNodeApiInfo(nodeWithProject(), mockController);
+        const start = findEndpoint(result, 'POST', `${nodePath}/start`);
+
+        expect(start.curl).toBe(`curl -X POST "${nodeUrl}/start" -H "Authorization: Bearer $GNS3_API_KEY"`);
+      });
+
+      it('should include a JSON body example and content type on the update endpoint', () => {
+        const result = service.getNodeApiInfo(nodeWithProject(), mockController);
+        const update = findEndpoint(result, 'PUT', nodePath);
+
+        expect(update.curl).toBe(
+          `curl -X PUT "${nodeUrl}" -H "Authorization: Bearer $GNS3_API_KEY" ` +
+            `-H "Content-Type: application/json" -d '{"name": "new-name"}'`,
+        );
+      });
+
+      it('should never embed controller credentials in curl commands', () => {
+        const controllerWithSecrets = { ...mockController, password: 's3cret-pass', authToken: 'jwt-secret-token' };
+        const result = service.getNodeApiInfo(nodeWithProject(), controllerWithSecrets);
+        const curls = result.groups.flatMap((group) => group.endpoints).map((e) => e.curl);
+
+        expect(curls.length).toBeGreaterThan(0);
+        for (const curl of curls) {
+          expect(curl).toContain('$GNS3_API_KEY');
+          expect(curl).not.toContain('s3cret-pass');
+          expect(curl).not.toContain('jwt-secret-token');
+        }
+      });
+    });
+  });
+
   describe('Edge Cases', () => {
     it('should handle node with empty name', () => {
       const nodeWithEmptyName = { ...mockNode, name: '' };

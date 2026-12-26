@@ -24,7 +24,8 @@
   .mat-mdc-dialog-container {
     .mat-mdc-dialog-surface {
       border-radius: var(--gns3-density-radius-2xl);
-      box-shadow: 0 12px 40px color-mix(in srgb, var(--mat-sys-shadow) 25%, transparent),
+      box-shadow:
+        0 12px 40px color-mix(in srgb, var(--mat-sys-shadow) 25%, transparent),
         0 4px 12px color-mix(in srgb, var(--mat-sys-shadow) 12%, transparent);
     }
   }
@@ -333,7 +334,8 @@
   .mat-mdc-dialog-container {
     .mat-mdc-dialog-surface {
       border-radius: var(--gns3-density-radius-2xl);
-      box-shadow: 0 12px 40px color-mix(in srgb, var(--mat-sys-shadow) 25%, transparent),
+      box-shadow:
+        0 12px 40px color-mix(in srgb, var(--mat-sys-shadow) 25%, transparent),
         0 4px 12px color-mix(in srgb, var(--mat-sys-shadow) 12%, transparent);
     }
   }
@@ -359,7 +361,8 @@
   .mat-mdc-dialog-container {
     .mat-mdc-dialog-surface {
       border-radius: var(--gns3-density-radius-2xl);
-      box-shadow: 0 12px 40px color-mix(in srgb, var(--mat-sys-shadow) 25%, transparent),
+      box-shadow:
+        0 12px 40px color-mix(in srgb, var(--mat-sys-shadow) 25%, transparent),
         0 4px 12px color-mix(in srgb, var(--mat-sys-shadow) 12%, transparent);
     }
   }
@@ -496,7 +499,8 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
   .mat-mdc-dialog-container {
     .mat-mdc-dialog-surface {
       border-radius: var(--gns3-density-radius-lg);
-      box-shadow: 0 12px 40px color-mix(in srgb, var(--mat-sys-shadow) 25%, transparent),
+      box-shadow:
+        0 12px 40px color-mix(in srgb, var(--mat-sys-shadow) 25%, transparent),
         0 4px 12px color-mix(in srgb, var(--mat-sys-shadow) 12%, transparent);
     }
   }
@@ -908,18 +912,18 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
   }
 
   :is(
-      app-configurator-qemu,
-      app-configurator-docker,
-      app-configurator-ios,
-      app-configurator-iou,
-      app-configurator-vpcs,
-      app-configurator-nat,
-      app-configurator-cloud,
-      app-configurator-ethernet-switch,
-      app-configurator-ethernet-hub,
-      app-configurator-switch,
-      app-configurator-atm-switch
-    ) {
+    app-configurator-qemu,
+    app-configurator-docker,
+    app-configurator-ios,
+    app-configurator-iou,
+    app-configurator-vpcs,
+    app-configurator-nat,
+    app-configurator-cloud,
+    app-configurator-ethernet-switch,
+    app-configurator-ethernet-hub,
+    app-configurator-switch,
+    app-configurator-atm-switch
+  ) {
     display: flex;
     min-height: 0;
     max-height: var(--node-config-dialog-height);
@@ -927,13 +931,13 @@ body .cdk-overlay-container .mat-mdc-dialog-title::before {
   }
 
   :is(
-      app-configurator-qemu,
-      app-configurator-docker,
-      app-configurator-ios,
-      app-configurator-iou,
-      app-configurator-vpcs,
-      app-configurator-cloud
-    ):has(mat-tab-group) {
+    app-configurator-qemu,
+    app-configurator-docker,
+    app-configurator-ios,
+    app-configurator-iou,
+    app-configurator-vpcs,
+    app-configurator-cloud
+  ):has(mat-tab-group) {
     height: 100%;
   }
 
@@ -2103,7 +2107,8 @@ html[data-density='compact'] .node-configurator-dialog-panel {
     border: 1px solid var(--mat-sys-outline-variant);
     border-radius: var(--gns3-density-radius-2xl);
     background: var(--mat-sys-surface-container-low);
-    box-shadow: 0 16px 48px color-mix(in srgb, var(--mat-sys-shadow) 22%, transparent),
+    box-shadow:
+      0 16px 48px color-mix(in srgb, var(--mat-sys-shadow) 22%, transparent),
       0 3px 12px color-mix(in srgb, var(--mat-sys-shadow) 12%, transparent);
   }
 
@@ -2203,6 +2208,19 @@ html[data-density='compact'] .node-configurator-dialog-panel {
 // Template gallery and read-only node info fit 600px.
 :is(.template-dialog-panel, .show-node-action-dialog-panel) {
   --gns3-dialog-width: 600px;
+}
+
+// The node info dialog is a set of fit-by-design tab lists: every row wraps and
+// nothing legitimately scrolls horizontally. Scroll containers with vertical
+// scrolling pair overflow-x to auto, so any ≥1px horizontal excess (fractional
+// rounding, the vertical scrollbar's own width) shows a phantom horizontal
+// scrollbar — clip the axis at both scroll containers instead of hunting the
+// overflowing element.
+.show-node-action-dialog-panel {
+  .mat-mdc-dialog-content,
+  .mat-mdc-tab-body-content {
+    overflow-x: hidden;
+  }
 }
 
 // A fixed working height like the node configurator, not a share of the viewport:

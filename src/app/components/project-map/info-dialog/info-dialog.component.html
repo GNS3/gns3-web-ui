@@ -37,38 +37,40 @@
         </div>
 
         @if (info.ports.length) {
-        <table class="info-dialog__ports-table">
-          <thead>
-            <tr>
-              <th>Name</th>
-              <th>Link type</th>
-              <th>MAC address</th>
-            </tr>
-          </thead>
-          <tbody>
-            @for (port of info.ports; track port.name) {
-            <tr>
-              <td>{{ port.name }}</td>
-              <td>{{ port.linkType || '—' }}</td>
-              <td>
-                @if (port.macAddress) {
-                <div class="info-dialog__mac-address">
-                  <code>{{ port.macAddress }}</code>
-                  <button
-                    mat-icon-button
-                    matTooltip="Copy MAC address"
-                    [attr.aria-label]="'Copy MAC address for ' + port.name"
-                    (click)="copyMacAddress(port.macAddress)"
-                  >
-                    <mat-icon>content_copy</mat-icon>
-                  </button>
-                </div>
-                } @else { — }
-              </td>
-            </tr>
-            }
-          </tbody>
-        </table>
+          <table class="info-dialog__ports-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Link type</th>
+                <th>MAC address</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (port of info.ports; track port.name) {
+                <tr>
+                  <td>{{ port.name }}</td>
+                  <td>{{ port.linkType || '—' }}</td>
+                  <td>
+                    @if (port.macAddress) {
+                      <div class="info-dialog__mac-address">
+                        <code>{{ port.macAddress }}</code>
+                        <button
+                          mat-icon-button
+                          matTooltip="Copy MAC address"
+                          [attr.aria-label]="'Copy MAC address for ' + port.name"
+                          (click)="copyMacAddress(port.macAddress)"
+                        >
+                          <mat-icon>content_copy</mat-icon>
+                        </button>
+                      </div>
+                    } @else {
+                      —
+                    }
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
         }
       </div>
     </mat-tab>
@@ -76,9 +78,9 @@
     <mat-tab label="Usage instructions">
       <div class="info-dialog__tab-body">
         @if (usage) {
-        <app-markdown-viewer class="info-dialog__usage" [data]="usage"></app-markdown-viewer>
+          <app-markdown-viewer class="info-dialog__usage" [data]="usage"></app-markdown-viewer>
         } @else {
-        <p class="info-dialog__empty-note">No usage information has been provided for this node.</p>
+          <p class="info-dialog__empty-note">No usage information has been provided for this node.</p>
         }
       </div>
     </mat-tab>
@@ -86,14 +88,54 @@
     <mat-tab label="Command line">
       <div class="info-dialog__tab-body">
         @if (commandLineInfo.kind === 'available') {
-        <div class="info-dialog__code-header">
-          <button mat-icon-button matTooltip="Copy to clipboard" (click)="copyCommandLine()">
+          <div class="info-dialog__code-header">
+            <button mat-icon-button matTooltip="Copy to clipboard" (click)="copyCommandLine()">
+              <mat-icon>content_copy</mat-icon>
+            </button>
+          </div>
+          <pre class="info-dialog__code"><code>{{ commandLineInfo.commandLine }}</code></pre>
+        } @else {
+          <p class="info-dialog__empty-note">{{ commandLineInfo.message }}</p>
+        }
+      </div>
+    </mat-tab>
+
+    <mat-tab label="API">
+      <div class="info-dialog__tab-body">
+        <p class="info-dialog__api-note">
+          Send requests to the controller API. Authenticate with a bearer token or an API key in the
+          <code>Authorization</code> header. Copied curl commands use a <code>$GNS3_API_KEY</code> placeholder.
+        </p>
+        <div class="info-dialog__api-base">
+          <span class="info-dialog__api-base-label">Base URL</span>
+          <code>{{ apiInfo.baseUrl }}</code>
+          <button mat-icon-button matTooltip="Copy base URL" aria-label="Copy API base URL" (click)="copyApiBaseUrl()">
             <mat-icon>content_copy</mat-icon>
           </button>
         </div>
-        <pre class="info-dialog__code"><code>{{ commandLineInfo.commandLine }}</code></pre>
-        } @else {
-        <p class="info-dialog__empty-note">{{ commandLineInfo.message }}</p>
+        @for (group of apiInfo.groups; track group.label) {
+          <div class="info-dialog__api-group">
+            <h3 class="info-dialog__api-group-label">{{ group.label }}</h3>
+            @for (endpoint of group.endpoints; track $index) {
+              <div class="info-dialog__api-endpoint">
+                <span
+                  class="info-dialog__api-method"
+                  [attr.data-method]="endpoint.method"
+                  [matTooltip]="endpoint.label"
+                  >{{ endpoint.method }}</span
+                >
+                <code class="info-dialog__api-path">{{ endpoint.path }}</code>
+                <button
+                  mat-icon-button
+                  matTooltip="Copy curl command"
+                  [attr.aria-label]="'Copy curl command for ' + endpoint.label"
+                  (click)="copyApiEndpoint(endpoint)"
+                >
+                  <mat-icon>content_copy</mat-icon>
+                </button>
+              </div>
+            }
+          </div>
         }
       </div>
     </mat-tab>
