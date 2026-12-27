@@ -276,14 +276,27 @@ describe('WebConsoleComponent', () => {
   });
 
   describe('WebSocket error handling', () => {
-    it('should call closeConsoleForNode on socket close', () => {
+    it('should keep the tab open and flag the disconnect on socket close', () => {
       fixture.detectChanges();
       const WebSocketConstructor = vi.mocked(WebSocket);
       const wsInstance = WebSocketConstructor.mock.results[0]?.value;
       if (wsInstance && wsInstance.onclose) {
         wsInstance.onclose(new CloseEvent('close'));
       }
-      expect(mockNodeConsoleService.closeConsoleForNode).toHaveBeenCalledWith(mockNode, false);
+      // A remote disconnect must not destroy the panel: the last output frames
+      // arrive before the close frame and have to stay visible
+      expect(mockNodeConsoleService.closeConsoleForNode).not.toHaveBeenCalled();
+      expect(component.disconnected()).toBe(true);
+    });
+
+    it('should flag the disconnect on socket error', () => {
+      fixture.detectChanges();
+      const WebSocketConstructor = vi.mocked(WebSocket);
+      const wsInstance = WebSocketConstructor.mock.results[0]?.value;
+      if (wsInstance && wsInstance.onerror) {
+        wsInstance.onerror(new Event('error'));
+      }
+      expect(component.disconnected()).toBe(true);
     });
   });
 
@@ -296,7 +309,7 @@ describe('WebConsoleComponent', () => {
       expect(wsMock.mock.calls[wsMock.mock.calls.length - 1]?.[0]).toBe('ws://localhost:3080/aux');
     });
 
-    it('should close the aux tab with the auxiliary flag on socket close', () => {
+    it('should keep the aux tab open and flag the disconnect on socket close', () => {
       fixture.componentRef.setInput('auxiliary', true);
       fixture.detectChanges();
       const wsMock = vi.mocked(WebSocket);
@@ -305,7 +318,8 @@ describe('WebConsoleComponent', () => {
         wsInstance.onclose(new CloseEvent('close'));
       }
 
-      expect(mockNodeConsoleService.closeConsoleForNode).toHaveBeenCalledWith(mockNode, true);
+      expect(mockNodeConsoleService.closeConsoleForNode).not.toHaveBeenCalled();
+      expect(component.disconnected()).toBe(true);
     });
   });
 

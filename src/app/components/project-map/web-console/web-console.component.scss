@@ -26,7 +26,18 @@
 /* Terminal container styling - minimal styling to avoid interfering with xterm.js */
 .terminal {
   width: 100%;
-  height: 100%;
+  flex: 1;
+  min-height: 0;
+}
+
+/* Status banner shown while the console is disconnected; the tab stays open
+   until the user closes it (see the socket onclose handler). */
+.terminal-disconnected {
+  flex: none;
+  padding: 4px 12px;
+  background-color: var(--mat-sys-error-container);
+  color: var(--mat-sys-on-error-container);
+  font-size: 12px;
 }
 
 /* Context menu styles moved to src/styles/_xterm-context-menu.scss */
