@@ -12,6 +12,7 @@ import { LinkNode } from '@models/link-node';
 import { Project } from '@models/project';
 import { Controller } from '@models/controller';
 import { planTopologyDeletion } from '@utils/topology-deletion.util';
+import { effectiveConsoleHost, effectiveConsoleType, PROXIED_CLOUD_CONSOLE_TYPES } from '@utils/node-console.util';
 import { exportReadsConsole, nodeConfigCapabilities } from '@services/configuration-capabilities';
 import { ProjectService } from '@services/project.service';
 import { ShowNodeActionComponent } from './actions/show-node-action/show-node-action.component';
@@ -226,11 +227,30 @@ export class ContextMenuComponent implements OnInit {
     return nodeType === 'cloud' || nodeType === 'ethernet_switch' || nodeType === 'ethernet_hub' || nodeType === 'nat';
   }
 
-  /** Whether the console actions are offered: only the Ethernet switch has a console among the cloud-like nodes, and only a telnet one. */
+  /**
+   * Whether the web console actions are offered: cloud nodes expose a remote
+   * console through their properties only (telnet and vnc can be proxied by the
+   * server — their other console types are selectable but non-functional), and
+   * among the other cloud-like nodes only the Ethernet switch has a console —
+   * a telnet one.
+   */
   offersConsole(node: Node): boolean {
-    return (
-      !this.isCloudLikeNode(node.node_type) || (node.node_type === 'ethernet_switch' && node.console_type === 'telnet')
-    );
+    if (node.node_type === 'cloud') {
+      const consoleType = effectiveConsoleType(node);
+      return (
+        node.status === 'started' && !!consoleType && PROXIED_CLOUD_CONSOLE_TYPES.includes(consoleType) && !!effectiveConsoleHost(node)
+      );
+    }
+    return !this.isCloudLikeNode(node.node_type) || (node.node_type === 'ethernet_switch' && node.console_type === 'telnet');
+  }
+
+  /**
+   * Whether the native protocol handler entry is offered: cloud nodes keep
+   * their console settings in the remote_console_* properties, which neither
+   * the console host nor port read by the gns3:// handler links carry.
+   */
+  offersDeviceConsole(node: Node): boolean {
+    return !this.isCloudLikeNode(node.node_type) || (node.node_type === 'ethernet_switch' && node.console_type === 'telnet');
   }
 
   /**

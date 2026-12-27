@@ -8,4 +8,5 @@ export class NodesEventSource {
   public dragged = new EventEmitter<DraggedDataEvent<MapNode>>();
   public labelDragged = new EventEmitter<DraggedDataEvent<MapLabel>>();
   public clicked = new EventEmitter<ClickedDataEvent<MapNode>>();
+  public doubleClicked = new EventEmitter<ClickedDataEvent<MapNode>>();
 }

@@ -60,7 +60,7 @@
       [controller]="controller"
       [nodes]="nodes"
     ></app-http-console-new-tab-action>
-    } @if (!projectService.isReadOnly(project) && nodes.length === 1 && offersConsole(nodes[0])) {
+    } @if (!projectService.isReadOnly(project) && nodes.length === 1 && offersDeviceConsole(nodes[0])) {
     <app-console-device-action-browser
       *appHasProjectPrivilege="'Node.Console'"
       [controller]="controller"

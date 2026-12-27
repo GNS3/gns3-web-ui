@@ -74,6 +74,7 @@ export class CloudNodesTemplateDetailsComponent implements OnInit {
 
   categories: any[] = [];
   consoleTypes: string[] = [];
+  unsupportedConsoleTypes: string[] = [];
   ethernetDisplayColumns: string[] = ['name', 'actions'];
   tapDisplayColumns: string[] = ['name', 'actions'];
   displayColumnsUdp: string[] = ['name', 'lport', 'rhost', 'rport', 'action'];
@@ -201,6 +202,7 @@ export class CloudNodesTemplateDetailsComponent implements OnInit {
   getConfiguration() {
     this.categories = this.builtInTemplatesConfigurationService.getCategoriesForCloudNodes();
     this.consoleTypes = this.builtInTemplatesConfigurationService.getConsoleTypesForCloudNodes();
+    this.unsupportedConsoleTypes = this.builtInTemplatesConfigurationService.getUnsupportedConsoleTypesForCloudNodes();
   }
 
   private loadNetworkInterfaces(computeId: string): void {

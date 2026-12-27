@@ -16,6 +16,7 @@ import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { Node } from '../../../cartography/models/node';
 import { NodesDataSource } from '../../../cartography/datasources/nodes-datasource';
+import { effectiveConsoleType } from '@utils/node-console.util';
 
 /**
  * Console Devices Panel Component
@@ -46,10 +47,12 @@ export class ConsoleDevicesPanelComponent implements OnInit, OnDestroy {
     // Subscribe to all nodes changes
     this.nodesDataSource.changes.pipe(takeUntil(this.destroy$)).subscribe((nodes: Node[]) => {
       // Filter out nodes without console and VNC/HTTP/HTTPS nodes (they use standalone popup windows)
+      // (cloud nodes keep their console type in the remote_console_* properties)
       const filteredNodes = nodes.filter((n) => {
-        const noConsole = n.console_type === 'none' || !n.console_type;
-        const isVnc = n.console_type === 'vnc';
-        const isHttp = n.console_type && n.console_type.startsWith('http');
+        const consoleType = effectiveConsoleType(n);
+        const noConsole = !consoleType || consoleType === 'none';
+        const isVnc = consoleType === 'vnc';
+        const isHttp = !!consoleType && consoleType.startsWith('http');
         return !noConsole && !isVnc && !isHttp;
       });
       this.nodes.set(filteredNodes);

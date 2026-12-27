@@ -5,6 +5,7 @@ import { MatMenuModule } from '@angular/material/menu';
 import { Node } from '../../../../../cartography/models/node';
 import { Controller } from '@models/controller';
 import { Project } from '@models/project';
+import { effectiveConsoleType } from '@utils/node-console.util';
 import { NodeConsoleService } from '@services/nodeConsole.service';
 import { ToasterService } from '@services/toaster.service';
 import { MapSettingsService } from '@services/mapsettings.service';
@@ -48,21 +49,25 @@ export class HttpConsoleActionComponent {
       return;
     }
 
+    // Cloud nodes keep their console settings in the remote_console_* properties,
+    // so the console type has to be resolved per node type
+    const consoleType = effectiveConsoleType(node);
+
     // Check console type
-    if (node.console_type === 'none') {
+    if (!consoleType || consoleType === 'none') {
       this.toasterService.error(`Node '${node.name}' has no console configured.`);
       return;
     }
 
     // For VNC and HTTP/HTTPS consoles, use inline window
-    if (node.console_type === 'vnc' || (node.console_type && node.console_type.startsWith('http'))) {
+    if (consoleType === 'vnc' || consoleType.startsWith('http')) {
       // Emit event to parent component to open inline window
       this.openWebConsoleInline.emit({
         node,
         controller,
         project,
       });
-    } else if (node.console_type === 'telnet' || node.console_type === 'ssh' || node.console_type === 'docker_exec') {
+    } else if (consoleType === 'telnet' || consoleType === 'ssh' || consoleType === 'docker_exec') {
       // Terminal console: still use embedded widget (not inline window)
       this.mapSettingsService.logConsoleSubject.next(true);
       setTimeout(() => {
@@ -70,7 +75,7 @@ export class HttpConsoleActionComponent {
         this.cdr.markForCheck();
       }, 500);
     } else {
-      this.toasterService.error(`Console type '${node.console_type}' is not supported for inline web console.`);
+      this.toasterService.error(`Console type '${consoleType}' is not supported for inline web console.`);
     }
   }
 }

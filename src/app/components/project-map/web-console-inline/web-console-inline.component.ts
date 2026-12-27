@@ -25,6 +25,7 @@ import { FloatingWindowResizeHandlesComponent } from '../../floating-window/floa
 import { Node } from '../../../cartography/models/node';
 import { Project } from '@models/project';
 import { Controller } from '@models/controller';
+import { effectiveConsoleType } from '@utils/node-console.util';
 import { ToasterService } from '@services/toaster.service';
 import { WindowManagementService } from '@services/window-management.service';
 import { FloatingWindowChrome } from '../../floating-window/floating-window-chrome';
@@ -173,23 +174,26 @@ export class WebConsoleInlineComponent implements OnInit, OnDestroy {
   private buildConsoleUrl(): SafeResourceUrl {
     const node = this.node();
     const controller = this.controller();
+    // Cloud nodes keep their console settings in the remote_console_* properties,
+    // so the console type has to be resolved per node type
+    const consoleType = effectiveConsoleType(node);
 
-    if (node.console_type === 'vnc') {
+    if (consoleType === 'vnc') {
       // VNC console: use standalone HTML page
       const pageUrl = this.buildVncConsolePageUrl(controller, node);
       return this.sanitizer.bypassSecurityTrustResourceUrl(pageUrl);
-    } else if (node.console_type && node.console_type.startsWith('http')) {
+    } else if (consoleType && consoleType.startsWith('http')) {
       // HTTP/HTTPS console: direct URL
       let host = node.console_host;
       if (host === '0.0.0.0' || host === '0:0:0:0:0:0:0:0' || host === '::') {
         host = controller.host;
       }
-      const uri = `${node.console_type}://${host}:${node.console}`;
+      const uri = `${consoleType}://${host}:${node.console}`;
       return this.sanitizer.bypassSecurityTrustResourceUrl(uri);
     }
 
     // Telnet and other types not supported in inline mode
-    this.toasterService.error(`Console type '${node.console_type}' is not supported in inline mode.`);
+    this.toasterService.error(`Console type '${consoleType}' is not supported in inline mode.`);
     return '';
   }
 

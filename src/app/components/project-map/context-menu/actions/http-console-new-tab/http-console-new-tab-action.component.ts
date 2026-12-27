@@ -6,6 +6,7 @@ import { VncConsoleService } from '@services/vnc-console.service';
 import { ToasterService } from '@services/toaster.service';
 import { Node } from '../../../../../cartography/models/node';
 import { Controller } from '@models/controller';
+import { effectiveConsoleHost, effectiveConsoleType } from '@utils/node-console.util';
 import { Router } from '@angular/router';
 
 @Component({
@@ -27,27 +28,30 @@ export class HttpConsoleNewTabActionComponent {
     let nodesToStartCounter = 0;
 
     this.nodes().forEach((n) => {
-      if (n.console_type !== 'none') {
+      // Cloud nodes keep their console settings in the remote_console_* properties,
+      // so the console type has to be resolved per node type
+      const consoleType = effectiveConsoleType(n);
+      if (consoleType && consoleType !== 'none') {
         if (n.status === 'started') {
           // Check console type to determine how to open the console
-          if (n.console_type === 'vnc') {
+          if (consoleType === 'vnc') {
             // VNC console: use standalone page in new tab
             this.vncConsoleService.openVncConsole(this.controller(), n, true);
-          } else if (n.console_type && n.console_type.startsWith('http')) {
+          } else if (consoleType.startsWith('http')) {
             // HTTP/HTTPS console: open directly in new tab
-            if (n.console_host === '0.0.0.0' || n.console_host === '0:0:0:0:0:0:0:0' || n.console_host === '::') {
-              n.console_host = this.controller().host;
+            let host = effectiveConsoleHost(n) || '';
+            if (host === '0.0.0.0' || host === '0:0:0:0:0:0:0:0' || host === '::') {
+              host = this.controller().host;
             }
-
-            const uri = `${n.console_type}://${n.console_host}:${n.console}`;
+            const uri = `${consoleType}://${host}:${n.console}`;
             window.open(uri, '_blank');
-          } else if (n.console_type === 'telnet' || n.console_type === 'ssh' || n.console_type === 'docker_exec') {
+          } else if (consoleType === 'telnet' || consoleType === 'ssh' || consoleType === 'docker_exec') {
             // Terminal console: use existing URL-based approach in new tab
             let url = this.router.url.split('/');
             let urlString = `/static/web-ui/${url[1]}/${url[2]}/${url[3]}/${url[4]}/nodes/${n.node_id}`;
             window.open(urlString, '_blank');
           } else {
-            this.toasterService.error(`Console type '${n.console_type}' not supported in new tab for node ${n.name}.`);
+            this.toasterService.error(`Console type '${consoleType}' not supported in new tab for node ${n.name}.`);
           }
         } else {
           nodesToStartCounter++;
