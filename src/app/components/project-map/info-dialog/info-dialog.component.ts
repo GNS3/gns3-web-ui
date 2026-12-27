@@ -8,7 +8,7 @@ import { MarkdownViewerComponent } from '../../../common/markdown-viewer/markdow
 import { Clipboard } from '@angular/cdk/clipboard';
 import { Node } from '../../../cartography/models/node';
 import { Controller } from '@models/controller';
-import { InfoService, NodeCommandLineInfo, NodeInfo } from '@services/info.service';
+import { InfoService, NodeApiEndpoint, NodeApiInfo, NodeCommandLineInfo, NodeInfo } from '@services/info.service';
 import { ToasterService } from '@services/toaster.service';
 
 export interface InfoDialogData {
@@ -33,11 +33,13 @@ export class InfoDialogComponent {
   readonly info: NodeInfo;
   readonly commandLineInfo: NodeCommandLineInfo;
   readonly usage: string;
+  readonly apiInfo: NodeApiInfo;
 
   constructor(@Inject(MAT_DIALOG_DATA) public data: InfoDialogData) {
     this.info = this.infoService.getInfoAboutNode(data.node, data.controller);
     this.commandLineInfo = this.infoService.getCommandLine(data.node);
     this.usage = data.node.usage ?? '';
+    this.apiInfo = this.infoService.getNodeApiInfo(data.node, data.controller);
   }
 
   get statusKey(): string {
@@ -67,6 +69,22 @@ export class InfoDialogComponent {
   copyMacAddress(macAddress: string): void {
     if (this.clipboard.copy(macAddress)) {
       this.toasterService.success('MAC address copied to clipboard');
+    } else {
+      this.toasterService.error('Failed to copy to clipboard');
+    }
+  }
+
+  copyApiBaseUrl(): void {
+    if (this.clipboard.copy(this.apiInfo.baseUrl)) {
+      this.toasterService.success('Base URL copied to clipboard');
+    } else {
+      this.toasterService.error('Failed to copy to clipboard');
+    }
+  }
+
+  copyApiEndpoint(endpoint: NodeApiEndpoint): void {
+    if (this.clipboard.copy(endpoint.curl)) {
+      this.toasterService.success('API request copied to clipboard');
     } else {
       this.toasterService.error('Failed to copy to clipboard');
     }
