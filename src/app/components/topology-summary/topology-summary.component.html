@@ -161,7 +161,11 @@
       </ng-template>
 
       <div class="tab-content">
-        <app-marker-legend (openMarkerManager)="openMarkerManager.emit()"></app-marker-legend>
+        <app-marker-legend
+          [controller]="controller"
+          [project]="project"
+          (openMarkerManager)="openMarkerManager.emit()"
+        ></app-marker-legend>
       </div>
     </mat-tab>
 
