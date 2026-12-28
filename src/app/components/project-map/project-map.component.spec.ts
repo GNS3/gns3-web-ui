@@ -639,6 +639,9 @@ describe('ProjectMapComponent', () => {
     mockNodesEventSource = {
       nodeClick: { emit: vi.fn() },
       nodeDblClick: { emit: vi.fn() },
+      // setUpMapCallbacks subscribes to the double-click emitter; a Subject
+      // provides the subscribe()/unsubscribe() the component expects
+      doubleClicked: new Subject<any>(),
     };
 
     mockSelectionEventSource = {

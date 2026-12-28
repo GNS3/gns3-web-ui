@@ -228,7 +228,7 @@
                 <mat-select [value]="consoleType()" (valueChange)="consoleType.set($event)">
                   @for (type of consoleTypes; track type) {
                   <mat-option [value]="type">
-                    {{ type }}
+                    {{ type }}{{ unsupportedConsoleTypes.includes(type) ? ' (not supported)' : '' }}
                   </mat-option>
                   }
                 </mat-select>

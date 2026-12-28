@@ -342,6 +342,45 @@ describe('ContextMenuComponent', () => {
     ])('offers the console for %s with console type %s: %s', (nodeType, consoleType, expected) => {
       expect(component.offersConsole({ node_type: nodeType, console_type: consoleType } as Node)).toBe(expected);
     });
+
+    // Cloud nodes resolve their console from the remote_console_* properties
+    describe('offersConsole for cloud nodes', () => {
+      const createCloudNode = (overrides: Record<string, unknown> = {}): Node =>
+        ({
+          node_type: 'cloud',
+          status: 'started',
+          properties: {
+            remote_console_type: 'telnet',
+            remote_console_host: '192.168.1.10',
+          },
+          ...overrides,
+        }) as unknown as Node;
+
+      it('offers the console for a started cloud node with a proxied type and a host', () => {
+        expect(component.offersConsole(createCloudNode())).toBe(true);
+        expect(component.offersConsole(createCloudNode({ properties: { remote_console_type: 'vnc', remote_console_host: '192.168.1.10' } }))).toBe(true);
+      });
+
+      it('hides the console for a stopped cloud node', () => {
+        expect(component.offersConsole(createCloudNode({ status: 'stopped' }))).toBe(false);
+      });
+
+      it('hides the console when the remote console host is empty', () => {
+        expect(component.offersConsole(createCloudNode({ properties: { remote_console_type: 'telnet', remote_console_host: '' } }))).toBe(false);
+      });
+
+      it('hides the console for the selectable but unsupported console types', () => {
+        for (const consoleType of ['ssh', 'spice', 'http', 'https', 'none']) {
+          expect(
+            component.offersConsole(createCloudNode({ properties: { remote_console_type: consoleType, remote_console_host: '192.168.1.10' } }))
+          ).toBe(false);
+        }
+      });
+
+      it('hides the console when no remote console type is set', () => {
+        expect(component.offersConsole(createCloudNode({ properties: {} }))).toBe(false);
+      });
+    });
   });
 
   describe('setPosition', () => {

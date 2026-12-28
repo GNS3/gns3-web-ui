@@ -61,6 +61,7 @@ describe('ConfiguratorDialogCloudComponent', () => {
         { interface: 'eth0', name: 'eth0', port_number: 0, type: 'ethernet' },
         { interface: 'tap0', name: 'tap0', port_number: 1, type: 'tap' },
       ],
+      remote_console_type: 'telnet',
       remote_console_host: 'localhost',
       remote_console_port: 3080,
       remote_console_http_path: '/',
@@ -109,6 +110,7 @@ describe('ConfiguratorDialogCloudComponent', () => {
 
     mockBuiltInTemplatesConfigurationService = {
       getConsoleTypesForCloudNodes: vi.fn().mockReturnValue(['telnet', 'vnc', 'spice', 'http', 'https', 'none']),
+      getUnsupportedConsoleTypesForCloudNodes: vi.fn().mockReturnValue(['ssh', 'spice', 'http', 'https']),
       getEtherTypesForEthernetSwitches: vi.fn().mockReturnValue(['0x8100', '0x88A8', '0x9100', '0x9200']),
       getPortTypesForEthernetSwitches: vi.fn().mockReturnValue(['access', 'dot1q', 'qinq']),
     };
@@ -117,6 +119,7 @@ describe('ConfiguratorDialogCloudComponent', () => {
       validateName: vi.fn().mockReturnValue({ isValid: true }),
       validateRemoteConsolePort: vi.fn().mockReturnValue({ isValid: true }),
       validateConsoleType: vi.fn().mockReturnValue({ isValid: true }),
+      validateRequiredRemoteConsoleHost: vi.fn().mockReturnValue({ isValid: true }),
       validateRemoteConsoleHost: vi.fn().mockReturnValue({ isValid: true }),
       validateRemoteConsoleHttpPath: vi.fn().mockReturnValue({ isValid: true }),
       validateInterfaceName: vi.fn().mockReturnValue({ isValid: true }),
@@ -225,6 +228,17 @@ describe('ConfiguratorDialogCloudComponent', () => {
       expect(component.remoteConsoleHttpPath()).toBe('/');
       expect(component.usage()).toBe('Test usage');
     });
+
+    it('should fall back to none when the node has no remote console type', () => {
+      component.node = { ...mockNode, properties: { ...mockNode.properties } as any };
+      delete (component.node.properties as any).remote_console_type;
+      mockNodeService.getNode.mockReturnValue(of({ ...component.node }));
+
+      component.ngOnInit();
+      fixture.detectChanges();
+
+      expect(component.consoleType()).toBe('none');
+    });
   });
 
   describe('getConfiguration', () => {
@@ -233,6 +247,13 @@ describe('ConfiguratorDialogCloudComponent', () => {
 
       expect(mockBuiltInTemplatesConfigurationService.getConsoleTypesForCloudNodes).toHaveBeenCalled();
       expect(component.consoleTypes).toEqual(['telnet', 'vnc', 'spice', 'http', 'https', 'none']);
+    });
+
+    it('should populate the unsupported console types marker list', () => {
+      component.getConfiguration();
+
+      expect(mockBuiltInTemplatesConfigurationService.getUnsupportedConsoleTypesForCloudNodes).toHaveBeenCalled();
+      expect(component.unsupportedConsoleTypes).toEqual(['ssh', 'spice', 'http', 'https']);
     });
   });
 
@@ -552,7 +573,10 @@ describe('ConfiguratorDialogCloudComponent', () => {
       component.onSaveClick();
 
       expect(component.node.name).toBe('Cloud-New');
-      expect(component.node.console_type).toBe('vnc');
+      // The console type is stored in the remote_console_* properties: the
+      // controller drops the generic console_type field for cloud nodes.
+      expect(component.node.properties.remote_console_type).toBe('vnc');
+      expect(component.node.console_type).toBe('telnet');
       expect(component.node.properties.remote_console_host).toBe('remotehost');
       expect(component.node.properties.remote_console_port).toBe(8080);
       expect(component.node.properties.remote_console_http_path).toBe('/console');
@@ -573,6 +597,35 @@ describe('ConfiguratorDialogCloudComponent', () => {
       expect(mockCloudValidationService.validateName).toHaveBeenCalledWith('Cloud-1');
       expect(mockCloudValidationService.validateRemoteConsolePort).toHaveBeenCalledWith('3080');
       expect(mockCloudValidationService.validateConsoleType).toHaveBeenCalledWith('telnet', component.consoleTypes);
+      expect(mockCloudValidationService.validateRequiredRemoteConsoleHost).toHaveBeenCalledWith('localhost');
+    });
+
+    it('should require a console host when a console type is configured', () => {
+      mockCloudValidationService.validateRequiredRemoteConsoleHost.mockReturnValue({
+        isValid: false,
+        errorMessage: 'Console host cannot be blank',
+      });
+      component.nodeName.set('Cloud-1');
+      component.consoleType.set('telnet');
+      component.remoteConsoleHost.set('');
+      component.node = { ...mockNode };
+
+      component.onSaveClick();
+
+      expect(mockToasterService.error).toHaveBeenCalledWith('Console host cannot be blank');
+      expect(mockNodeService.updateNode).not.toHaveBeenCalled();
+    });
+
+    it('should not require a console host when no console is configured', () => {
+      component.nodeName.set('Cloud-1');
+      component.consoleType.set('none');
+      component.remoteConsoleHost.set('');
+      component.node = { ...mockNode };
+
+      component.onSaveClick();
+
+      expect(mockCloudValidationService.validateRequiredRemoteConsoleHost).not.toHaveBeenCalled();
+      expect(mockNodeService.updateNode).toHaveBeenCalled();
     });
   });
 

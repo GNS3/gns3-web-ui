@@ -63,6 +63,10 @@ export class NodeWidget implements Widget {
       .classed('missing-image', (n: MapNode) => n.missingImage === true)
       .on('click', (event: any, node: MapNode) => {
         this.nodesEventSource.clicked.emit(new ClickedDataEvent<MapNode>(node, event.pageX, event.pageY));
+      })
+      .on('dblclick', (event: any, node: MapNode) => {
+        event.preventDefault();
+        this.nodesEventSource.doubleClicked.emit(new ClickedDataEvent<MapNode>(node, event.pageX, event.pageY));
       });
 
     const nodeTooltip = node_body_merge

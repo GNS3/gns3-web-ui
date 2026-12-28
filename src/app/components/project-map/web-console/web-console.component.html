@@ -1,1 +1,6 @@
+@if (disconnected()) {
+<div class="terminal-disconnected" role="status">
+  Connection closed. Close this tab and reopen the console to reconnect.
+</div>
+}
 <div #terminal class="terminal"></div>

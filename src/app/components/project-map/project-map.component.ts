@@ -44,6 +44,7 @@ import {
   LinkContextMenu,
 } from '../../cartography/events/event-source';
 import { MovingEventSource } from '../../cartography/events/moving-event-source';
+import { NodesEventSource } from '../../cartography/events/nodes-event-source';
 import { NodeContextMenu } from '../../cartography/events/nodes';
 import { SelectionManager } from '../../cartography/managers/selection-manager';
 import { Drawing } from '../../cartography/models/drawing';
@@ -144,6 +145,7 @@ import { NotificationCenterService } from '@services/notification-center.service
 import { describeTopologyItems } from '@utils/topology-delete-summary.util';
 import type { TopologyItemCounts } from '@utils/topology-delete-summary.util';
 import { planTopologyDeletion } from '@utils/topology-deletion.util';
+import { effectiveConsoleHost, effectiveConsoleType, PROXIED_CLOUD_CONSOLE_TYPES, SUPPORTED_WEB_CONSOLE_TYPES } from '@utils/node-console.util';
 import { HasProjectPrivilegeDirective } from '@directives/has-project-privilege.directive';
 
 @Component({
@@ -375,6 +377,7 @@ export class ProjectMapComponent implements OnInit, OnDestroy {
   readonly notificationCenter = inject(NotificationCenterService);
   private title = inject(Title);
   private nodeConsoleService = inject(NodeConsoleService);
+  private nodesEventSource = inject(NodesEventSource);
   private symbolService = inject(SymbolService);
   private themeService = inject(ThemeService);
   private cd = inject(ChangeDetectorRef);
@@ -1102,6 +1105,10 @@ export class ProjectMapComponent implements OnInit, OnDestroy {
       this.contextMenu().openMenuForNode(node, eventNode.event.clientY, eventNode.event.clientX);
     });
 
+    const onNodeDoubleClicked = this.nodesEventSource.doubleClicked.subscribe((event) => {
+      this.onNodeDoubleClicked(event.datum);
+    });
+
     const onDrawingContextMenu = this.drawingsWidget.onContextMenu.subscribe((eventDrawing: DrawingContextMenu) => {
       if (
         this.selectionManager.isSelected(eventDrawing.drawing) &&
@@ -1151,6 +1158,7 @@ export class ProjectMapComponent implements OnInit, OnDestroy {
     this.projectMapSubscription.add(onEthernetLinkContextMenu);
     this.projectMapSubscription.add(onSerialLinkContextMenu);
     this.projectMapSubscription.add(onNodeContextMenu);
+    this.projectMapSubscription.add(onNodeDoubleClicked);
     this.projectMapSubscription.add(onDrawingContextMenu);
     this.projectMapSubscription.add(onContextMenu);
     this.projectMapSubscription.add(onLabelContextMenu);
@@ -1507,6 +1515,39 @@ export class ProjectMapComponent implements OnInit, OnDestroy {
     this.webConsoleInlineWindows.set(data.node.node_id, data.node);
     this.webConsoleInlineZIndex.set(data.node.node_id, windowZIndex);
     this.cd.markForCheck();
+  }
+
+  /**
+   * Double-click on a node opens its console session, like the desktop client:
+   * terminal consoles go to the embedded widget, VNC and HTTP/HTTPS consoles
+   * to an inline window. Nodes without a web-supported console do nothing.
+   * Cloud nodes only react for the console types the server can proxy for them
+   * (telnet and vnc) with a configured host — their other console types are
+   * selectable but marked "(not supported)".
+   */
+  private onNodeDoubleClicked(mapNode: MapNode) {
+    const node = this.convertForContextMenu(mapNode);
+    const consoleType = effectiveConsoleType(node);
+    if (node.node_type === 'cloud') {
+      if (
+        node.status !== 'started' ||
+        !consoleType ||
+        !PROXIED_CLOUD_CONSOLE_TYPES.includes(consoleType) ||
+        !effectiveConsoleHost(node)
+      ) {
+        return;
+      }
+    } else if (node.status !== 'started' || !consoleType || !SUPPORTED_WEB_CONSOLE_TYPES.includes(consoleType)) {
+      return;
+    }
+
+    if (consoleType === 'vnc' || consoleType.startsWith('http')) {
+      this.onOpenWebConsoleInline({ node, controller: this.controller, project: this.project });
+    } else {
+      this.mapSettingsService.logConsoleSubject.next(true);
+      // this timeout is required due to xterm.js implementation
+      setTimeout(() => this.nodeConsoleService.openConsoleForNode(node), 500);
+    }
   }
 
   /**

@@ -8,6 +8,7 @@ import {
   ChangeDetectorRef,
   inject,
   input,
+  signal,
   viewChild,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -51,6 +52,8 @@ export class WebConsoleComponent implements OnInit, AfterViewInit, OnDestroy {
     ...this.xtermService.getDefaultTerminalOptions(),
   });
   public fitAddon: FitAddon = new FitAddon();
+  /** The remote side closed the connection: the tab stays open until the user closes it. */
+  public disconnected = signal(false);
   private socket: WebSocket | null = null;
   public isLightThemeEnabled: boolean = false;
   private resizeObserver: ResizeObserver | null = null;
@@ -98,17 +101,22 @@ export class WebConsoleComponent implements OnInit, AfterViewInit, OnDestroy {
 
     this.socket.onerror = () => {
       console.error('[WebConsole] Socket connection error');
+      this.disconnected.set(true);
       this.term.write('\r\n\x1b[31mConnection lost. Please check if the node is still running.\x1b[0m\r\n');
     };
     this.socket.onclose = () => {
-      // Only log and write message if this is an unexpected disconnect (not during component destroy)
+      // A remote disconnect (node stopped, controller restart, unreachable console
+      // target) must not destroy the panel: the last output frames arrive before
+      // the close frame and have to stay visible. Input is already dead — the
+      // attach addon disposed itself with the socket — so the tab simply stays
+      // open with a status banner until the user closes it, like ttyd or Wetty.
+      // Only user-initiated closes (ngOnDestroy) skip this path.
       if (!this.isDestroying) {
         console.log('[WebConsole] Socket closed unexpectedly');
-        this.term.write('\r\n\x1b[33mConnection closed.\x1b[0m\r\n');
-        const currentNode = this.node();
-        if (currentNode) {
-          this.consoleService.closeConsoleForNode(currentNode, this.auxiliary());
+        if (!this.disconnected()) {
+          this.term.write('\r\n\x1b[33mConnection closed.\x1b[0m\r\n');
         }
+        this.disconnected.set(true);
       }
     };
 

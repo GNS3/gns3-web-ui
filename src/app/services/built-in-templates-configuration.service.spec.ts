@@ -53,6 +53,29 @@ describe('BuiltInTemplatesConfigurationService', () => {
     });
   });
 
+  describe('getUnsupportedConsoleTypesForCloudNodes', () => {
+    it('should return the 4 console types the server does not proxy for cloud nodes', () => {
+      const result = service.getUnsupportedConsoleTypesForCloudNodes();
+      expect(result).toHaveLength(4);
+      expect(result).toEqual(expect.arrayContaining(['ssh', 'spice', 'http', 'https']));
+    });
+
+    it('should not mark the proxied console types or none as unsupported', () => {
+      const result = service.getUnsupportedConsoleTypesForCloudNodes();
+      expect(result).not.toContain('telnet');
+      expect(result).not.toContain('vnc');
+      expect(result).not.toContain('none');
+    });
+
+    it('should only return console types offered for cloud nodes', () => {
+      const unsupported = service.getUnsupportedConsoleTypesForCloudNodes();
+      const offered = service.getConsoleTypesForCloudNodes();
+      for (const type of unsupported) {
+        expect(offered).toContain(type);
+      }
+    });
+  });
+
   describe('getCategoriesForEthernetHubs', () => {
     it('should return 5 categories', () => {
       const result = service.getCategoriesForEthernetHubs();

@@ -122,6 +122,21 @@ export class CloudValidationService {
   }
 
   /**
+   * Validates that a remote console host is set when a console type is configured.
+   * The 2.x desktop GUI enforced the same rule on save ("Console host cannot be blank").
+   */
+  validateRequiredRemoteConsoleHost(hostValue: string): ValidationResult {
+    if (!hostValue || hostValue.trim() === '') {
+      return {
+        isValid: false,
+        errorMessage: 'Console host cannot be blank',
+      };
+    }
+
+    return this.validateRemoteConsoleHost(hostValue);
+  }
+
+  /**
    * Validates remote console host
    * Can be hostname or IP address (optional field)
    */

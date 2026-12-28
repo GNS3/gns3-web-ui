@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Controller } from '@models/controller';
 import { Node } from '../cartography/models/node';
+import { effectiveConsoleType } from '@utils/node-console.util';
 import { ToasterService } from './toaster.service';
 
 /**
@@ -48,9 +49,10 @@ export class VncConsoleService {
       return;
     }
 
-    // Validate console type
-    if (node.console_type !== 'vnc') {
-      this.toasterService.error(`Node console type is ${node.console_type}, not vnc`);
+    // Validate console type (cloud nodes keep theirs in the remote_console_* properties)
+    const consoleType = effectiveConsoleType(node);
+    if (consoleType !== 'vnc') {
+      this.toasterService.error(`Node console type is ${consoleType}, not vnc`);
       return;
     }
 

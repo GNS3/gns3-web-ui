@@ -69,6 +69,7 @@ describe('CloudNodesTemplateDetailsComponent', () => {
           useValue: {
             getCategoriesForCloudNodes: vi.fn().mockReturnValue([]),
             getConsoleTypesForCloudNodes: vi.fn().mockReturnValue(['none']),
+            getUnsupportedConsoleTypesForCloudNodes: vi.fn().mockReturnValue(['ssh', 'spice', 'http', 'https']),
           },
         },
         {

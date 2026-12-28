@@ -31,6 +31,7 @@ import { FloatingWindowResizeHandlesComponent } from '../../floating-window/floa
 import { Node } from '../../../cartography/models/node';
 import { Project } from '@models/project';
 import { Controller } from '@models/controller';
+import { effectiveConsoleType } from '@utils/node-console.util';
 import { MapSettingsService } from '@services/mapsettings.service';
 import { NodeConsoleService } from '@services/nodeConsole.service';
 import { ThemeService } from '@services/theme.service';
@@ -303,7 +304,8 @@ export class ConsoleWrapperComponent implements OnInit, AfterViewInit, OnDestroy
 
   addTab(node: Node, auxiliary: boolean, selectAfterAdding: boolean) {
     // Skip VNC nodes for the main console - they use standalone windows, not embedded console
-    if (!auxiliary && node.console_type === 'vnc') {
+    // (cloud nodes keep their console type in the remote_console_* properties)
+    if (!auxiliary && effectiveConsoleType(node) === 'vnc') {
       return;
     }
 

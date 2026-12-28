@@ -64,6 +64,7 @@ export class ConfiguratorDialogCloudComponent implements OnInit {
   node: Node;
   readonly separatorKeysCodes: number[] = [ENTER, COMMA];
   consoleTypes: string[] = [];
+  unsupportedConsoleTypes: string[] = [];
 
   portsMappingEthernet = signal<PortsMappingEntity[]>([]);
   portsMappingTap = signal<PortsMappingEntity[]>([]);
@@ -97,7 +98,9 @@ export class ConfiguratorDialogCloudComponent implements OnInit {
 
         // Update model signals with node data
         this.nodeName.set(node.name || '');
-        this.consoleType.set(node.console_type || 'none');
+        // Cloud nodes keep their console settings in the remote_console_* properties;
+        // the generic console_type field is never populated for them
+        this.consoleType.set(node.properties.remote_console_type || 'none');
         this.remoteConsoleHost.set(node.properties.remote_console_host || '');
         this.remoteConsolePort.set(node.properties.remote_console_port?.toString() || '');
         this.remoteConsoleHttpPath.set(node.properties.remote_console_http_path || '');
@@ -146,6 +149,7 @@ export class ConfiguratorDialogCloudComponent implements OnInit {
 
   getConfiguration() {
     this.consoleTypes = this.builtInTemplatesConfigurationService.getConsoleTypesForCloudNodes();
+    this.unsupportedConsoleTypes = this.builtInTemplatesConfigurationService.getUnsupportedConsoleTypesForCloudNodes();
   }
 
   /** Expose the interface formatters to the template. */
@@ -263,6 +267,16 @@ export class ConfiguratorDialogCloudComponent implements OnInit {
       return;
     }
 
+    // A remote console host is required unless no console is configured;
+    // the 2.x desktop GUI enforced the same rule on save
+    if (this.consoleType() !== 'none') {
+      const hostRequiredValidation = this.validationService.validateRequiredRemoteConsoleHost(this.remoteConsoleHost());
+      if (!hostRequiredValidation.isValid) {
+        this.toasterService.error(hostRequiredValidation.errorMessage || 'Console host cannot be blank');
+        return;
+      }
+    }
+
     // Validate remote console host if provided
     if (this.remoteConsoleHost()) {
       const hostValidation = this.validationService.validateRemoteConsoleHost(this.remoteConsoleHost());
@@ -281,10 +295,11 @@ export class ConfiguratorDialogCloudComponent implements OnInit {
       }
     }
 
-    // Merge model signal values back into node
+    // Merge model signal values back into node. The console type goes into the
+    // remote_console_* properties: the controller drops the generic console_type
+    // field for cloud nodes, so writing it there would never persist.
     this.node.name = this.nodeName();
-    // Ensure console_type is never empty - use 'none' as default
-    this.node.console_type = this.consoleType() || 'none';
+    this.node.properties.remote_console_type = this.consoleType();
     this.node.properties.remote_console_host = this.remoteConsoleHost();
     this.node.properties.remote_console_port = this.remoteConsolePort() ? parseInt(this.remoteConsolePort(), 10) : undefined;
     this.node.properties.remote_console_http_path = this.remoteConsoleHttpPath();
