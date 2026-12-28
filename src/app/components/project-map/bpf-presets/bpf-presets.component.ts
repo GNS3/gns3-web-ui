@@ -55,6 +55,17 @@ import {
           }
         </mat-autocomplete>
       </mat-form-field>
+      <a
+        mat-icon-button
+        class="bpf-presets__calculator"
+        href="https://bpf.gns3.net"
+        target="_blank"
+        rel="noopener noreferrer"
+        matTooltip="Open BPF expression calculator"
+        aria-label="Open BPF expression calculator"
+      >
+        <mat-icon>calculate</mat-icon>
+      </a>
       <button
         mat-icon-button
         type="button"

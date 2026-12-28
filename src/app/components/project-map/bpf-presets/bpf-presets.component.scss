@@ -20,6 +20,13 @@
   }
 }
 
+.bpf-presets__calculator {
+  --gns3-action-icon-size: 20px;
+  @include buttons.action-icon(32px);
+  color: var(--mat-sys-primary);
+  text-decoration: none;
+}
+
 .bpf-presets__library {
   --gns3-action-icon-size: 20px;
   @include buttons.action-icon(32px);
