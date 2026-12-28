@@ -17,7 +17,7 @@
   @if (entries().length > 0) {
   <div class="marker-legend__list">
     @for (entry of entries(); track entry.name) {
-    <div class="marker-legend__row" [matTooltip]="entry.bpf" matTooltipPosition="above">
+    <div class="marker-legend__row">
       <span
         class="marker-legend__swatch"
         [style.background]="entry.color"
@@ -27,6 +27,15 @@
         <strong>{{ entry.name }}</strong>
         <span>{{ entry.bpf }}</span>
       </span>
+      @if (entry.definitionName) {
+      <mat-slide-toggle
+        class="marker-legend__toggle"
+        [checked]="!entry.paused"
+        [disabled]="isToggling(entry.definitionName)"
+        (change)="toggle(entry)"
+        *appHasProjectPrivilege="'Project.Marker'"
+      ></mat-slide-toggle>
+      }
     </div>
     }
   </div>

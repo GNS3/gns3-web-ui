@@ -11,6 +11,7 @@ import { ToasterService } from '@services/toaster.service';
 import { NodeConsoleService } from '@services/nodeConsole.service';
 import { MapSettingsService } from '@services/mapsettings.service';
 import { MarkerRegistryService } from '@services/marker-registry.service';
+import { MarkerService } from '@services/marker.service';
 import { Compute } from '@models/compute';
 import { Controller } from '@models/controller';
 import { Project } from '@models/project';
@@ -31,6 +32,8 @@ describe('TopologySummaryComponent', () => {
   let mockChangeDetectorRef: any;
   let mockNodeConsoleService: any;
   let mockMapSettingsService: any;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  let mockMarkerService: any;
   let permissions: { has: ReturnType<typeof vi.fn> };
   let nodesSubject: Subject<Node[]>;
   let mockController: Controller;
@@ -228,6 +231,12 @@ describe('TopologySummaryComponent', () => {
       logConsoleSubject: new Subject<boolean>(),
     };
 
+    mockMarkerService = {
+      listDefinitions: vi.fn().mockReturnValue(of({})),
+      pauseDefinition: vi.fn(),
+      resumeDefinition: vi.fn(),
+    };
+
     mockController = {
       id: 1,
       authToken: '',
@@ -261,6 +270,7 @@ describe('TopologySummaryComponent', () => {
         { provide: MapSettingsService, useValue: mockMapSettingsService },
         { provide: ProjectPermissionService, useValue: permissions },
         MarkerRegistryService,
+        { provide: MarkerService, useValue: mockMarkerService },
       ],
     }).compileComponents();
 
