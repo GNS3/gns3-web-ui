@@ -162,6 +162,13 @@ describe('DockerValidationService', () => {
       expect(result.errorMessage).toContain('is missing its mount mode');
     });
 
+    it('should check the lines after a valid host bind', () => {
+      const result = service.validateExtraVolumes('/srv/a:/a:ro\n/srv/b:/b');
+
+      expect(result.isValid).toBe(false);
+      expect(result.errorMessage).toContain('line 2:');
+    });
+
     it('should prefix errors with the provided section label', () => {
       const result = service.validateExtraVolumes('/data:ro', 'Advanced > Extra volumes');
 
