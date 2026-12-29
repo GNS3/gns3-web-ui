@@ -85,7 +85,7 @@
     "@angular-eslint/schematics": "^22.6.0",
     "@angular-eslint/template-parser": "^22.8.0",
     "@angular/build": "^21.2.5",
-    "@angular/cli": "^21.2.31",
+    "@angular/cli": "^21.2.34",
     "@angular/compiler-cli": "^21.0.0",
     "@angular/language-service": "^22.3.0",
     "@babel/runtime": "^7.29.2",
