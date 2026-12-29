@@ -91,9 +91,9 @@
                     (selectionChange)="imageName.set($event.value); onImageChosen()"
                     [value]="imageName()"
                   >
-                    @for (image of iosImages(); track image.filename) {
-                    <mat-option [value]="image.filename">
-                      {{ image.filename }}
+                    @for (image of iosImages(); track image.path) {
+                    <mat-option [value]="qemuImagePath(image)">
+                      {{ qemuImagePath(image) }}
                     </mat-option>
                     }
                   </mat-select>

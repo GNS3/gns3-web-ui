@@ -5,6 +5,7 @@ export class QemuImage {
   filesize: number;
   md5sum: string;
   path: string;
+  reference?: string;
 }
 
 /** Use the server's canonical reference; retain absolute paths for older servers. */

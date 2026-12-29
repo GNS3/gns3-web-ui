@@ -22,7 +22,7 @@ import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { MatStepperModule } from '@angular/material/stepper';
 import { FileUploadService } from 'app/common/uploading-processbar/file-upload.service';
 import { v4 as uuid } from 'uuid';
-import { QemuImage } from '@models/qemu/qemu-image';
+import { QemuImage, qemuImagePath } from '@models/qemu/qemu-image';
 import { Controller } from '@models/controller';
 import { ConfigPlatformSelectComponent } from '@components/config-platform-select/config-platform-select.component';
 import { NetmikoDeviceTypeSelectComponent } from '@components/netmiko-device-type-select/netmiko-device-type-select.component';
@@ -80,6 +80,7 @@ export class AddQemuVmTemplateComponent implements OnInit {
   readonly qemuTemplate = signal<QemuTemplate>(new QemuTemplate());
   readonly isLocalComputerChosen = signal<boolean>(true);
   readonly selectedStepIndex = signal(0);
+  readonly qemuImagePath = qemuImagePath;
 
   // Form field signals
   templateName = model('');
@@ -192,7 +193,7 @@ export class AddQemuVmTemplateComponent implements OnInit {
 
   filterImages(event: Event): QemuImage[] {
     const filterValue = (event.target as HTMLInputElement).value.toLowerCase();
-    return this.qemuImages().filter((image) => image.filename.toLowerCase().includes(filterValue));
+    return this.qemuImages().filter((image) => qemuImagePath(image).toLowerCase().includes(filterValue));
   }
 
   onDiskImageInput(event: Event) {
@@ -202,8 +203,8 @@ export class AddQemuVmTemplateComponent implements OnInit {
     this.selectedImage.set(undefined);
   }
 
-  onDiskImageSelected(filename: string) {
-    const image = this.qemuImages().find((img) => img.filename === filename);
+  onDiskImageSelected(imagePath: string) {
+    const image = this.qemuImages().find((img) => qemuImagePath(img) === imagePath);
     this.selectedImage.set(image);
   }
 

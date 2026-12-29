@@ -436,6 +436,13 @@ describe('AddIosTemplateComponent', () => {
       expect(component.templateName()).toBe('c3725');
     });
 
+    it('should ignore the folder of the image when detecting the platform', () => {
+      component.imageName.set('lab-1/c7200-image.bin');
+      component.onImageChosen();
+      expect(component.templateName()).toBe('c7200');
+      expect(component.platform()).toBe('c7200');
+    });
+
     it('should set platform to c3600 for c3620 images', () => {
       component.imageName.set('c3620-image.bin');
       component.onImageChosen();

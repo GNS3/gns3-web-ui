@@ -231,8 +231,8 @@
                         </mat-optgroup>
                         }
                         <mat-optgroup label="Global images">
-                          @for (image of filteredImages; track image.filename) {
-                          <mat-option [value]="image.filename">{{ image.filename }}</mat-option>
+                          @for (image of filteredImages; track image.path) {
+                          <mat-option [value]="qemuImagePath(image)">{{ qemuImagePath(image) }}</mat-option>
                           }
                         </mat-optgroup>
                       </mat-autocomplete>
@@ -280,8 +280,8 @@
                         </mat-optgroup>
                         }
                         <mat-optgroup label="Global images">
-                          @for (image of filteredImages; track image.filename) {
-                          <mat-option [value]="image.filename">{{ image.filename }}</mat-option>
+                          @for (image of filteredImages; track image.path) {
+                          <mat-option [value]="qemuImagePath(image)">{{ qemuImagePath(image) }}</mat-option>
                           }
                         </mat-optgroup>
                       </mat-autocomplete>
@@ -329,8 +329,8 @@
                         </mat-optgroup>
                         }
                         <mat-optgroup label="Global images">
-                          @for (image of filteredImages; track image.filename) {
-                          <mat-option [value]="image.filename">{{ image.filename }}</mat-option>
+                          @for (image of filteredImages; track image.path) {
+                          <mat-option [value]="qemuImagePath(image)">{{ qemuImagePath(image) }}</mat-option>
                           }
                         </mat-optgroup>
                       </mat-autocomplete>
@@ -378,8 +378,8 @@
                         </mat-optgroup>
                         }
                         <mat-optgroup label="Global images">
-                          @for (image of filteredImages; track image.filename) {
-                          <mat-option [value]="image.filename">{{ image.filename }}</mat-option>
+                          @for (image of filteredImages; track image.path) {
+                          <mat-option [value]="qemuImagePath(image)">{{ qemuImagePath(image) }}</mat-option>
                           }
                         </mat-optgroup>
                       </mat-autocomplete>

@@ -22,6 +22,7 @@ import { MatStepperModule } from '@angular/material/stepper';
 import { FileUploadService } from 'app/common/uploading-processbar/file-upload.service';
 import { v4 as uuid } from 'uuid';
 import { IosImage } from '@models/images/ios-image';
+import { qemuImagePath } from '@models/qemu/qemu-image';
 import { Controller } from '@models/controller';
 import { NetmikoDeviceTypeSelectComponent } from '@components/netmiko-device-type-select/netmiko-device-type-select.component';
 import { IosTemplate } from '@models/templates/ios-template';
@@ -83,6 +84,7 @@ export class AddIosTemplateComponent implements OnInit {
   symbol = model('router');
 
   readonly iosImages = signal<IosImage[]>([]);
+  readonly qemuImagePath = qemuImagePath;
   readonly platforms = signal<string[]>([]);
   readonly platformsWithEtherSwitchRouterOption = signal<any>({});
   readonly chassisOptions = signal<any>({});
@@ -284,7 +286,7 @@ export class AddIosTemplateComponent implements OnInit {
   }
 
   onImageChosen() {
-    let name: string = this.imageName().split('-')[0];
+    let name: string = this.imageName().split('/').pop().split('-')[0];
     this.templateName.set(name);
 
     // Extract chassis from filename (e.g., '1710' from 'c1710')

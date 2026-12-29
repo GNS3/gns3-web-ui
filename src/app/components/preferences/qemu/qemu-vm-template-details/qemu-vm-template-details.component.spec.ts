@@ -516,6 +516,19 @@ describe('QemuVmTemplateDetailsComponent', () => {
     expect(fixture.componentInstance.consoleAutoStart()).toBe(mockQemuTemplate.console_auto_start);
   });
 
+  it('should list images with the same name in different folders separately', () => {
+    const component = fixture.componentInstance;
+    mockQemuService.getImages.mockReturnValue(
+      of(['lab1', 'lab2'].map((folder) => ({ filename: 'same.img', reference: `${folder}/same.img` })))
+    );
+
+    component.refreshQemuImages();
+    expect(component.filteredImages.map((image) => image.path)).toEqual(['lab1/same.img', 'lab2/same.img']);
+
+    component.onAdvancedInput({ target: { value: 'lab2' } } as any);
+    expect(component.filteredAdvancedImages.map((image) => image.path)).toEqual(['lab2/same.img']);
+  });
+
   it('should initialize HDD fields from template', () => {
     expect(fixture.componentInstance.hdaDiskImage()).toBe(mockQemuTemplate.hda_disk_image);
     expect(fixture.componentInstance.hdaDiskInterface()).toBe(mockQemuTemplate.hda_disk_interface);

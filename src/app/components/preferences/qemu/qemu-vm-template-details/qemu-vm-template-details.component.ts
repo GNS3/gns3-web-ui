@@ -203,10 +203,10 @@ export class QemuVmTemplateDetailsComponent implements OnInit {
         this.getConfiguration();
         this.qemuService.getImages(this.controller).subscribe({
           next: (images: QemuImage[]) => {
-            const unique = images.filter((img, idx, arr) => arr.findIndex((i) => i.filename === img.filename) === idx);
-            this.qemuImages = unique;
-            this.filteredImages = unique;
-            this.filteredAdvancedImages = unique;
+            const qemuImages = images.map((img) => ({ ...img, path: qemuImagePath(img) }));
+            this.qemuImages = qemuImages;
+            this.filteredImages = qemuImages;
+            this.filteredAdvancedImages = qemuImages;
             this.cd.markForCheck();
           },
           error: (err) => {
@@ -347,10 +347,10 @@ export class QemuVmTemplateDetailsComponent implements OnInit {
   refreshQemuImages() {
     this.qemuService.getImages(this.controller).subscribe({
       next: (images: QemuImage[]) => {
-        const unique = images.filter((img, idx, arr) => arr.findIndex((i) => i.filename === img.filename) === idx);
-        this.qemuImages = unique;
-        this.filteredImages = unique;
-        this.filteredAdvancedImages = unique;
+        const qemuImages = images.map((img) => ({ ...img, path: qemuImagePath(img) }));
+        this.qemuImages = qemuImages;
+        this.filteredImages = qemuImages;
+        this.filteredAdvancedImages = qemuImages;
         this.cd.markForCheck();
       },
     });
@@ -456,12 +456,12 @@ export class QemuVmTemplateDetailsComponent implements OnInit {
 
   onAdvancedInput(event: Event) {
     const value = (event.target as HTMLInputElement).value.toLowerCase();
-    this.filteredAdvancedImages = this.qemuImages.filter((img) => img.filename.toLowerCase().includes(value));
+    this.filteredAdvancedImages = this.qemuImages.filter((img) => img.path.toLowerCase().includes(value));
   }
 
   filterImages(event: Event): QemuImage[] {
     const filterValue = (event.target as HTMLInputElement).value.toLowerCase();
-    return this.qemuImages.filter((image) => image.filename.toLowerCase().includes(filterValue));
+    return this.qemuImages.filter((image) => image.path.toLowerCase().includes(filterValue));
   }
 
   onHdaImageInput(event: Event) {

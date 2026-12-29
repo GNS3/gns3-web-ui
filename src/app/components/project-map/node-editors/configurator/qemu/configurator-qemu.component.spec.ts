@@ -486,6 +486,18 @@ describe('ConfiguratorDialogQemuComponent', () => {
   // =====================================================================
 
   describe('filterImages', () => {
+    it('should tell images with the same name in different folders apart', () => {
+      const images = ['lab1', 'lab2'].map(
+        (folder) => ({ filename: 'same.img', path: `/images/${folder}/same.img`, reference: `${folder}/same.img` } as QemuImage)
+      );
+      mockQemuService.getImages.mockReturnValue(of(images));
+
+      (component as any).refreshQemuImages();
+
+      expect(component.allGlobalFiles).toEqual(['lab1/same.img', 'lab2/same.img']);
+      expect(component.filterImages({ target: { value: 'lab2' } } as any)).toEqual([images[1]]);
+    });
+
     it('should filter qemuImages by filename case-insensitively', () => {
       const event = { target: { value: 'hda' } } as any;
       const result = component.filterImages(event);

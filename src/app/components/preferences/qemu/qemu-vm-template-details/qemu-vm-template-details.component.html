@@ -602,11 +602,11 @@
                 type="text"
                 placeholder="Initial RAM disk (initrd)"
               />
-              <mat-autocomplete #initrdAuto="matAutocomplete">
+              <mat-autocomplete #initrdAuto="matAutocomplete" (optionSelected)="initrd.set($event.option.value)">
                 @if (filteredAdvancedImages.length) {
                 <mat-optgroup label="Global images">
-                  @for (image of filteredAdvancedImages; track image.filename) {
-                  <mat-option [value]="image.filename">{{ image.filename }}</mat-option>
+                  @for (image of filteredAdvancedImages; track image.path) {
+                  <mat-option [value]="image.path">{{ image.path }}</mat-option>
                   }
                 </mat-optgroup>
                 }
@@ -644,11 +644,11 @@
                 type="text"
                 placeholder="Kernel image"
               />
-              <mat-autocomplete #kernelAuto="matAutocomplete">
+              <mat-autocomplete #kernelAuto="matAutocomplete" (optionSelected)="kernelImage.set($event.option.value)">
                 @if (filteredAdvancedImages.length) {
                 <mat-optgroup label="Global images">
-                  @for (image of filteredAdvancedImages; track image.filename) {
-                  <mat-option [value]="image.filename">{{ image.filename }}</mat-option>
+                  @for (image of filteredAdvancedImages; track image.path) {
+                  <mat-option [value]="image.path">{{ image.path }}</mat-option>
                   }
                 </mat-optgroup>
                 }
@@ -695,11 +695,11 @@
                 type="text"
                 placeholder="Bios image"
               />
-              <mat-autocomplete #biosAuto="matAutocomplete">
+              <mat-autocomplete #biosAuto="matAutocomplete" (optionSelected)="biosImage.set($event.option.value)">
                 @if (filteredAdvancedImages.length) {
                 <mat-optgroup label="Global images">
-                  @for (image of filteredAdvancedImages; track image.filename) {
-                  <mat-option [value]="image.filename">{{ image.filename }}</mat-option>
+                  @for (image of filteredAdvancedImages; track image.path) {
+                  <mat-option [value]="image.path">{{ image.path }}</mat-option>
                   }
                 </mat-optgroup>
                 }
