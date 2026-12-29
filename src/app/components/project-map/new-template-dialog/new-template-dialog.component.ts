@@ -69,6 +69,7 @@ import { TemplateService } from '@services/template.service';
 import { ToasterService } from '@services/toaster.service';
 import { ApplianceInfoDialogComponent } from './appliance-info-dialog/appliance-info-dialog.component';
 import { DockerImageLoadComponent } from '@components/common/docker-image-load/docker-image-load.component';
+import { startFileUpload } from '../../../common/uploading-processbar/file-upload.service';
 import { UploadServiceService } from '../../../common/uploading-processbar/upload-service.service';
 import { UploadingProcessbarComponent } from 'app/common/uploading-processbar/uploading-processbar.component';
 import { ImageUploadEvent, ImageUploadSessionService } from '@services/image-upload-session.service';
@@ -1035,41 +1036,31 @@ export class NewTemplateDialogComponent implements OnInit, OnDestroy {
       return;
     }
 
-    const uploader = new FileUploader({
-      url: this.applianceService.getUploadPath(this.controller, imageName),
-      disableMultipart: true,
-      headers: [{ name: 'Authorization', value: 'Bearer ' + this.controller.authToken }],
-    });
-    uploader.onAfterAddingFile = (item) => {
-      item.withCredentials = false;
-    };
-    uploader.onProgressItem = (_item, progress) => {
-      const percent = progress?.['progress'] ?? 0;
-      this.updateImportState(imageName, { phase: 'uploading', progress: percent });
-      this.emitImportEvent(imageName, { status: 'uploading', progress: percent });
-      this.cd.markForCheck();
-    };
-    uploader.onSuccessItem = () => {
-      this.toasterService.success('Image successfully imported');
-      this.finishImport(imageName, 'uploaded');
-      this.cd.markForCheck();
-      // The server computes the image checksum asynchronously after the upload
-      // finishes, so poll until the just-uploaded image shows up as installed
-      // (otherwise the image stays "missing" until a manual refresh).
-      this.refreshImagesUntilReady(imageName);
-    };
-    uploader.onErrorItem = (_item, _response, status) => {
-      const message = status === 409 ? 'An error has occurred because image already exists' : 'Failed to import image';
-      this.toasterService.error(message);
-      this.finishImport(imageName, 'error', message);
-      this.cd.markForCheck();
-    };
-
-    this.importUploaders.set(imageName, uploader);
     this.setImportState(imageName, { phase: 'uploading', progress: 0 });
     this.emitImportEvent(imageName, { status: 'uploading', progress: 0 });
-    uploader.addToQueue([file]);
-    uploader.uploadItem(uploader.queue[0]);
+    const uploader = startFileUpload(file, this.applianceService.getUploadPath(this.controller, imageName), this.controller, {
+      onProgress: (percent) => {
+        this.updateImportState(imageName, { phase: 'uploading', progress: percent });
+        this.emitImportEvent(imageName, { status: 'uploading', progress: percent });
+        this.cd.markForCheck();
+      },
+      onSuccess: () => {
+        this.toasterService.success('Image successfully imported');
+        this.finishImport(imageName, 'uploaded');
+        this.cd.markForCheck();
+        // The server computes the image checksum asynchronously after the upload
+        // finishes, so poll until the just-uploaded image shows up as installed
+        // (otherwise the image stays "missing" until a manual refresh).
+        this.refreshImagesUntilReady(imageName);
+      },
+      onError: (_message, status) => {
+        const message = status === 409 ? 'An error has occurred because image already exists' : 'Failed to import image';
+        this.toasterService.error(message);
+        this.finishImport(imageName, 'error', message);
+        this.cd.markForCheck();
+      },
+    });
+    this.importUploaders.set(imageName, uploader);
     this.cd.markForCheck();
   }
 

@@ -10,7 +10,6 @@ import { BrowserModule, Title } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { DragAndDropModule } from 'angular-draggable-droppable';
 // import { D3Service } from 'd3-ng2-service';
-import { FileUploadModule } from 'ng2-file-upload';
 import { AppRoutingModule } from './app-routing.module';
 import { CartographyModule } from './cartography/cartography.module';
 import { DrawingsDataSource } from './cartography/datasources/drawings-datasource';
@@ -485,7 +484,6 @@ import { GlobalUploadIndicatorComponent } from '@components/global-upload-indica
     AddQemuVmTemplateComponent,
     CdkTableModule,
     CartographyModule,
-    FileUploadModule,
     MatSidenavModule,
     MatFormFieldModule,
     MatMenuModule,

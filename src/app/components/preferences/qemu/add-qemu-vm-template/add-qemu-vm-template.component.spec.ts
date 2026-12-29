@@ -11,7 +11,6 @@ import { ToasterService } from '@services/toaster.service';
 import { ConfigurationPlatformsService } from '@services/configuration-platforms.service';
 import { NetmikoDeviceTypesService } from '@services/netmiko-device-types.service';
 import { UploadServiceService } from 'app/common/uploading-processbar/upload-service.service';
-import { UploadingProcessbarComponent } from 'app/common/uploading-processbar/uploading-processbar.component';
 import { Controller } from '@models/controller';
 import { QemuTemplate } from '@models/templates/qemu-template';
 import { QemuImage } from '@models/qemu/qemu-image';
@@ -246,7 +245,7 @@ describe('AddQemuVmTemplateComponent', () => {
     expect(component.diskStepCompleted()).toBe(false);
 
     component.fileName.set('new-image.qcow2');
-    component.chosenImage.set('new-image.qcow2');
+    component.fileUpload.uploaded.set(true);
     expect(component.diskStepCompleted()).toBe(true);
 
     component.setDiskImage('existingImage');
@@ -283,7 +282,7 @@ describe('AddQemuVmTemplateComponent', () => {
     expect(mockQemuService.addTemplate).not.toHaveBeenCalled();
   });
 
-  it('should show error when addTemplate is called without selectedImage and chosenImage', () => {
+  it('should show error when addTemplate is called without an image', () => {
     component.templateName.set('TestTemplate');
     component.ramMemory.set(256);
     component.selectedPlatform.set('x86_64');
@@ -325,14 +324,14 @@ describe('AddQemuVmTemplateComponent', () => {
     expect(mockRouter.navigate).toHaveBeenCalled();
   });
 
-  it('should add template with chosenImage when new image is selected', () => {
+  it('should add template with the uploaded image when new image is selected', () => {
     component.templateName.set('TestTemplate');
     component.ramMemory.set(512);
     component.selectedPlatform.set('x86_64');
     component.consoleType.set('vnc');
     component.newImageSelected.set(true);
     component.fileName.set('new-image.qcow2');
-    component.chosenImage.set('new-image.qcow2');
+    component.fileUpload.uploaded.set(true);
 
     mockQemuService.addTemplate.mockReturnValue(of(mockQemuTemplate));
 
@@ -346,12 +345,6 @@ describe('AddQemuVmTemplateComponent', () => {
     component.templateName.set('');
     component.addTemplate();
     expect(mockRouter.navigate).not.toHaveBeenCalled();
-  });
-
-  it('should call cancelFileUploading and show warning when cancelUploading is called', () => {
-    component.cancelUploading();
-    expect(mockUploadServiceService.cancelFileUploading).toHaveBeenCalledWith(false);
-    expect(mockToasterService.warning).toHaveBeenCalledWith('Image Uploading canceled');
   });
 
   it('should update nameStepCompleted computed signal based on templateName', () => {
@@ -419,34 +412,24 @@ describe('AddQemuVmTemplateComponent', () => {
     expect(component.selectedImage()).toEqual(mockQemuImages[0]);
   });
 
-  it.skip('should update fileName and chosenImage signals when uploadImageFile is called', () => {
-    // Skipped: requires complex FileUploader mocking in ng2-file-upload
-    const mockEvent = {
-      target: {
-        files: [{ name: 'test-upload.qcow2' }],
-      },
-    };
+  it('should upload the chosen file', () => {
+    const upload = vi.spyOn(component.fileUpload, 'uploadImage').mockImplementation(() => {});
+    const file = new File([''], 'test-upload.qcow2');
 
-    component.uploadImageFile(mockEvent);
+    component.uploadImageFile({ target: { files: [file] } });
 
     expect(component.fileName()).toBe('test-upload.qcow2');
-    expect(component.chosenImage()).toBe('test-upload.qcow2');
+    expect(mockQemuService.getImagePath).toHaveBeenCalledWith(mockController, 'test-upload.qcow2');
+    expect(upload.mock.calls[0][0]).toBe(file);
   });
 
-  it.skip('should open snackbar when uploadImageFile is called', () => {
-    // Skipped: requires complex FileUploader mocking in ng2-file-upload
-    const mockEvent = {
-      target: {
-        files: [{ name: 'test-upload.qcow2' }],
-      },
-    };
+  it('should not complete the disk step until the new image is uploaded', () => {
+    component.newImageSelected.set(true);
+    component.fileName.set('new-image.qcow2');
+    expect(component.diskStepCompleted()).toBe(false);
 
-    component.uploadImageFile(mockEvent);
-
-    expect(mockSnackBar.openFromComponent).toHaveBeenCalledWith(UploadingProcessbarComponent, {
-      panelClass: 'uplaoding-file-snackabar',
-      data: { upload_file_type: 'Image' },
-    });
+    component.fileUpload.uploaded.set(true);
+    expect(component.diskStepCompleted()).toBe(true);
   });
 
   it('should use OnPush change detection strategy', () => {

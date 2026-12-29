@@ -2,7 +2,6 @@ import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
-  OnDestroy,
   OnInit,
   model,
   signal,
@@ -20,11 +19,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatStepperModule } from '@angular/material/stepper';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { UploadServiceService } from 'app/common/uploading-processbar/upload-service.service';
-import { UploadingProcessbarComponent } from 'app/common/uploading-processbar/uploading-processbar.component';
-import { FileItem, FileUploader, FileUploadModule } from 'ng2-file-upload';
-import { Subscription } from 'rxjs';
+import { FileUploadService } from 'app/common/uploading-processbar/file-upload.service';
 import { v4 as uuid } from 'uuid';
 import { IosImage } from '@models/images/ios-image';
 import { Controller } from '@models/controller';
@@ -53,12 +48,12 @@ import { TemplateInfoFieldsComponent } from '../../common/template-info-fields/t
     MatInputModule,
     MatSelectModule,
     MatStepperModule,
-    FileUploadModule,
     TemplateInfoFieldsComponent,
   ],
+  providers: [FileUploadService],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class AddIosTemplateComponent implements OnInit, OnDestroy {
+export class AddIosTemplateComponent implements OnInit {
   private route = inject(ActivatedRoute);
   private controllerService = inject(ControllerService);
   private iosService = inject(IosService);
@@ -68,9 +63,8 @@ export class AddIosTemplateComponent implements OnInit, OnDestroy {
   private location = inject(Location);
   private templateMocksService = inject(TemplateMocksService);
   private iosConfigurationService = inject(IosConfigurationService);
-  private uploadServiceService = inject(UploadServiceService);
+  readonly fileUpload = inject(FileUploadService);
   private progressService = inject(ProgressService);
-  private snackBar = inject(MatSnackBar);
   private cd = inject(ChangeDetectorRef);
 
   readonly controller = signal<Controller | undefined>(undefined);
@@ -99,10 +93,8 @@ export class AddIosTemplateComponent implements OnInit, OnDestroy {
   readonly wicMatrix = signal<any>({});
 
   readonly ciscoUrl = 'https://cfn.cloudapps.cisco.com/ITDIT/CFN/jsp/SearchBySoftware.jsp';
-  readonly uploader = signal<FileUploader | undefined>(undefined);
   readonly isLocalComputerChosen = signal<boolean>(true);
   readonly selectedStepIndex = signal(0);
-  subscription: Subscription;
 
   // Step completion computed signals
   imageStepCompleted = computed(() => !!this.imageName());
@@ -131,26 +123,6 @@ export class AddIosTemplateComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit() {
-    this.uploader.set(new FileUploader({ url: '' }));
-    this.uploader().onAfterAddingFile = (file) => {
-      file.withCredentials = false;
-    };
-    this.uploader().onErrorItem = (_item: FileItem, response: string) => {
-      this.toasterService.error('An error occured: ' + response);
-    };
-    this.uploader().onSuccessItem = () => {
-      this.getImages();
-      this.toasterService.success('Image uploaded');
-    };
-    this.uploader().onProgressItem = (progress: any) => {
-      this.uploadServiceService.processBarCount(progress['progress']);
-    };
-    this.subscription = this.uploadServiceService.currentCancelItemDetails.subscribe((isCancel) => {
-      if (isCancel) {
-        this.cancelUploading();
-      }
-    });
-
     const controller_id = this.route.snapshot.paramMap.get('controller_id');
     this.controllerService.get(parseInt(controller_id, 10)).then(
       (ctrl: Controller) => {
@@ -231,21 +203,13 @@ export class AddIosTemplateComponent implements OnInit, OnDestroy {
   }
 
   addImage(event): void {
-    let name = event.target.files[0].name.split('-')[0];
-    this.templateName.set(name);
-    let fileName = event.target.files[0].name;
+    const file: File = event.target.files[0];
+    // so that the same file can be chosen again after a failed upload
+    event.target.value = '';
+    this.templateName.set(file.name.split('-')[0]);
 
-    const url = this.iosService.getImagePath(this.controller(), fileName);
-    this.uploader().queue.forEach((elem) => (elem.url = url));
-
-    const itemToUpload = this.uploader().queue[0];
-    if ((itemToUpload as any).options) (itemToUpload as any).options.disableMultipart = true;
-    (itemToUpload as any).options.headers = [{ name: 'Authorization', value: 'Bearer ' + this.controller().authToken }];
-    this.uploader().uploadItem(itemToUpload);
-    this.snackBar.openFromComponent(UploadingProcessbarComponent, {
-      panelClass: 'uplaoding-file-snackabar',
-      data: { upload_file_type: 'Image' },
-    });
+    const url = this.iosService.getImagePath(this.controller(), file.name);
+    this.fileUpload.uploadImage(file, url, this.controller(), () => this.getImages());
   }
 
   addTemplate() {
@@ -408,12 +372,6 @@ export class AddIosTemplateComponent implements OnInit, OnDestroy {
     if (this.chassisOptions()[this.platform()]) this.fillDefaultSlots();
   }
 
-  cancelUploading() {
-    this.uploader().clearQueue();
-    this.uploadServiceService.processBarCount(null);
-    this.toasterService.warning('File upload cancelled');
-  }
-
   onAdapterChange(index: number, value: string): void {
     this.networkAdaptersForTemplate.update((adapters) => {
       const newAdapters = [...adapters];
@@ -450,9 +408,5 @@ export class AddIosTemplateComponent implements OnInit, OnDestroy {
         this.toasterService.error(`Error while finding an idle-PC value`);
       }
     );
-  }
-
-  ngOnDestroy() {
-    this.subscription.unsubscribe();
   }
 }

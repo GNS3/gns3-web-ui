@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, OnInit, computed, inject, model, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, EventEmitter, computed, inject, model, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MatDialog, MatDialogRef, MAT_DIALOG_DATA, MatDialogModule } from '@angular/material/dialog';
@@ -7,25 +7,22 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { switchMap } from 'rxjs/operators';
 import { v4 as uuid } from 'uuid';
 import { ToasterService } from '@services/toaster.service';
-import { FileItem, FileUploader, FileUploadModule } from 'ng2-file-upload';
 import { Project } from '@models/project';
 import { Controller } from '@models/controller';
-import { ControllerResponse } from '@models/controllerResponse';
 import { ProjectService } from '@services/project.service';
 import { ConfirmationDialogComponent } from '@components/dialogs/confirmation-dialog/confirmation-dialog.component';
 import { ProjectNameValidator } from '../models/projectNameValidator';
-import { UploadServiceService } from '../../../common/uploading-processbar/upload-service.service';
-import { UploadingProcessbarComponent } from '../../../common/uploading-processbar/uploading-processbar.component';
+import { FileUploadService } from '../../../common/uploading-processbar/file-upload.service';
 
 @Component({
   standalone: true,
   selector: 'app-import-project-dialog',
   templateUrl: 'import-project-dialog.component.html',
   styleUrls: ['import-project-dialog.component.scss'],
+  providers: [FileUploadService],
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     CommonModule,
@@ -36,25 +33,21 @@ import { UploadingProcessbarComponent } from '../../../common/uploading-processb
     MatInputModule,
     MatIconModule,
     MatTooltipModule,
-    MatSnackBarModule,
-    FileUploadModule,
   ],
 })
-export class ImportProjectDialogComponent implements OnInit {
+export class ImportProjectDialogComponent {
   private dialog = inject(MatDialog);
   public dialogRef = inject(MatDialogRef<ImportProjectDialogComponent>);
   private projectService = inject(ProjectService);
   private projectNameValidator = inject(ProjectNameValidator);
   private toasterService = inject(ToasterService);
-  private uploadServiceService = inject(UploadServiceService);
-  private snackBar = inject(MatSnackBar);
+  readonly fileUpload = inject(FileUploadService);
   readonly data = inject(MAT_DIALOG_DATA);
 
-  uploader: FileUploader;
+  private file?: File;
   controller: Controller;
   private projectToOverwrite?: Project;
 
-  readonly uploadProgress = signal(0);
   readonly isImportEnabled = signal(false);
   readonly isFinishEnabled = signal(false);
   readonly isDeleteVisible = signal(false);
@@ -89,40 +82,11 @@ export class ImportProjectDialogComponent implements OnInit {
     return validationError?.invalidName === true;
   });
 
-  ngOnInit() {
-    this.uploader = new FileUploader({ url: '' });
-    this.uploader.onAfterAddingFile = (file) => {
-      file.withCredentials = false;
-    };
-
-    this.uploader.onErrorItem = (_item: FileItem, response: string) => {
-      const controllerResponse: ControllerResponse = JSON.parse(response);
-      this.resultMessage.set('An error has occurred: ' + controllerResponse.message);
-      this.isFinishEnabled.set(true);
-    };
-
-    this.uploader.onSuccessItem = (_item: FileItem, response: string) => {
-      if (this.projectToOverwrite) {
-        this.replaceProject(this.projectToOverwrite, JSON.parse(response));
-      } else {
-        this.onImportSucceeded();
-      }
-    };
-
-    this.uploader.onProgressItem = (progress: any) => {
-      this.uploadProgress.set(progress['progress']);
-      this.uploadServiceService.processBarCount(this.uploadProgress());
-    };
-
-    this.uploadServiceService.currentCancelItemDetails.subscribe((isCancel) => {
-      if (isCancel) {
-        this.cancelUploading();
-      }
-    });
-  }
-
   uploadProjectFile(event: any): void {
-    this.projectName.set(event.target.files[0].name.split('.')[0]);
+    this.file = event.target.files[0];
+    // so that the same file can be chosen again after it was removed
+    event.target.value = '';
+    this.projectName.set(this.file.name.split('.')[0]);
     this.isImportEnabled.set(true);
     this.isDeleteVisible.set(true);
   }
@@ -152,14 +116,20 @@ export class ImportProjectDialogComponent implements OnInit {
 
   importProject(): void {
     const url = this.prepareUploadPath();
-    this.uploader.queue.forEach((elem) => (elem.url = url));
-    this.uploader.authToken = `Bearer ${this.controller.authToken}`;
     this.isFirstStepCompleted.set(true);
-    const itemToUpload = this.uploader.queue[0];
-    this.uploader.uploadItem(itemToUpload);
-    this.snackBar.openFromComponent(UploadingProcessbarComponent, {
-      panelClass: 'uplaoding-file-snackabar',
-      data: { upload_file_type: 'Project' },
+    this.fileUpload.upload(this.file, url, this.controller, 'Project', {
+      onSuccess: (response) => {
+        if (this.projectToOverwrite) {
+          this.replaceProject(this.projectToOverwrite, JSON.parse(response));
+        } else {
+          this.onImportSucceeded();
+        }
+      },
+      onError: (message) => {
+        this.resultMessage.set('An error has occurred: ' + message);
+        this.isFinishEnabled.set(true);
+      },
+      onCancel: () => this.dialogRef.close(true),
     });
   }
 
@@ -233,7 +203,6 @@ export class ImportProjectDialogComponent implements OnInit {
   }
 
   onNoClick(): void {
-    this.uploader.cancelAll();
     this.dialogRef.close(false);
   }
 
@@ -242,7 +211,7 @@ export class ImportProjectDialogComponent implements OnInit {
   }
 
   onDeleteClick(): void {
-    this.uploader.queue.pop();
+    this.file = undefined;
     this.isImportEnabled.set(false);
     this.isDeleteVisible.set(false);
     this.projectName.set('');
@@ -252,15 +221,5 @@ export class ImportProjectDialogComponent implements OnInit {
     this.uuid.set(uuid());
     const projectName = this.projectName().trim();
     return this.projectService.getUploadPath(this.controller, this.uuid(), projectName);
-  }
-
-  cancelUploading(): void {
-    this.uploader.clearQueue();
-    this.uploadServiceService.processBarCount(null);
-    this.toasterService.warning('File upload cancelled');
-    this.uploadServiceService.cancelFileUploading(false);
-    this.isFirstStepCompleted.set(false);
-    this.uploader.cancelAll();
-    this.dialogRef.close(true);
   }
 }

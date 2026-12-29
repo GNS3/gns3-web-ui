@@ -3,13 +3,11 @@ import {
   ChangeDetectorRef,
   Component,
   OnInit,
-  OnDestroy,
   model,
   signal,
   inject,
   computed,
 } from '@angular/core';
-import { MatSnackBar } from '@angular/material/snack-bar';
 import { Location } from '@angular/common';
 import { goBackOrNavigate } from '@utils/back-navigation.util';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -22,10 +20,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { MatStepperModule } from '@angular/material/stepper';
-import { UploadServiceService } from '../../../../common/uploading-processbar/upload-service.service';
-import { UploadingProcessbarComponent } from 'app/common/uploading-processbar/uploading-processbar.component';
-import { FileItem, FileUploader, FileUploadModule } from 'ng2-file-upload';
-import { Subscription } from 'rxjs';
+import { FileUploadService } from 'app/common/uploading-processbar/file-upload.service';
 import { v4 as uuid } from 'uuid';
 import { QemuImage } from '@models/qemu/qemu-image';
 import { Controller } from '@models/controller';
@@ -58,11 +53,11 @@ import { UsageMarkdownEditorComponent } from '../../common/usage-markdown-editor
     MatSelectModule,
     MatAutocompleteModule,
     MatStepperModule,
-    FileUploadModule,
   ],
+  providers: [FileUploadService],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class AddQemuVmTemplateComponent implements OnInit, OnDestroy {
+export class AddQemuVmTemplateComponent implements OnInit {
   private route = inject(ActivatedRoute);
   private controllerService = inject(ControllerService);
   private qemuService = inject(QemuService);
@@ -72,10 +67,8 @@ export class AddQemuVmTemplateComponent implements OnInit, OnDestroy {
   private location = inject(Location);
   private templateMocksService = inject(TemplateMocksService);
   private configurationService = inject(QemuConfigurationService);
-  private snackBar = inject(MatSnackBar);
-  private uploadServiceService = inject(UploadServiceService);
+  readonly fileUpload = inject(FileUploadService);
   private cd = inject(ChangeDetectorRef);
-  subscription: Subscription;
 
   readonly controller = signal<Controller | undefined>(undefined);
   readonly selectPlatform = signal<string[]>([]);
@@ -84,9 +77,7 @@ export class AddQemuVmTemplateComponent implements OnInit, OnDestroy {
   readonly qemuImages = signal<QemuImage[]>([]);
   readonly selectedImage = signal<QemuImage | undefined>(undefined);
   readonly filteredImages = signal<QemuImage[]>([]);
-  readonly chosenImage = signal<string>('');
   readonly qemuTemplate = signal<QemuTemplate>(new QemuTemplate());
-  readonly uploader = signal<FileUploader | undefined>(undefined);
   readonly isLocalComputerChosen = signal<boolean>(true);
   readonly selectedStepIndex = signal(0);
 
@@ -107,7 +98,7 @@ export class AddQemuVmTemplateComponent implements OnInit, OnDestroy {
   platformStepCompleted = computed(() => !!this.ramMemory() && !!this.selectedPlatform());
   consoleStepCompleted = computed(() => !!this.consoleType());
   diskStepCompleted = computed(() =>
-    this.newImageSelected() ? !!this.chosenImage() && !!this.fileName().trim() : !!this.selectedImage(),
+    this.newImageSelected() ? this.fileUpload.uploaded() : !!this.selectedImage(),
   );
   canCreateTemplate = computed(
     () =>
@@ -145,26 +136,6 @@ export class AddQemuVmTemplateComponent implements OnInit, OnDestroy {
   ];
 
   ngOnInit() {
-    this.uploader.set(new FileUploader({ url: '' }));
-
-    this.uploader().onAfterAddingFile = (file) => {
-      file.withCredentials = false;
-    };
-    this.uploader().onErrorItem = (_item: FileItem, response: string) => {
-      this.toasterService.error('An error occured: ' + response);
-    };
-    this.uploader().onSuccessItem = () => {
-      this.qemuService.getImages(this.controller()).subscribe((qemuImages: QemuImage[]) => {
-        this.qemuImages.set(qemuImages);
-        this.filteredImages.set(qemuImages);
-      });
-      this.toasterService.success('Image uploaded');
-    };
-
-    this.uploader().onProgressItem = (progress: any) => {
-      this.uploadServiceService.processBarCount(progress['progress']);
-    };
-
     const controller_id = this.route.snapshot.paramMap.get('controller_id');
     this.controllerService.get(parseInt(controller_id, 10)).then(
       (ctrl: Controller) => {
@@ -204,12 +175,6 @@ export class AddQemuVmTemplateComponent implements OnInit, OnDestroy {
         this.cd.markForCheck();
       },
     );
-
-    this.subscription = this.uploadServiceService.currentCancelItemDetails.subscribe((isCancel) => {
-      if (isCancel) {
-        this.cancelUploading();
-      }
-    });
   }
 
   setControllerType(controllerType: string) {
@@ -243,29 +208,18 @@ export class AddQemuVmTemplateComponent implements OnInit, OnDestroy {
   }
 
   uploadImageFile(event) {
-    let name = event.target.files[0].name;
-    this.fileName.set(name);
-    this.chosenImage.set(name);
+    const file: File = event.target.files[0];
+    // so that the same file can be chosen again after a failed upload
+    event.target.value = '';
+    this.fileName.set(file.name);
 
-    const url = this.qemuService.getImagePath(this.controller(), name);
-    this.uploader().queue.forEach((elem) => (elem.url = url));
-
-    const itemToUpload = this.uploader().queue[0];
-
-    if ((itemToUpload as any).options) (itemToUpload as any).options.disableMultipart = true;
-    (itemToUpload as any).options.headers = [{ name: 'Authorization', value: 'Bearer ' + this.controller().authToken }];
-    this.uploader().uploadItem(itemToUpload);
-    this.snackBar.openFromComponent(UploadingProcessbarComponent, {
-      panelClass: 'uplaoding-file-snackabar',
-      data: { upload_file_type: 'Image' },
+    const url = this.qemuService.getImagePath(this.controller(), file.name);
+    this.fileUpload.uploadImage(file, url, this.controller(), () => {
+      this.qemuService.getImages(this.controller()).subscribe((qemuImages: QemuImage[]) => {
+        this.qemuImages.set(qemuImages);
+        this.filteredImages.set(qemuImages);
+      });
     });
-  }
-
-  cancelUploading() {
-    this.uploader().clearQueue();
-    this.uploadServiceService.processBarCount(null);
-    this.toasterService.warning('Image Uploading canceled');
-    this.uploadServiceService.cancelFileUploading(false);
   }
 
   goBack() {
@@ -313,9 +267,5 @@ export class AddQemuVmTemplateComponent implements OnInit, OnDestroy {
     } else {
       this.toasterService.error(`Fill all required fields`);
     }
-  }
-
-  ngOnDestroy() {
-    this.subscription.unsubscribe();
   }
 }

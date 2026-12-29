@@ -126,8 +126,6 @@
                   #file
                   class="iou-add__file-input"
                   (change)="uploadImageFile($event)"
-                  ng2FileSelect
-                  [uploader]="uploader()"
                 />
                 <button mat-raised-button color="primary" (click)="file.click()" class="iou-add__browse-btn">
                   Browse
@@ -143,7 +141,7 @@
                     required
                     type="text"
                     [value]="imageName()"
-                    (input)="imageName.set($event.target.value)"
+                    readonly
                     placeholder="IOU image"
                   />
                 </mat-form-field>

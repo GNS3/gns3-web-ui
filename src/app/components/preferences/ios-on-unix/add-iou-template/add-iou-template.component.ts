@@ -2,7 +2,6 @@ import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
-  OnDestroy,
   OnInit,
   model,
   signal,
@@ -19,11 +18,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatStepperModule } from '@angular/material/stepper';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { UploadServiceService } from 'app/common/uploading-processbar/upload-service.service';
-import { UploadingProcessbarComponent } from 'app/common/uploading-processbar/uploading-processbar.component';
-import { FileItem, FileUploader, FileUploadModule } from 'ng2-file-upload';
-import { Subscription } from 'rxjs';
+import { FileUploadService } from 'app/common/uploading-processbar/file-upload.service';
 import { v4 as uuid } from 'uuid';
 import { IouImage } from '@models/iou/iou-image';
 import { Controller } from '@models/controller';
@@ -49,12 +44,12 @@ import { TemplateInfoFieldsComponent } from '../../common/template-info-fields/t
     MatInputModule,
     MatSelectModule,
     MatStepperModule,
-    FileUploadModule,
     TemplateInfoFieldsComponent,
   ],
+  providers: [FileUploadService],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class AddIouTemplateComponent implements OnInit, OnDestroy {
+export class AddIouTemplateComponent implements OnInit {
   private route = inject(ActivatedRoute);
   private controllerService = inject(ControllerService);
   private iouService = inject(IouService);
@@ -63,8 +58,7 @@ export class AddIouTemplateComponent implements OnInit, OnDestroy {
   private router = inject(Router);
   private location = inject(Location);
   private templateMocksService = inject(TemplateMocksService);
-  private uploadServiceService = inject(UploadServiceService);
-  private snackBar = inject(MatSnackBar);
+  readonly fileUpload = inject(FileUploadService);
   private cd = inject(ChangeDetectorRef);
 
   readonly controller = signal<Controller | undefined>(undefined);
@@ -72,10 +66,8 @@ export class AddIouTemplateComponent implements OnInit, OnDestroy {
   readonly newImageSelected = signal<boolean>(false);
   readonly types = signal<string[]>(['L2 image', 'L3 image']);
   readonly iouImages = signal<IouImage[]>([]);
-  readonly uploader = signal<FileUploader | undefined>(undefined);
   readonly isLocalComputerChosen = signal<boolean>(true);
   readonly selectedStepIndex = signal(0);
-  subscription: Subscription;
 
   // Form field signals
   templateName = model('');
@@ -88,25 +80,9 @@ export class AddIouTemplateComponent implements OnInit, OnDestroy {
 
   // Step completion computed signals
   nameStepCompleted = computed(() => !!this.templateName());
-  imageStepCompleted = computed(() => (this.newImageSelected() ? !!this.imageName() : !!this.iouTemplate().path));
+  imageStepCompleted = computed(() => (this.newImageSelected() ? this.fileUpload.uploaded() : !!this.iouTemplate().path));
 
   ngOnInit() {
-    this.uploader.set(new FileUploader({ url: '' }));
-    this.uploader().onAfterAddingFile = (file) => {
-      file.withCredentials = false;
-    };
-    this.uploader().onErrorItem = (_item: FileItem, response: string) => {
-      this.toasterService.error('An error occured: ' + response);
-    };
-    this.uploader().onProgressItem = (progress: any) => {
-      this.uploadServiceService.processBarCount(progress['progress']);
-    };
-
-    this.uploader().onSuccessItem = () => {
-      this.getImages();
-      this.toasterService.success('Image uploaded');
-    };
-
     const controller_id = this.route.snapshot.paramMap.get('controller_id');
     this.controllerService.get(parseInt(controller_id, 10)).then(
       (ctrl: Controller) => {
@@ -128,11 +104,6 @@ export class AddIouTemplateComponent implements OnInit, OnDestroy {
         this.cd.markForCheck();
       }
     );
-    this.subscription = this.uploadServiceService.currentCancelItemDetails.subscribe((isCancel) => {
-      if (isCancel) {
-        this.cancelUploading();
-      }
-    });
   }
 
   getImages() {
@@ -197,26 +168,13 @@ export class AddIouTemplateComponent implements OnInit, OnDestroy {
   }
 
   uploadImageFile(event): void {
-    let name = event.target.files[0].name;
-    this.imageName.set(name);
+    const file: File = event.target.files[0];
+    // so that the same file can be chosen again after a failed upload
+    event.target.value = '';
+    this.imageName.set(file.name);
 
-    const url = this.iouService.getImagePath(this.controller(), name);
-    this.uploader().queue.forEach((elem) => (elem.url = url));
-
-    const itemToUpload = this.uploader().queue[0];
-    if ((itemToUpload as any).options) (itemToUpload as any).options.disableMultipart = true;
-    (itemToUpload as any).options.headers = [{ name: 'Authorization', value: 'Bearer ' + this.controller().authToken }];
-    this.uploader().uploadItem(itemToUpload);
-    this.snackBar.openFromComponent(UploadingProcessbarComponent, {
-      panelClass: 'uplaoding-file-snackabar',
-      data: { upload_file_type: 'Image' },
-    });
-  }
-
-  cancelUploading() {
-    this.uploader().clearQueue();
-    this.uploadServiceService.processBarCount(100);
-    this.toasterService.warning('File upload cancelled');
+    const url = this.iouService.getImagePath(this.controller(), file.name);
+    this.fileUpload.uploadImage(file, url, this.controller(), () => this.getImages());
   }
 
   goBack() {
@@ -265,9 +223,5 @@ export class AddIouTemplateComponent implements OnInit, OnDestroy {
     } else {
       this.toasterService.error(`Fill all required fields`);
     }
-  }
-
-  ngOnDestroy() {
-    this.subscription.unsubscribe();
   }
 }

@@ -148,9 +148,6 @@ describe('AddIouTemplateComponent', () => {
   });
 
   afterEach(() => {
-    if (component.subscription) {
-      component.subscription.unsubscribe();
-    }
     if (fixture) {
       fixture.destroy();
     }
@@ -203,53 +200,6 @@ describe('AddIouTemplateComponent', () => {
       expect(mockTemplateMocksService.getIouTemplate).toHaveBeenCalled();
     });
 
-    it('should initialize uploader', () => {
-      expect(component.uploader()).toBeDefined();
-    });
-
-    it('should set up uploader with onErrorItem handler', () => {
-      const uploader = component.uploader();
-      expect(uploader?.onErrorItem).toBeDefined();
-    });
-
-    it('should set up uploader with onProgressItem handler', () => {
-      const uploader = component.uploader();
-      expect(uploader?.onProgressItem).toBeDefined();
-    });
-
-    it('should set up uploader with onSuccessItem handler', () => {
-      const uploader = component.uploader();
-      expect(uploader?.onSuccessItem).toBeDefined();
-    });
-
-    it('should call getImages on success item', () => {
-      const getImagesSpy = vi.spyOn(component as any, 'getImages');
-      const uploader = component.uploader();
-      uploader?.onSuccessItem?.({} as any, '{}', 200, {});
-
-      expect(getImagesSpy).toHaveBeenCalled();
-    });
-
-    it('should show success toast on upload success', () => {
-      const uploader = component.uploader();
-      uploader?.onSuccessItem?.({} as any, '{}', 200, {});
-
-      expect(mockToasterService.success).toHaveBeenCalledWith('Image uploaded');
-    });
-
-    it('should show error toast on upload error', () => {
-      const uploader = component.uploader();
-      uploader?.onErrorItem?.({} as any, 'Error message', 500, {});
-
-      expect(mockToasterService.error).toHaveBeenCalledWith('An error occured: Error message');
-    });
-
-    it('should call processBarCount on progress', () => {
-      const uploader = component.uploader() as any;
-      uploader?.onProgressItem?.({ progress: 50 });
-
-      expect(mockUploadServiceService.processBarCount).toHaveBeenCalledWith(50);
-    });
   });
 
   describe('nameStepCompleted computed signal', () => {
@@ -427,81 +377,24 @@ describe('AddIouTemplateComponent', () => {
   });
 
   describe('uploadImageFile', () => {
-    // Note: These tests are skipped because they require deep integration
-    // with ng2-file-upload's FileUploader internals (_prepareToUploading, etc.)
-    // which are complex to mock properly in unit tests. The uploadImageFile
-    // method is tested indirectly through integration/e2e tests.
+    it('should upload the chosen file', () => {
+      const upload = vi.spyOn(component.fileUpload, 'uploadImage').mockImplementation(() => {});
+      const file = new File([''], 'test_image.bin');
 
-    it.skip('should set imageName from file target', () => {
-      const mockEvent = {
-        target: {
-          files: [{ name: 'test_image.bin' }],
-        },
-      } as any;
-
-      component.uploadImageFile(mockEvent);
+      component.uploadImageFile({ target: { files: [file] } });
 
       expect(component.imageName()).toBe('test_image.bin');
-    });
-
-    it.skip('should call snackBar.openFromComponent with UploadingProcessbarComponent', () => {
-      const mockEvent = {
-        target: {
-          files: [{ name: 'test_image.bin' }],
-        },
-      } as any;
-
-      component.uploadImageFile(mockEvent);
-
-      expect(mockSnackBar.openFromComponent).toHaveBeenCalled();
-    });
-
-    it.skip('should set uploader queue item url to image path', () => {
-      const mockEvent = {
-        target: {
-          files: [{ name: 'test_image.bin' }],
-        },
-      } as any;
-
-      component.uploadImageFile(mockEvent);
-
       expect(mockIouService.getImagePath).toHaveBeenCalledWith(mockController, 'test_image.bin');
+      expect(upload.mock.calls[0][0]).toBe(file);
     });
 
-    it.skip('should call uploadItem on uploader', () => {
-      const mockEvent = {
-        target: {
-          files: [{ name: 'test_image.bin' }],
-        },
-      } as any;
+    it('should not complete the image step until the new image is uploaded', () => {
+      component.newImageSelected.set(true);
+      component.imageName.set('test_image.bin');
+      expect(component.imageStepCompleted()).toBe(false);
 
-      const uploadItemSpy = vi.spyOn(component.uploader()!, 'uploadItem');
-
-      component.uploadImageFile(mockEvent);
-
-      expect(uploadItemSpy).toHaveBeenCalled();
-    });
-  });
-
-  describe('cancelUploading', () => {
-    it('should clear the uploader queue', () => {
-      const clearQueueSpy = vi.spyOn(component.uploader()!, 'clearQueue');
-
-      component.cancelUploading();
-
-      expect(clearQueueSpy).toHaveBeenCalled();
-    });
-
-    it('should call processBarCount with 100', () => {
-      component.cancelUploading();
-
-      expect(mockUploadServiceService.processBarCount).toHaveBeenCalledWith(100);
-    });
-
-    it('should show warning toast', () => {
-      component.cancelUploading();
-
-      expect(mockToasterService.warning).toHaveBeenCalledWith('File upload cancelled');
+      component.fileUpload.uploaded.set(true);
+      expect(component.imageStepCompleted()).toBe(true);
     });
   });
 
@@ -563,6 +456,7 @@ describe('AddIouTemplateComponent', () => {
       component.templateName.set('Test Template');
       component.newImageSelected.set(true);
       component.imageName.set('new_image.bin');
+      component.fileUpload.uploaded.set(true);
       fixture.detectChanges();
 
       component.addTemplate();
@@ -703,6 +597,7 @@ describe('AddIouTemplateComponent', () => {
       component.templateName.set('Test Template');
       component.newImageSelected.set(true);
       component.imageName.set('new_iou_image.bin');
+      component.fileUpload.uploaded.set(true);
       fixture.detectChanges();
 
       let capturedTemplate: IouTemplate | undefined;
@@ -736,17 +631,6 @@ describe('AddIouTemplateComponent', () => {
       fixture.detectChanges();
 
       expect(component.iouImages()).toEqual(mockIouImages);
-    });
-  });
-
-  describe('ngOnDestroy', () => {
-    it('should unsubscribe from subscription', () => {
-      const subscription = component.subscription;
-      const unsubscribeSpy = vi.spyOn(subscription, 'unsubscribe');
-
-      component.ngOnDestroy();
-
-      expect(unsubscribeSpy).toHaveBeenCalled();
     });
   });
 
