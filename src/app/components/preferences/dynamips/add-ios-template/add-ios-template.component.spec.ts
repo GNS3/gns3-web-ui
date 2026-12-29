@@ -306,22 +306,6 @@ describe('AddIosTemplateComponent', () => {
       expect(component.controller()).toEqual(mockController);
     });
 
-    it('should initialize uploader', () => {
-      expect(component.uploader()).toBeDefined();
-    });
-
-    it('should configure uploader with onErrorItem callback', () => {
-      expect(component.uploader().onErrorItem).toBeDefined();
-    });
-
-    it('should configure uploader with onSuccessItem callback', () => {
-      expect(component.uploader().onSuccessItem).toBeDefined();
-    });
-
-    it('should configure uploader with onProgressItem callback', () => {
-      expect(component.uploader().onProgressItem).toBeDefined();
-    });
-
     it('should call getImages after controller loads', () => {
       expect(mockIosService.getImages).toHaveBeenCalledWith(mockController);
     });
@@ -806,24 +790,15 @@ describe('AddIosTemplateComponent', () => {
     });
   });
 
-  describe('cancelUploading', () => {
-    it('should clear uploader queue', () => {
-      const clearQueueSpy = vi.spyOn(component.uploader(), 'clearQueue');
-      component.cancelUploading();
+  describe('addImage', () => {
+    it('should upload the chosen file', () => {
+      const upload = vi.spyOn(component.fileUpload, 'uploadImage').mockImplementation(() => {});
+      const file = new File([''], 'c7200-test.image');
 
-      expect(clearQueueSpy).toHaveBeenCalled();
-    });
+      component.addImage({ target: { files: [file] } });
 
-    it('should call processBarCount with null', () => {
-      component.cancelUploading();
-
-      expect(mockUploadServiceService.processBarCount).toHaveBeenCalledWith(null);
-    });
-
-    it('should call toasterService.warning', () => {
-      component.cancelUploading();
-
-      expect(mockToasterService.warning).toHaveBeenCalledWith('File upload cancelled');
+      expect(mockIosService.getImagePath).toHaveBeenCalledWith(mockController, 'c7200-test.image');
+      expect(upload.mock.calls[0][0]).toBe(file);
     });
   });
 
@@ -898,15 +873,6 @@ describe('AddIosTemplateComponent', () => {
       // When idlepc is null, neither success nor error toaster is called
       expect(mockToasterService.success).not.toHaveBeenCalled();
       expect(mockToasterService.error).not.toHaveBeenCalled();
-    });
-  });
-
-  describe('ngOnDestroy', () => {
-    it('should unsubscribe from uploadServiceService.currentCancelItemDetails', () => {
-      const unsubscribeSpy = vi.spyOn(component.subscription, 'unsubscribe');
-      component.ngOnDestroy();
-
-      expect(unsubscribeSpy).toHaveBeenCalled();
     });
   });
 

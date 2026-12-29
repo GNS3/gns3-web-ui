@@ -8,7 +8,6 @@ import { UploadServiceService } from '../../../common/uploading-processbar/uploa
 import { ProjectService } from '@services/project.service';
 import { ToasterService } from '@services/toaster.service';
 import { MatDialogModule } from '@angular/material/dialog';
-import { FileUploader } from 'ng2-file-upload';
 import { of, throwError } from 'rxjs';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 
@@ -63,15 +62,6 @@ describe('ImportProjectDialogComponent', () => {
       path: '/path/to/project',
       readonly: false,
     } as Project);
-
-  const createMockUploader = (): FileUploader => {
-    const uploader = new FileUploader({ url: '' });
-    uploader.queue = [];
-    uploader.clearQueue = vi.fn();
-    uploader.cancelAll = vi.fn();
-    uploader.uploadItem = vi.fn();
-    return uploader;
-  };
 
   beforeEach(async () => {
     mockDialogRef = { close: vi.fn() };
@@ -137,7 +127,6 @@ describe('ImportProjectDialogComponent', () => {
       expect(component.isFinishEnabled()).toBe(false);
       expect(component.isDeleteVisible()).toBe(false);
       expect(component.isFirstStepCompleted()).toBe(false);
-      expect(component.uploadProgress()).toBe(0);
     });
 
     it('should initialize projectName with empty string', () => {
@@ -184,18 +173,6 @@ describe('ImportProjectDialogComponent', () => {
   });
 
   describe('onDeleteClick', () => {
-    beforeEach(() => {
-      component.uploader = createMockUploader();
-    });
-
-    it('should remove file from uploader queue', () => {
-      component.uploader.queue = [{ remove: vi.fn() } as any];
-
-      component.onDeleteClick();
-
-      expect(component.uploader.queue.length).toBe(0);
-    });
-
     it('should disable import button', () => {
       component.isImportEnabled.set(true);
 
@@ -222,17 +199,7 @@ describe('ImportProjectDialogComponent', () => {
   });
 
   describe('onNoClick', () => {
-    it('should cancel all uploads', () => {
-      component.uploader = createMockUploader();
-
-      component.onNoClick();
-
-      expect(component.uploader.cancelAll).toHaveBeenCalled();
-    });
-
     it('should close dialog with false', () => {
-      component.uploader = createMockUploader();
-
       component.onNoClick();
 
       expect(mockDialogRef.close).toHaveBeenCalledWith(false);
@@ -248,7 +215,6 @@ describe('ImportProjectDialogComponent', () => {
 
   describe('prepareUploadPath', () => {
     beforeEach(() => {
-      component.uploader = createMockUploader();
       component.projectName.set('TestProject');
     });
 
@@ -317,15 +283,23 @@ describe('ImportProjectDialogComponent', () => {
     });
   });
 
+  it('should import the last chosen file', () => {
+    const upload = vi.spyOn(component.fileUpload, 'upload').mockImplementation(() => {});
+    const beta = new File([''], 'Beta.gns3project');
+    component.uploadProjectFile({ target: { files: [new File([''], 'Alpha.gns3project')] } });
+    component.uploadProjectFile({ target: { files: [beta] } });
+
+    component.onImportClick();
+
+    expect(upload).toHaveBeenCalledOnce();
+    expect(upload.mock.calls[0][0]).toBe(beta);
+  });
+
   it('should keep the overwritten project and show the error when the import fails', () => {
     vi.spyOn((component as any).dialog, 'open').mockReturnValue({ afterClosed: () => of(true) });
-    vi.spyOn((component as any).snackBar, 'openFromComponent').mockReturnValue({} as any);
-    component.uploader.queue = [{} as any];
-    // ng2-file-upload reports the error and then always reports completion
-    component.uploader.uploadItem = () => {
-      component.uploader.onErrorItem({} as any, '{"message":"invalid zip"}', 409, {});
-      component.uploader.onCompleteItem({} as any, '{"message":"invalid zip"}', 409, {});
-    };
+    vi.spyOn(component.fileUpload, 'upload').mockImplementation((_file, _url, _controller, _type, handlers) =>
+      handlers.onError('invalid zip', 409)
+    );
     component.projectName.set('TestProject');
 
     component.openConfirmationDialog(mockProject);

@@ -235,8 +235,6 @@
                   #file
                   class="qemu-add__file-input"
                   (change)="uploadImageFile($event)"
-                  ng2FileSelect
-                  [uploader]="uploader()"
                 />
                 <button
                   mat-raised-button
@@ -259,7 +257,7 @@
                     required
                     type="text"
                     [value]="fileName()"
-                    (input)="fileName.set($event.target.value)"
+                    readonly
                     placeholder="Image name"
                   />
                 </mat-form-field>
