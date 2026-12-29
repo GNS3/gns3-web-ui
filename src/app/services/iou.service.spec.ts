@@ -131,6 +131,10 @@ describe('IouService', () => {
   });
 
   describe('getImagePath', () => {
+    it('should encode the file name', () => {
+      expect(service.getImagePath(mockController, 'router #1.bin')).toContain('/images/upload/router%20%231.bin');
+    });
+
     it('should return correct URL for image', () => {
       const result = service.getImagePath(mockController, 'iou.bin');
       expect(result).toBe('http://localhost:3080/v3/images/upload/iou.bin');

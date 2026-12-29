@@ -95,6 +95,10 @@ describe('IosService', () => {
   });
 
   describe('getImagePath', () => {
+    it('should encode the file name', () => {
+      expect(service.getImagePath(mockController, 'router #1.bin')).toContain('/images/upload/router%20%231.bin');
+    });
+
     it.each([
       { filename: 'c3640.bin', expected: 'c3640.bin' },
       { filename: 'test-image.bin', expected: 'test-image.bin' },

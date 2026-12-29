@@ -19,7 +19,7 @@ export class QemuService {
   }
 
   getImagePath(controller: Controller, filename: string): string {
-    return `${controller.protocol}//${controller.host}:${controller.port}/${environment.current_version}/images/upload/${filename}`;
+    return `${controller.protocol}//${controller.host}:${controller.port}/${environment.current_version}/images/upload/${encodeURIComponent(filename)}`;
   }
 
   getImages(controller: Controller): Observable<any> {
