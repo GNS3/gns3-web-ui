@@ -15,6 +15,7 @@ import { Project, ProjectVariable } from '@models/project';
 import { Controller } from '@models/controller';
 import { ProjectService } from '@services/project.service';
 import { ToasterService } from '@services/toaster.service';
+import { ProjectNameValidator } from '../models/projectNameValidator';
 import { ReadmeEditorComponent } from './readme-editor/readme-editor.component';
 import {
   ConfirmationDialogComponent,
@@ -27,6 +28,7 @@ import {
   templateUrl: './edit-project-dialog.component.html',
   styleUrls: ['./edit-project-dialog.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [ProjectNameValidator],
   imports: [
     CommonModule,
     FormsModule,
@@ -50,6 +52,7 @@ export class EditProjectDialogComponent implements OnInit {
   private dialog = inject(MatDialog);
   private projectService = inject(ProjectService);
   private toasterService = inject(ToasterService);
+  private projectNameValidator = inject(ProjectNameValidator);
 
   controller: Controller;
   project: Project;
@@ -184,6 +187,12 @@ export class EditProjectDialogComponent implements OnInit {
   onYesClick(): void {
     if (!this.isFormValid()) {
       this.toasterService.error('Fill all required fields with correct values.');
+      return;
+    }
+
+    const name = this.projectName().trim();
+    if (name !== this.project.name && this.projectNameValidator.get({ value: name })) {
+      this.toasterService.error('Project name contains invalid characters.');
       return;
     }
 

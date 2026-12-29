@@ -379,6 +379,18 @@ describe('EditProjectDialogComponent', () => {
       expect(mockProjectService.update).not.toHaveBeenCalled();
     });
 
+    it('should refuse invalid characters only in a changed name', () => {
+      initializeComponent();
+      component.project.name = 'Lab #1';
+      component.projectName.set('ren/amed');
+      component.onYesClick();
+      expect(mockProjectService.update).not.toHaveBeenCalled();
+
+      component.projectName.set('Lab #1');
+      component.onYesClick();
+      expect(mockProjectService.update).toHaveBeenCalled();
+    });
+
     it('should set auto_close as negated value', () => {
       initializeComponent();
 
