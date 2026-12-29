@@ -414,6 +414,23 @@ describe('AddQemuVmTemplateComponent', () => {
     expect(component.qemuImages()).toEqual(mockQemuImages);
   });
 
+  it('should tell images with the same name in different folders apart', () => {
+    const images = ['lab1', 'lab2'].map((folder) => ({
+      filename: 'same.qcow2',
+      filesize: 1024,
+      md5sum: folder,
+      path: `/images/QEMU/${folder}/same.qcow2`,
+      reference: `${folder}/same.qcow2`,
+    }));
+    component.qemuImages.set(images);
+
+    component.onDiskImageSelected('lab2/same.qcow2');
+    expect(component.selectedImage()).toBe(images[1]);
+
+    component.onDiskImageInput({ target: { value: 'lab2' } } as any);
+    expect(component.filteredImages()).toEqual([images[1]]);
+  });
+
   it('should update selectedImage signal when image selection changes', () => {
     component.selectedImage.set(mockQemuImages[0]);
     expect(component.selectedImage()).toEqual(mockQemuImages[0]);

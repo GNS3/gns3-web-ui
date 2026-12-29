@@ -27,7 +27,7 @@ import { UploadingProcessbarComponent } from 'app/common/uploading-processbar/up
 import { FileItem, FileUploader, FileUploadModule } from 'ng2-file-upload';
 import { Subscription } from 'rxjs';
 import { v4 as uuid } from 'uuid';
-import { QemuImage } from '@models/qemu/qemu-image';
+import { QemuImage, qemuImagePath } from '@models/qemu/qemu-image';
 import { Controller } from '@models/controller';
 import { ConfigPlatformSelectComponent } from '@components/config-platform-select/config-platform-select.component';
 import { NetmikoDeviceTypeSelectComponent } from '@components/netmiko-device-type-select/netmiko-device-type-select.component';
@@ -89,6 +89,7 @@ export class AddQemuVmTemplateComponent implements OnInit, OnDestroy {
   readonly uploader = signal<FileUploader | undefined>(undefined);
   readonly isLocalComputerChosen = signal<boolean>(true);
   readonly selectedStepIndex = signal(0);
+  readonly qemuImagePath = qemuImagePath;
 
   // Form field signals
   templateName = model('');
@@ -227,7 +228,7 @@ export class AddQemuVmTemplateComponent implements OnInit, OnDestroy {
 
   filterImages(event: Event): QemuImage[] {
     const filterValue = (event.target as HTMLInputElement).value.toLowerCase();
-    return this.qemuImages().filter((image) => image.filename.toLowerCase().includes(filterValue));
+    return this.qemuImages().filter((image) => qemuImagePath(image).toLowerCase().includes(filterValue));
   }
 
   onDiskImageInput(event: Event) {
@@ -237,8 +238,8 @@ export class AddQemuVmTemplateComponent implements OnInit, OnDestroy {
     this.selectedImage.set(undefined);
   }
 
-  onDiskImageSelected(filename: string) {
-    const image = this.qemuImages().find((img) => img.filename === filename);
+  onDiskImageSelected(imagePath: string) {
+    const image = this.qemuImages().find((img) => qemuImagePath(img) === imagePath);
     this.selectedImage.set(image);
   }
 

@@ -3,4 +3,5 @@ export interface IosImage {
   filesize: number;
   md5sum: string;
   path: string;
+  reference?: string;
 }

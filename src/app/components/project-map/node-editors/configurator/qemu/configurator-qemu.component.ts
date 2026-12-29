@@ -106,6 +106,7 @@ export class ConfiguratorDialogQemuComponent implements OnInit {
   networkTypes = [];
   qemuImages: QemuImage[] = [];
   filteredImages: QemuImage[] = [];
+  readonly qemuImagePath = qemuImagePath;
   projectDiskFiles: string[] = [];
   projectIsoFiles: string[] = [];
   globalIsoImages: string[] = [];
@@ -314,7 +315,7 @@ export class ConfiguratorDialogQemuComponent implements OnInit {
       next: (qemuImages: QemuImage[]) => {
         this.qemuImages = qemuImages;
         this.filteredImages = qemuImages;
-        this.allGlobalFiles = qemuImages.map((img) => img.filename);
+        this.allGlobalFiles = qemuImages.map(qemuImagePath);
         this.cd.markForCheck();
       },
       error: (err) => {
@@ -453,7 +454,7 @@ export class ConfiguratorDialogQemuComponent implements OnInit {
 
   filterImages(event: Event): QemuImage[] {
     const filterValue = (event.target as HTMLInputElement).value.toLowerCase();
-    return this.qemuImages.filter((image) => image.filename.toLowerCase().includes(filterValue));
+    return this.qemuImages.filter((image) => qemuImagePath(image).toLowerCase().includes(filterValue));
   }
 
   onAdvancedFileInput(event: Event) {

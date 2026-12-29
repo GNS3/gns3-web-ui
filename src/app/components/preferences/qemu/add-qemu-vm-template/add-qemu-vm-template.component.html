@@ -222,8 +222,8 @@
                   #hdaAuto="matAutocomplete"
                   (optionSelected)="onDiskImageSelected($event.option.value)"
                 >
-                  @for (image of filteredImages(); track image.filename) {
-                  <mat-option [value]="image.filename">{{ image.filename }}</mat-option>
+                  @for (image of filteredImages(); track image.path) {
+                  <mat-option [value]="qemuImagePath(image)">{{ qemuImagePath(image) }}</mat-option>
                   }
                 </mat-autocomplete>
               </mat-form-field>
@@ -374,7 +374,11 @@
                 </div>
                 <div>
                   <dt>Disk image</dt>
-                  <dd>{{ newImageSelected() ? fileName() : selectedImage()?.filename || 'Not set' }}</dd>
+                  <dd>
+                    {{
+                      newImageSelected() ? fileName() : selectedImage() ? qemuImagePath(selectedImage()) : 'Not set'
+                    }}
+                  </dd>
                 </div>
                 <div>
                   <dt>Configuration platform</dt>
