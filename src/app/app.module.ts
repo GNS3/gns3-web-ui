@@ -161,7 +161,6 @@ import { SystemStatusComponent } from '@components/system-status/system-status.c
 import { TemplateListDialogComponent } from '@components/template/template-list-dialog/template-list-dialog.component';
 import { TemplateComponent } from '@components/template/template.component';
 import { WebConsoleFullWindowComponent } from '@components/web-console-full-window/web-console-full-window.component';
-import { DateFilter } from '@filters/dateFilter.pipe';
 import { ConsoleGuard } from './guards/console-guard';
 import { LoginGuard } from './guards/login-guard';
 import { PrivilegeGuard } from './guards/privilege-guard';
@@ -350,7 +349,6 @@ import { GlobalUploadIndicatorComponent } from '@components/global-upload-indica
     FormsModule,
     ReactiveFormsModule,
     BrowserAnimationsModule,
-    DateFilter,
     GroupFilterPipe,
     RoleFilterPipe,
     ResourcePoolsFilterPipe,

@@ -349,10 +349,6 @@ export class NodeFileManagerPageComponent implements OnInit {
     return `${(size / (1024 * 1024 * 1024)).toFixed(1)} GB`;
   }
 
-  formatDate(dateString: string): string {
-    return dateString ? new Date(dateString).toLocaleString() : '-';
-  }
-
   copyPath(path: string) {
     this.clipboard.copy(path);
     this.copied.set(path);

@@ -190,7 +190,7 @@
           <ng-container matColumnDef="created_at">
             <mat-header-cell *matHeaderCellDef mat-sort-header>Created</mat-header-cell>
             <mat-cell *matCellDef="let row">{{
-              row.created_at ? (row.created_at | date : dateTimeFormatShort) : '—'
+              row.created_at ? (row.created_at | date : 'medium') : '—'
             }}</mat-cell>
           </ng-container>
 
@@ -292,7 +292,7 @@
             <span class="docker-manager__detail-icon"><mat-icon>event</mat-icon></span>
             <span class="docker-manager__detail-label">Created</span>
             <span class="docker-manager__detail-value">{{
-              image.created_at ? (image.created_at | date : dateTimeFormatFull) : '—'
+              image.created_at ? (image.created_at | date : 'medium') : '—'
             }}</span>
           </div>
           @if (hasUsageData(image)) {

@@ -27,7 +27,7 @@
 
     <ng-container matColumnDef="created_at">
       <mat-header-cell *matHeaderCellDef mat-sort-header>Created</mat-header-cell>
-      <mat-cell *matCellDef="let row">{{ row.created_at }}</mat-cell>
+      <mat-cell *matCellDef="let row">{{ row.created_at ? (row.created_at + 'Z' | date : 'medium') : '—' }}</mat-cell>
     </ng-container>
 
     <ng-container matColumnDef="status">

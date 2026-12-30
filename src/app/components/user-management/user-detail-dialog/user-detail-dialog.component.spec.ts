@@ -1,3 +1,4 @@
+import { formatDate } from '@angular/common';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { UserDetailDialogComponent, UserDetailDialogData } from './user-detail-dialog.component';
@@ -43,7 +44,7 @@ describe('UserDetailDialogComponent', () => {
     is_superadmin: false,
     created_at: '2024-01-01',
     updated_at: '2024-01-02',
-    last_login: '2024-01-03',
+    last_login: '2026-12-24T13:54:11',
   };
 
   const mockController: Controller = {
@@ -189,6 +190,12 @@ describe('UserDetailDialogComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('should show dates in local time', () => {
+    expect(fixture.nativeElement.textContent).toContain(
+      formatDate(Date.UTC(2026, 11, 24, 13, 54, 11), 'medium', 'en-US')
+    );
   });
 
   describe('ngOnInit', () => {

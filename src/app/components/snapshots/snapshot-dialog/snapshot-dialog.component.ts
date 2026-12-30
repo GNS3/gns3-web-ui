@@ -18,7 +18,6 @@ import { HasProjectPrivilegeDirective } from '@directives/has-project-privilege.
 import { CreateSnapshotDialogComponent } from '../create-snapshot-dialog/create-snapshot-dialog.component';
 import { EditSnapshotDialogComponent } from '../edit-snapshot-dialog/edit-snapshot-dialog.component';
 import { ConfirmationDialogComponent } from '@components/dialogs/confirmation-dialog/confirmation-dialog.component';
-import { DateFilter } from '@filters/dateFilter.pipe';
 
 @Component({
   selector: 'app-snapshot-dialog',
@@ -34,7 +33,6 @@ import { DateFilter } from '@filters/dateFilter.pipe';
     MatFormFieldModule,
     MatInputModule,
     MatTableModule,
-    DateFilter,
     HasProjectPrivilegeDirective,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,

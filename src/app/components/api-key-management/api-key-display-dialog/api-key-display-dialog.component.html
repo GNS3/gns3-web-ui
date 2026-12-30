@@ -23,7 +23,7 @@
 
   <div class="detail-row">
     <span class="detail-row__label">Created</span>
-    <span class="detail-row__value">{{ data.response.created_at }}</span>
+    <span class="detail-row__value">{{ data.response.created_at ? (data.response.created_at + 'Z' | date : 'medium') : '—' }}</span>
   </div>
 </mat-dialog-content>
 
