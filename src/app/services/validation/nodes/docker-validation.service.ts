@@ -293,7 +293,9 @@ export class DockerValidationService {
       const pairShaped = sepIndex >= 0 && hostPath.startsWith('/') && containerPath.startsWith('/');
 
       if (hasMode && pairShaped) {
-        return this.checkHostPath(hostPath, entry, where);
+        const hostPathValidation = this.checkHostPath(hostPath, entry, where);
+        if (!hostPathValidation.isValid) return hostPathValidation;
+        continue;
       }
       if (sepIndex >= 0 && hostPath.startsWith('/') && hostPath.includes(':')) {
         return {
