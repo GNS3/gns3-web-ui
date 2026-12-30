@@ -165,7 +165,7 @@ describe('QemuService', () => {
     it.each([
       ['qemu.img', 'http://localhost:3080/v3/images/upload/qemu.img'],
       ['image.bin', 'http://localhost:3080/v3/images/upload/image.bin'],
-      ['path/to/file.qcow2', 'http://localhost:3080/v3/images/upload/path/to/file.qcow2'],
+      ['router #1.qcow2', 'http://localhost:3080/v3/images/upload/router%20%231.qcow2'],
     ])('should return correct URL for image: %s', (filename, expected) => {
       expect(service.getImagePath(mockController, filename)).toBe(expected);
     });
@@ -177,16 +177,6 @@ describe('QemuService', () => {
       expect(result).toContain('https://');
       expect(result).toContain('192.168.1.1:8443');
       expect(result).toContain('test.img');
-    });
-
-    it('should handle filenames with spaces', () => {
-      const result = service.getImagePath(mockController, 'my image.qcow2');
-      expect(result).toContain('my image.qcow2');
-    });
-
-    it('should handle special characters in filename', () => {
-      const result = service.getImagePath(mockController, 'test@#$.img');
-      expect(result).toContain('test@');
     });
   });
 

@@ -18,7 +18,7 @@ export class ApplianceService {
   }
 
   getUploadPath(controller: Controller, filename: string) {
-    return `${controller.protocol}//${controller.host}:${controller.port}/${environment.current_version}/images/upload/${filename}`;
+    return `${controller.protocol}//${controller.host}:${controller.port}/${environment.current_version}/images/upload/${encodeURIComponent(filename)}`;
   }
 
   updateAppliances(controller: Controller): Observable<Appliance[]> {

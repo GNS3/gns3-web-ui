@@ -65,6 +65,10 @@ describe('ApplianceService', () => {
   });
 
   describe('getUploadPath', () => {
+    it('should encode the file name', () => {
+      expect(service.getUploadPath(mockController, 'router #1.bin')).toContain('/images/upload/router%20%231.bin');
+    });
+
     it('should return correct URL for upload', () => {
       const result = service.getUploadPath(mockController, 'appliance.img');
 
