@@ -1348,10 +1348,15 @@
     "@babel/types" "^7.4.4"
     esutils "^2.0.2"
 
-"@babel/runtime@7.29.2", "@babel/runtime@^7.29.2":
+"@babel/runtime@7.29.2":
   version "7.29.2"
   resolved "https://registry.yarnpkg.com/@babel/runtime/-/runtime-7.29.2.tgz#9a6e2d05f4b6692e1801cd4fb176ad823930ed5e"
   integrity sha512-JiDShH45zKHWyGe4ZNVRrCjBz8Nh9TMmZG1kh4QTK8hCBTWBi8Da+i7s1fJw7/lYpM4ccepSNfqzZ/QvABBi5g==
+
+"@babel/runtime@^8.1.8":
+  version "8.1.8"
+  resolved "https://registry.yarnpkg.com/@babel/runtime/-/runtime-8.1.8.tgz#42567f02ee4aeb509a856d3b4d33c7070c487530"
+  integrity sha512-Ic76uDp4SBqEaSlti7RZxkC7ncrBzYlSVU3ZuSvvDqk2VKMjYBvFPuAYVLC8gXcky9Y4EBK6bLye4chPwLIyWQ==
 
 "@babel/template@^7.29.7":
   version "7.29.7"
