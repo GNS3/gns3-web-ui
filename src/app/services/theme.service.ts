@@ -171,14 +171,19 @@ export class ThemeService {
     @Inject(DEFAULT_THEME_TOKEN) defaultTheme: PrebuiltTheme,
     private userPreferences: UserPreferencesService,
   ) {
-    // Initialize theme from localStorage or use default
+    // Initialize theme from localStorage or use default. The stored value is
+    // validated: the preferences sync mirrors raw server-document values into
+    // localStorage, so a stale or hand-edited entry must never reach
+    // applyTheme() — an unknown key would activate no `:root.theme-*` rules
+    // and leave the whole UI without its `--mat-sys-*` variables (white
+    // backgrounds with content still rendered).
     const savedTheme = localStorage.getItem('theme') as PrebuiltTheme | null;
-    this.currentTheme = savedTheme || defaultTheme;
+    this.currentTheme = this.isValidTheme(savedTheme) ? savedTheme : defaultTheme;
     this.savedTheme = this.currentTheme;
 
     // Initialize map theme
     const savedMapTheme = localStorage.getItem('mapTheme') as MapThemeType | null;
-    this.currentMapTheme = savedMapTheme || 'auto';
+    this.currentMapTheme = this.isValidMapTheme(savedMapTheme) ? savedMapTheme : 'auto';
     this.savedMapTheme = this.currentMapTheme;
 
     // Apply theme on initialization
@@ -195,7 +200,7 @@ export class ThemeService {
    */
   private applyExternalPreferences(): void {
     const savedTheme = localStorage.getItem('theme') as PrebuiltTheme | null;
-    if (savedTheme && this.availableThemes.some((t) => t.key === savedTheme) && savedTheme !== this.currentTheme) {
+    if (this.isValidTheme(savedTheme) && savedTheme !== this.currentTheme) {
       this.currentTheme = savedTheme;
       this.savedTheme = savedTheme;
       this.applyTheme(savedTheme);
@@ -204,11 +209,21 @@ export class ThemeService {
     }
 
     const savedMapTheme = localStorage.getItem('mapTheme') as MapThemeType | null;
-    if (savedMapTheme && savedMapTheme !== this.currentMapTheme) {
+    if (this.isValidMapTheme(savedMapTheme) && savedMapTheme !== this.currentMapTheme) {
       this.currentMapTheme = savedMapTheme;
       this.savedMapTheme = savedMapTheme;
       this.mapThemeChanged.emit(this.getActualMapTheme());
     }
+  }
+
+  /** A stored theme is usable only when it matches a prebuilt theme key. */
+  private isValidTheme(theme: string | null): theme is PrebuiltTheme {
+    return theme !== null && this.availableThemes.some((t) => t.key === theme);
+  }
+
+  /** Map theme accepts exactly the three modes understood by {@link getActualMapTheme}. */
+  private isValidMapTheme(theme: string | null): theme is MapThemeType {
+    return theme === 'light' || theme === 'dark' || theme === 'auto';
   }
 
   /**

@@ -463,6 +463,64 @@ describe('ThemeService', () => {
     });
   });
 
+  describe('Stored theme validation', () => {
+    /**
+     * The preferences sync mirrors raw server-document values into
+     * localStorage. An unknown theme key must never reach applyTheme(): it
+     * would activate no `:root.theme-*` rules and strip every
+     * `--mat-sys-*` variable from the UI (white backgrounds with content
+     * still rendered).
+     */
+    function reinitializeService(): ThemeService {
+      TestBed.resetTestingModule();
+      TestBed.configureTestingModule({
+        providers: [
+          ThemeService,
+          { provide: DOCUMENT, useValue: mockDocument },
+          { provide: DEFAULT_THEME_TOKEN, useValue: 'deeppurple-amber' as PrebuiltTheme },
+        ],
+      });
+      return TestBed.inject(ThemeService);
+    }
+
+    it('should fall back to the default theme when the stored theme is unknown', () => {
+      localStorage.setItem('theme', 'dark');
+      const classList = mockDocument.documentElement.classList;
+      vi.mocked(classList.add).mockClear();
+
+      const newService = reinitializeService();
+
+      expect(newService.getCurrentTheme()).toBe('deeppurple-amber');
+      expect(classList.add).toHaveBeenCalledWith('theme-deeppurple-amber');
+      expect(classList.add).not.toHaveBeenCalledWith('theme-dark');
+    });
+
+    it('should fall back to auto when the stored map theme is unknown', () => {
+      localStorage.setItem('mapTheme', 'garbage');
+
+      const newService = reinitializeService();
+
+      expect((newService as any).savedMapTheme).toBe('auto');
+    });
+
+    it('should ignore an unknown stored map theme on external update', () => {
+      localStorage.setItem('mapTheme', 'garbage');
+
+      (service as any).applyExternalPreferences();
+
+      expect((service as any).savedMapTheme).toBe('auto');
+    });
+
+    it('should apply a valid stored theme on external update', () => {
+      localStorage.setItem('theme', 'azure-blue');
+
+      (service as any).applyExternalPreferences();
+
+      expect(service.getCurrentTheme()).toBe('azure-blue');
+      expect(mockDocument.documentElement.classList.add).toHaveBeenCalledWith('theme-azure-blue');
+    });
+  });
+
   describe('Backward Compatibility', () => {
     it('should have savedTheme property', () => {
       expect((service as any).savedTheme).toBeDefined();
