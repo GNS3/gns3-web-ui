@@ -45,16 +45,16 @@ describe('RoleDetailDialogComponent', () => {
   const mockRole: Role = {
     name: 'Admin',
     description: 'Administrator role',
-    created_at: '2024-01-01T00:00:00Z',
-    updated_at: '2024-01-02T00:00:00Z',
+    created_at: '2024-01-01T00:00:00',
+    updated_at: '2024-01-02T00:00:00',
     role_id: 'role-123',
     is_builtin: false,
     privileges: [
       {
         name: 'system.read',
         description: 'Read system info',
-        created_at: '2024-01-01T00:00:00Z',
-        updated_at: '2024-01-01T00:00:00Z',
+        created_at: '2024-01-01T00:00:00',
+        updated_at: '2024-01-01T00:00:00',
         privilege_id: 'priv-1',
       },
     ],
@@ -64,15 +64,15 @@ describe('RoleDetailDialogComponent', () => {
     {
       name: 'system.read',
       description: 'Read system info',
-      created_at: '2024-01-01T00:00:00Z',
-      updated_at: '2024-01-01T00:00:00Z',
+      created_at: '2024-01-01T00:00:00',
+      updated_at: '2024-01-01T00:00:00',
       privilege_id: 'priv-1',
     },
     {
       name: 'system.write',
       description: 'Write system info',
-      created_at: '2024-01-01T00:00:00Z',
-      updated_at: '2024-01-01T00:00:00Z',
+      created_at: '2024-01-01T00:00:00',
+      updated_at: '2024-01-01T00:00:00',
       privilege_id: 'priv-2',
     },
   ];

@@ -1,3 +1,4 @@
+import { formatDate } from '@angular/common';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subject, of } from 'rxjs';
@@ -189,7 +190,7 @@ describe('ImageManagerComponent', () => {
                 of([
                   { filename: 'router1.qcow2', path: '/images/QEMU/router1.qcow2', image_type: 'qemu', availability: 'available' },
                   { filename: 'router2.qcow2', path: '/images/QEMU/router2.qcow2', image_type: 'qemu', availability: 'available' },
-                  { filename: 'core1.bin', path: '/images/IOS/core1.bin', image_type: 'ios', availability: 'available' },
+                  { filename: 'core1.bin', path: '/images/IOS/core1.bin', image_type: 'ios', availability: 'available', created_at: '2026-12-24T13:54:11' },
                 ] as any)
               ),
             },
@@ -217,6 +218,13 @@ describe('ImageManagerComponent', () => {
 
     it('should create', () => {
       expect(component).toBeTruthy();
+    });
+
+    it('should show the creation date in local time', () => {
+      fixture.detectChanges();
+      expect(fixture.nativeElement.textContent).toContain(
+        formatDate(Date.UTC(2026, 11, 24, 13, 54, 11), 'medium', 'en-US')
+      );
     });
 
     describe('select all with filters', () => {

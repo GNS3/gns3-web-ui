@@ -1,3 +1,4 @@
+import { formatDate } from '@angular/common';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef, MatDialog } from '@angular/material/dialog';
 import { ChangeDetectorRef } from '@angular/core';
@@ -604,6 +605,14 @@ describe('SnapshotDialogComponent', () => {
   });
 
   describe('Template Rendering', () => {
+    it('should show the date in local time', () => {
+      const created = Date.UTC(2026, 11, 24, 13, 54, 11);
+      component.snapshots.set([{ ...createMockSnapshot('1', 'snap1'), created_at: created / 1000 }]);
+      fixture.detectChanges();
+
+      expect(fixture.nativeElement.textContent).toContain(formatDate(created, 'medium', 'en-US'));
+    });
+
     it('should show the description under the name for custom descriptions', () => {
       component.snapshots.set([createMockSnapshot('1', 'snap1', 'state before the migration')]);
       fixture.detectChanges();

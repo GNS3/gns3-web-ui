@@ -45,7 +45,7 @@
       <ng-container matColumnDef="created_at">
         <mat-header-cell *matHeaderCellDef class="snapshot-dialog__column-date">Date</mat-header-cell>
         <mat-cell *matCellDef="let row" class="snapshot-dialog__column-date">{{
-          row.created_at | datefilter
+          row.created_at * 1000 | date : 'medium'
         }}</mat-cell>
       </ng-container>
 

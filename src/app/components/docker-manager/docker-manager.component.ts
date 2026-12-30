@@ -94,8 +94,6 @@ export class DockerManagerComponent implements OnInit, OnDestroy {
   readonly dockerLoad = inject(DockerImageLoadService);
   readonly pageSizeOptions = [5, 10, 25, 50, 100];
   readonly displayedColumns = ['select', 'filename', 'usage', 'image_size', 'created_at', 'actions'];
-  readonly dateTimeFormatShort = 'yyyy-MM-dd HH:mm';
-  readonly dateTimeFormatFull = 'yyyy-MM-dd HH:mm:ss';
 
   /**
    * Docker images are per-compute. This page manages the local compute;

@@ -113,15 +113,15 @@
             </div>
             <div class="user-detail-dialog__info-item">
               <span class="user-detail-dialog__info-label">Creation date</span>
-              <span class="user-detail-dialog__info-value">{{ user.created_at }}</span>
+              <span class="user-detail-dialog__info-value">{{ user.created_at ? (user.created_at + 'Z' | date : 'medium') : '—' }}</span>
             </div>
             <div class="user-detail-dialog__info-item">
               <span class="user-detail-dialog__info-label">Last update</span>
-              <span class="user-detail-dialog__info-value">{{ user.updated_at }}</span>
+              <span class="user-detail-dialog__info-value">{{ user.updated_at ? (user.updated_at + 'Z' | date : 'medium') : '—' }}</span>
             </div>
             <div class="user-detail-dialog__info-item">
               <span class="user-detail-dialog__info-label">Last login</span>
-              <span class="user-detail-dialog__info-value">{{ user.last_login || 'Never' }}</span>
+              <span class="user-detail-dialog__info-value">{{ user.last_login ? (user.last_login + 'Z' | date : 'medium') : 'Never' }}</span>
             </div>
             <div class="user-detail-dialog__info-item user-detail-dialog__info-item--full">
               <span class="user-detail-dialog__info-label">UUID</span>
