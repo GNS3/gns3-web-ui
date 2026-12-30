@@ -88,7 +88,7 @@
     "@angular/cli": "^21.2.34",
     "@angular/compiler-cli": "^21.0.0",
     "@angular/language-service": "^22.3.0",
-    "@babel/runtime": "^7.29.2",
+    "@babel/runtime": "^8.1.8",
     "@sentry/cli": "^3.8.2",
     "@types/node": "26",
     "@typescript-eslint/eslint-plugin": "^8.75.0",
