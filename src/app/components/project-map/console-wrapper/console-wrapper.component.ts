@@ -527,22 +527,6 @@ export class ConsoleWrapperComponent implements OnInit, AfterViewInit, OnDestroy
   }
 
   /**
-   * Get the name of the currently active tab for taskbar display
-   */
-  getActiveTabName(): string {
-    const selectedIndex = this.selected.value;
-    if (selectedIndex < this.tabs.length) {
-      // Device console tab
-      const nodeName = this.tabs[selectedIndex].node.name;
-      // Truncate if too long for taskbar display
-      return nodeName.length > 12 ? nodeName.substring(0, 10) + '…' : nodeName;
-    } else {
-      // GNS3 console tab
-      return 'Console';
-    }
-  }
-
-  /**
    * Handle device selection from devices panel
    */
   onDeviceSelected(node: Node): void {

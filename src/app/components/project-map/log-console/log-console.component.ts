@@ -329,11 +329,6 @@ export class LogConsoleComponent implements OnInit, AfterViewInit, OnDestroy {
     this.cd.detectChanges();
   }
 
-  clearConsole() {
-    this.filteredEvents = [];
-    this.console().nativeElement.scrollTop = this.console().nativeElement.scrollHeight;
-  }
-
   private showCommandError(message: string, err: any) {
     this.showCommand(`${message}: ${err?.error?.message || err?.message || 'unknown error'}`);
   }

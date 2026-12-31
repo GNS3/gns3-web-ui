@@ -206,13 +206,6 @@ describe('ImportProjectDialogComponent', () => {
     });
   });
 
-  describe('onFinishClick', () => {
-    it('should close dialog with false', () => {
-      component.onFinishClick();
-      expect(mockDialogRef.close).toHaveBeenCalledWith(false);
-    });
-  });
-
   describe('prepareUploadPath', () => {
     beforeEach(() => {
       component.projectName.set('TestProject');

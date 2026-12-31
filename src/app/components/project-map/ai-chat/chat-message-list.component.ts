@@ -87,15 +87,6 @@ export class ChatMessageListComponent implements OnChanges, AfterViewChecked, Af
   }
 
   /**
-   * Check if tool call is executing
-   * @returns Whether is executing
-   */
-  isToolCallExecuting(): boolean {
-    // Can get from state management
-    return false;
-  }
-
-  /**
    * Format time
    * @param timestamp Timestamp
    * @returns Formatted time

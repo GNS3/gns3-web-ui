@@ -216,16 +216,6 @@ describe('ComputesComponent', () => {
     expect(unsubscribeSpy).toHaveBeenCalled();
   });
 
-  it('should get status icon for connected compute', () => {
-    const compute = { connected: true } as Compute;
-    expect(component.getStatusIcon(compute)).toBe('check_circle');
-  });
-
-  it('should get status icon for disconnected compute', () => {
-    const compute = { connected: false } as Compute;
-    expect(component.getStatusIcon(compute)).toBe('cancel');
-  });
-
   it('should get status color for connected compute', () => {
     const compute = { connected: true } as Compute;
     expect(component.getStatusColor(compute)).toBe('var(--mat-sys-primary)');

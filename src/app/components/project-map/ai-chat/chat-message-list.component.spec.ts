@@ -120,12 +120,6 @@ describe('ChatMessageListComponent', () => {
     });
   });
 
-  describe('isToolCallExecuting', () => {
-    it('should return false (placeholder implementation)', () => {
-      expect(component.isToolCallExecuting()).toBe(false);
-    });
-  });
-
   describe('openToolCallDialog', () => {
     it('should open dialog with tool call data', () => {
       const toolCall = createMockToolCall({

@@ -48,10 +48,6 @@ describe('ConsoleWrapperComponent', () => {
       expect(typeof (ConsoleWrapperComponent.prototype as any).close).toBe('function');
     });
 
-    it('should have getActiveTabName method', () => {
-      expect(typeof (ConsoleWrapperComponent.prototype as any).getActiveTabName).toBe('function');
-    });
-
     it('should have onDeviceSelected method', () => {
       expect(typeof (ConsoleWrapperComponent.prototype as any).onDeviceSelected).toBe('function');
     });
