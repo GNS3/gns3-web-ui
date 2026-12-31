@@ -127,43 +127,6 @@ describe('ValidationService', () => {
     });
   });
 
-  describe('validatePositiveInteger', () => {
-    it('should pass validation for positive integer', () => {
-      const result = service.validatePositiveInteger('1', 'Test');
-
-      expect(result.isValid).toBe(true);
-      expect(result.errorMessage).toBeUndefined();
-    });
-
-    it('should pass validation for larger positive integer', () => {
-      const result = service.validatePositiveInteger('1000', 'Test');
-
-      expect(result.isValid).toBe(true);
-      expect(result.errorMessage).toBeUndefined();
-    });
-
-    it('should fail validation for zero', () => {
-      const result = service.validatePositiveInteger('0', 'Test');
-
-      expect(result.isValid).toBe(false);
-      expect(result.errorMessage).toBe('Test must be at least 1');
-    });
-
-    it('should fail validation for negative number', () => {
-      const result = service.validatePositiveInteger('-1', 'Test');
-
-      expect(result.isValid).toBe(false);
-      expect(result.errorMessage).toBe('Test must be at least 1');
-    });
-
-    it('should fail validation for decimal', () => {
-      const result = service.validatePositiveInteger('1.5', 'Test');
-
-      expect(result.isValid).toBe(false);
-      expect(result.errorMessage).toBe('Test must be at least 1');
-    });
-  });
-
   describe('validateNumberRange', () => {
     it('should pass validation for number within range', () => {
       const result = service.validateNumberRange('50', 0, 100, 'Value');
@@ -262,32 +225,6 @@ describe('ValidationService', () => {
 
     it('should pass validation for empty string (optional field)', () => {
       const result = service.validateMacAddress('');
-
-      expect(result.isValid).toBe(true);
-      expect(result.errorMessage).toBeUndefined();
-    });
-  });
-
-  describe('validateUnique', () => {
-    it('should pass validation for unique value', () => {
-      const existingValues = ['value1', 'value2', 'value3'];
-      const result = service.validateUnique('value4', existingValues);
-
-      expect(result.isValid).toBe(true);
-      expect(result.errorMessage).toBeUndefined();
-    });
-
-    it('should fail validation for duplicate value', () => {
-      const existingValues = ['value1', 'value2', 'value3'];
-      const result = service.validateUnique('value2', existingValues);
-
-      expect(result.isValid).toBe(false);
-      expect(result.errorMessage).toBe('This entry already exists');
-    });
-
-    it('should pass validation for same value during edit', () => {
-      const existingValues = ['value1', 'value2', 'value3'];
-      const result = service.validateUnique('value2', existingValues, 'value2');
 
       expect(result.isValid).toBe(true);
       expect(result.errorMessage).toBeUndefined();

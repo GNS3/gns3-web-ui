@@ -42,11 +42,8 @@ export class ValidationService {
     numberInvalid: (fieldName: string) => `${fieldName} must be a valid number`,
     numberOutOfRange: (fieldName: string, min: number, max: number) =>
       `${fieldName} must be between ${min} and ${max}`,
-    numberTooSmall: (fieldName: string, min: number) =>
-      `${fieldName} must be at least ${min}`,
     formatInvalid: (fieldName: string, format: string) =>
       `${fieldName} must match the format: ${format}`,
-    duplicate: 'This entry already exists',
     mappingFormat: (type: 'VC' | 'VP') =>
       type === 'VC'
         ? 'Mapping must be in format: port:vpi:vci (e.g., 0:0:100)'
@@ -164,36 +161,6 @@ export class ValidationService {
   }
 
   /**
-   * Validates that a value is a positive integer (>= 1)
-   * Used for VPI/VCI validation
-   *
-   * @param value - The value to validate
-   * @param fieldName - The field name for error messages
-   * @returns Validation result
-   */
-  validatePositiveInteger(
-    value: string,
-    fieldName: string = 'Value'
-  ): ValidationResult {
-    if (!value || value.trim() === '') {
-      return {
-        isValid: false,
-        errorMessage: this.errorMessages.required(fieldName),
-      };
-    }
-
-    const num = parseInt(value, 10);
-    const isValid = !isNaN(num) && num >= 1 && num === parseFloat(value);
-
-    return {
-      isValid,
-      errorMessage: isValid
-        ? undefined
-        : this.errorMessages.numberTooSmall(fieldName, 1),
-    };
-  }
-
-  /**
    * Validates that a number is within a specific range
    *
    * @param value - The value to validate
@@ -248,31 +215,6 @@ export class ValidationService {
     return {
       isValid,
       errorMessage: isValid ? undefined : 'Invalid IP address format',
-    };
-  }
-
-  /**
-   * Checks if a value already exists in an array
-   * Used for duplicate detection
-   *
-   * @param value - The value to check
-   * @param existingValues - Array of existing values
-   * @param currentValue - The current value being edited (optional, for edit scenarios)
-   * @returns Validation result
-   */
-  validateUnique(
-    value: string,
-    existingValues: string[],
-    currentValue?: string
-  ): ValidationResult {
-    const isDuplicate =
-      currentValue !== undefined
-        ? existingValues.includes(value) && value !== currentValue
-        : existingValues.includes(value);
-
-    return {
-      isValid: !isDuplicate,
-      errorMessage: isDuplicate ? this.errorMessages.duplicate : undefined,
     };
   }
 

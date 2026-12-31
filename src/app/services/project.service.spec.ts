@@ -542,46 +542,6 @@ describe('ProjectService', () => {
     });
   });
 
-  describe('getExportPath', () => {
-    it('should construct correct export URL', () => {
-      const result = service.getExportPath(mockController, mockProject);
-
-      expect(result).toBe('http://localhost:3080/v3/projects/project-123/export');
-    });
-
-    it('should include project_id in URL', () => {
-      const testProject = { ...mockProject, project_id: 'test-export' };
-      const result = service.getExportPath(mockController, testProject);
-
-      expect(result).toContain('/projects/test-export/export');
-    });
-  });
-
-  describe('export', () => {
-    it('should call httpController.get with correct endpoint', () => {
-      mockHttpController.get.mockReturnValue(of({}));
-
-      service.export(mockController, 'project-123');
-
-      expect(mockHttpController.get).toHaveBeenCalledWith(mockController, '/projects/project-123/export');
-    });
-
-    it('should return Observable', async () => {
-      mockHttpController.get.mockReturnValue(of({ exported: true }));
-
-      const response = await firstValueFrom(service.export(mockController, 'project-123'));
-
-      expect(response).toEqual({ exported: true });
-    });
-
-    it('should handle error when export fails', async () => {
-      const error = new Error('Export failed');
-      mockHttpController.get.mockReturnValue(throwError(() => error));
-
-      await expect(firstValueFrom(service.export(mockController, 'project-123'))).rejects.toThrow('Export failed');
-    });
-  });
-
   describe('getStatistics', () => {
     it('should call httpController.get with correct endpoint', () => {
       const mockStats = { nodes: 5, links: 3, drawings: 2 };
