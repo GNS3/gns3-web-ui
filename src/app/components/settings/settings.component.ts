@@ -27,7 +27,6 @@ import { Settings, SettingsService } from '@services/settings.service';
 import { ConsoleService } from '@services/settings/console.service';
 import { ThemeService, PrebuiltTheme } from '@services/theme.service';
 import { ToasterService } from '@services/toaster.service';
-import { UpdatesService } from '@services/updates.service';
 import { ControllerService } from '@services/controller.service';
 import { AiChatService } from '@services/ai-chat.service';
 import { InterfaceDensity, InterfaceDensityService } from '@services/interface-density.service';
@@ -79,7 +78,6 @@ export class SettingsComponent implements OnInit {
   private toaster = inject(ToasterService);
   private themeService = inject(ThemeService);
   public mapSettingsService = inject(MapSettingsService);
-  public updatesService = inject(UpdatesService);
   private cdr = inject(ChangeDetectorRef);
   private route = inject(ActivatedRoute);
   private controllerService = inject(ControllerService);

@@ -216,7 +216,6 @@ import { TemplateService } from '@services/template.service';
 import { ThemeService } from '@services/theme.service';
 import { ToasterService } from '@services/toaster.service';
 import { ToolsService } from '@services/tools.service';
-import { UpdatesService } from '@services/updates.service';
 import { InterfaceDensityService } from '@services/interface-density.service';
 import { VersionService } from '@services/version.service';
 import { VpcsConfigurationService } from '@services/vpcs-configuration.service';
@@ -571,7 +570,6 @@ import { GlobalUploadIndicatorComponent } from '@components/global-upload-indica
     ConsoleGuard,
     Title,
     ApplianceService,
-    UpdatesService,
     InterfaceDensityService,
     LoginService,
     UserService,
