@@ -148,14 +148,6 @@ export class ProjectService {
     return `${controller.protocol}//${controller.host}:${controller.port}/${environment.current_version}/projects/${uuid}/import?name=${project_name}`;
   }
 
-  getExportPath(controller: Controller, project: Project) {
-    return `${controller.protocol}//${controller.host}:${controller.port}/${environment.current_version}/projects/${project.project_id}/export`;
-  }
-
-  export(controller: Controller, project_id: string): Observable<any> {
-    return this.httpController.get(controller, `/projects/${project_id}/export`);
-  }
-
   getStatistics(controller: Controller, project_id: string): Observable<any> {
     return this.httpController.get(controller, `/projects/${project_id}/stats`);
   }

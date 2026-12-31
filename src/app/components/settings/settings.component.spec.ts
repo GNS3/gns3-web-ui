@@ -7,7 +7,6 @@ import { SettingsService, Settings } from '@services/settings.service';
 import { ThemeService, PrebuiltTheme } from '@services/theme.service';
 import { MapSettingsService } from '@services/mapsettings.service';
 import { ToasterService } from '@services/toaster.service';
-import { UpdatesService } from '@services/updates.service';
 import { ControllerService } from '@services/controller.service';
 import { InterfaceDensityService } from '@services/interface-density.service';
 import { ConsoleService } from '@services/settings/console.service';
@@ -23,7 +22,6 @@ describe('SettingsComponent', () => {
   let mockThemeService: any;
   let mockMapSettingsService: any;
   let mockToasterService: any;
-  let mockUpdatesService: any;
   let mockControllerService: any;
   let mockInterfaceDensityService: any;
   let mockConsoleService: any;
@@ -120,8 +118,6 @@ describe('SettingsComponent', () => {
       error: vi.fn(),
     };
 
-    mockUpdatesService = {};
-
     mockControllerService = {
       get: vi.fn().mockResolvedValue({
         controller_id: 1,
@@ -163,7 +159,6 @@ describe('SettingsComponent', () => {
         { provide: ThemeService, useValue: mockThemeService },
         { provide: MapSettingsService, useValue: mockMapSettingsService },
         { provide: ToasterService, useValue: mockToasterService },
-        { provide: UpdatesService, useValue: mockUpdatesService },
         { provide: ControllerService, useValue: mockControllerService },
         { provide: InterfaceDensityService, useValue: mockInterfaceDensityService },
         { provide: ConsoleService, useValue: mockConsoleService },

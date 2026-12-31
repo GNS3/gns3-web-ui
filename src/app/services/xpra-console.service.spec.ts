@@ -174,16 +174,4 @@ describe('XpraConsoleService', () => {
       expect(mockToasterService.error).toHaveBeenCalled();
     });
   });
-
-  describe('buildXpraConsolePageUrlFromNode', () => {
-    it('should build console page URL from controller and node', () => {
-      const controller = createMockController();
-      const node = createMockNode();
-
-      const result = service.buildXpraConsolePageUrlFromNode(controller, node);
-
-      expect(result).toContain('assets/xpra-html5/index.html');
-      expect(result).toContain('server=localhost');
-    });
-  });
 });

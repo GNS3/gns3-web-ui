@@ -222,17 +222,6 @@ export class NodeFileManagerPageComponent implements OnInit {
     return true;
   }
 
-  treeIsLastChild(path: string): boolean {
-    const parts = path.split('/');
-    const parent = parts.slice(0, -1).join('/');
-    const siblings = this.treeNodes().filter((n) => {
-      const np = n.path.split('/');
-      np.pop();
-      return np.join('/') === parent;
-    });
-    return siblings.length > 0 && siblings[siblings.length - 1].path === path;
-  }
-
   // ── Lifecycle ──
   ngOnInit() {
     const inNode = this.inputNode();

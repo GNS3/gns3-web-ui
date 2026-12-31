@@ -18,10 +18,6 @@ export class IosService {
     return `${controller.protocol}//${controller.host}:${controller.port}/${environment.current_version}/images/upload/${encodeURIComponent(filename)}`;
   }
 
-  getTemplates(controller: Controller): Observable<IosTemplate[]> {
-    return this.httpController.get<IosTemplate[]>(controller, '/templates') as Observable<IosTemplate[]>;
-  }
-
   getTemplate(controller: Controller, template_id: string): Observable<IosTemplate> {
     return this.httpController.get<IosTemplate>(controller, `/templates/${template_id}`) as Observable<IosTemplate>;
   }

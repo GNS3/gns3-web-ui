@@ -380,10 +380,6 @@ export class ComputesComponent implements OnInit, OnDestroy {
     });
   }
 
-  getStatusIcon(compute: Compute): string {
-    return compute.connected ? 'check_circle' : 'cancel';
-  }
-
   getStatusColor(compute: Compute): string {
     return compute.connected ? 'var(--mat-sys-primary)' : 'var(--mat-sys-error)';
   }

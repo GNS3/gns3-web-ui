@@ -102,18 +102,6 @@ export class XpraConsoleService {
   }
 
   /**
-   * Build Xpra console page URL from controller and node
-   *
-   * @param controller GNS3 controller
-   * @param node Node with Xpra console type
-   * @returns URL to open in new window
-   */
-  buildXpraConsolePageUrlFromNode(controller: Controller, node: Node): string {
-    const wsUrl = this.buildXpraWebSocketUrl(controller, node);
-    return this.buildXpraConsolePageUrl(wsUrl);
-  }
-
-  /**
    * Build WebSocket URL for Web Wireshark connection on a link
    *
    * @param controller GNS3 controller

@@ -130,32 +130,6 @@ describe('IosService', () => {
     });
   });
 
-  describe('getTemplates', () => {
-    it('should call httpController.get with templates endpoint', () => {
-      mockHttpController.get.mockReturnValue(of([]));
-
-      service.getTemplates(mockController);
-
-      expect(mockHttpController.get).toHaveBeenCalledWith(mockController, '/templates');
-    });
-
-    it('should return Observable of IosTemplate array', async () => {
-      const mockTemplates: IosTemplate[] = [{ name: 'IOS Router', template_id: 'ios-1' } as IosTemplate];
-      mockHttpController.get.mockReturnValue(of(mockTemplates));
-
-      const templates = await firstValueFrom(service.getTemplates(mockController));
-
-      expect(templates).toEqual(mockTemplates);
-    });
-
-    it('should propagate error when httpController.get fails', async () => {
-      const error = new Error('Server error');
-      mockHttpController.get.mockReturnValue(throwError(() => error));
-
-      await expect(firstValueFrom(service.getTemplates(mockController))).rejects.toThrow('Server error');
-    });
-  });
-
   describe('getTemplate', () => {
     it('should call httpController.get with template_id', () => {
       mockHttpController.get.mockReturnValue(of({}));

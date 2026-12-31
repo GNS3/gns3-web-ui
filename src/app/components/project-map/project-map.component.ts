@@ -225,7 +225,6 @@ export class ProjectMapComponent implements OnInit, OnDestroy {
   private readonly WS_LIVENESS_CHECK_MS = 5000;
   private lastWsMessageAt = 0;
   private livenessTimer: ReturnType<typeof setInterval> | null = null;
-  public isProjectMapMenuVisible: boolean = false;
   public isConsoleVisible: boolean = true;
   public isTopologySummaryVisible: boolean = false;
   public isInterfaceLabelVisible: boolean = false;
@@ -1289,29 +1288,6 @@ export class ProjectMapComponent implements OnInit, OnDestroy {
       );
   }
 
-  public centerView() {
-    if (this.project) {
-      const ctx = this.mapChild()?.context;
-      const viewportWidth = document.documentElement.clientWidth;
-      const viewportHeight = document.documentElement.clientHeight;
-      // With an asymmetric canvas the scene origin sits at (centerX, centerY)
-      // in SVG space. Scrolling to centerX - halfViewport puts the origin in
-      // the middle of the screen, which is the natural "home" position.
-      const svgCenterX = ctx ? (ctx.centerX !== null ? ctx.centerX : ctx.size.width / 2) : this.project.scene_width / 2;
-      const svgCenterY = ctx
-        ? ctx.centerY !== null
-          ? ctx.centerY
-          : ctx.size.height / 2
-        : this.project.scene_height / 2;
-      const scrollX = Math.max(0, svgCenterX - viewportWidth / 2);
-      const scrollY = Math.max(0, svgCenterY - viewportHeight / 2);
-
-      window.scrollTo(scrollX, scrollY);
-    } else {
-      this.toasterService.error('Please wait until all components are loaded.');
-    }
-  }
-
   public onDrawingSaved() {
     this.projectMapMenuComponent().resetDrawToolChoice();
   }
@@ -1720,22 +1696,6 @@ export class ProjectMapComponent implements OnInit, OnDestroy {
   }
 
   /**
-   * Restore console window from minimized state
-   */
-  public restoreConsole(): void {
-    this.windowManagement.restoreWindow('console');
-    this.cd.markForCheck();
-  }
-
-  /**
-   * Restore Wireshark window from minimized state
-   */
-  public restoreWiresharkWindow(linkId: string): void {
-    this.windowManagement.restoreWindow(`wireshark-${linkId}`);
-    this.cd.markForCheck();
-  }
-
-  /**
    * Get taskbar icon position for console
    */
   public getConsoleTaskbarLeft(): number {
@@ -1939,15 +1899,6 @@ export class ProjectMapComponent implements OnInit, OnDestroy {
     if (msg.type === 'warning') this.toasterService.warning(msg.message);
   }
 
-  public hideMenu() {
-    this.projectMapMenuComponent().resetDrawToolChoice();
-    this.isProjectMapMenuVisible = false;
-  }
-
-  public showMenu() {
-    this.isProjectMapMenuVisible = true;
-  }
-
   zoomIn() {
     const currentScale = this.mapScaleService.getScale();
     const nextScale = Math.min(MapScaleService.MAX_SCALE, currentScale + 0.1);
@@ -2097,7 +2048,6 @@ export class ProjectMapComponent implements OnInit, OnDestroy {
     if (this.nodes().filter((node) => node.status === 'started' && node.node_type === 'vpcs').length > 0) {
       this.toasterService.error('Project with running nodes cannot be exported.');
     } else {
-      // location.assign(this.projectService.getExportPath(this.controller, this.project));
       this.exportPortableProjectDialog();
     }
   }

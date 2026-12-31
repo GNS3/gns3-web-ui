@@ -854,7 +854,6 @@ describe('ProjectMapComponent', () => {
     });
 
     it('should have default initial values', () => {
-      expect(component.isProjectMapMenuVisible).toBe(false);
       expect(component.isConsoleVisible).toBe(true);
       expect(component.isTopologySummaryVisible).toBe(false);
       expect(component.isInterfaceLabelVisible).toBe(false);
@@ -1357,18 +1356,6 @@ describe('ProjectMapComponent', () => {
 
       expect(mockProjectService.discard).toHaveBeenCalledWith(component.controller, 'p1', 'cleanup');
       expect(mockProjectService.delete).not.toHaveBeenCalled();
-    });
-  });
-
-  describe('Menu Visibility', () => {
-    describe('showMenu', () => {
-      it('should show project map menu', () => {
-        component.isProjectMapMenuVisible = false;
-
-        component.showMenu();
-
-        expect(component.isProjectMapMenuVisible).toBe(true);
-      });
     });
   });
 

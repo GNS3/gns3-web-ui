@@ -11,10 +11,6 @@ import { HttpController } from './http-controller.service';
 export class DockerService {
   constructor(private httpController: HttpController) {}
 
-  getTemplates(controller: Controller): Observable<DockerTemplate[]> {
-    return this.httpController.get<DockerTemplate[]>(controller, '/templates') as Observable<DockerTemplate[]>;
-  }
-
   getTemplate(controller: Controller, template_id: string): Observable<any> {
     return this.httpController.get<DockerTemplate>(
       controller,

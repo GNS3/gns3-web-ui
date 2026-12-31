@@ -186,38 +186,6 @@ export class SymbolsComponent implements OnInit {
     return !symbol.builtin;
   }
 
-  deleteSymbol(symbol: Symbol, event: Event) {
-    event.stopPropagation();
-
-    const dialogData: ConfirmationDialogData = {
-      title: 'Delete Symbol',
-      message: `Are you sure you want to delete the symbol "${symbol.symbol_id}"?`,
-      confirmButtonText: 'Delete',
-      cancelButtonText: 'Cancel',
-    };
-
-    const dialogRef = this.dialog.open(ConfirmationDialogComponent, {
-      panelClass: ['base-confirmation-dialog-panel', 'confirmation-danger-panel', 'dialog-small-panel'],
-      data: dialogData,
-    });
-
-    dialogRef.afterClosed().subscribe((result) => {
-      if (result) {
-        this.symbolService.delete(this.controller(), symbol.symbol_id).subscribe({
-          next: () => {
-            this.toasterService.success(`Symbol "${symbol.filename}" deleted.`);
-            this.loadSymbols();
-          },
-          error: (err) => {
-            const message = err.error?.message || err.message || 'Failed to delete symbol';
-            this.toasterService.error(message);
-            this.cd.markForCheck();
-          },
-        });
-      }
-    });
-  }
-
   zoomIn() {
     const current = this.zoomLevel();
     if (current < 2.0) {

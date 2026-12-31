@@ -206,10 +206,6 @@ export class ImportProjectDialogComponent {
     this.dialogRef.close(false);
   }
 
-  onFinishClick(): void {
-    this.dialogRef.close(false);
-  }
-
   onDeleteClick(): void {
     this.file = undefined;
     this.isImportEnabled.set(false);

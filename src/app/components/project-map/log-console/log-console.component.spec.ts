@@ -296,15 +296,6 @@ describe('LogConsoleComponent', () => {
     });
   });
 
-  describe('clearConsole', () => {
-    it('should clear filteredEvents', () => {
-      mockLogEventsDataSource.add({ type: 'error', message: 'err1' });
-      component.filteredEvents = mockLogEventsDataSource.getItems();
-      component.clearConsole();
-      expect(component.filteredEvents).toEqual([]);
-    });
-  });
-
   describe('handleCommand', () => {
     beforeEach(() => {
       mockNodesDataSource.getItems.mockReturnValue([mockNode]);

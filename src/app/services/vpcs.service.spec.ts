@@ -40,50 +40,6 @@ describe('VpcsService', () => {
     });
   });
 
-  describe('getTemplates', () => {
-    it('should call httpController.get with correct endpoint', () => {
-      const mockTemplates: VpcsTemplate[] = [];
-      mockHttpController.get.mockReturnValue(of(mockTemplates));
-
-      service.getTemplates(mockController);
-
-      expect(mockHttpController.get).toHaveBeenCalledWith(mockController, '/templates');
-    });
-
-    it('should return Observable that emits VpcsTemplate array', async () => {
-      const mockTemplates: VpcsTemplate[] = [
-        { template_id: 'vpcs-1', name: 'VPCS 1' } as VpcsTemplate,
-        { template_id: 'vpcs-2', name: 'VPCS 2' } as VpcsTemplate,
-      ];
-      mockHttpController.get.mockReturnValue(of(mockTemplates));
-
-      const templates = await new Promise<VpcsTemplate[]>((resolve) => {
-        service.getTemplates(mockController).subscribe((t) => resolve(t));
-      });
-      expect(templates).toEqual(mockTemplates);
-    });
-
-    it('should return Observable that emits empty array when no templates', async () => {
-      mockHttpController.get.mockReturnValue(of([]));
-
-      const templates = await new Promise<VpcsTemplate[]>((resolve) => {
-        service.getTemplates(mockController).subscribe((t) => resolve(t));
-      });
-      expect(templates).toEqual([]);
-    });
-
-    it('should return Observable that emits error when httpController.get fails', () => {
-      const error = new Error('Network error');
-      mockHttpController.get.mockReturnValue(throwError(() => error));
-
-      service.getTemplates(mockController).subscribe({
-        error: (err) => {
-          expect(err).toBe(error);
-        },
-      });
-    });
-  });
-
   describe('getTemplate', () => {
     it('should call httpController.get with template_id in endpoint', () => {
       const mockTemplate: VpcsTemplate = { template_id: 'vpcs-1' } as VpcsTemplate;

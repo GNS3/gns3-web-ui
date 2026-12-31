@@ -350,13 +350,6 @@ export class ConfiguratorDialogQemuComponent implements OnInit {
     });
   }
 
-  openIsoAutocomplete(trigger: any) {
-    // Force autocomplete panel to open by triggering change detection
-    if (trigger && trigger.openPanel) {
-      trigger.openPanel();
-    }
-  }
-
   protected refreshNodeFiles() {
     this.nodeService.getNodeFiles(this.controller, this.node.project_id, this.node.node_id).subscribe({
       next: (files: any[]) => {
