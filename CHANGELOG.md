@@ -1,6 +1,6 @@
 # CHANGELOG.md
 
-## 3.1.0b1 29/12/2026
+## 3.1.0b1 31/12/2026
 
 ## What's Changed
 ### New Features
@@ -144,6 +144,14 @@
 * fix(directory): remove the duplicate Discard and Save buttons by @cristian-ciobanu in [#2169](https://github.com/GNS3/gns3-web-ui/pull/2169)
 * fix(notifications): reset the notification history when a different project is opened by @yueguobin in [#2172](https://github.com/GNS3/gns3-web-ui/pull/2172)
 * fix(deps): remove unused node-fetch dependency by @yueguobin in [#2175](https://github.com/GNS3/gns3-web-ui/pull/2175)
+* fix(uploads): send the chosen file and wait for the upload to succeed by @cristian-ciobanu in [#2181](https://github.com/GNS3/gns3-web-ui/pull/2181)
+* fix(images): use the image path instead of the file name in QEMU and IOS settings by @cristian-ciobanu in [#2182](https://github.com/GNS3/gns3-web-ui/pull/2182)
+* fix(docker): validate all extra volumes lines by @cristian-ciobanu in [#2186](https://github.com/GNS3/gns3-web-ui/pull/2186)
+* fix(projects): validate the name in the edit project dialog by @cristian-ciobanu in [#2187](https://github.com/GNS3/gns3-web-ui/pull/2187)
+* fix(images): encode the file name in image upload URLs by @cristian-ciobanu in [#2188](https://github.com/GNS3/gns3-web-ui/pull/2188)
+* fix(theme): validate stored theme values before applying by @yueguobin in [#2190](https://github.com/GNS3/gns3-web-ui/pull/2190)
+* fix(deps): bump js-yaml to 4.3.3 for CVE-2026-162278 by @yueguobin in [#2191](https://github.com/GNS3/gns3-web-ui/pull/2191)
+* fix(ui): show dates in one format and in local time by @cristian-ciobanu in [#2192](https://github.com/GNS3/gns3-web-ui/pull/2192)
 ### Refactoring
 * refactor: remove unused imports, injected services and private members by @cristian-ciobanu in [#2031](https://github.com/GNS3/gns3-web-ui/pull/2031)
 * refactor(styles): enforce the CSS rules and standardize design tokens by @cristian-ciobanu in [#2074](https://github.com/GNS3/gns3-web-ui/pull/2074)
