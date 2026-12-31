@@ -31,7 +31,6 @@ import { MatExpansionModule } from '@angular/material/expansion';
 import { MatIconModule } from '@angular/material/icon';
 import { MatCheckboxChange, MatCheckboxModule } from '@angular/material/checkbox';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import { MatSnackBar, MatSnackBarRef } from '@angular/material/snack-bar';
 import { ActivatedRoute, Router } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FileUploader } from 'ng2-file-upload';
@@ -71,7 +70,6 @@ import { ApplianceInfoDialogComponent } from './appliance-info-dialog/appliance-
 import { DockerImageLoadComponent } from '@components/common/docker-image-load/docker-image-load.component';
 import { startFileUpload } from '../../../common/uploading-processbar/file-upload.service';
 import { UploadServiceService } from '../../../common/uploading-processbar/upload-service.service';
-import { UploadingProcessbarComponent } from 'app/common/uploading-processbar/uploading-processbar.component';
 import { ImageUploadEvent, ImageUploadSessionService } from '@services/image-upload-session.service';
 import { ImageUploadStatus } from '@components/image-manager/image-database-file';
 import { templateNameAsyncValidator } from '../../../validators/template-name-async-validator';
@@ -212,7 +210,6 @@ export class NewTemplateDialogComponent implements OnInit, OnDestroy {
   private cancelledImports = new Set<string>();
   /** Re-set appliance objects derived from a previous one by checksum recording. */
   private applianceDerivations = new WeakMap<Appliance, Appliance>();
-  private uploadSnackBarRef: MatSnackBarRef<UploadingProcessbarComponent> | null = null;
   readonly isImportingAppliance = signal(false);
   private customImageFilenames = new Set<string>();
 
@@ -284,7 +281,6 @@ export class NewTemplateDialogComponent implements OnInit, OnDestroy {
   public dialog = inject(MatDialog);
   private cd = inject(ChangeDetectorRef);
   private progressService = inject(ProgressService);
-  public snackBar = inject(MatSnackBar);
   private uploadServiceService = inject(UploadServiceService);
   private imageUploadSessionService = inject(ImageUploadSessionService);
   private projectNameValidator = inject(ProjectNameValidator);
@@ -346,12 +342,6 @@ export class NewTemplateDialogComponent implements OnInit, OnDestroy {
 
   ngOnDestroy() {
     this.isDestroyed = true;
-    // Only clean up a snackbar this component owns; emitting without an open
-    // ref could dismiss a progress bar driven by another flow.
-    if (this.uploadSnackBarRef) {
-      this.uploadSnackBarRef.dismiss();
-      this.uploadServiceService.processBarCount(null);
-    }
   }
 
   private loadController(): void {
@@ -1580,21 +1570,6 @@ export class NewTemplateDialogComponent implements OnInit, OnDestroy {
       };
 
       processChunk(0);
-    });
-  }
-
-  openSnackBar() {
-    // Keep a single snackbar open across progress updates instead of
-    // reopening (and re-creating) it on every refresh.
-    if (this.uploadSnackBarRef) {
-      return;
-    }
-    this.uploadSnackBarRef = this.snackBar.openFromComponent(UploadingProcessbarComponent, {
-      panelClass: 'uplaoding-file-snackabar',
-      data: { upload_file_type: 'Image' },
-    });
-    this.uploadSnackBarRef?.afterDismissed().subscribe(() => {
-      this.uploadSnackBarRef = null;
     });
   }
 }

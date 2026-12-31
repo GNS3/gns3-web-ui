@@ -2,7 +2,6 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MarkdownModule } from 'ngx-markdown';
 import { HttpEventType } from '@angular/common/http';
 import { MatDialog } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute, Router } from '@angular/router';
 import { of, Subject, throwError } from 'rxjs';
 import { NewTemplateDialogComponent } from './new-template-dialog.component';
@@ -37,7 +36,6 @@ describe('NewTemplateDialogComponent', () => {
   let mockProgressService: any;
   let mockUploadServiceService: any;
   let mockDialog: any;
-  let mockSnackBar: any;
   let mockRouter: any;
   let mockRoute: any;
   let mockControllerService: any;
@@ -305,10 +303,6 @@ describe('NewTemplateDialogComponent', () => {
       open: vi.fn().mockReturnValue(mockDialogRefForOpen),
     };
 
-    mockSnackBar = {
-      openFromComponent: vi.fn(),
-    };
-
     await TestBed.configureTestingModule({
       imports: [NewTemplateDialogComponent, MarkdownModule.forRoot()],
       providers: [
@@ -326,7 +320,6 @@ describe('NewTemplateDialogComponent', () => {
         { provide: NotificationService, useValue: { dockerImagePullEmitter: new Subject() } },
         { provide: ProgressService, useValue: mockProgressService },
         { provide: UploadServiceService, useValue: mockUploadServiceService },
-        { provide: MatSnackBar, useValue: mockSnackBar },
       ],
     }).compileComponents();
 
@@ -1318,24 +1311,6 @@ describe('NewTemplateDialogComponent', () => {
       const downloadImageSpy = vi.spyOn(component, 'downloadImage');
       component.downloadImageFromVersion('test-image.img');
       expect(downloadImageSpy).toHaveBeenCalled();
-    });
-  });
-
-  describe('openSnackBar', () => {
-    it('should open snack bar with UploadingProcessbarComponent', () => {
-      component.openSnackBar();
-      expect(mockSnackBar.openFromComponent).toHaveBeenCalled();
-    });
-
-    it('should pass panelClass and data to snackbar', () => {
-      component.openSnackBar();
-      expect(mockSnackBar.openFromComponent).toHaveBeenCalledWith(
-        expect.anything(),
-        expect.objectContaining({
-          panelClass: 'uplaoding-file-snackabar',
-          data: { upload_file_type: 'Image' },
-        })
-      );
     });
   });
 
