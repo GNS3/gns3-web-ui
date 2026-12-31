@@ -276,7 +276,7 @@ export class ProjectMapComponent implements OnInit, OnDestroy {
   public markerReplayZIndex: number = this.baseZIndex;
 
   // Taskbar icon positioning
-  private readonly TASKBAR_BASE_LEFT = 20;
+  private readonly TASKBAR_BASE_LEFT = 64; // Clears the 56px project toolbar
   private readonly TASKBAR_ICON_WIDTH = 180;
   private readonly TASKBAR_ICON_GAP = 8;
 

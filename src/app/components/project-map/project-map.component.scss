@@ -245,6 +245,10 @@ g.node:hover {
   top: var(--gns3-project-titlebar-height);
   left: 0;
   width: 56px;
+  max-height: calc(100vh - var(--gns3-project-titlebar-height));
+  padding-bottom: 8px; // Keeps the hover zoom of the last button from adding a scrollbar
+  box-sizing: border-box;
+  overflow: hidden auto;
   background-color: var(--mat-sys-surface-container);
   border-radius: 0 0 4px 0;
   @extend .shadow-subtle;
