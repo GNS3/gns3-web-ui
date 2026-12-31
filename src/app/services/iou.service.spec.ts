@@ -52,33 +52,6 @@ describe('IouService', () => {
     });
   });
 
-  describe('getTemplates', () => {
-    it('should call httpController.get with templates endpoint', async () => {
-      mockHttpController.get.mockReturnValue(of([]));
-      service.getTemplates(mockController);
-      expect(mockHttpController.get).toHaveBeenCalledWith(mockController, '/templates');
-    });
-
-    it('should return Observable of IouTemplate array', async () => {
-      const mockTemplates: IouTemplate[] = [
-        { template_id: 'iou-1', name: 'IOU 1' } as IouTemplate,
-        { template_id: 'iou-2', name: 'IOU 2' } as IouTemplate,
-      ];
-      mockHttpController.get.mockReturnValue(of(mockTemplates));
-
-      const result = await firstValueFrom(service.getTemplates(mockController));
-
-      expect(result).toEqual(mockTemplates);
-    });
-
-    it('should propagate error when API fails', async () => {
-      const error = new Error('Server error');
-      mockHttpController.get.mockReturnValue(throwError(() => error));
-
-      await expect(firstValueFrom(service.getTemplates(mockController))).rejects.toThrow('Server error');
-    });
-  });
-
   describe('getTemplate', () => {
     it.each([
       { template_id: 'iou-1', expectedPath: '/templates/iou-1' },

@@ -10,10 +10,6 @@ import { environment } from 'environments/environment';
 export class QemuService {
   constructor(private httpController: HttpController) {}
 
-  getTemplates(controller: Controller): Observable<QemuTemplate[]> {
-    return this.httpController.get<QemuTemplate[]>(controller, '/templates') as Observable<QemuTemplate[]>;
-  }
-
   getTemplate(controller: Controller, template_id: string): Observable<QemuTemplate> {
     return this.httpController.get<QemuTemplate>(controller, `/templates/${template_id}`) as Observable<QemuTemplate>;
   }

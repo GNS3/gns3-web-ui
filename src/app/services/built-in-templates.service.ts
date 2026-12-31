@@ -7,10 +7,6 @@ import { HttpController } from './http-controller.service';
 export class BuiltInTemplatesService {
   constructor(private httpController: HttpController) {}
 
-  getTemplates(controller: Controller): Observable<any[]> {
-    return this.httpController.get<any[]>(controller, '/templates') as Observable<any[]>;
-  }
-
   getTemplate(controller: Controller, template_id: string): Observable<any> {
     return this.httpController.get<any>(controller, `/templates/${template_id}`) as Observable<any>;
   }

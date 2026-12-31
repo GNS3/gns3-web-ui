@@ -8,10 +8,6 @@ import { HttpController } from './http-controller.service';
 export class VpcsService {
   constructor(private httpController: HttpController) {}
 
-  getTemplates(controller: Controller): Observable<VpcsTemplate[]> {
-    return this.httpController.get<VpcsTemplate[]>(controller, '/templates') as Observable<VpcsTemplate[]>;
-  }
-
   getTemplate(controller: Controller, template_id: string): Observable<VpcsTemplate> {
     return this.httpController.get<VpcsTemplate>(controller, `/templates/${template_id}`) as Observable<VpcsTemplate>;
   }

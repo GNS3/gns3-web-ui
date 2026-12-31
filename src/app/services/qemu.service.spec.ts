@@ -38,11 +38,6 @@ describe('QemuService', () => {
     symbol: ':/symbols/client_vm.svg',
   } as QemuTemplate;
 
-  const mockQemuTemplates: QemuTemplate[] = [
-    { ...mockQemuTemplate, template_id: 'qemu-1', name: 'VM 1' },
-    { ...mockQemuTemplate, template_id: 'qemu-2', name: 'VM 2' },
-  ];
-
   beforeEach(() => {
     mockHttpController = {
       get: vi.fn(),
@@ -61,56 +56,6 @@ describe('QemuService', () => {
 
     it('should be instance of QemuService', () => {
       expect(service).toBeInstanceOf(QemuService);
-    });
-  });
-
-  describe('getTemplates', () => {
-    it('should call httpController.get with templates endpoint', () => {
-      mockHttpController.get.mockReturnValue(of(mockQemuTemplates));
-
-      service.getTemplates(mockController);
-
-      expect(mockHttpController.get).toHaveBeenCalledWith(mockController, '/templates');
-    });
-
-    it('should return observable that emits array of QemuTemplate', () => {
-      mockHttpController.get.mockReturnValue(of(mockQemuTemplates));
-
-      let emittedValue: QemuTemplate[] | null = null;
-      service.getTemplates(mockController).subscribe((templates) => {
-        emittedValue = templates;
-      });
-
-      expect(emittedValue).toEqual(mockQemuTemplates);
-      expect(emittedValue).toHaveLength(2);
-      expect(emittedValue?.[0].template_id).toBe('qemu-1');
-    });
-
-    it('should return observable that emits empty array when no templates', () => {
-      mockHttpController.get.mockReturnValue(of([]));
-
-      let emittedValue: QemuTemplate[] | null = null;
-      service.getTemplates(mockController).subscribe((templates) => {
-        emittedValue = templates;
-      });
-
-      expect(emittedValue).toEqual([]);
-      expect(emittedValue).toHaveLength(0);
-    });
-
-    it('should emit error when httpController.get fails', () => {
-      const error = new Error('Server error');
-      mockHttpController.get.mockReturnValue(throwError(() => error));
-
-      let emittedError: Error | null = null;
-      service.getTemplates(mockController).subscribe({
-        error: (err) => {
-          emittedError = err;
-        },
-      });
-
-      expect(emittedError).toBe(error);
-      expect(emittedError?.message).toBe('Server error');
     });
   });
 

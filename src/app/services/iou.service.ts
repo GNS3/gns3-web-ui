@@ -10,10 +10,6 @@ import { HttpController } from './http-controller.service';
 export class IouService {
   constructor(private httpController: HttpController) {}
 
-  getTemplates(controller: Controller): Observable<IouTemplate[]> {
-    return this.httpController.get<IouTemplate[]>(controller, '/templates') as Observable<IouTemplate[]>;
-  }
-
   getTemplate(controller: Controller, template_id: string): Observable<any> {
     return this.httpController.get<IouTemplate>(controller, `/templates/${template_id}`) as Observable<IouTemplate>;
   }

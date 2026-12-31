@@ -39,24 +39,6 @@ describe('BuiltInTemplatesService', () => {
     });
   });
 
-  describe('getTemplates', () => {
-    it('should call httpController.get with templates endpoint', () => {
-      mockHttpController.get.mockReturnValue(of([]));
-
-      service.getTemplates(mockController);
-
-      expect(mockHttpController.get).toHaveBeenCalledWith(mockController, '/templates');
-    });
-
-    it('should return Observable', () => {
-      mockHttpController.get.mockReturnValue(of([]));
-
-      const result = service.getTemplates(mockController);
-
-      expect(result).toBeInstanceOf(Observable);
-    });
-  });
-
   describe('getTemplate', () => {
     it('should call httpController.get with template_id', () => {
       mockHttpController.get.mockReturnValue(of({}));
