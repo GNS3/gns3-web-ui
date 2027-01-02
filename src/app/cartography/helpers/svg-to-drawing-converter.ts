@@ -38,7 +38,7 @@ export class SvgToDrawingConverter {
 
     // find matching tag
     for (const i in svgRoot.children) {
-      child = svgRoot.children[i];
+      child = this.unwrapImage(svgRoot.children[i]);
       const name = child.nodeName;
       if (name in this.elementParsers) {
         parser = this.elementParsers[name];
@@ -56,5 +56,12 @@ export class SvgToDrawingConverter {
     drawing.height = +svgRoot.getAttribute('height');
 
     return drawing;
+  }
+
+  /** A resized image is saved inside a group, see resizeImageSvg */
+  private unwrapImage(element: Element): Element {
+    const isImageGroup =
+      element?.nodeName === 'g' && element.children.length === 1 && element.children[0].nodeName === 'image';
+    return isImageGroup ? element.children[0] : element;
   }
 }
