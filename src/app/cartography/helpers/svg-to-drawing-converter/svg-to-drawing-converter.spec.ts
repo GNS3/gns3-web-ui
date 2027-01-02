@@ -3,6 +3,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { EllipseElement } from '../../models/drawings/ellipse-element';
+import { ImageElement } from '../../models/drawings/image-element';
 import { RectElement } from '../../models/drawings/rect-element';
 import { SvgToDrawingConverter } from '../svg-to-drawing-converter';
 
@@ -51,5 +52,15 @@ describe('SvgToDrawingConverter optional svg attributes', () => {
     expect(element.fill_opacity).toBe(0.5);
     expect(element.stroke_width).toBe(2);
     expect(element.stroke_dasharray).toBe('5,5');
+  });
+
+  it('parses a resized image, which is inside a group', () => {
+    const svg =
+      '<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="30" height="40" viewBox="0 0 10 20"><g><image width="10" height="20" xlink:href="data:image/png;base64,AAAA"/></g></svg>';
+
+    const element = converter.convert(svg);
+
+    expect(element).toBeInstanceOf(ImageElement);
+    expect(element).toMatchObject({ width: 30, height: 40, data: 'data:image/png;base64,AAAA' });
   });
 });

@@ -18,7 +18,8 @@ export class ImageDrawingWidget implements DrawingShapeWidget {
     merge
       .attr('xlink:href', (image: ImageElement) => image.data)
       .attr('width', (image) => image.width)
-      .attr('height', (image) => image.height);
+      .attr('height', (image) => image.height)
+      .attr('preserveAspectRatio', 'none');
 
     drawing.exit().remove();
   }
