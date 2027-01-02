@@ -108,3 +108,17 @@ describe('NodeWidget tooltip', () => {
     expect(view.select('title.node_tooltip').text()).toContain('Missing image(s): missing.qcow2');
   });
 });
+
+it('NodeWidget hides the locked badge when "Show item lock status" is off', () => {
+  const node = { properties: {}, ports: [], locked: true } as MapNode;
+  const settings = { isItemLockStatusVisible: true } as any;
+  const widget = new NodeWidget({ isSelected: vi.fn() } as any, { draw: vi.fn() } as any, {} as any, settings, {} as any, {} as any);
+  const view = select(document.body).append('svg').append('g').datum(node) as any;
+
+  widget.draw(view);
+  expect(view.select('.node_lock_status_badge path').empty()).toBe(false);
+
+  settings.isItemLockStatusVisible = false;
+  widget.draw(view);
+  expect(view.select('.node_lock_status_badge').empty()).toBe(true);
+});
